@@ -2965,3 +2965,80 @@ input[type="time"] {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
 }
+
+/* Sprechen C1 Trainer modal */
+.speaking-topic-card {
+  padding: 14px;
+  border-radius: 14px;
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+  margin-bottom: 14px;
+}
+.speaking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 760px) {
+  .speaking-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.speaking-box {
+  padding: 14px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+}
+.speaking-box h4 {
+  margin: 0 0 8px;
+}
+.speaking-points-list,
+.speaking-rm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.speaking-point-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.speaking-rm-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  font-size: 0.84rem;
+}
+.speaking-timer-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  margin-bottom: 8px;
+}
+.speaking-timer-num {
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.speaking-timer-btns,
+.speaking-rec-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.speaking-audio-wrap {
+  margin-top: 10px;
+}
