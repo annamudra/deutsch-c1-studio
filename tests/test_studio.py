@@ -375,6 +375,76 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertEqual(res2["reading_xp_earned"], 0)
         self.assertEqual(res2["profile"]["xp"], res["profile"]["xp"])
 
+    def test_srs_update_and_delete(self) -> None:
+        state = self._get("/api/state")
+        initial_count = len(state["srs"]["cards"])
+
+        status, res = self._post(
+            "/api/srs/add",
+            {
+                "module": "goethe_c1",
+                "category": "Konnektoren",
+                "sentence_cloze": "{{Infolgedessen}} müssen wir umdenken.",
+                "answer": "Infolgedessen",
+                "translation_uk": "Внаслідок цього ми маємо переосмислити.",
+                "note": "Kausal",
+            },
+        )
+        self.assertEqual(status, 200)
+        added = res["srs"]["cards"][-1]
+        self.assertEqual(len(res["srs"]["cards"]), initial_count + 1)
+
+        status_u, res_u = self._post(
+            "/api/srs/update",
+            {
+                "id": added["id"],
+                "module": "shared",
+                "category": "Argumentation",
+                "sentence_cloze": "{{Demzufolge}} müssen wir handeln.",
+                "answer": "Demzufolge",
+                "translation_uk": "Відповідно ми повинні діяти.",
+                "note": "C1 gehoben",
+            },
+        )
+        self.assertEqual(status_u, 200)
+        updated = next(c for c in res_u["srs"]["cards"] if c["id"] == added["id"])
+        self.assertEqual(updated["answer"], "Demzufolge")
+        self.assertEqual(updated["module"], "shared")
+
+        status_d, res_d = self._post("/api/srs/delete", {"id": added["id"]})
+        self.assertEqual(status_d, 200)
+        self.assertEqual(len(res_d["srs"]["cards"]), initial_count)
+
+    def test_essays_add_and_delete(self) -> None:
+        state = self._get("/api/state")
+        initial_count = len(state.get("essays", {}).get("entries", []))
+
+        status, res = self._post(
+            "/api/essays/add",
+            {
+                "module": "goethe_c1",
+                "topic_title": "Homeoffice in der Zukunft",
+                "text": "Meiner Ansicht nach bietet Homeoffice viele Vorteile.",
+                "scores": {
+                    "task_fulfillment": 5,
+                    "coherence": 4,
+                    "lexis_register": 4,
+                    "grammar_accuracy": 4,
+                },
+                "feedback": "Хороша структура, можна додати ще 1 конектор.",
+            },
+        )
+        self.assertEqual(status, 200)
+        entries = res["essays"]["entries"]
+        self.assertEqual(len(entries), initial_count + 1)
+        added = entries[-1]
+        self.assertEqual(added["total_score"], 17)
+        self.assertEqual(added["word_count"], 7)
+
+        status_d, res_d = self._post("/api/essays/delete", {"id": added["id"]})
+        self.assertEqual(status_d, 200)
+        self.assertEqual(len(res_d["essays"]["entries"]), initial_count)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

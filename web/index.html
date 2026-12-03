@@ -344,6 +344,65 @@
         </div>
         <div id="taskBankGrid" class="task-bank-grid"></div>
       </article>
+
+      <article class="card essay-journal-card" id="essayJournalSection">
+        <div class="card-header">
+          <div>
+            <h2>✍️ Журнал есеїв Schreiben (4 критерії C1)</h2>
+            <p class="muted">Зберігай власні тексти та оцінки після перевірки, щоб бачити прогрес стилю</p>
+          </div>
+          <span class="pill neutral" id="essayStatsBadge">0 есеїв</span>
+        </div>
+
+        <div class="essay-journal-grid">
+          <form id="essayAddForm" class="essay-form">
+            <div class="essay-form-top">
+              <label class="field-label" for="essayTopicInput">Тема есею</label>
+              <button type="button" id="essayPullDraftBtn" class="btn secondary sm">📋 Підтягнути з ШІ-тренера</button>
+            </div>
+            <input type="text" id="essayTopicInput" placeholder="Напр.: Homeoffice: Chance oder Risiko?" required />
+
+            <div class="essay-form-top" style="margin-top:8px;">
+              <label class="field-label" for="essayTextInput">Твій німецький текст</label>
+              <span class="muted" id="essayWordCount">0 слів</span>
+            </div>
+            <textarea id="essayTextInput" rows="6" placeholder="Встав сюди фінальний текст свого есею..." required></textarea>
+
+            <div class="essay-criteria-inputs">
+              <div class="essay-crit-input">
+                <div class="essay-crit-head"><span>1. Виконання завдання</span><strong id="essayScoreVal_task_fulfillment">3/5</strong></div>
+                <input type="range" id="essayScore_task_fulfillment" min="1" max="5" value="3" />
+              </div>
+              <div class="essay-crit-input">
+                <div class="essay-crit-head"><span>2. Зв'язність тексту</span><strong id="essayScoreVal_coherence">3/5</strong></div>
+                <input type="range" id="essayScore_coherence" min="1" max="5" value="3" />
+              </div>
+              <div class="essay-crit-input">
+                <div class="essay-crit-head"><span>3. Словник і регістр C1</span><strong id="essayScoreVal_lexis_register">3/5</strong></div>
+                <input type="range" id="essayScore_lexis_register" min="1" max="5" value="3" />
+              </div>
+              <div class="essay-crit-input">
+                <div class="essay-crit-head"><span>4. Граматична точність</span><strong id="essayScoreVal_grammar_accuracy">3/5</strong></div>
+                <input type="range" id="essayScore_grammar_accuracy" min="1" max="5" value="3" />
+              </div>
+            </div>
+
+            <div class="essay-total-row">
+              <span class="pill blue" id="essayTotalPreview">Разом: 12 / 20 (60%)</span>
+            </div>
+
+            <label class="field-label" for="essayFeedbackInput" style="margin-top:8px;">Коментар і правки B2 → C1 (необов'язково)</label>
+            <textarea id="essayFeedbackInput" rows="2" placeholder="Напр.: Замінити «weil» на «da / aufgrund», додати Nomen-Verb-Verbindungen..."></textarea>
+
+            <button type="submit" class="btn green" style="margin-top:10px; width:100%;">💾 Зберегти есей у журнал (+25 XP)</button>
+          </form>
+
+          <div class="essay-history-wrap">
+            <h3 style="margin:0 0 10px;">Історія есеїв</h3>
+            <div id="essayHistoryList" class="essay-history-list"></div>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- TAB 4: КАРТОТЕКА (SRS VAULT & VOCABULARY B2/C1) -->
@@ -585,6 +644,72 @@
     </div>
   </div>
 
+  <!-- Edit Cloze Card Modal -->
+  <div id="cardEditModalOverlay" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="cardEditModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 id="cardEditModalTitle">✏️ Редагувати картку</h2>
+        </div>
+        <button type="button" id="cardEditCloseBtn" class="modal-close-btn" aria-label="Закрити">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="editCardForm" class="add-card-form">
+          <input type="hidden" id="editCardId" />
+          <div class="form-group">
+            <label class="field-label" for="editSentence">Речення з <code>{{пропуском}}</code> *</label>
+            <input id="editSentence" type="text" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="editAnswer">Правильна відповідь *</label>
+              <input id="editAnswer" type="text" required />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="editCategory">Категорія</label>
+              <select id="editCategory">
+                <option value="Konnektoren">Konnektoren</option>
+                <option value="Nomen-Verb-Verbindung">Nomen-Verb-Verbindung</option>
+                <option value="Argumentation">Argumentation</option>
+                <option value="Beruf &amp; E-Mail">Beruf &amp; E-Mail</option>
+                <option value="Wortschatz">Wortschatz</option>
+                <option value="Wortschatz C1">Wortschatz C1</option>
+                <option value="Wortschatz B2">Wortschatz B2</option>
+                <option value="B2-Lücke">B2-Lücke</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="editTranslation">Переклад українською</label>
+              <input id="editTranslation" type="text" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="editCardModule">Модуль</label>
+              <select id="editCardModule">
+                <option value="shared">Спільна база</option>
+                <option value="goethe_c1">Goethe C1</option>
+                <option value="dtb_c1_beruf">DTB C1 Beruf</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="editNote">Коротка примітка (граматика / регістр)</label>
+            <input id="editNote" type="text" />
+          </div>
+
+          <div class="lesson-footer">
+            <button type="button" class="btn secondary" id="cardEditCancelBtn">Скасувати</button>
+            <button type="submit" class="btn blue">💾 Зберегти зміни</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- Add Unknown Word Modal -->
   <div id="vocabAddModalOverlay" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="vocabAddModalTitle">
     <div class="modal-card">
@@ -692,10 +817,12 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase_sync.js"></script>
+  <script src="speech.js"></script>
   <script src="skill_modal.js"></script>
   <script src="level_test_modal.js"></script>
   <script src="b2_audit_modal.js"></script>
   <script src="vocab_panel.js"></script>
+  <script src="essays_panel.js"></script>
   <script src="reading_modal.js"></script>
   <script src="static_backend.js"></script>
   <script src="app.js"></script>

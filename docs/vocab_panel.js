@@ -120,12 +120,13 @@
             </div>
             <div class="vocab-word-line">
               <strong>${escapeHtml(w.word)}</strong>
+              <button type="button" class="speak-btn inline-icon" data-speak="${escapeHtml(w.word)}" title="Озвучити слово німецькою">🔊</button>
               <span class="vocab-dash">—</span>
               <span>${escapeHtml(w.translation_uk)}</span>
             </div>
             ${
               w.example
-                ? `<div class="vault-meta">💬 ${escapeHtml(w.example)}</div>`
+                ? `<div class="vault-meta">💬 ${escapeHtml(w.example)} <button type="button" class="speak-btn inline-icon" data-speak="${escapeHtml(w.example)}" title="Озвучити приклад німецькою">🔊</button></div>`
                 : ""
             }
             ${

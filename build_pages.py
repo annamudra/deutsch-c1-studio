@@ -58,6 +58,7 @@ def build_docs() -> None:
     payload = server.build_state_payload()
     payload["profile"] = clean_template_profile()
     payload["progress"] = clean_template_progress()
+    payload["essays"] = {"entries": []}
     payload["level_info"] = server.compute_level(
         0, payload.get("gamification", {}).get("levels", [])
     )

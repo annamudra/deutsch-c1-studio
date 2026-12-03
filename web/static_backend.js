@@ -543,6 +543,66 @@
       return { ...st, reading_result: { text_id: textId, xp_earned: xpEarned } };
     }
 
+    if (url === "/api/srs/update") {
+      const card = ((st.srs && st.srs.cards) || []).find((c) => c.id === body.id);
+      if (card) {
+        card.module = String(body.module || card.module || "shared").trim() || "shared";
+        card.category = String(body.category || card.category || "Wortschatz").trim() || "Wortschatz";
+        card.sentence_cloze = String(body.sentence_cloze || card.sentence_cloze).trim();
+        card.answer = String(body.answer || card.answer).trim();
+        card.translation_uk = String(body.translation_uk || "").trim();
+        card.note = String(body.note || "").trim();
+      }
+      return saveState(st);
+    }
+
+    if (url === "/api/srs/delete") {
+      if (st.srs && st.srs.cards) {
+        st.srs.cards = st.srs.cards.filter((c) => c.id !== body.id);
+      }
+      return saveState(st);
+    }
+
+    if (url === "/api/essays/add") {
+      const entries = (st.essays = st.essays || { entries: [] }).entries;
+      const rawScores = body.scores || {};
+      const clamp = (k) => Math.max(1, Math.min(5, Number(rawScores[k]) || 3));
+      const scores = {
+        task_fulfillment: clamp("task_fulfillment"),
+        coherence: clamp("coherence"),
+        lexis_register: clamp("lexis_register"),
+        grammar_accuracy: clamp("grammar_accuracy"),
+      };
+      const totalScore =
+        scores.task_fulfillment + scores.coherence + scores.lexis_register + scores.grammar_accuracy;
+      const text = String(body.text || "").trim();
+      const maxNum = entries.reduce((mx, item) => {
+        const m = String(item.id || "").match(/(\d+)$/);
+        return m ? Math.max(mx, Number(m[1])) : mx;
+      }, 0);
+      entries.push({
+        id: `essay-${String(maxNum + 1).padStart(3, "0")}`,
+        date: today,
+        module: String(body.module || "goethe_c1").trim() || "goethe_c1",
+        topic_title: String(body.topic_title || "").trim(),
+        text,
+        word_count: text ? text.split(/\s+/).length : 0,
+        scores,
+        total_score: totalScore,
+        max_score: 20,
+        feedback: String(body.feedback || "").trim(),
+      });
+      applyGamification(st, 25);
+      return saveState(st);
+    }
+
+    if (url === "/api/essays/delete") {
+      if (st.essays && st.essays.entries) {
+        st.essays.entries = st.essays.entries.filter((e) => e.id !== body.id);
+      }
+      return saveState(st);
+    }
+
     return st;
   }
 

@@ -243,6 +243,8 @@ def build_state_payload() -> dict[str, Any]:
     reading_texts = (
         read_json(reading_path) if reading_path.exists() else {"texts": []}
     )
+    essays_path = CORE_DIR / "essays.json"
+    essays = read_json(essays_path) if essays_path.exists() else {"entries": []}
     return {
         "profile": profile,
         "level_info": lvl_info,
@@ -255,6 +257,7 @@ def build_state_payload() -> dict[str, Any]:
         "b2_audit": b2_audit,
         "vocab": vocab,
         "reading_texts": reading_texts,
+        "essays": essays,
         "modules": load_modules(),
         "today": dt.date.today().isoformat(),
     }
@@ -651,6 +654,49 @@ class StudioHandler(SimpleHTTPRequestHandler):
             self._send_json(HTTPStatus.OK, build_state_payload())
             return
 
+        if self.path == "/api/srs/update":
+            card_id = str(body.get("id", "")).strip()
+            sentence = str(body.get("sentence_cloze", "")).strip()
+            answer = str(body.get("answer", "")).strip()
+            if not card_id or not sentence or not answer:
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {"error": "id, sentence_cloze and answer are required"},
+                )
+                return
+            srs_data = read_json(CORE_DIR / "srs_cards.json")
+            cards = srs_data.get("cards", [])
+            found = False
+            for card in cards:
+                if card.get("id") == card_id:
+                    card["module"] = str(body.get("module", card.get("module", "shared"))).strip() or "shared"
+                    card["category"] = str(body.get("category", card.get("category", "Wortschatz"))).strip() or "Wortschatz"
+                    card["sentence_cloze"] = sentence
+                    card["answer"] = answer
+                    card["translation_uk"] = str(body.get("translation_uk", "")).strip()
+                    card["note"] = str(body.get("note", "")).strip()
+                    found = True
+                    break
+            if not found:
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "Card not found"})
+                return
+            write_json(CORE_DIR / "srs_cards.json", srs_data)
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
+        if self.path == "/api/srs/delete":
+            card_id = str(body.get("id", "")).strip()
+            srs_data = read_json(CORE_DIR / "srs_cards.json")
+            cards = srs_data.get("cards", [])
+            before = len(cards)
+            srs_data["cards"] = [c for c in cards if c.get("id") != card_id]
+            if len(srs_data["cards"]) == before:
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "Card not found"})
+                return
+            write_json(CORE_DIR / "srs_cards.json", srs_data)
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
         if self.path == "/api/srs/import":
             default_module = str(body.get("default_module", "shared")).strip() or "shared"
             valid_modules = {"shared"} | {m["id"] for m in load_modules()}
@@ -980,6 +1026,78 @@ class StudioHandler(SimpleHTTPRequestHandler):
             payload = build_state_payload()
             payload["reading_xp_earned"] = xp_earned
             self._send_json(HTTPStatus.OK, payload)
+            return
+
+        if self.path == "/api/essays/add":
+            topic_title = str(body.get("topic_title", "")).strip()
+            text = str(body.get("text", "")).strip()
+            if not topic_title or not text:
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {"error": "Both topic_title and text are required"},
+                )
+                return
+            raw_scores = body.get("scores", {})
+            if not isinstance(raw_scores, dict):
+                raw_scores = {}
+
+            def clamp_score(key: str) -> int:
+                try:
+                    val = int(raw_scores.get(key, 3))
+                except (TypeError, ValueError):
+                    val = 3
+                return max(1, min(5, val))
+
+            scores = {
+                "task_fulfillment": clamp_score("task_fulfillment"),
+                "coherence": clamp_score("coherence"),
+                "lexis_register": clamp_score("lexis_register"),
+                "grammar_accuracy": clamp_score("grammar_accuracy"),
+            }
+            total_score = sum(scores.values())
+            essays_path = CORE_DIR / "essays.json"
+            essays_data = read_json(essays_path) if essays_path.exists() else {"entries": []}
+            entries = essays_data.setdefault("entries", [])
+            max_num = 0
+            for item in entries:
+                match = re.search(r"(\d+)$", str(item.get("id", "")))
+                if match:
+                    max_num = max(max_num, int(match.group(1)))
+
+            new_entry = {
+                "id": f"essay-{max_num + 1:03d}",
+                "date": dt.date.today().isoformat(),
+                "module": str(body.get("module", "goethe_c1")).strip() or "goethe_c1",
+                "topic_title": topic_title,
+                "text": text,
+                "word_count": len(text.split()),
+                "scores": scores,
+                "total_score": total_score,
+                "max_score": 20,
+                "feedback": str(body.get("feedback", "")).strip(),
+            }
+            entries.append(new_entry)
+            write_json(essays_path, essays_data)
+            apply_gamification(25)
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
+        if self.path == "/api/essays/delete":
+            essay_id = str(body.get("id", "")).strip()
+            essays_path = CORE_DIR / "essays.json"
+            if not essays_path.exists():
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "Essays not found"})
+                return
+            essays_data = read_json(essays_path)
+            before = len(essays_data.get("entries", []))
+            essays_data["entries"] = [
+                e for e in essays_data.get("entries", []) if e.get("id") != essay_id
+            ]
+            if len(essays_data["entries"]) == before:
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "Essay not found"})
+                return
+            write_json(essays_path, essays_data)
+            self._send_json(HTTPStatus.OK, build_state_payload())
             return
 
         self._send_json(HTTPStatus.NOT_FOUND, {"error": "Endpoint not found"})

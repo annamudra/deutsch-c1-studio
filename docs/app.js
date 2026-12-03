@@ -460,6 +460,7 @@ function renderSrs() {
       <div class="srs-tags">
         <span class="pill purple">${escapeHtml(card.category || "C1")}</span>
         <span class="pill neutral">${escapeHtml(moduleShortLabel(card.module))}</span>
+        <button type="button" class="speak-btn" data-speak="${escapeHtml(card.sentence_cloze || "")}" data-speak-mask="${!revealAnswer}" title="Озвучити речення німецькою (de-DE)">🔊 Озвучити</button>
       </div>
       <span class="muted">Залишилось у черзі: <strong>${due.length}</strong></span>
     </div>
@@ -1368,10 +1369,15 @@ function renderVault() {
             <div class="srs-tags">
               <span class="pill purple">${escapeHtml(c.category || "Wortschatz")}</span>
               <span class="pill neutral">${escapeHtml(moduleShortLabel(c.module))}</span>
+              <span class="pill ${isDue ? "gold" : "green"}">
+                ${isDue ? "На сьогодні" : `Повтор: ${escapeHtml(c.next_review)}`}
+              </span>
             </div>
-            <span class="pill ${isDue ? "gold" : "green"}">
-              ${isDue ? "На сьогодні" : `Повтор: ${escapeHtml(c.next_review)}`}
-            </span>
+            <div class="vocab-item-actions">
+              <button type="button" class="speak-btn inline-icon" data-speak="${escapeHtml(c.sentence_cloze || "")}" title="Озвучити речення німецькою">🔊</button>
+              <button type="button" class="btn secondary sm" data-card-edit="${escapeHtml(c.id)}" title="Редагувати картку">✏️</button>
+              <button type="button" class="btn secondary sm" data-card-del="${escapeHtml(c.id)}" title="Видалити картку">🗑️</button>
+            </div>
           </div>
           <div class="vault-sentence">${formatVaultSentence(c.sentence_cloze)}</div>
           ${
@@ -1388,6 +1394,56 @@ function renderVault() {
       `;
     })
     .join("");
+
+  list.querySelectorAll("button[data-card-edit]").forEach((btn) => {
+    btn.addEventListener("click", () => openCardEditModal(btn.dataset.cardEdit));
+  });
+
+  list.querySelectorAll("button[data-card-del]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      if (!confirm("Видалити цю картку з картотеки?")) return;
+      state = await apiPost("/api/srs/delete", { id: btn.dataset.cardDel });
+      showToast("Картку видалено", "blue");
+      renderAll();
+    });
+  });
+}
+
+function openCardEditModal(cardId) {
+  const card = ((state && state.srs && state.srs.cards) || []).find(
+    (c) => c.id === cardId
+  );
+  if (!card) return;
+  document.getElementById("editCardId").value = card.id;
+  document.getElementById("editSentence").value = card.sentence_cloze || "";
+  document.getElementById("editAnswer").value = card.answer || "";
+  const catSel = document.getElementById("editCategory");
+  if (catSel) {
+    const val = card.category || "Wortschatz";
+    if (![...catSel.options].some((o) => o.value === val)) {
+      const opt = document.createElement("option");
+      opt.value = val;
+      opt.textContent = val;
+      catSel.appendChild(opt);
+    }
+    catSel.value = val;
+  }
+  document.getElementById("editTranslation").value = card.translation_uk || "";
+  document.getElementById("editCardModule").value = card.module || "shared";
+  document.getElementById("editNote").value = card.note || "";
+
+  const overlay = document.getElementById("cardEditModalOverlay");
+  if (overlay) {
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+}
+
+function closeCardEditModal() {
+  const overlay = document.getElementById("cardEditModalOverlay");
+  if (!overlay) return;
+  overlay.hidden = true;
+  document.body.style.overflow = "";
 }
 
 function updateLiveClozePreview() {
@@ -1440,6 +1496,9 @@ function renderAll() {
   renderVault();
   if (typeof window.renderVocabPanel === "function") {
     window.renderVocabPanel();
+  }
+  if (typeof window.renderEssaysPanel === "function") {
+    window.renderEssaysPanel();
   }
 }
 
@@ -1757,6 +1816,36 @@ async function init() {
       closeCardAddModal();
       renderAll();
     });
+
+  // Vault edit card modal
+  const editCardForm = document.getElementById("editCardForm");
+  if (editCardForm) {
+    editCardForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      state = await apiPost("/api/srs/update", {
+        id: document.getElementById("editCardId").value,
+        module: document.getElementById("editCardModule").value,
+        category: document.getElementById("editCategory").value,
+        sentence_cloze: document.getElementById("editSentence").value,
+        answer: document.getElementById("editAnswer").value,
+        translation_uk: document.getElementById("editTranslation").value,
+        note: document.getElementById("editNote").value,
+      });
+      closeCardEditModal();
+      showToast("Картку оновлено!", "green");
+      renderAll();
+    });
+  }
+  const editCloseBtn = document.getElementById("cardEditCloseBtn");
+  const editCancelBtn = document.getElementById("cardEditCancelBtn");
+  const editOverlay = document.getElementById("cardEditModalOverlay");
+  if (editCloseBtn) editCloseBtn.addEventListener("click", closeCardEditModal);
+  if (editCancelBtn) editCancelBtn.addEventListener("click", closeCardEditModal);
+  if (editOverlay) {
+    editOverlay.addEventListener("click", (e) => {
+      if (e.target === editOverlay) closeCardEditModal();
+    });
+  }
 
   // Vault search & filters
   document.getElementById("vaultSearchInput").addEventListener("input", (e) => {

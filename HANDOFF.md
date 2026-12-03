@@ -5,16 +5,17 @@
 
 ## Що вже працює
 1. **Надійний локальний сервер (`server.py`) + автотести (`tests/test_studio.py`)**:
-   - Обслуговує інтерфейс на `http://127.0.0.1:8765`, вимикає агресивний кеш (`Cache-Control: no-store`), зберігає прогрес атомарно (`fsync` + `os.replace`) із бекапами в `core/.backups/` та покритий автотестами (`12/12 OK`).
+   - Обслуговує інтерфейс на `http://127.0.0.1:8765`, вимикає агресивний кеш (`Cache-Control: no-store`), зберігає прогрес атомарно (`fsync` + `os.replace`) із бекапами в `core/.backups/` та покритий автотестами (`14/14 OK`).
 2. **Наповнені дані ядра (`core/`) та модулі (`modules/`)**:
+   - `core/essays.json` (створюється при додаванні) — **Журнал есеїв Schreiben** із 4 критеріями C1 (1–5 балів за кожен, усього 20).
    - `core/reading_texts.json` — **Читання i+1** (6 коротких текстів `B2+ / C1` із клікабельними словами та питаннями на розуміння).
    - `core/vocab.json` — **Словничок невідомих слів** окремо для `B2` і `C1` (конвертація в SRS-картку в 1 клік).
    - `core/b2_audit.json` — **Аудит B2** (6 тем, 18 питань, шпаргалки закриття прогалин, 12 Cloze-карток).
    - `core/level_test.json` — **Діагностика рівня (B1 → B2 → C1)** (14 питань, оцінка CEFR).
    - `core/skill_tree.json` — усі **13 вузлів** мають шпаргалки `B2 → C1` та міні-квізи (4–5 питань).
    - `core/srs_cards.json` + `modules/*/exam.json` — картки та по 5 екзаменаційних тем із Leitpunkte і *C1-Redemittel*.
-3. **Фронтенд (`web/`: `index.html`, `styles.css`, `app.js`, `skill_modal.js`, `level_test_modal.js`, `b2_audit_modal.js`, `vocab_panel.js`, `reading_modal.js`)**:
-   - 4 вкладки за Jobs to be Done у яскравому ігровому стилі + компактні модальні вікна для всіх вправ.
+3. **Фронтенд (`web/`: `index.html`, `styles.css`, `app.js`, `speech.js`, `essays_panel.js`, `skill_modal.js`, `level_test_modal.js`, `b2_audit_modal.js`, `vocab_panel.js`, `reading_modal.js`)**:
+   - 4 вкладки за Jobs to be Done у яскравому ігровому стилі, вбудована озвучка `de-DE` (Web Speech API), журнал *Schreiben*, редагування/видалення SRS-карток та компактні модальні вікна для всіх вправ.
 
 4. **GitHub та вебверсія**:
    - Репозиторій (публічний): https://github.com/annamudra/deutsch-c1-studio (гілка `main`).
@@ -26,4 +27,4 @@
 1. Відкрийте новий чат у цьому ж робочому просторі (`/Users/annmudra/Documents/Проєкти/Німецька`).
 2. Напишіть або скажіть: **«Продовжуємо роботу»**.
 3. Асистент автоматично прочитає `HANDOFF.md` і `DEV_QUEUE.md` (включно із секцією **Технічний борг (CTO Watchlist)**).
-4. **Стан черги й техборгу:** `TASK-001`..`TASK-012` завершені; усі автотести (`12/12 OK`) пройдено. Залишився 1 крок налаштування таблиці в Supabase (`supabase_schema.sql`).
+4. **Стан черги й техборгу:** `TASK-001`..`TASK-015` завершені; усі автотести (`14/14 OK`) пройдено. Залишився 1 крок налаштування таблиці в Supabase (`supabase_schema.sql`) та `git push` оновленого `docs/` на GitHub Pages.

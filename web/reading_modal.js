@@ -13,6 +13,7 @@
   }
 
   function closeModal() {
+    if (typeof stopGermanSpeech === "function") stopGermanSpeech();
     const overlay = modalEl();
     if (!overlay) return;
     overlay.hidden = true;
@@ -296,6 +297,7 @@
                 selectedItem.level === "C1" ? "purple" : "blue"
               }">${escapeHtml(selectedItem.level)}</span>
               <strong>${escapeHtml(selectedItem.word)}</strong>
+              <button type="button" class="speak-btn inline-icon" data-speak="${escapeHtml(selectedItem.word)}" title="Озвучити слово">🔊</button>
             </div>
             <div class="vocab-item-actions">
               <button type="button" id="readingAddVocabBtn" class="btn blue sm" ${
@@ -324,9 +326,10 @@
             <div class="srs-tags">
               <span class="pill neutral">Своє слово</span>
               <strong>${escapeHtml(cw.word)}</strong>
+              <button type="button" class="speak-btn inline-icon" data-speak="${escapeHtml(cw.word)}" title="Озвучити слово">🔊</button>
             </div>
           </div>
-          <div class="muted" style="font-size:0.8rem;">💬 ${escapeHtml(cw.example)}</div>
+          <div class="muted" style="font-size:0.8rem;">💬 ${escapeHtml(cw.example)} <button type="button" class="speak-btn inline-icon" data-speak="${escapeHtml(cw.example)}" title="Озвучити речення">🔊</button></div>
           <div class="reading-custom-row">
             <input type="text" id="readingCustomTrans" placeholder="${
               cw.translating ? "⏳ Перекладаю..." : "Впиши переклад українською..."
@@ -378,7 +381,10 @@
     body.innerHTML = `
       <div class="lesson-progress-strip">
         <strong style="font-size:1.05rem;">${escapeHtml(activeText.title)}</strong>
-        <span class="muted">Клікай на будь-яке слово в тексті</span>
+        <div class="srs-tags">
+          <button type="button" class="speak-btn" data-speak="${escapeHtml(activeText.body)}" title="Прослухати весь текст німецькою">🔊 Прослухати текст</button>
+          <span class="muted">Клікай на будь-яке слово в тексті</span>
+        </div>
       </div>
 
       <div class="reading-article-box">
