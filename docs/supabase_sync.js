@@ -116,7 +116,7 @@
     merged.xp = Math.max(l.xp || 0, r.xp || 0);
     merged.level = Math.max(l.level || 1, r.level || 1);
     merged.streak_days = Math.max(l.streak_days || 0, r.streak_days || 0);
-    for (const key of ["unlocked_achievements", "completed_skills", "completed_readings", "unlocked_gear"]) {
+    for (const key of ["unlocked_achievements", "completed_skills", "completed_readings", "completed_listenings", "unlocked_gear"]) {
       merged[key] = unionSorted(l[key], r[key]);
     }
     const days = { ...(r.daily_activity || {}) };

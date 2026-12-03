@@ -472,6 +472,28 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertEqual(status_d, 200)
         self.assertEqual(len(res_d["essays"]["entries"]), initial_count)
 
+    def test_listening_complete_awards_xp_once(self) -> None:
+        state = self._get("/api/state")
+        tracks = state["listening_tasks"]["tracks"]
+        self.assertGreaterEqual(len(tracks), 6)
+        track_id = tracks[0]["id"]
+        initial_xp = state["profile"]["xp"]
+
+        status1, res1 = self._post("/api/listening/complete", {"track_id": track_id})
+        self.assertEqual(status1, 200)
+        self.assertIn(track_id, res1["profile"]["completed_listenings"])
+        self.assertEqual(res1["listening_xp_earned"], 25)
+        self.assertGreaterEqual(res1["profile"]["xp"], initial_xp + 25)
+
+        xp_after_first = res1["profile"]["xp"]
+        status2, res2 = self._post("/api/listening/complete", {"track_id": track_id})
+        self.assertEqual(status2, 200)
+        self.assertEqual(res2["listening_xp_earned"], 0)
+        self.assertEqual(res2["profile"]["xp"], xp_after_first)
+
+        status_bad, _ = self._post("/api/listening/complete", {"track_id": "nonexistent"})
+        self.assertEqual(status_bad, 400)
+
 
 class SyncTests(unittest.TestCase):
     """Run Node unit tests for Supabase cloud sync & merge logic."""

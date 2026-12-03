@@ -1,0 +1,354 @@
+{
+  "version": "1.0",
+  "xp_reward": 25,
+  "tracks": [
+    {
+      "id": "ht-01",
+      "module": "dtb_c1_beruf",
+      "level": "B2+",
+      "format_label": "DTB C1 · Sprachnachricht",
+      "title": "Projektverschiebung und neuer Zeitplan",
+      "speaker_hint": "Голосове повідомлення керівниці проєкту",
+      "script": "Hallo zusammen, hier ist Katrin aus der Projektleitung. Ich muss euch leider mitteilen, dass wir den Abgabetermin für die Software-Migration um eine Woche auf den achtzehnten Mai verschieben müssen. Der Grund dafür ist, dass unser externer Dienstleister noch wichtige Sicherheitsupdates einspielen muss, bevor wir die Daten übertragen dürfen. Das bedeutet für uns: Die Testphase beginnt erst kommenden Mittwoch. Bitte nutzt die gewonnene Zeit, um eure Checklisten zu vervollständigen und offene Rückfragen bis Freitagmittag im Teamkanal zu klären. Vielen Dank für euer Verständnis und eure Flexibilität!",
+      "key_phrases": [
+        {
+          "word": "etwas um eine Woche verschieben",
+          "translation_uk": "перенести щось на один тиждень",
+          "note": "типова бізнес-конструкція (verschieben um + Akk., auf + Akk.)"
+        },
+        {
+          "word": "offene Rückfragen klären",
+          "translation_uk": "з'ясувати відкриті уточнювальні питання",
+          "note": "стала ділова колокація"
+        },
+        {
+          "word": "Sicherheitsupdates einspielen",
+          "translation_uk": "встановити/накатити оновлення безпеки",
+          "note": "IT/ділова лексика"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Warum wird der Abgabetermin verschoben?",
+          "options": [
+            "Weil mehrere Teammitglieder im Urlaub sind.",
+            "Weil ein externer Partner noch Sicherheitsupdates installieren muss.",
+            "Weil die Checklisten noch nicht erstellt wurden."
+          ],
+          "correct_index": 1,
+          "explanation_uk": "В аудіо сказано: «dass unser externer Dienstleister noch wichtige Sicherheitsupdates einspielen muss»."
+        },
+        {
+          "question": "Wann startet die Testphase?",
+          "options": [
+            "Am Freitagmittag.",
+            "Am achtzehnten Mai.",
+            "Am kommenden Mittwoch."
+          ],
+          "correct_index": 2,
+          "explanation_uk": "«Die Testphase beginnt erst kommenden Mittwoch.» 18 травня — це новий термін здачі (Abgabetermin)."
+        },
+        {
+          "question": "Was sollen die Mitarbeitenden bis Freitagmittag tun?",
+          "options": [
+            "Offene Fragen im Teamkanal klären.",
+            "Den externen Dienstleister anrufen.",
+            "Die Daten sofort übertragen."
+          ],
+          "correct_index": 0,
+          "explanation_uk": "«...offene Rückfragen bis Freitagmittag im Teamkanal zu klären.»"
+        }
+      ]
+    },
+    {
+      "id": "ht-02",
+      "module": "goethe_c1",
+      "level": "C1",
+      "format_label": "Goethe C1 · Radiobeitrag",
+      "title": "Die Viertagewoche: Produktivität oder Illusion?",
+      "speaker_hint": "Коментар експерта з ринку праці на радіо",
+      "script": "Immer mehr Unternehmen experimentieren mit der Viertagewoche bei vollem Lohnausgleich. Befürworter argumentieren, dass ausgeruhte Beschäftigte konzentrierter arbeiten und somit in kürzerer Zeit genauso viel leisten. Zudem sinke nachweislich der Krankenstand. Kritiker hingegen geben zu bedenken, dass dieses Modell längst nicht für alle Branchen geeignet ist. Gerade im Gesundheitswesen oder im Einzelhandel lässt sich Arbeit nicht einfach verdichten, ohne die Qualität zu gefährden. Entscheidend ist daher nicht die pauschale Reduzierung der Stunden, sondern eine intelligente Organisation der Arbeitsabläufe.",
+      "key_phrases": [
+        {
+          "word": "bei vollem Lohnausgleich",
+          "translation_uk": "зі збереженням повної заробітної плати",
+          "note": "ключовий термін дебатів про робочий час"
+        },
+        {
+          "word": "etwas zu bedenken geben",
+          "translation_uk": "закликати замислитися над чимось / зауважити",
+          "note": "C1 Nomen-Verb-Verbindung для критики"
+        },
+        {
+          "word": "die Qualität gefährden",
+          "translation_uk": "ставити під загрозу якість",
+          "note": "сильне дієслово замість 'schlechter machen'"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Welchen Vorteil nennen Befürworter der Viertagewoche?",
+          "options": [
+            "Die Löhne können dadurch gesenkt werden.",
+            "Es gibt weniger Krankheitstage und höhere Konzentration.",
+            "Mitarbeitende brauchen weniger Pausen."
+          ],
+          "correct_index": 1,
+          "explanation_uk": "Прихильники зазначають, що працівники зосередженіші («konzentrierter arbeiten») і зменшується кількість лікарняних («sinke der Krankenstand»)."
+        },
+        {
+          "question": "Welchen Einwand erheben Kritiker?",
+          "options": [
+            "Das Modell funktioniert nicht in allen Branchen gleichermaßen.",
+            "Die Beschäftigten wollen eigentlich mehr Stunden arbeiten.",
+            "Kunden akzeptieren keine digitalen Abläufe."
+          ],
+          "correct_index": 0,
+          "explanation_uk": "Критики вказують, що модель підходить не всім галузям, наприклад у медицині чи роздрібній торгівлі."
+        },
+        {
+          "question": "Was ist laut dem Sprecher letztlich entscheidend?",
+          "options": [
+            "Eine gesetzliche Pflicht zur Viertagewoche.",
+            "Eine kluge Gestaltung der Arbeitsprozesse.",
+            "Strengere Kontrollen durch Vorgesetzte."
+          ],
+          "correct_index": 1,
+          "explanation_uk": "«Entscheidend ist... eine intelligente Organisation der Arbeitsabläufe.»"
+        }
+      ]
+    },
+    {
+      "id": "ht-03",
+      "module": "dtb_c1_beruf",
+      "level": "C1",
+      "format_label": "DTB C1 · Kundenanliegen",
+      "title": "Reklamation: Fehlerhafte Lieferung im Großhandel",
+      "speaker_hint": "Дзвінок постійного клієнта до відділу підтримки",
+      "script": "Guten Tag, hier spricht Herr Weber von der Firma Nordbau. Ich rufe wegen unserer Bestellung mit der Nummer vier-sieben-zwei-neun an. Die Palette ist zwar heute pünktlich eingetroffen, allerdings fehlen zwanzig Kartons mit Befestigungsmaterial. Außerdem sind drei Verpackungen stark beschädigt, sodass wir die Ware nicht einlagern können. Da wir die Teile dringend auf der Baustelle benötigen, bitte ich Sie um eine umgehende Nachlieferung bis spätestens morgen Vormittag. Bitte schicken Sie mir vorab eine schriftliche Bestätigung per E-Mail.",
+      "key_phrases": [
+        {
+          "word": "um eine umgehende Nachlieferung bitten",
+          "translation_uk": "просити про негайну досилку (допоставку)",
+          "note": "ввічлива, але рішуча формула рекламації"
+        },
+        {
+          "word": "eine schriftliche Bestätigung schicken",
+          "translation_uk": "надіслати письмове підтвердження",
+          "note": "стандартний запит у діловій комунікації"
+        },
+        {
+          "word": "pünktlich eintreffen",
+          "translation_uk": "прибути вчасно (про доставку)",
+          "note": "офіційний синонім до 'ankommen'"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Was stimmt mit der Lieferung nicht?",
+          "options": [
+            "Sie ist zwei Tage zu spät angekommen.",
+            "Ein Teil der Kartons fehlt und einige sind beschädigt.",
+            "Die Rechnung enthält einen falschen Betrag."
+          ],
+          "correct_index": 1,
+          "explanation_uk": "Доставка прибула вчасно, але бракує 20 коробок («fehlen zwanzig Kartons») і 3 упаковки пошкоджені."
+        },
+        {
+          "question": "Bis wann braucht Herr Weber die fehlende Ware?",
+          "options": [
+            "Bis morgen Vormittag.",
+            "Bis Ende nächster Woche.",
+            "Noch am heutigen Abend."
+          ],
+          "correct_index": 0,
+          "explanation_uk": "«...bis spätestens morgen Vormittag.»"
+        },
+        {
+          "question": "Was erwartet der Kunde zusätzlich per E-Mail?",
+          "options": [
+            "Einen neuen Katalog.",
+            "Einen Preisnachlass von zwanzig Prozent.",
+            "Eine schriftliche Bestätigung im Voraus."
+          ],
+          "correct_index": 2,
+          "explanation_uk": "«Bitte schicken Sie mir vorab eine schriftliche Bestätigung per E-Mail.»"
+        }
+      ]
+    },
+    {
+      "id": "ht-04",
+      "module": "goethe_c1",
+      "level": "C1",
+      "format_label": "Goethe C1 · Podcast",
+      "title": "Digitale Erschöpfung und das Recht auf Nichterreichbarkeit",
+      "speaker_hint": "Фрагмент подкасту про баланс роботи та відпочинку",
+      "script": "Ständige Erreichbarkeit gilt in vielen Berufen als Zeichen von Engagement. Doch Psychologinnen warnen vor den Folgen dieser Kultur: Wer auch am späten Abend dienstliche Nachrichten liest, findet kaum noch echte Erholung. Selbst wenn keine sofortige Antwort erwartet wird, bleibt das Gehirn in Alarmbereitschaft. Deshalb fordern Gewerkschaften zunehmend klare Regeln, die das Recht auf Nichterreichbarkeit nach Feierabend verankern. Erste Großkonzerne schalten ihre Mailserver nach neunzehn Uhr bereits automatisch ab – mit überraschend positivem Echo aus der Belegschaft.",
+      "key_phrases": [
+        {
+          "word": "ständige Erreichbarkeit",
+          "translation_uk": "постійна доступність (на зв'язку)",
+          "note": "часта тема для Goethe C1 Schreiben/Sprechen"
+        },
+        {
+          "word": "in Alarmbereitschaft bleiben",
+          "translation_uk": "залишатися в стані тривожної готовності",
+          "note": "яскравий образний вираз C1"
+        },
+        {
+          "word": "auf positives Echo stoßen",
+          "translation_uk": "отримати схвальний відгук",
+          "note": "Nomen-Verb-Verbindung C1"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Warum ist das Lesen von Nachrichten am Abend laut Psychologinnen problematisch?",
+          "options": [
+            "Weil man dadurch weniger Geld verdient.",
+            "Weil man sich geistig nicht richtig abschalten kann.",
+            "Weil die Kollegen dann schneller antworten."
+          ],
+          "correct_index": 1,
+          "explanation_uk": "Навіть якщо відповіді не чекають одразу, мозок залишається напоготові («bleibt das Gehirn in Alarmbereitschaft»)."
+        },
+        {
+          "question": "Was fordern Gewerkschaften?",
+          "options": [
+            "Höhere Zuschläge für Abendstunden.",
+            "Verbindliche Regeln für die Nichterreichbarkeit nach Feierabend.",
+            "Ein Verbot von Smartphones am Arbeitsplatz."
+          ],
+          "correct_index": 1,
+          "explanation_uk": "Профспілки вимагають чітких правил щодо права бути недоступним після робочого дня."
+        },
+        {
+          "question": "Wie reagieren Mitarbeitende auf abgeschaltete Mailserver nach 19 Uhr?",
+          "options": [
+            "Überwiegend positiv.",
+            "Mit starker Kritik.",
+            "Sie wechseln zu privaten Messengern."
+          ],
+          "correct_index": 0,
+          "explanation_uk": "Захід зустрів несподівано позитивний відгук («mit überraschend positivem Echo aus der Belegschaft»)."
+        }
+      ]
+    },
+    {
+      "id": "ht-05",
+      "module": "dtb_c1_beruf",
+      "level": "C1",
+      "format_label": "DTB C1 · Einweisung",
+      "title": "Datenschutz im Büroalltag: Drei goldene Regeln",
+      "speaker_hint": "Короткий інструктаж для нових співробітників",
+      "script": "Willkommen zur kurzen Einweisung in unseren betrieblichen Datenschutz. Auch wenn viele Prozesse bei uns digital ablaufen, passieren die meisten Pannen im Alltag aus reiner Gewohnheit. Erstens: Sperren Sie Ihren Bildschirm ausnahmslos, sobald Sie Ihren Schreibtisch verlassen – selbst für zwei Minuten. Zweitens: Versenden Sie sensible Kundendaten niemals über unverschlüsselte private Kanäle, sondern nutzen Sie ausschließlich unser internes Portal. Und drittens: Entsorgen Sie ausgedruckte Unterlagen mit personenbezogenen Angaben nicht im normalen Papierkorb, sondern im verschlossenen Sicherheitsbehälter auf dem Flur.",
+      "key_phrases": [
+        {
+          "word": "aus reiner Gewohnheit",
+          "translation_uk": "зі звички, механічно",
+          "note": "природний зворот C1"
+        },
+        {
+          "word": "personenbezogene Angaben",
+          "translation_uk": "персональні дані",
+          "note": "офіційний термін GDPR/DSGVO"
+        },
+        {
+          "word": "ausnahmslos",
+          "translation_uk": "без винятку",
+          "note": "точний прислівник для інструкцій"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Wodurch entstehen laut Sprecher die meisten Datenschutzpannen?",
+          "options": [
+            "Durch veraltete Software.",
+            "Durch alltägliche Gewohnheiten der Mitarbeitenden.",
+            "Durch gezielte Angriffe von außen."
+          ],
+          "correct_index": 1,
+          "explanation_uk": "«...passieren die meisten Pannen im Alltag aus reiner Gewohnheit.»"
+        },
+        {
+          "question": "Wie sollen sensible Kundendaten übermittelt werden?",
+          "options": [
+            "Ausschließlich über das interne Portal.",
+            "Als Anhang per normaler E-Mail.",
+            "Per Kurznachricht auf dem Diensthandy."
+          ],
+          "correct_index": 0,
+          "explanation_uk": "«...nutzen Sie ausschließlich unser internes Portal.»"
+        },
+        {
+          "question": "Wohin gehören ausgedruckte Dokumente mit persönlichen Daten?",
+          "options": [
+            "In den normalen Papierkorb am Schreibtisch.",
+            "In den verschlossenen Sicherheitsbehälter auf dem Flur.",
+            "In das Archiv im Keller."
+          ],
+          "correct_index": 1,
+          "explanation_uk": "Їх треба викидати у зачинений контейнер безпеки в коридорі («im verschlossenen Sicherheitsbehälter auf dem Flur»)."
+        }
+      ]
+    },
+    {
+      "id": "ht-06",
+      "module": "goethe_c1",
+      "level": "C1",
+      "format_label": "Goethe C1 · Expertenmeinung",
+      "title": "Autofreie Innenstädte: Belastung oder Gewinn?",
+      "speaker_hint": "Дискусійна заява урбаністки",
+      "script": "Wenn über autofreie Innenstädte diskutiert wird, befürchten viele Einzelhändler zunächst einen Rückgang der Kundenzahlen. Empirische Studien aus europäischen Großstädten zeigen jedoch oft das Gegenteil: Wo Parkplätze breiten Gehwegen und Außengastronomie weichen, steigt die Aufenthaltsqualität spürbar, und Passanten verweilen länger in den Einkaufsstraßen. Voraussetzung für den Erfolg ist allerdings ein leistungsfähiger öffentlicher Nahverkehr. Ohne verlässliche Alternativen für Pendler aus dem Umland verlagert sich der Verkehr lediglich in die angrenzenden Wohnviertel.",
+      "key_phrases": [
+        {
+          "word": "die Aufenthaltsqualität",
+          "translation_uk": "якість/комфорт перебування (у міському просторі)",
+          "note": "популярне слово C1 у темах про урбаністику"
+        },
+        {
+          "word": "einer Sache weichen",
+          "translation_uk": "поступитися місцем чомусь",
+          "note": "дієслово з Dativ (Parkplätze weichen Gehwegen)"
+        },
+        {
+          "word": "Voraussetzung für den Erfolg ist...",
+          "translation_uk": "передумовою успіху є...",
+          "note": "відмінна структура для висновків у есеї"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Welche Sorge haben viele Geschäftsleute vor der Einführung autofreier Zonen?",
+          "options": [
+            "Dass die Mieten sofort steigen.",
+            "Dass weniger Kundschaft in ihre Läden kommt.",
+            "Dass Lieferwagen zu laut sind."
+          ],
+          "correct_index": 1,
+          "explanation_uk": "«...befürchten viele Einzelhändler zunächst einen Rückgang der Kundenzahlen.»"
+        },
+        {
+          "question": "Was zeigen Studien aus europäischen Großstädten?",
+          "options": [
+            "Die Menschen halten sich länger in den Einkaufsstraßen auf.",
+            "Viele Geschäfte müssen schließen.",
+            "Die Luftqualität verbessert sich kaum."
+          ],
+          "correct_index": 0,
+          "explanation_uk": "Зростає комфорт перебування, і перехожі затримуються довше («Passanten verweilen länger»)."
+        },
+        {
+          "question": "Was passiert ohne guten öffentlichen Nahverkehr?",
+          "options": [
+            "Pendler ziehen direkt in die Innenstadt.",
+            "Der Verkehr verschiebt sich nur in benachbarte Wohngebiete.",
+            "Die Straßenbahnen werden überflüssig."
+          ],
+          "correct_index": 1,
+          "explanation_uk": "«...verlagert sich der Verkehr lediglich in die angrenzenden Wohnviertel.»"
+        }
+      ]
+    }
+  ]
+}

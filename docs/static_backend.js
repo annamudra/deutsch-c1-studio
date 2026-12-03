@@ -151,6 +151,7 @@
     target.level_test = seed.level_test;
     target.b2_audit = seed.b2_audit;
     target.reading_texts = seed.reading_texts;
+    target.listening_tasks = seed.listening_tasks;
     target.level_info = computeLevel(
       (target.profile && target.profile.xp) || 0,
       (seed.gamification && seed.gamification.levels) || []
@@ -586,6 +587,19 @@
       }
       saveState(st);
       return { ...st, reading_result: { text_id: textId, xp_earned: xpEarned } };
+    }
+
+    if (url === "/api/listening/complete") {
+      const trackId = String(body.track_id || "");
+      st.profile.completed_listenings = st.profile.completed_listenings || [];
+      let xpEarned = 0;
+      if (!st.profile.completed_listenings.includes(trackId)) {
+        st.profile.completed_listenings.push(trackId);
+        xpEarned = (st.listening_tasks && st.listening_tasks.xp_reward) || 25;
+        applyGamification(st, xpEarned);
+      }
+      saveState(st);
+      return { ...st, listening_result: { track_id: trackId, xp_earned: xpEarned } };
     }
 
     if (url === "/api/srs/update") {

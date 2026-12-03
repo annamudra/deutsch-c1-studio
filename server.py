@@ -261,6 +261,10 @@ def build_state_payload() -> dict[str, Any]:
     reading_texts = (
         read_json(reading_path) if reading_path.exists() else {"texts": []}
     )
+    listening_path = CORE_DIR / "listening_tasks.json"
+    listening_tasks = (
+        read_json(listening_path) if listening_path.exists() else {"tracks": []}
+    )
     essays_path = CORE_DIR / "essays.json"
     essays = read_json(essays_path) if essays_path.exists() else {"entries": []}
     return {
@@ -275,6 +279,7 @@ def build_state_payload() -> dict[str, Any]:
         "b2_audit": b2_audit,
         "vocab": vocab,
         "reading_texts": reading_texts,
+        "listening_tasks": listening_tasks,
         "essays": essays,
         "modules": load_modules(),
         "today": dt.date.today().isoformat(),
@@ -1044,6 +1049,34 @@ class StudioHandler(SimpleHTTPRequestHandler):
 
             payload = build_state_payload()
             payload["reading_xp_earned"] = xp_earned
+            self._send_json(HTTPStatus.OK, payload)
+            return
+
+        if self.path == "/api/listening/complete":
+            track_id = str(body.get("track_id", "")).strip()
+            listening_path = CORE_DIR / "listening_tasks.json"
+            if not listening_path.exists():
+                self._send_json(
+                    HTTPStatus.NOT_FOUND, {"error": "Listening tasks not found"}
+                )
+                return
+            listening_data = read_json(listening_path)
+            valid_ids = {t.get("id") for t in listening_data.get("tracks", [])}
+            if track_id not in valid_ids:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Unknown track_id"})
+                return
+
+            profile = read_json(CORE_DIR / "profile.json")
+            completed = profile.setdefault("completed_listenings", [])
+            xp_earned = 0
+            if track_id not in completed:
+                completed.append(track_id)
+                write_json(CORE_DIR / "profile.json", profile)
+                xp_earned = int(listening_data.get("xp_reward", 25))
+                apply_gamification(xp_earned)
+
+            payload = build_state_payload()
+            payload["listening_xp_earned"] = xp_earned
             self._send_json(HTTPStatus.OK, payload)
             return
 
