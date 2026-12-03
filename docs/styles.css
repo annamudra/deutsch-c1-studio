@@ -2837,3 +2837,19 @@ input[type="time"] {
   padding: 8px 10px;
   border-radius: 10px;
 }
+.essay-gemini-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.essay-gemini-box {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #eff6ff;
+  border: 2px solid #bfdbfe;
+}
+.essay-gemini-box textarea {
+  margin-top: 6px;
+}

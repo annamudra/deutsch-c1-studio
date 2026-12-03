@@ -1126,7 +1126,7 @@ function normalizeSentenceKey(sentence) {
     .replace(/\s+/g, " ");
 }
 
-function extractRawJsonArray(rawText) {
+function extractJsonPayload(rawText) {
   let text = String(rawText || "").trim();
   if (!text) return null;
 
@@ -1135,24 +1135,27 @@ function extractRawJsonArray(rawText) {
     text = fenceMatch[1].trim();
   }
 
-  let parsed;
   try {
-    parsed = JSON.parse(text);
+    return JSON.parse(text);
   } catch {
+    const objStart = text.indexOf("{");
+    const objEnd = text.lastIndexOf("}");
     const arrStart = text.indexOf("[");
     const arrEnd = text.lastIndexOf("]");
-    if (arrStart !== -1 && arrEnd > arrStart) {
-      parsed = JSON.parse(text.slice(arrStart, arrEnd + 1));
-    } else {
-      const objStart = text.indexOf("{");
-      const objEnd = text.lastIndexOf("}");
-      if (objStart !== -1 && objEnd > objStart) {
-        parsed = JSON.parse(text.slice(objStart, objEnd + 1));
-      } else {
-        throw new Error("Не знайдено JSON-масив [ ... ]");
-      }
+    // Prefer whichever outer delimiter wraps the payload first
+    if (objStart !== -1 && objEnd > objStart && (arrStart === -1 || objStart < arrStart)) {
+      return JSON.parse(text.slice(objStart, objEnd + 1));
     }
+    if (arrStart !== -1 && arrEnd > arrStart) {
+      return JSON.parse(text.slice(arrStart, arrEnd + 1));
+    }
+    throw new Error("Не знайдено JSON у тексті");
   }
+}
+
+function extractRawJsonArray(rawText) {
+  const parsed = extractJsonPayload(rawText);
+  if (!parsed) return null;
 
   if (Array.isArray(parsed)) return parsed;
   if (parsed && typeof parsed === "object") {
@@ -1200,6 +1203,11 @@ function normalizeClientCard(raw, defaultModule) {
     note: String(raw.note || "").trim(),
   };
 }
+
+window.GeminiJsonHelper = {
+  extractJsonPayload,
+  normalizeClientCard,
+};
 
 function renderImportPreview() {
   const textarea = document.getElementById("geminiImportInput");

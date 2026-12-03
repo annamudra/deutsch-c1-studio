@@ -181,5 +181,199 @@
         renderAll();
       });
     }
+
+    initEssayGeminiBridge(textInput);
   });
+
+  function buildEssayEvaluationPrompt(topic, text, modId) {
+    const examName = modId === "dtb_c1_beruf" ? "DTB C1 Beruf" : "Goethe-Zertifikat C1";
+    return [
+      `Ти — екзаменатор ${examName} і персональний C1-тренер для україномовної студентки (перехід B2 → C1).`,
+      `Оціни есей за 4 критеріями C1 (від 1 до 5 балів кожен):`,
+      `1. task_fulfillment (Aufgabenerfüllung — виконання завдання та розкриття теми)`,
+      `2. coherence (Kohärenz & Aufbau — логіка, структура, конектори C1)`,
+      `3. lexis_register (Wortschatz & Register — лексика C1, Nomen-Verb-Verbindungen, офіційний/нейтральний стиль)`,
+      `4. grammar_accuracy (Grammatik & Korrektheit — складні конструкції, пасив, номіналізація, відсутність помилок)`,
+      ``,
+      `Тема: ${topic || "Вільна тема C1"}`,
+      `Текст есею:`,
+      `"""`,
+      text,
+      `"""`,
+      ``,
+      `Поверни ТІЛЬКИ один валідний JSON-об'єкт у блоці \`\`\`json ... \`\`\` без зайвого тексту:`,
+      `{`,
+      `  "scores": {`,
+      `    "task_fulfillment": 4,`,
+      `    "coherence": 4,`,
+      `    "lexis_register": 3,`,
+      `    "grammar_accuracy": 4`,
+      `  },`,
+      `  "feedback": "Стислий розбір українською (2-4 речення): сильні сторони + конкретні заміни рівня B2 → C1 на основі помилок у тексті.",`,
+      `  "cards": [`,
+      `    {`,
+      `      "module": "${modId}",`,
+      `      "category": "Nomen-Verb / Konnektor / Wortschatz C1",`,
+      `      "sentence_cloze": "Повне речення C1 (виправлене або покращене з есею) з одним пропуском у {{подвійних фігурних дужках}}.",`,
+      `      "answer": "точна фраза всередині {{...}}",`,
+      `      "translation_uk": "Переклад фрази/речення українською",`,
+      `      "note": "Чому це краще на C1 (напр. заміна B2-конструкції з есею)"`,
+      `    }`,
+      `  ]`,
+      `}`,
+      `Створи 3–5 карток у полі "cards" саме з виправлень і B2→C1 апгрейдів до цього есею.`,
+    ].join("\n");
+  }
+
+  function clampCriterion(val) {
+    const n = Math.round(Number(val));
+    if (!Number.isFinite(n)) return 3;
+    return Math.max(1, Math.min(5, n));
+  }
+
+  function initEssayGeminiBridge(textInput) {
+    const copyBtn = document.getElementById("essayCopyGeminiPromptBtn");
+    const toggleBtn = document.getElementById("essayToggleGeminiBoxBtn");
+    const box = document.getElementById("essayGeminiBox");
+    const pasteBtn = document.getElementById("essayPasteGeminiBtn");
+    const jsonInput = document.getElementById("essayGeminiJsonInput");
+    const statusEl = document.getElementById("essayGeminiStatus");
+    const applyBtn = document.getElementById("essayApplyGeminiBtn");
+
+    if (!copyBtn || !box || !jsonInput || !applyBtn) return;
+
+    const getModuleId = () =>
+      (state && state.progress && state.progress.active_module) || "goethe_c1";
+
+    copyBtn.addEventListener("click", async () => {
+      const topicEl = document.getElementById("essayTopicInput");
+      let text = textInput ? textInput.value.trim() : "";
+      if (!text) {
+        const draft = document.getElementById("userDraftInput");
+        if (draft && draft.value.trim() && textInput) {
+          text = draft.value.trim();
+          textInput.value = text;
+          updateWordCount();
+        }
+      }
+      if (!text) {
+        showToast("Спочатку встав німецький текст есею.", "gold");
+        return;
+      }
+
+      const prompt = buildEssayEvaluationPrompt(
+        topicEl ? topicEl.value.trim() : "",
+        text,
+        getModuleId()
+      );
+      try {
+        await navigator.clipboard.writeText(prompt);
+        showToast("Промпт скопійовано! Встав у Gemini й поверни JSON сюди.", "green");
+      } catch {
+        showToast("Не вдалося скопіювати автоматично — перевір доступ до буфера.", "gold");
+      }
+      box.hidden = false;
+      jsonInput.focus();
+    });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        box.hidden = !box.hidden;
+        if (!box.hidden) jsonInput.focus();
+      });
+    }
+
+    if (pasteBtn) {
+      pasteBtn.addEventListener("click", async () => {
+        try {
+          const clip = await navigator.clipboard.readText();
+          if (clip) {
+            jsonInput.value = clip;
+            showToast("Вставлено з буфера!", "blue");
+          }
+        } catch {
+          showToast("Встав текст вручну (Cmd+V).", "gold");
+        }
+      });
+    }
+
+    applyBtn.addEventListener("click", async () => {
+      const raw = jsonInput.value.trim();
+      if (!raw) {
+        showToast("Встав JSON-відповідь від Gemini.", "gold");
+        return;
+      }
+
+      const helper = window.GeminiJsonHelper;
+      if (!helper) return;
+
+      let parsed;
+      try {
+        parsed = helper.extractJsonPayload(raw);
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `⚠️ ${err.message}`;
+        showToast("Не вдалося розпізнати JSON із відповіді Gemini.", "red");
+        return;
+      }
+
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        if (statusEl) statusEl.textContent = "⚠️ Очікується JSON-об'єкт з полями scores, feedback, cards.";
+        return;
+      }
+
+      // 1. Apply 4 C1 criteria sliders
+      const scores = parsed.scores || {};
+      let appliedScores = 0;
+      for (const c of CRITERIA) {
+        if (scores[c.key] !== undefined) {
+          const el = document.getElementById(`essayScore_${c.key}`);
+          if (el) {
+            el.value = String(clampCriterion(scores[c.key]));
+            appliedScores += 1;
+          }
+        }
+      }
+      updateTotalPreview();
+
+      // 2. Apply feedback
+      const fbEl = document.getElementById("essayFeedbackInput");
+      if (fbEl && parsed.feedback) {
+        fbEl.value = String(parsed.feedback).trim();
+      }
+
+      // 3. Import B2 -> C1 cards into SRS
+      const modId = getModuleId();
+      const rawCards = Array.isArray(parsed.cards) ? parsed.cards : [];
+      const normalized = rawCards
+        .map((c) => helper.normalizeClientCard(c, modId))
+        .filter(Boolean);
+
+      let addedCards = 0;
+      if (normalized.length > 0) {
+        applyBtn.disabled = true;
+        try {
+          const res = await apiPost("/api/srs/import", {
+            cards: normalized,
+            default_module: modId,
+          });
+          addedCards = (res.import_summary && res.import_summary.added_count) || 0;
+          state = res;
+          renderAll();
+        } finally {
+          applyBtn.disabled = false;
+        }
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `✅ Застосовано бали (${appliedScores}/4), коментар та імпортовано карток у SRS: ${addedCards}. Тепер натисни «Зберегти есей у журнал».`;
+      }
+      showToast(
+        addedCards > 0
+          ? `Оцінку застосовано й додано ${addedCards} карток у SRS!`
+          : "Оцінку та коментар застосовано!",
+        "green"
+      );
+      jsonInput.value = "";
+    });
+  }
 })();

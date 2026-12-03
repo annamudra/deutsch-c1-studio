@@ -368,6 +368,21 @@
             </div>
             <textarea id="essayTextInput" rows="6" placeholder="Встав сюди фінальний текст свого есею..." required></textarea>
 
+            <div class="essay-gemini-actions">
+              <button type="button" id="essayCopyGeminiPromptBtn" class="btn blue sm">✨ Промпт для Gemini (оцінка + картки)</button>
+              <button type="button" id="essayToggleGeminiBoxBtn" class="btn secondary sm">📥 Вставити відповідь Gemini</button>
+            </div>
+
+            <div id="essayGeminiBox" class="essay-gemini-box" hidden>
+              <div class="essay-form-top">
+                <label class="field-label" for="essayGeminiJsonInput">Відповідь Gemini (JSON з оцінками та картками)</label>
+                <button type="button" id="essayPasteGeminiBtn" class="btn secondary sm">📋 Вставити з буфера</button>
+              </div>
+              <textarea id="essayGeminiJsonInput" rows="4" placeholder='Встав сюди JSON-відповідь Gemini (з "scores", "feedback" та "cards")...'></textarea>
+              <div id="essayGeminiStatus" class="muted" style="font-size:0.84rem; margin-top:4px;"></div>
+              <button type="button" id="essayApplyGeminiBtn" class="btn gold sm" style="margin-top:8px; width:100%;">⚡ Застосувати оцінку та імпортувати картки</button>
+            </div>
+
             <div class="essay-criteria-inputs">
               <div class="essay-crit-input">
                 <div class="essay-crit-head"><span>1. Виконання завдання</span><strong id="essayScoreVal_task_fulfillment">3/5</strong></div>
