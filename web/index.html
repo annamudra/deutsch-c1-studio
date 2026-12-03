@@ -37,6 +37,9 @@
         <div class="stat-pill stat-xp" id="todayXpPill" title="Денна ціль XP">
           ⚡ 0 / 60 XP
         </div>
+        <button type="button" class="stat-pill stat-auth" id="authStatusBtn" title="Акаунт і хмарна синхронізація">
+          ☁️ Увійти
+        </button>
       </div>
     </div>
 
@@ -646,6 +649,49 @@
     </div>
   </div>
 
+  <div id="authModal" class="auth-modal-backdrop" hidden>
+    <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="auth-modal-head">
+        <h3 id="authModalTitle">☁️ Хмарний акаунт</h3>
+        <button type="button" class="auth-close-btn" id="authCloseBtn" aria-label="Закрити">✕</button>
+      </div>
+
+      <div id="authSignedOutView">
+        <p class="auth-desc">Увійдіть, щоб ваш прогрес, XP, картки й словничок автоматично зберігалися та синхронізувалися між телефоном і комп'ютером.</p>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" data-auth-mode="login">Увійти</button>
+          <button type="button" class="auth-tab-btn" data-auth-mode="signup">Створити акаунт</button>
+        </div>
+        <form id="authForm" class="auth-form">
+          <label id="authNameWrap" hidden>
+            <span>Ім'я в профілі</span>
+            <input type="text" id="authNameInput" placeholder="Наприклад: Анна" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" id="authEmailInput" placeholder="you@example.com" required />
+          </label>
+          <label>
+            <span>Пароль (мін. 6 символів)</span>
+            <input type="password" id="authPasswordInput" minlength="6" placeholder="••••••" required />
+          </label>
+          <div id="authErrorMsg" class="auth-error" hidden></div>
+          <button type="submit" class="btn-primary auth-submit-btn" id="authSubmitBtn">Увійти</button>
+        </form>
+      </div>
+
+      <div id="authSignedInView" hidden>
+        <p class="auth-desc">Ви увійшли як <strong id="authUserEmail"></strong>. Усі зміни автоматично синхронізуються з вашим хмарним сейфом.</p>
+        <div class="auth-actions-row">
+          <button type="button" class="btn-secondary" id="authSyncNowBtn">🔄 Оновити з хмари</button>
+          <button type="button" class="btn-danger-soft" id="authSignOutBtn">Вийти з акаунта</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase_sync.js"></script>
   <script src="skill_modal.js"></script>
   <script src="level_test_modal.js"></script>
   <script src="b2_audit_modal.js"></script>

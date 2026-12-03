@@ -1,7 +1,13 @@
 /* Static client-side fallback backend for GitHub Pages (no Python server). */
 
 (function () {
-  const STORAGE_KEY = "deutsch_c1_studio_state_v1";
+  const GUEST_KEY = "deutsch_c1_studio_guest_v1";
+  const USER_PREFIX = "deutsch_c1_studio_user_";
+
+  function storageKey() {
+    const user = window.SupabaseSync && window.SupabaseSync.getUser();
+    return user ? `${USER_PREFIX}${user.id}` : GUEST_KEY;
+  }
 
   function todayIso() {
     return new Date().toISOString().slice(0, 10);
@@ -129,36 +135,82 @@
     return seedCache;
   }
 
-  async function loadState() {
-    const seed = await loadSeed();
-    const savedRaw = localStorage.getItem(STORAGE_KEY);
-    if (!savedRaw) {
-      const fresh = clone(seed);
-      fresh.today = todayIso();
-      fresh.is_static_mode = true;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
-      return fresh;
-    }
-    const parsed = JSON.parse(savedRaw);
-    parsed.today = todayIso();
-    parsed.is_static_mode = true;
-    // Keep static banks up to date from seed
-    parsed.modules = seed.modules;
-    parsed.gamification = seed.gamification;
-    parsed.methodology = seed.methodology;
-    parsed.skill_tree = seed.skill_tree;
-    parsed.level_test = seed.level_test;
-    parsed.b2_audit = seed.b2_audit;
-    parsed.reading_texts = seed.reading_texts;
-    parsed.level_info = computeLevel(
-      (parsed.profile && parsed.profile.xp) || 0,
+  function mergeSeedBanks(target, seed) {
+    target.today = todayIso();
+    target.is_static_mode = true;
+    target.modules = seed.modules;
+    target.gamification = seed.gamification;
+    target.methodology = seed.methodology;
+    target.skill_tree = seed.skill_tree;
+    target.level_test = seed.level_test;
+    target.b2_audit = seed.b2_audit;
+    target.reading_texts = seed.reading_texts;
+    target.level_info = computeLevel(
+      (target.profile && target.profile.xp) || 0,
       (seed.gamification && seed.gamification.levels) || []
     );
-    return parsed;
+    return target;
+  }
+
+  async function loadState() {
+    const seed = await loadSeed();
+    const key = storageKey();
+    const user = window.SupabaseSync && window.SupabaseSync.getUser();
+
+    if (user) {
+      try {
+        await window.SupabaseSync.refreshSession();
+        const cloud = await window.SupabaseSync.loadCloudState();
+        if (cloud && cloud.profile) {
+          const merged = mergeSeedBanks(
+            {
+              profile: cloud.profile,
+              progress: cloud.progress || clone(seed.progress),
+              srs: cloud.srs || clone(seed.srs),
+              vocab: cloud.vocab || clone(seed.vocab),
+            },
+            seed
+          );
+          localStorage.setItem(key, JSON.stringify(merged));
+          return merged;
+        }
+      } catch (err) {
+        console.warn("Cloud load failed, using local cache:", err);
+      }
+    }
+
+    const savedRaw = localStorage.getItem(key);
+    if (!savedRaw) {
+      const fresh = clone(seed);
+      if (user && user.user_metadata && user.user_metadata.display_name) {
+        fresh.profile.name = user.user_metadata.display_name;
+      } else if (user && user.email) {
+        fresh.profile.name = user.email.split("@")[0];
+      }
+      mergeSeedBanks(fresh, seed);
+      localStorage.setItem(key, JSON.stringify(fresh));
+      if (user) {
+        window.SupabaseSync.saveCloudState(fresh).catch(() => {});
+      }
+      return fresh;
+    }
+
+    const parsed = JSON.parse(savedRaw);
+    return mergeSeedBanks(parsed, seed);
   }
 
   function saveState(st) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+    localStorage.setItem(storageKey(), JSON.stringify(st));
+    const user = window.SupabaseSync && window.SupabaseSync.getUser();
+    if (user) {
+      window.SupabaseSync.saveCloudState(st)
+        .then(() => {
+          window.dispatchEvent(new CustomEvent("c1-cloud-synced", { detail: { ok: true } }));
+        })
+        .catch(() => {
+          window.dispatchEvent(new CustomEvent("c1-cloud-synced", { detail: { ok: false } }));
+        });
+    }
     return st;
   }
 
@@ -307,19 +359,90 @@
       const questions = bank.questions || [];
       const answers = body.answers || {};
       let correct = 0;
+      let earnedWeight = 0;
+      let totalWeight = 0;
+      const topicStats = {};
+
       const details = questions.map((q) => {
         const chosen = answers[q.id];
-        const isCorrect = Number(chosen) === Number(q.correct_index);
-        if (isCorrect) correct += 1;
-        return { id: q.id, is_correct: isCorrect, chosen, correct_index: q.correct_index, explanation_uk: q.explanation_uk };
+        const w = Number(q.weight || 1);
+        totalWeight += w;
+        const topic = q.topic || "Загальне";
+        topicStats[topic] = topicStats[topic] || { correct: 0, total: 0 };
+        topicStats[topic].total += 1;
+        const isCorrect = chosen !== undefined && chosen !== null && Number(chosen) === Number(q.correct_index);
+        if (isCorrect) {
+          correct += 1;
+          earnedWeight += w;
+          topicStats[topic].correct += 1;
+        }
+        return {
+          id: q.id,
+          is_correct: isCorrect,
+          chosen: chosen !== undefined ? Number(chosen) : null,
+          correct_index: q.correct_index,
+          explanation: q.explanation || q.explanation_uk || "",
+        };
       });
+
       const total = questions.length;
-      const scorePct = total ? Math.round((correct / total) * 100) : 0;
-      const cefrCode = scorePct >= 85 ? "C1+" : scorePct >= 65 ? "C1" : scorePct >= 40 ? "B2+" : "B2";
-      const result = { date: today, correct, total, score_pct: scorePct, cefr_code: cefrCode, details };
+      const scorePct = totalWeight ? Math.round((earnedWeight / totalWeight) * 100) : 0;
+      let cefrCode = "B1";
+      let cefrLabel = "База B1 (потрібне зміцнення)";
+      if (scorePct >= 88) {
+        cefrCode = "C1";
+        cefrLabel = "Впевнений C1";
+      } else if (scorePct >= 72) {
+        cefrCode = "B2+";
+        cefrLabel = "B2+ (Перехід до C1)";
+      } else if (scorePct >= 55) {
+        cefrCode = "B2.2";
+        cefrLabel = "B2 Beruf (Стійкий B2)";
+      } else if (scorePct >= 38) {
+        cefrCode = "B2.1";
+        cefrLabel = "Початковий B2";
+      }
+
+      const topics = Object.entries(topicStats).map(([topic, stat]) => ({
+        topic,
+        correct: stat.correct,
+        total: stat.total,
+        pct: stat.total ? Math.round((stat.correct / stat.total) * 100) : 0,
+      }));
+
+      const skillTitles = {};
+      for (const br of (st.skill_tree && st.skill_tree.branches) || []) {
+        for (const n of br.nodes || []) skillTitles[n.id] = n.title;
+      }
+      const weakSkillMap = {};
+      for (const q of questions) {
+        const chosen = answers[q.id];
+        const isCorrect = chosen !== undefined && chosen !== null && Number(chosen) === Number(q.correct_index);
+        if (!isCorrect && q.recommended_skill) {
+          weakSkillMap[q.recommended_skill] = (weakSkillMap[q.recommended_skill] || 0) + 1;
+        }
+      }
+      const recommendedSkills = Object.entries(weakSkillMap)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([id, misses]) => ({ id, title: skillTitles[id] || id, misses }));
+
+      const result = {
+        date: today,
+        correct,
+        total,
+        score_pct: scorePct,
+        cefr_code: cefrCode,
+        cefr_label: cefrLabel,
+        topics,
+        recommended_skills: recommendedSkills,
+        details,
+      };
       const alreadyToday = (st.profile.last_level_check || {}).date === today;
       st.profile.last_level_check = result;
-      st.profile.level_history = (st.profile.level_history || []).concat([{ date: today, cefr_code: cefrCode, score_pct: scorePct }]).slice(-10);
+      st.profile.level_history = (st.profile.level_history || [])
+        .concat([{ date: today, cefr_code: cefrCode, score_pct: scorePct }])
+        .slice(-10);
       const xpEarned = alreadyToday ? 0 : bank.xp_reward || 30;
       if (xpEarned > 0) applyGamification(st, xpEarned);
       saveState(st);
@@ -341,9 +464,15 @@
           let c = 0;
           const details = qs.map((q) => {
             const ch = answers[q.id];
-            const ok = Number(ch) === Number(q.correct_index);
+            const ok = ch !== undefined && ch !== null && Number(ch) === Number(q.correct_index);
             if (ok) c += 1;
-            return { id: q.id, is_correct: ok, chosen: ch, correct_index: q.correct_index, explanation_uk: q.explanation_uk };
+            return {
+              id: q.id,
+              is_correct: ok,
+              chosen: ch !== undefined ? Number(ch) : null,
+              correct_index: q.correct_index,
+              explanation: q.explanation || q.explanation_uk || "",
+            };
           });
           const pct = qs.length ? Math.round((c / qs.length) * 100) : 0;
           return { id: t.id, title: t.title, correct: c, total: qs.length, pct, has_gap: pct < 80, details };

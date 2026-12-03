@@ -16,8 +16,14 @@
 3. **Фронтенд (`web/`: `index.html`, `styles.css`, `app.js`, `skill_modal.js`, `level_test_modal.js`, `b2_audit_modal.js`, `vocab_panel.js`, `reading_modal.js`)**:
    - 4 вкладки за Jobs to be Done у яскравому ігровому стилі + компактні модальні вікна для всіх вправ.
 
+4. **GitHub та вебверсія**:
+   - Репозиторій (публічний): https://github.com/annamudra/deutsch-c1-studio (гілка `main`).
+   - Сайт: https://annamudra.github.io/deutsch-c1-studio/ — GitHub Pages із папки `docs/`.
+   - Оновлення сайту: `python3 build_pages.py` → `git add -A && git commit && git push`.
+   - Без сервера `web/app.js` автоматично перемикається на `web/static_backend.js` + `web/supabase_sync.js` (вхід в акаунт і синхронізація між пристроями через таблицю `user_progress` у Supabase).
+
 ## Як продовжити в новому чаті
 1. Відкрийте новий чат у цьому ж робочому просторі (`/Users/annmudra/Documents/Проєкти/Німецька`).
 2. Напишіть або скажіть: **«Продовжуємо роботу»**.
 3. Асистент автоматично прочитає `HANDOFF.md` і `DEV_QUEUE.md` (включно із секцією **Технічний борг (CTO Watchlist)**).
-4. **Стан черги й техборгу:** уся Ітерація 2 (`TASK-001`..`TASK-009`) завершена; стан техборгу — 🟢 **контрольований** (`0` високих, `1` середній — `DEBT-002`).
+4. **Стан черги й техборгу:** `TASK-001`..`TASK-012` завершені; усі автотести (`12/12 OK`) пройдено. Залишився 1 крок налаштування таблиці в Supabase (`supabase_schema.sql`).

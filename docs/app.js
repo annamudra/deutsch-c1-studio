@@ -1444,9 +1444,13 @@ function renderAll() {
 }
 
 async function init() {
+  if (window.SupabaseSync) {
+    await window.SupabaseSync.refreshSession();
+  }
   state = await apiGet("/api/state");
   setActiveTab(activeTab);
   renderAll();
+  initAuthUi();
   setInterval(checkHabitReminderTick, 30000);
 
   // Tabs
@@ -1772,3 +1776,128 @@ async function init() {
 }
 
 init();
+
+/* ---------- Cloud Auth UI ---------- */
+function updateAuthPill() {
+  const btn = document.getElementById("authStatusBtn");
+  if (!btn) return;
+  const user = window.SupabaseSync && window.SupabaseSync.getUser();
+  if (user) {
+    btn.classList.add("is-signed-in");
+    btn.textContent = `☁️ ${user.email.split("@")[0]}`;
+  } else {
+    btn.classList.remove("is-signed-in");
+    btn.textContent = "☁️ Увійти";
+  }
+}
+
+function initAuthUi() {
+  updateAuthPill();
+  const modal = document.getElementById("authModal");
+  const openBtn = document.getElementById("authStatusBtn");
+  const closeBtn = document.getElementById("authCloseBtn");
+  const signedOutView = document.getElementById("authSignedOutView");
+  const signedInView = document.getElementById("authSignedInView");
+  const userEmailEl = document.getElementById("authUserEmail");
+  const nameWrap = document.getElementById("authNameWrap");
+  const submitBtn = document.getElementById("authSubmitBtn");
+  const errEl = document.getElementById("authErrorMsg");
+  const form = document.getElementById("authForm");
+  let authMode = "login";
+
+  if (!modal || !openBtn) return;
+
+  function syncModalView() {
+    const user = window.SupabaseSync && window.SupabaseSync.getUser();
+    if (errEl) errEl.hidden = true;
+    if (user) {
+      signedOutView.hidden = true;
+      signedInView.hidden = false;
+      userEmailEl.textContent = user.email;
+    } else {
+      signedOutView.hidden = false;
+      signedInView.hidden = true;
+    }
+  }
+
+  openBtn.addEventListener("click", () => {
+    syncModalView();
+    modal.hidden = false;
+  });
+  closeBtn.addEventListener("click", () => {
+    modal.hidden = true;
+  });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.hidden = true;
+  });
+
+  document.querySelectorAll(".auth-tab-btn").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      authMode = tab.dataset.authMode;
+      document.querySelectorAll(".auth-tab-btn").forEach((t) =>
+        t.classList.toggle("active", t === tab)
+      );
+      nameWrap.hidden = authMode !== "signup";
+      submitBtn.textContent = authMode === "signup" ? "Створити акаунт" : "Увійти";
+      errEl.hidden = true;
+    });
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errEl.hidden = true;
+    const email = document.getElementById("authEmailInput").value.trim();
+    const password = document.getElementById("authPasswordInput").value;
+    const displayName = document.getElementById("authNameInput").value.trim();
+    submitBtn.disabled = true;
+
+    try {
+      if (authMode === "signup") {
+        const res = await window.SupabaseSync.signUp(email, password, displayName);
+        if (!res.session) {
+          showToast("Перевірте пошту для підтвердження реєстрації!", "blue");
+          modal.hidden = true;
+          submitBtn.disabled = false;
+          return;
+        }
+        showToast("Акаунт створено та підключено до хмари!", "green");
+      } else {
+        await window.SupabaseSync.signIn(email, password);
+        showToast("Вхід виконано! Завантажуємо ваш прогрес...", "green");
+      }
+      updateAuthPill();
+      state = await apiGet("/api/state");
+      renderAll();
+      modal.hidden = true;
+    } catch (err) {
+      errEl.textContent = (err && err.message) || "Помилка входу. Перевірте дані.";
+      errEl.hidden = false;
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  document.getElementById("authSignOutBtn").addEventListener("click", async () => {
+    await window.SupabaseSync.signOut();
+    updateAuthPill();
+    state = await apiGet("/api/state");
+    renderAll();
+    modal.hidden = true;
+    showToast("Ви вийшли з акаунта", "blue");
+  });
+
+  document.getElementById("authSyncNowBtn").addEventListener("click", async () => {
+    state = await apiGet("/api/state");
+    renderAll();
+    showToast("☁️ Дані оновлено з хмари!", "green");
+  });
+
+  window.addEventListener("c1-cloud-synced", (e) => {
+    const btn = document.getElementById("authStatusBtn");
+    if (!btn) return;
+    const user = window.SupabaseSync && window.SupabaseSync.getUser();
+    if (user && e.detail && e.detail.ok) {
+      btn.title = "Синхронізовано з хмарою";
+    }
+  });
+}
