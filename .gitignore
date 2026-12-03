@@ -2,3 +2,8 @@
 __pycache__/
 *.pyc
 core/.backups/
+
+# Personal study data (created automatically from core/defaults/)
+core/profile.json
+core/progress.json
+core/essays.json

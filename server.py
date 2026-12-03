@@ -104,6 +104,23 @@ def write_json(path: Path, data: Any) -> None:
             raise
 
 
+USER_DATA_FILES = ("profile.json", "progress.json", "essays.json")
+
+
+def ensure_user_files() -> None:
+    """Create personal data files from clean templates in core/defaults/ if missing.
+
+    Personal files are git-ignored so they never reach the public repository.
+    """
+    defaults_dir = CORE_DIR / "defaults"
+    with DATA_LOCK:
+        for name in USER_DATA_FILES:
+            target = CORE_DIR / name
+            template = defaults_dir / name
+            if not target.exists() and template.exists():
+                write_json(target, read_json(template))
+
+
 def load_modules() -> list[dict[str, Any]]:
     """Load all exam modules from the modules/ directory."""
     modules: list[dict[str, Any]] = []
@@ -230,6 +247,7 @@ def apply_gamification(
 
 def build_state_payload() -> dict[str, Any]:
     """Aggregate profile, gamification, skill tree, methodology, progress, SRS, and modules."""
+    ensure_user_files()
     profile = read_json(CORE_DIR / "profile.json")
     gamification = read_json(CORE_DIR / "gamification.json")
     lvl_info = compute_level(int(profile.get("xp", 0)), gamification.get("levels", []))
@@ -564,6 +582,7 @@ class StudioHandler(SimpleHTTPRequestHandler):
             self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid JSON"})
             return
         with DATA_LOCK:
+            ensure_user_files()
             self._handle_post(body)
 
     def _handle_post(self, body: dict[str, Any]) -> None:
@@ -1105,6 +1124,7 @@ class StudioHandler(SimpleHTTPRequestHandler):
 
 def main(host: str = "127.0.0.1", port: int = 8765) -> None:
     """Start the local C1 studio server."""
+    ensure_user_files()
     server = ThreadingHTTPServer((host, port), StudioHandler)
     print(f"Deutsch C1 Studio running at http://{host}:{port}")
     try:

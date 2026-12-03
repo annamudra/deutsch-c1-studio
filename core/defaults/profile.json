@@ -1,0 +1,22 @@
+{
+  "name": "Мандрівниця C1",
+  "current_level_cefr": "B2 Beruf",
+  "target_level_cefr": "C1",
+  "xp": 0,
+  "level": 1,
+  "streak_days": 0,
+  "streak_shields": 1,
+  "daily_xp_goal": 60,
+  "habit_reminder_time": "19:00",
+  "habit_reminder_enabled": true,
+  "unlocked_achievements": [],
+  "completed_skills": [],
+  "completed_readings": [],
+  "unlocked_gear": [
+    "boots_basic"
+  ],
+  "daily_activity": {},
+  "last_level_check": null,
+  "level_history": [],
+  "b2_audit": null
+}

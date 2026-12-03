@@ -15,38 +15,17 @@ WEB_DIR = ROOT_DIR / "web"
 DOCS_DIR = ROOT_DIR / "docs"
 
 
+DEFAULTS_DIR = ROOT_DIR / "core" / "defaults"
+
+
 def clean_template_profile() -> dict:
-    """Return a clean starter profile without personal data for public GitHub Pages."""
-    return {
-        "name": "Мандрівниця C1",
-        "current_level_cefr": "B2 Beruf",
-        "target_level_cefr": "C1",
-        "xp": 0,
-        "level": 1,
-        "streak_days": 0,
-        "streak_shields": 1,
-        "daily_xp_goal": 60,
-        "habit_reminder_time": "19:00",
-        "habit_reminder_enabled": True,
-        "unlocked_achievements": [],
-        "completed_skills": [],
-        "completed_readings": [],
-        "unlocked_gear": ["boots_basic"],
-        "daily_activity": {},
-        "last_level_check": None,
-        "level_history": [],
-        "b2_audit": None,
-    }
+    """Return a clean starter profile (core/defaults/profile.json) without personal data."""
+    return server.read_json(DEFAULTS_DIR / "profile.json")
 
 
 def clean_template_progress() -> dict:
-    """Return a clean starter progress object for public GitHub Pages."""
-    return {
-        "active_module": "goethe_c1",
-        "streak_days": 0,
-        "completed_sessions": [],
-        "mistake_log": [],
-    }
+    """Return a clean starter progress object (core/defaults/progress.json)."""
+    return server.read_json(DEFAULTS_DIR / "progress.json")
 
 
 def build_docs() -> None:

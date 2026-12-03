@@ -1985,8 +1985,17 @@ function initAuthUi() {
     const btn = document.getElementById("authStatusBtn");
     if (!btn) return;
     const user = window.SupabaseSync && window.SupabaseSync.getUser();
-    if (user && e.detail && e.detail.ok) {
-      btn.title = "Синхронізовано з хмарою";
+    if (!user || !e.detail) return;
+    btn.title = e.detail.ok
+      ? "Синхронізовано з хмарою"
+      : "Збережено локально (офлайн або помилка синхронізації)";
+  });
+
+  window.addEventListener("c1-cloud-merged", (e) => {
+    if (e.detail && e.detail.state) {
+      state = e.detail.state;
+      renderAll();
+      showToast("☁️ Прогрес об'єднано з іншим пристроєм", "blue");
     }
   });
 }

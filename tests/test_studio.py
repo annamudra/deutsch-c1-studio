@@ -45,6 +45,30 @@ class PersistenceTests(unittest.TestCase):
             leftovers = list(Path(tmp).glob("*.tmp"))
             self.assertEqual(leftovers, [])
 
+    def test_ensure_user_files_creates_from_defaults_without_overwriting(self) -> None:
+        orig_core = server.CORE_DIR
+        with tempfile.TemporaryDirectory() as tmp:
+            core = Path(tmp) / "core"
+            shutil.copytree(server.ROOT_DIR / "core" / "defaults", core / "defaults")
+            server.write_json(core / "progress.json", {"active_module": "dtb_c1_beruf"})
+            server.CORE_DIR = core
+            try:
+                server.ensure_user_files()
+            finally:
+                server.CORE_DIR = orig_core
+            profile = json.loads((core / "profile.json").read_text(encoding="utf-8"))
+            self.assertEqual(profile["xp"], 0, "Profile must start from a clean template")
+            self.assertEqual(
+                json.loads((core / "essays.json").read_text(encoding="utf-8")), {"entries": []}
+            )
+            progress = json.loads((core / "progress.json").read_text(encoding="utf-8"))
+            self.assertEqual(progress["active_module"], "dtb_c1_beruf", "Existing data must stay")
+
+    def test_personal_files_are_git_ignored(self) -> None:
+        ignore = (server.ROOT_DIR / ".gitignore").read_text(encoding="utf-8")
+        for name in server.USER_DATA_FILES:
+            self.assertIn(f"core/{name}", ignore)
+
 
 class LogicUnitTests(unittest.TestCase):
     """Verify pure gamification and Gemini JSON import helpers."""
@@ -135,7 +159,10 @@ class ApiIntegrationTests(unittest.TestCase):
         server.CORE_DIR = tmp_root / "core"
         server.MODULES_DIR = tmp_root / "modules"
 
-        # Normalize temporary profile so tests are independent of user's live progress
+        # Start from clean templates (core/defaults/) so tests never depend on live progress
+        for name in server.USER_DATA_FILES:
+            (server.CORE_DIR / name).unlink(missing_ok=True)
+        server.ensure_user_files()
         tmp_profile = server.read_json(server.CORE_DIR / "profile.json")
         tmp_profile.pop("last_level_check", None)
         tmp_profile.pop("level_history", None)
@@ -444,6 +471,23 @@ class ApiIntegrationTests(unittest.TestCase):
         status_d, res_d = self._post("/api/essays/delete", {"id": added["id"]})
         self.assertEqual(status_d, 200)
         self.assertEqual(len(res_d["essays"]["entries"]), initial_count)
+
+
+class SyncTests(unittest.TestCase):
+    """Run Node unit tests for Supabase cloud sync & merge logic."""
+
+    def test_supabase_sync_and_merge(self) -> None:
+        import subprocess
+        node_bin = shutil.which("node") or str(Path.home() / ".local" / "bin" / "node")
+        if not Path(node_bin).exists():
+            self.skipTest("node binary not available")
+        res = subprocess.run(
+            [node_bin, str(server.ROOT_DIR / "tests" / "test_sync.js")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
 
 
 if __name__ == "__main__":

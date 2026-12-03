@@ -13,6 +13,12 @@
     return new Date().toISOString().slice(0, 10);
   }
 
+  /** Unique id that never collides across deletions or devices (e.g. "c1-mbx3k2-7f4q"). */
+  function uniqueId(prefix) {
+    const rand = Math.random().toString(36).slice(2, 6);
+    return `${prefix}-${Date.now().toString(36)}-${rand}`;
+  }
+
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
@@ -152,35 +158,59 @@
     return target;
   }
 
-  async function loadState() {
+  function pickUserState(st, seed) {
+    return {
+      profile: st.profile,
+      progress: st.progress || clone(seed.progress),
+      srs: st.srs || clone(seed.srs),
+      vocab: st.vocab || clone(seed.vocab),
+      essays: st.essays || clone(seed.essays || { entries: [] }),
+    };
+  }
+
+  /**
+   * Load the user's state.
+   * fromCloud=true (page open / refresh): pull the cloud copy and merge any
+   * unsynced local changes. fromCloud=false (every action): use the local cache,
+   * so quick actions never race against in-flight cloud saves.
+   */
+  async function loadState({ fromCloud = false } = {}) {
     const seed = await loadSeed();
     const key = storageKey();
     const user = window.SupabaseSync && window.SupabaseSync.getUser();
+    const localRaw = localStorage.getItem(key);
 
-    if (user) {
+    if (user && (fromCloud || !localRaw)) {
       try {
         await window.SupabaseSync.refreshSession();
         const cloud = await window.SupabaseSync.loadCloudState();
-        if (cloud && cloud.profile) {
-          const merged = mergeSeedBanks(
-            {
-              profile: cloud.profile,
-              progress: cloud.progress || clone(seed.progress),
-              srs: cloud.srs || clone(seed.srs),
-              vocab: cloud.vocab || clone(seed.vocab),
-            },
-            seed
-          );
+        if (cloud && cloud.state && cloud.state.profile) {
+          let userState = pickUserState(cloud.state, seed);
+          const needsMerge = localRaw && window.SupabaseSync.hasUnsyncedChanges();
+          if (needsMerge) {
+            userState = window.SupabaseSync.mergeStates(JSON.parse(localRaw), cloud.state);
+          }
+          window.SupabaseSync.rememberRev(cloud.rev);
+          const merged = mergeSeedBanks(userState, seed);
           localStorage.setItem(key, JSON.stringify(merged));
+          if (needsMerge) saveState(merged);
           return merged;
+        }
+        if (!cloud) {
+          window.SupabaseSync.rememberRev(null);
+          if (localRaw) {
+            // Local progress exists but the cloud is empty → upload it.
+            const local = mergeSeedBanks(JSON.parse(localRaw), seed);
+            saveState(local);
+            return local;
+          }
         }
       } catch (err) {
         console.warn("Cloud load failed, using local cache:", err);
       }
     }
 
-    const savedRaw = localStorage.getItem(key);
-    if (!savedRaw) {
+    if (!localRaw) {
       const fresh = clone(seed);
       if (user && user.user_metadata && user.user_metadata.display_name) {
         fresh.profile.name = user.user_metadata.display_name;
@@ -189,14 +219,19 @@
       }
       mergeSeedBanks(fresh, seed);
       localStorage.setItem(key, JSON.stringify(fresh));
-      if (user) {
-        window.SupabaseSync.saveCloudState(fresh).catch(() => {});
-      }
+      if (user) saveState(fresh);
       return fresh;
     }
 
-    const parsed = JSON.parse(savedRaw);
+    const parsed = JSON.parse(localRaw);
     return mergeSeedBanks(parsed, seed);
+  }
+
+  async function applyMergedFromCloud(userState) {
+    const seed = await loadSeed();
+    const merged = mergeSeedBanks(pickUserState(userState, seed), seed);
+    localStorage.setItem(storageKey(), JSON.stringify(merged));
+    window.dispatchEvent(new CustomEvent("c1-cloud-merged", { detail: { state: merged } }));
   }
 
   function saveState(st) {
@@ -204,19 +239,28 @@
     const user = window.SupabaseSync && window.SupabaseSync.getUser();
     if (user) {
       window.SupabaseSync.saveCloudState(st)
-        .then(() => {
+        .then((result) => {
+          if (result && result.merged) applyMergedFromCloud(result.merged);
           window.dispatchEvent(new CustomEvent("c1-cloud-synced", { detail: { ok: true } }));
         })
-        .catch(() => {
+        .catch((err) => {
+          console.warn("Cloud save failed, changes kept locally:", err);
           window.dispatchEvent(new CustomEvent("c1-cloud-synced", { detail: { ok: false } }));
         });
     }
     return st;
   }
 
+  function rememberDeleted(collection, id) {
+    if (!collection) return;
+    const ids = new Set(collection.deleted_ids || []);
+    ids.add(id);
+    collection.deleted_ids = [...ids];
+  }
+
   async function handleGet(url) {
     if (url === "/api/state") {
-      return loadState();
+      return loadState({ fromCloud: true });
     }
     if (url.startsWith("/api/translate")) {
       const q = new URL(url, window.location.href).searchParams.get("q") || "";
@@ -279,7 +323,7 @@
     if (url === "/api/srs/add") {
       const cards = (st.srs.cards = st.srs.cards || []);
       cards.push({
-        id: `c1-${String(cards.length + 1).padStart(3, "0")}`,
+        id: uniqueId("c1"),
         module: body.module || "shared",
         category: body.category || "Wortschatz",
         sentence_cloze: body.sentence_cloze,
@@ -304,7 +348,7 @@
         if (existing.has(key)) continue;
         existing.add(key);
         cards.push({
-          id: `c1-${String(cards.length + 1).padStart(3, "0")}`,
+          id: uniqueId("c1"),
           module: item.module || body.default_module || "shared",
           category: item.category || "Wortschatz",
           sentence_cloze: item.sentence_cloze,
@@ -504,7 +548,7 @@
     if (url === "/api/vocab/add") {
       const words = (st.vocab = st.vocab || { words: [] }).words;
       words.push({
-        id: `v-${String(words.length + 1).padStart(3, "0")}`,
+        id: uniqueId("v"),
         level: String(body.level || "C1").toUpperCase(),
         word: String(body.word || "").trim(),
         translation_uk: String(body.translation_uk || "").trim(),
@@ -526,6 +570,7 @@
     if (url === "/api/vocab/delete") {
       if (st.vocab && st.vocab.words) {
         st.vocab.words = st.vocab.words.filter((w) => w.id !== body.id);
+        rememberDeleted(st.vocab, body.id);
       }
       return saveState(st);
     }
@@ -559,6 +604,7 @@
     if (url === "/api/srs/delete") {
       if (st.srs && st.srs.cards) {
         st.srs.cards = st.srs.cards.filter((c) => c.id !== body.id);
+        rememberDeleted(st.srs, body.id);
       }
       return saveState(st);
     }
@@ -576,12 +622,8 @@
       const totalScore =
         scores.task_fulfillment + scores.coherence + scores.lexis_register + scores.grammar_accuracy;
       const text = String(body.text || "").trim();
-      const maxNum = entries.reduce((mx, item) => {
-        const m = String(item.id || "").match(/(\d+)$/);
-        return m ? Math.max(mx, Number(m[1])) : mx;
-      }, 0);
       entries.push({
-        id: `essay-${String(maxNum + 1).padStart(3, "0")}`,
+        id: uniqueId("essay"),
         date: today,
         module: String(body.module || "goethe_c1").trim() || "goethe_c1",
         topic_title: String(body.topic_title || "").trim(),
@@ -599,6 +641,7 @@
     if (url === "/api/essays/delete") {
       if (st.essays && st.essays.entries) {
         st.essays.entries = st.essays.entries.filter((e) => e.id !== body.id);
+        rememberDeleted(st.essays, body.id);
       }
       return saveState(st);
     }
