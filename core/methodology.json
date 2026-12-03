@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "target_transition": "B2 -> C1",
+  "daily_pillars": [
+    {
+      "id": "input",
+      "title": "Живі матеріали (B2 → C1)",
+      "duration_min": 30,
+      "description": "Неадаптовані німецькі матеріали трохи вище поточного рівня: подкасти, статті, професійні дискусії.",
+      "examples": [
+        "Deutschlandfunk / ARD Audiothek",
+        "Die Zeit / Süddeutsche Zeitung",
+        "Професійні кейси та ділова переписка"
+      ]
+    },
+    {
+      "id": "capture",
+      "title": "Майнінг фраз (Sentence Mining)",
+      "duration_min": 10,
+      "description": "Фіксація 3–5 живих C1-конструкцій, колокацій або Nomen-Verb-Verbindungen у контексті цілого речення."
+    },
+    {
+      "id": "srs",
+      "title": "Повторення карток із пропусками",
+      "duration_min": 15,
+      "description": "Активне пригадування слів у реченнях із пропусками (cloze-картки) замість пасивного перечитування."
+    },
+    {
+      "id": "output",
+      "title": "Активний вихід (Output + Feedback)",
+      "duration_min": 25,
+      "description": "Написання абзацу/есею або усний переказ тез із пам'яті з обов'язковим використанням 2–3 нових C1-конструкцій."
+    }
+  ]
+}

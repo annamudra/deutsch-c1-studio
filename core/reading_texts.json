@@ -1,0 +1,474 @@
+{
+  "version": "1.0",
+  "xp_reward": 25,
+  "texts": [
+    {
+      "id": "rt-01",
+      "level": "B2+",
+      "module": "dtb_c1_beruf",
+      "title": "Hybrides Arbeiten: Zwischen Freiheit und Teamgeist",
+      "read_time_min": 3,
+      "body": "Seit einigen Jahren hat sich die Arbeitswelt grundlegend verändert. Während viele Beschäftigte die zeitliche Flexibilität im Homeoffice schätzen, weisen Führungskräfte auf eine zunehmende Entfremdung im Team hin. In Anbetracht dieser Entwicklung setzen zahlreiche Unternehmen auf hybride Modelle. Dabei gilt es, eine tragfähige Balance zu finden: Einerseits sollen Mitarbeitende ungestört von zu Hause aus arbeiten können, andererseits ist der persönliche Austausch im Büro für kreative Prozesse unerlässlich. Wer regelmäßig vor Ort zusammenarbeitet, kann Missverständnisse schneller ausräumen und Vertrauen aufbauen.",
+      "vocab_items": [
+        {
+          "match": "grundlegend",
+          "word": "grundlegend",
+          "level": "B2",
+          "translation_uk": "докорінно, фундаментально",
+          "example": "Seit einigen Jahren hat sich die Arbeitswelt grundlegend verändert.",
+          "note": "сильний прислівник/прикметник замість 'sehr stark'"
+        },
+        {
+          "match": "Entfremdung",
+          "word": "die Entfremdung",
+          "level": "C1",
+          "translation_uk": "відчуження, втрата зв'язку",
+          "example": "Führungskräfte weisen auf eine zunehmende Entfremdung im Team hin.",
+          "note": "від дієслова sich entfremden"
+        },
+        {
+          "match": "In Anbetracht dieser Entwicklung",
+          "word": "in Anbetracht + Gen.",
+          "level": "C1",
+          "translation_uk": "з огляду на такий розвиток подій",
+          "example": "In Anbetracht dieser Entwicklung setzen Unternehmen auf hybride Modelle.",
+          "note": "конектор C1 замість 'wegen'"
+        },
+        {
+          "match": "tragfähige",
+          "word": "tragfähig",
+          "level": "C1",
+          "translation_uk": "життєздатний, надійний",
+          "example": "Dabei gilt es, eine tragfähige Balance zu finden.",
+          "note": "часто з Lösung, Konzept, Balance"
+        },
+        {
+          "match": "unerlässlich",
+          "word": "unerlässlich",
+          "level": "C1",
+          "translation_uk": "необхідний, невід'ємний",
+          "example": "Der persönliche Austausch ist für kreative Prozesse unerlässlich.",
+          "note": "академічний і діловий регістр C1"
+        },
+        {
+          "match": "ausräumen",
+          "word": "Missverständnisse ausräumen",
+          "level": "B2",
+          "translation_uk": "усувати / залагоджувати непорозуміння",
+          "example": "Vor Ort kann man Missverständnisse schneller ausräumen.",
+          "note": "корисна ділова колокація"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Який головний ризик чистої віддаленої роботи називають керівники?",
+          "options": [
+            "Високі витрати на оренду офісу",
+            "Зростання відчуження в команді (Entfremdung)",
+            "Брак технічного обладнання"
+          ],
+          "correct_index": 1
+        },
+        {
+          "question": "Чому компанії обирають гібридні моделі?",
+          "options": [
+            "Щоб поєднати спокійну роботу вдома й живий обмін ідеями в офісі",
+            "Щоб повністю заборонити Homeoffice",
+            "Щоб скоротити робочий тиждень до 2 днів"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "rt-02",
+      "level": "C1",
+      "module": "goethe_c1",
+      "title": "Künstliche Intelligenz im Arbeitsalltag: Chance oder Risiko?",
+      "read_time_min": 4,
+      "body": "Kaum eine Technologie wird derzeit so kontrovers diskutiert wie künstliche Intelligenz. Es lässt sich nicht von der Hand weisen, dass KI-gestützte Werkzeuge Routineaufgaben erheblich beschleunigen. Dennoch erweist sich der Einsatz oft als zweischneidiges Schwert: Werden Texte oder Analysen unkritisch übernommen, leidet langfristig die eigene Urteilskraft. Aus diesem Grund plädieren Bildungsexperten dafür, digitale Kompetenzen gezielt zu fördern. Entscheidend ist, dass Mitarbeitende lernen, Ergebnisse fundiert zu überprüfen, statt sich blind auf Algorithmen zu verlassen.",
+      "vocab_items": [
+        {
+          "match": "kontrovers",
+          "word": "kontrovers diskutieren",
+          "level": "C1",
+          "translation_uk": "жваво / суперечливо обговорювати",
+          "example": "Kaum eine Technologie wird derzeit so kontrovers diskutiert.",
+          "note": "ідеально для вступу у Forumbeitrag"
+        },
+        {
+          "match": "lässt sich nicht von der Hand weisen",
+          "word": "sich nicht von der Hand weisen lassen",
+          "level": "C1",
+          "translation_uk": "не можна заперечувати",
+          "example": "Es lässt sich nicht von der Hand weisen, dass KI Routineaufgaben beschleunigt.",
+          "note": "ключовий зворот аргументації C1"
+        },
+        {
+          "match": "zweischneidiges Schwert",
+          "word": "ein zweischneidiges Schwert",
+          "level": "C1",
+          "translation_uk": "палиця з двома кінцями",
+          "example": "Der Einsatz erweist sich oft als zweischneidiges Schwert.",
+          "note": "для збалансованої оцінки 'за і проти'"
+        },
+        {
+          "match": "Urteilskraft",
+          "word": "die Urteilskraft",
+          "level": "C1",
+          "translation_uk": "здатність до критичної оцінки / судження",
+          "example": "Langfristig leidet die eigene Urteilskraft.",
+          "note": "іменник жіночого роду (die Kraft)"
+        },
+        {
+          "match": "plädieren",
+          "word": "plädieren für + Akk.",
+          "level": "C1",
+          "translation_uk": "виступати за, обстоювати",
+          "example": "Experten plädieren dafür, digitale Kompetenzen zu fördern.",
+          "note": "високий стиль замість 'sind dafür'"
+        },
+        {
+          "match": "fundiert",
+          "word": "fundiert",
+          "level": "B2",
+          "translation_uk": "ґрунтовний, обґрунтований",
+          "example": "Mitarbeitende müssen lernen, Ergebnisse fundiert zu überprüfen.",
+          "note": "часто: fundiertes Wissen, fundierte Kritik"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Що може постраждати, якщо безкритично приймати результати ШІ?",
+          "options": [
+            "Швидкість інтернету в офісі",
+            "Власна здатність до критичного оцінювання (Urteilskraft)",
+            "Кількість вільних місць на парковці"
+          ],
+          "correct_index": 1
+        },
+        {
+          "question": "До чого закликають освітні експерти?",
+          "options": [
+            "Повністю заборонити алгоритми на роботі",
+            "Цілеспрямовано розвивати цифрові компетенції та перевірку результатів",
+            "Замінити всіх керівників на ШІ"
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "id": "rt-03",
+      "level": "B2+",
+      "module": "dtb_c1_beruf",
+      "title": "Konstruktives Feedback als Motor der Zusammenarbeit",
+      "read_time_min": 3,
+      "body": "In vielen Betrieben wird Kritik noch immer als persönlicher Angriff wahrgenommen. Dabei kommt einer offenen Feedbackkultur eine zentrale Bedeutung zu. Wenn Rückmeldungen sachlich und zeitnah erfolgen, lassen sich Fehler frühzeitig beheben, bevor größere Schäden entstehen. Wichtig ist, zunächst positive Aspekte zu würdigen und anschließend konkrete Verbesserungsvorschläge zu unterbreiten. Auf diese Weise stößt selbst kritische Rückmeldung bei Kolleginnen und Kollegen eher auf Akzeptanz statt auf Abwehr.",
+      "vocab_items": [
+        {
+          "match": "wahrgenommen",
+          "word": "wahrnehmen als + Akk.",
+          "level": "B2",
+          "translation_uk": "сприймати як",
+          "example": "Kritik wird oft als persönlicher Angriff wahrgenommen.",
+          "note": "неправильне дієслово: wahrnehmen – nahm wahr – wahrgenommen"
+        },
+        {
+          "match": "kommt",
+          "word": "einer Sache (Dat.) Bedeutung zukommen",
+          "level": "C1",
+          "translation_uk": "мати важливе значення",
+          "example": "Einer offenen Feedbackkultur kommt eine zentrale Bedeutung zu.",
+          "note": "Nomen-Verb-Verbindung C1 (відокремлюваний префікс zu-)"
+        },
+        {
+          "match": "zeitnah",
+          "word": "zeitnah",
+          "level": "B2",
+          "translation_uk": "оперативно, своєчасно",
+          "example": "Wenn Rückmeldungen sachlich und zeitnah erfolgen, hilft das dem Team.",
+          "note": "улюблене ділове слово на DTB B2/C1"
+        },
+        {
+          "match": "würdigen",
+          "word": "etwas würdigen",
+          "level": "C1",
+          "translation_uk": "належно оцінити, відзначити",
+          "example": "Wichtig ist, zunächst positive Aspekte zu würdigen.",
+          "note": "вищий стиль замість 'loben'"
+        },
+        {
+          "match": "unterbreiten",
+          "word": "Vorschläge unterbreiten",
+          "level": "C1",
+          "translation_uk": "вносити / подавати пропозиції",
+          "example": "Es ist hilfreich, konkrete Verbesserungsvorschläge zu unterbreiten.",
+          "note": "ділова колокація C1 замість 'Vorschläge machen'"
+        },
+        {
+          "match": "stößt",
+          "word": "auf Akzeptanz stoßen",
+          "level": "C1",
+          "translation_uk": "знаходити схвалення / прийняття",
+          "example": "Sachliche Rückmeldung stößt eher auf Akzeptanz.",
+          "note": "стосується також auf Kritik / auf Verständnis stoßen"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Яка перевага вчасного й предметного фідбеку?",
+          "options": [
+            "Помилки можна усунути на ранньому етапі до серйозних наслідків",
+            "Колеги перестають спілкуватися",
+            "Можна скасувати всі наради"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Що допомагає уникнути захисної реакції при критиці?",
+          "options": [
+            "Писати лише анонімні скарги",
+            "Спочатку відзначити позитивне й запропонувати конкретні покращення",
+            "Говорити максимально емоційно"
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "id": "rt-04",
+      "level": "C1",
+      "module": "goethe_c1",
+      "title": "Lebenslanges Lernen im Wandel der Berufe",
+      "read_time_min": 4,
+      "body": "Früher reichte eine einmalige Ausbildung oft für das gesamte Berufsleben aus. Heute veralten Fachkenntnisse jedoch rasant, weshalb kontinuierliche Weiterbildung unumgänglich geworden ist. Wenngleich regelmäßiges Lernen neben dem Vollzeitjob viel Disziplin erfordert, eröffnet es neue berufliche Perspektiven. Zudem legen Personalabteilungen großen Wert auf Lernbereitschaft. Wer sich aktiv mit neuen Entwicklungen auseinandersetzt, bleibt auf dem Arbeitsmarkt langfristig wettbewerbsfähig.",
+      "vocab_items": [
+        {
+          "match": "veralten",
+          "word": "veralten",
+          "level": "B2",
+          "translation_uk": "застарівати",
+          "example": "Heute veralten Fachkenntnisse rasant.",
+          "note": "невіддільний префікс ver-"
+        },
+        {
+          "match": "unumgänglich",
+          "word": "unumgänglich",
+          "level": "C1",
+          "translation_uk": "неминучий, абсолютно необхідний",
+          "example": "Kontinuierliche Weiterbildung ist unumgänglich geworden.",
+          "note": "сильний C1-синонім до 'unvermeidlich / notwendig'"
+        },
+        {
+          "match": "Wenngleich",
+          "word": "wenngleich",
+          "level": "C1",
+          "translation_uk": "хоча, попри те що",
+          "example": "Wenngleich Lernen Disziplin erfordert, eröffnet es neue Perspektiven.",
+          "note": "підрядний сполучник C1 замість 'obwohl'"
+        },
+        {
+          "match": "legen",
+          "word": "Wert auf + Akk. legen",
+          "level": "B2",
+          "translation_uk": "надавати великого значення чомусь",
+          "example": "Personalabteilungen legen großen Wert auf Lernbereitschaft.",
+          "note": "базова колокація B2/C1"
+        },
+        {
+          "match": "auseinandersetzt",
+          "word": "sich mit + Dat. auseinandersetzen",
+          "level": "C1",
+          "translation_uk": "глибоко розбиратися, опрацьовувати",
+          "example": "Wer sich mit neuen Entwicklungen auseinandersetzt, bleibt flexibel.",
+          "note": "зворотне дієслово з керуванням mit + Dat."
+        },
+        {
+          "match": "wettbewerbsfähig",
+          "word": "wettbewerbsfähig",
+          "level": "C1",
+          "translation_uk": "конкурентоспроможний",
+          "example": "Man bleibt auf dem Arbeitsmarkt langfristig wettbewerbsfähig.",
+          "note": "важливий прикметник для економічних і кар'єрних тем"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Чому одноразової освіти сьогодні вже недостатньо?",
+          "options": [
+            "Бо фахові знання дуже швидко застарівають",
+            "Бо університети закриваються",
+            "Бо роботодавці не перевіряють резюме"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Що особливо цінують HR-відділи за текстом?",
+          "options": [
+            "Бажання ніколи не змінювати задачі",
+            "Готовність до навчання (Lernbereitschaft)",
+            "Тільки знання теорії без практики"
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "id": "rt-05",
+      "level": "B2+",
+      "module": "dtb_c1_beruf",
+      "title": "Nachhaltigkeit im Büro: Kleine Schritte mit großer Wirkung",
+      "read_time_min": 3,
+      "body": "Umweltbewusstes Handeln beschränkt sich längst nicht mehr auf den privaten Bereich. Immer mehr Firmen prüfen, wie sie Ressourcen sparen und ihren ökologischen Fußabdruck verringern können. In vielen Fällen lassen sich bereits durch einfache Maßnahmen beachtliche Einsparungen erzielen – etwa durch papierlose Prozesse oder energieeffiziente Geräte. Dessen ungeachtet scheitern manche Initiativen an mangelnder Akzeptanz, sofern die Belegschaft nicht frühzeitig einbezogen wird.",
+      "vocab_items": [
+        {
+          "match": "beschränkt sich",
+          "word": "sich beschränken auf + Akk.",
+          "level": "B2",
+          "translation_uk": "обмежуватися чимось",
+          "example": "Umweltbewusstes Handeln beschränkt sich nicht auf den Privatbereich.",
+          "note": "керування auf + Akkusativ"
+        },
+        {
+          "match": "ökologischen Fußabdruck",
+          "word": "der ökologische Fußabdruck",
+          "level": "B2",
+          "translation_uk": "екологічний слід",
+          "example": "Firmen wollen ihren ökologischen Fußabdruck verringern.",
+          "note": "стійке словосполучення для тем екології"
+        },
+        {
+          "match": "beachtliche",
+          "word": "beachtlich",
+          "level": "C1",
+          "translation_uk": "помітний, значний, вартий уваги",
+          "example": "Durch einfache Maßnahmen lassen sich beachtliche Einsparungen erzielen.",
+          "note": "виразний замінник до 'groß'"
+        },
+        {
+          "match": "erzielen",
+          "word": "Einsparungen / Ergebnisse erzielen",
+          "level": "C1",
+          "translation_uk": "досягати (економії, результатів)",
+          "example": "Wir konnten beachtliche Einsparungen erzielen.",
+          "note": "ділова колокація C1"
+        },
+        {
+          "match": "Dessen ungeachtet",
+          "word": "dessen ungeachtet",
+          "level": "C1",
+          "translation_uk": "попри це, незважаючи на це",
+          "example": "Dessen ungeachtet scheitern manche Initiativen.",
+          "note": "конектор C1 на позиції 1"
+        },
+        {
+          "match": "sofern",
+          "word": "sofern",
+          "level": "B2",
+          "translation_uk": "якщо, за умови що",
+          "example": "Initiativen scheitern, sofern das Team nicht einbezogen wird.",
+          "note": "точніший синонім до 'wenn'"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Як компанії можуть досягти помітної економії ресурсів?",
+          "options": [
+            "Через безпаперові процеси та енергоощадну техніку",
+            "Через повне вимкнення опалення",
+            "Через збільшення кількості друкованих звітів"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Чому частина екоініціатив у компаніях провалюється?",
+          "options": [
+            "Бо вони завжди занадто дешеві",
+            "Бо колектив не залучають на ранньому етапі",
+            "Бо клієнти проти екології"
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "id": "rt-06",
+      "level": "C1",
+      "module": "goethe_c1",
+      "title": "Zeitdruck und Konzentration in der digitalen Welt",
+      "read_time_min": 4,
+      "body": "Ständige Benachrichtigungen und parallele Aufgaben prägen heute den Alltag vieler Berufstätiger. Zwar entsteht oft der Eindruck hoher Produktivität, doch tatsächlich führt häufiges Wechseln zwischen Tätigkeiten zu erheblichen Reibungsverlusten. Fachleute raten daher dazu, feste Fokuszeiten einzurichten und digitale Störquellen bewusst auszublenden. Nur wer den Anforderungen moderner Kommunikation klare Grenzen setzt, kann komplexe Aufgaben souverän bewältigen.",
+      "vocab_items": [
+        {
+          "match": "prägen",
+          "word": "prägen",
+          "level": "B2",
+          "translation_uk": "формувати, визначати характер",
+          "example": "Ständige Benachrichtigungen prägen heute den Alltag.",
+          "note": "перехідне дієслово (Akk.)"
+        },
+        {
+          "match": "Reibungsverlusten",
+          "word": "der Reibungsverlust",
+          "level": "C1",
+          "translation_uk": "втрата ефективності, «тертя» в роботі",
+          "example": "Häufiges Wechseln führt zu erheblichen Reibungsverlusten.",
+          "note": "метафора рівня C1 для проєктного менеджменту"
+        },
+        {
+          "match": "erheblichen",
+          "word": "erheblich",
+          "level": "C1",
+          "translation_uk": "суттєвий, значний",
+          "example": "Das führt zu erheblichen Verzögerungen.",
+          "note": "часто в офіційних звітах і есеях"
+        },
+        {
+          "match": "auszublenden",
+          "word": "Störquellen ausblenden",
+          "level": "C1",
+          "translation_uk": "відсіювати / ігнорувати подразники",
+          "example": "Es hilft, digitale Störquellen bewusst auszublenden.",
+          "note": "відокремлюваний префікс aus-"
+        },
+        {
+          "match": "souverän",
+          "word": "souverän",
+          "level": "C1",
+          "translation_uk": "впевнено, майстерно",
+          "example": "Man kann komplexe Aufgaben souverän bewältigen.",
+          "note": "висока оцінка стилю виконання"
+        },
+        {
+          "match": "bewältigen",
+          "word": "Aufgaben / Krisen bewältigen",
+          "level": "B2",
+          "translation_uk": "долати, справлятися з (завданнями/кризою)",
+          "example": "Gemeinsam können wir diese Herausforderung bewältigen.",
+          "note": "сильніше за 'schaffen'"
+        }
+      ],
+      "questions": [
+        {
+          "question": "До чого насправді призводить постійне перемикання між задачами?",
+          "options": [
+            "До миттєвого зростання якості",
+            "До суттєвих втрат ефективності (Reibungsverluste)",
+            "До повного зникнення стресу"
+          ],
+          "correct_index": 1
+        },
+        {
+          "question": "Що радять фахівці для збереження концентрації?",
+          "options": [
+            "Встановити фіксований час фокусу й вимикати цифрові подразники",
+            "Перевіряти месенджери щохвилини",
+            "Працювати без жодних перерв по 12 годин"
+          ],
+          "correct_index": 0
+        }
+      ]
+    }
+  ]
+}

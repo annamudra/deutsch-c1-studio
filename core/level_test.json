@@ -1,0 +1,246 @@
+{
+  "version": "1.0",
+  "title": "Діагностика рівня німецької мови (B1 → B2 → C1)",
+  "description": "14 практичних запитань за зростанням складності: від базової граматики B1 до точних конструкцій C1 та ділового регістру.",
+  "xp_reward": 30,
+  "questions": [
+    {
+      "id": "lt-01",
+      "cefr": "B1",
+      "weight": 1,
+      "topic": "Граматика",
+      "recommended_skill": "core_grammar",
+      "question": "Обери правильний сполучник і порядок слів (B1):",
+      "prompt_de": "Ich lerne intensiv Deutsch, ___ ich eine bessere Stelle finden möchte.",
+      "options": [
+        "denn",
+        "weil",
+        "deshalb",
+        "obwohl"
+      ],
+      "correct_index": 1,
+      "explanation": "Дієслово «möchte» стоїть у кінці підрядного речення, тому потрібен підрядний сполучник причини «weil»."
+    },
+    {
+      "id": "lt-02",
+      "cefr": "B1",
+      "weight": 1,
+      "topic": "Граматика",
+      "recommended_skill": "core_grammar",
+      "question": "Яке керування прийменника правильне (B1)?",
+      "prompt_de": "Wir freuen uns sehr ___ Ihren Besuch nächste Woche.",
+      "options": [
+        "über",
+        "auf",
+        "an",
+        "für"
+      ],
+      "correct_index": 1,
+      "explanation": "«Sich auf + Akkusativ freuen» — радіти події, яка ще попереду (наступного тижня)."
+    },
+    {
+      "id": "lt-03",
+      "cefr": "B1",
+      "weight": 1,
+      "topic": "Діловий стиль",
+      "recommended_skill": "dtb_lesen_schreiben",
+      "question": "Як ввічливо попросити про інформацію у робочому листі (B1)?",
+      "prompt_de": "___ Sie mir bitte mitteilen, wann der Termin stattfindet?",
+      "options": [
+        "Müssen",
+        "Könnten",
+        "Sollen",
+        "Dürfen"
+      ],
+      "correct_index": 1,
+      "explanation": "«Könnten Sie mir bitte mitteilen...» (Konjunktiv II) — стандартне ввічливе прохання."
+    },
+    {
+      "id": "lt-04",
+      "cefr": "B2",
+      "weight": 2,
+      "topic": "Конектори",
+      "recommended_skill": "core_konnektoren",
+      "question": "Обери правильну пару сполучників для зіставлення (B2):",
+      "prompt_de": "___ hat das Team wenig Zeit, andererseits ist das Projekt sehr wichtig.",
+      "options": [
+        "Einerseits",
+        "Sowohl",
+        "Weder",
+        "Je"
+      ],
+      "correct_index": 0,
+      "explanation": "Парна структура «Einerseits ..., andererseits ...» (з одного боку ..., з іншого боку ...)."
+    },
+    {
+      "id": "lt-05",
+      "cefr": "B2",
+      "weight": 2,
+      "topic": "Граматика",
+      "recommended_skill": "core_grammar",
+      "question": "Обери правильну форму пасиву в минулому часі (B2):",
+      "prompt_de": "Der Vertrag ___ bereits gestern von beiden Seiten unterschrieben.",
+      "options": [
+        "hat",
+        "wurde",
+        "ist worden",
+        "wird"
+      ],
+      "correct_index": 1,
+      "explanation": "Präteritum Passiv («wurde unterschrieben») — стандартна письмова форма для завершеної дії в минулому."
+    },
+    {
+      "id": "lt-06",
+      "cefr": "B2",
+      "weight": 2,
+      "topic": "Nomen-Verb-Verbindungen",
+      "recommended_skill": "core_nvv",
+      "question": "Яке дієслово поєднується з «Entscheidung» (B2)?",
+      "prompt_de": "Nach langer Diskussion haben wir endlich eine Entscheidung ___.",
+      "options": [
+        "gemacht",
+        "getroffen",
+        "gegeben",
+        "gestellt"
+      ],
+      "correct_index": 1,
+      "explanation": "Стійка сполука: «eine Entscheidung treffen» (ухвалити рішення)."
+    },
+    {
+      "id": "lt-07",
+      "cefr": "B2+",
+      "weight": 2,
+      "topic": "Діловий стиль",
+      "recommended_skill": "dtb_lesen_schreiben",
+      "question": "Обери ділову формулу вибачення (B2 Beruf):",
+      "prompt_de": "Für die entstandenen Unannehmlichkeiten bitten wir Sie ausdrücklich ___.",
+      "options": [
+        "um Entschuldigung",
+        "für Entschuldigung",
+        "mit Entschuldigung",
+        "zur Entschuldigung"
+      ],
+      "correct_index": 0,
+      "explanation": "«Jemanden um Entschuldigung bitten» — класична формула офіційної кореспонденції."
+    },
+    {
+      "id": "lt-08",
+      "cefr": "B2+",
+      "weight": 2,
+      "topic": "Конектори",
+      "recommended_skill": "core_konnektoren",
+      "question": "Який відмінок вимагає прийменник «angesichts» (B2+)?",
+      "prompt_de": "Angesichts ___ Fachkräftemangels investieren Firmen verstärkt in Weiterbildung.",
+      "options": [
+        "dem wachsenden",
+        "des wachsenden",
+        "den wachsenden",
+        "der wachsende"
+      ],
+      "correct_index": 1,
+      "explanation": "«Angesichts + Genitiv» (чоловічий рід: des wachsenden Fachkräftemangels)."
+    },
+    {
+      "id": "lt-09",
+      "cefr": "C1",
+      "weight": 3,
+      "topic": "Конектори",
+      "recommended_skill": "core_konnektoren",
+      "question": "Обери точний C1-конектор і порядок слів (C1):",
+      "prompt_de": "Die neue Richtlinie stieß auf Skepsis; ___ wurde sie fristgerecht umgesetzt.",
+      "options": [
+        "dessen ungeachtet",
+        "trotzdem dass",
+        "obgleich",
+        "infolgedessen"
+      ],
+      "correct_index": 0,
+      "explanation": "«Dessen ungeachtet» (попри це) — конектор рівня C1, який стоїть на позиції 1 перед дієсловом."
+    },
+    {
+      "id": "lt-10",
+      "cefr": "C1",
+      "weight": 3,
+      "topic": "Nomen-Verb-Verbindungen",
+      "recommended_skill": "core_nvv",
+      "question": "Яка форма правильна у конструкції «Rechnung tragen» (C1)?",
+      "prompt_de": "Ein zukunftsfähiges Konzept muss ___ der Mitarbeitenden Rechnung tragen.",
+      "options": [
+        "die Bedürfnisse",
+        "den Bedürfnissen",
+        "der Bedürfnisse",
+        "auf die Bedürfnisse"
+      ],
+      "correct_index": 1,
+      "explanation": "«Einer Sache (Dativ!) Rechnung tragen» = належно враховувати щось (множина Dativ: den Bedürfnissen)."
+    },
+    {
+      "id": "lt-11",
+      "cefr": "C1",
+      "weight": 3,
+      "topic": "Граматика",
+      "recommended_skill": "core_grammar",
+      "question": "Обери правильне поширене означення (Partizipialattribut, C1):",
+      "prompt_de": "Die noch ___ Unterlagen müssen bis morgen Mittag eingereicht werden.",
+      "options": [
+        "geprüften",
+        "zu prüfenden",
+        "prüfenden",
+        "geprüft"
+      ],
+      "correct_index": 1,
+      "explanation": "«Die noch zu prüfenden Unterlagen» (Gerundiv: zu + Partizip I) = документи, які ще потрібно перевірити."
+    },
+    {
+      "id": "lt-12",
+      "cefr": "C1",
+      "weight": 3,
+      "topic": "Граматика",
+      "recommended_skill": "core_grammar",
+      "question": "Обери коректну форму непрямої мови Konjunktiv I (C1):",
+      "prompt_de": "Die Sprecherin erklärte, das Unternehmen ___ für die Umstellung gut gerüstet.",
+      "options": [
+        "ist",
+        "sei",
+        "war",
+        "würde"
+      ],
+      "correct_index": 1,
+      "explanation": "Для непрямої мови в офіційних звітах і пресі C1 використовують Konjunktiv I («sei»)."
+    },
+    {
+      "id": "lt-13",
+      "cefr": "C1",
+      "weight": 3,
+      "topic": "Діловий стиль",
+      "recommended_skill": "goethe_forum",
+      "question": "Яка конструкція найкраще висловлює баланс аргументів на рівні C1?",
+      "prompt_de": "Es lässt sich nicht ___, dass die Automatisierung sowohl Chancen als auch Risiken birgt.",
+      "options": [
+        "von der Hand weisen",
+        "in Kauf nehmen",
+        "zur Sprache bringen",
+        "Abhilfe schaffen"
+      ],
+      "correct_index": 0,
+      "explanation": "«Es lässt sich nicht von der Hand weisen, dass ...» (не можна заперечувати, що...) — виразний зворот C1."
+    },
+    {
+      "id": "lt-14",
+      "cefr": "C1",
+      "weight": 3,
+      "topic": "Nomen-Verb-Verbindungen",
+      "recommended_skill": "dtb_stellungnahme",
+      "question": "Доповни ділову колокацію зі значенням «негайно усунути проблему» (C1):",
+      "prompt_de": "Um weitere Beschwerden zu vermeiden, müssen wir hier unverzüglich ___.",
+      "options": [
+        "Abhilfe schaffen",
+        "Stellung beziehen",
+        "Rücksprache halten",
+        "in Betracht ziehen"
+      ],
+      "correct_index": 0,
+      "explanation": "«Abhilfe schaffen» = усунути недолік / виправити ситуацію."
+    }
+  ]
+}

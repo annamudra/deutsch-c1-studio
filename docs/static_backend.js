@@ -1,0 +1,424 @@
+/* Static client-side fallback backend for GitHub Pages (no Python server). */
+
+(function () {
+  const STORAGE_KEY = "deutsch_c1_studio_state_v1";
+
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function computeLevel(xp, levels) {
+    const sorted = [...(levels || [])].sort((a, b) => a.min_xp - b.min_xp);
+    let current = sorted[0] || { level: 1, min_xp: 0, title_uk: "Start", title_de: "Start" };
+    let next = null;
+    for (const lvl of sorted) {
+      if (xp >= lvl.min_xp) {
+        current = lvl;
+      } else if (!next) {
+        next = lvl;
+        break;
+      }
+    }
+    return { current, next };
+  }
+
+  function computeStreak(dailyActivity, todayStr) {
+    const active = new Set(
+      Object.entries(dailyActivity || {})
+        .filter(([, info]) => (info.xp || 0) > 0)
+        .map(([d]) => d)
+    );
+    if (!active.size) return 0;
+    const cursor = new Date(`${todayStr}T00:00:00Z`);
+    if (!active.has(todayStr)) {
+      cursor.setUTCDate(cursor.getUTCDate() - 1);
+      if (!active.has(cursor.toISOString().slice(0, 10))) return 0;
+    }
+    let streak = 0;
+    while (active.has(cursor.toISOString().slice(0, 10))) {
+      streak += 1;
+      cursor.setUTCDate(cursor.getUTCDate() - 1);
+    }
+    return streak;
+  }
+
+  function applyGamification(st, xpGain, opts = {}) {
+    const today = todayIso();
+    const profile = st.profile;
+    const activity = (profile.daily_activity = profile.daily_activity || {});
+    const dayEntry = (activity[today] = activity[today] || {
+      xp: 0,
+      actions: 0,
+      pillars: [],
+      srs_reviews: 0,
+    });
+    dayEntry.xp = (dayEntry.xp || 0) + xpGain;
+    dayEntry.actions = (dayEntry.actions || 0) + 1;
+    dayEntry.srs_reviews = (dayEntry.srs_reviews || 0) + (opts.srsReviewInc || 0);
+    if (opts.pillarId) {
+      dayEntry.pillars = dayEntry.pillars || [];
+      if (!dayEntry.pillars.includes(opts.pillarId)) {
+        dayEntry.pillars.push(opts.pillarId);
+      }
+    }
+
+    profile.xp = (profile.xp || 0) + xpGain;
+    profile.streak_days = computeStreak(activity, today);
+    st.progress.streak_days = profile.streak_days;
+
+    const totalActions = Object.values(activity).reduce((s, d) => s + (d.actions || 0), 0);
+    const totalReviews = Object.values(activity).reduce((s, d) => s + (d.srs_reviews || 0), 0);
+    const dailyGoal = profile.daily_xp_goal || 60;
+    const anyGoalMet = Object.values(activity).some((d) => (d.xp || 0) >= dailyGoal);
+    const full4Pillars = Object.values(activity).some((d) => (d.pillars || []).length >= 4);
+    const modulesUsed = new Set(
+      (st.progress.completed_sessions || [])
+        .map((s) => s.module)
+        .filter(Boolean)
+        .concat([st.progress.active_module])
+    ).size;
+
+    const rules = {
+      "total_actions >= 1": totalActions >= 1,
+      any_day_goal_met: anyGoalMet,
+      full_4_pillars_day: full4Pillars,
+      "cards_count >= 4": ((st.srs && st.srs.cards) || []).length >= 4,
+      "srs_reviews >= 5": totalReviews >= 5,
+      "modules_used >= 2": modulesUsed >= 2,
+      "streak >= 3": profile.streak_days >= 3,
+      "streak >= 7": profile.streak_days >= 7,
+    };
+
+    const unlocked = new Set(profile.unlocked_achievements || []);
+    for (const ach of (st.gamification && st.gamification.achievements) || []) {
+      if (!unlocked.has(ach.id) && rules[ach.rule]) {
+        unlocked.add(ach.id);
+        const bonus = ach.xp_bonus || 0;
+        profile.xp += bonus;
+        dayEntry.xp += bonus;
+      }
+    }
+    profile.unlocked_achievements = [...unlocked].sort();
+
+    st.level_info = computeLevel(profile.xp, (st.gamification && st.gamification.levels) || []);
+    profile.level = st.level_info.current.level;
+
+    const completedSkills = new Set(profile.completed_skills || []);
+    const gear = new Set(profile.unlocked_gear || ["boots_basic"]);
+    for (const g of (st.gamification && st.gamification.avatar_gear) || []) {
+      const rule = g.unlock_rule || "";
+      if (rule === "always") gear.add(g.id);
+      else if (rule.startsWith("achievement:") && unlocked.has(rule.split(":")[1])) gear.add(g.id);
+      else if (rule.startsWith("skill:") && completedSkills.has(rule.split(":")[1])) gear.add(g.id);
+      else if (rule.startsWith("level:") && profile.level >= Number(rule.split(":")[1])) gear.add(g.id);
+    }
+    profile.unlocked_gear = [...gear].sort();
+  }
+
+  let seedCache = null;
+
+  async function loadSeed() {
+    if (!seedCache) {
+      const res = await fetch("static_data.json");
+      seedCache = await res.json();
+    }
+    return seedCache;
+  }
+
+  async function loadState() {
+    const seed = await loadSeed();
+    const savedRaw = localStorage.getItem(STORAGE_KEY);
+    if (!savedRaw) {
+      const fresh = clone(seed);
+      fresh.today = todayIso();
+      fresh.is_static_mode = true;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+      return fresh;
+    }
+    const parsed = JSON.parse(savedRaw);
+    parsed.today = todayIso();
+    parsed.is_static_mode = true;
+    // Keep static banks up to date from seed
+    parsed.modules = seed.modules;
+    parsed.gamification = seed.gamification;
+    parsed.methodology = seed.methodology;
+    parsed.skill_tree = seed.skill_tree;
+    parsed.level_test = seed.level_test;
+    parsed.b2_audit = seed.b2_audit;
+    parsed.reading_texts = seed.reading_texts;
+    parsed.level_info = computeLevel(
+      (parsed.profile && parsed.profile.xp) || 0,
+      (seed.gamification && seed.gamification.levels) || []
+    );
+    return parsed;
+  }
+
+  function saveState(st) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+    return st;
+  }
+
+  async function handleGet(url) {
+    if (url === "/api/state") {
+      return loadState();
+    }
+    if (url.startsWith("/api/translate")) {
+      const q = new URL(url, window.location.href).searchParams.get("q") || "";
+      const apiUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=de|uk`;
+      try {
+        const r = await fetch(apiUrl);
+        const data = await r.json();
+        const translated = (data && data.responseData && data.responseData.translatedText) || "";
+        return { translation: translated };
+      } catch {
+        return { translation: "" };
+      }
+    }
+    throw new Error(`Unsupported static GET: ${url}`);
+  }
+
+  async function handlePost(url, body) {
+    const st = await loadState();
+    const today = todayIso();
+
+    if (url === "/api/profile/update") {
+      if (body.name && String(body.name).trim()) st.profile.name = String(body.name).trim();
+      if (body.daily_xp_goal != null) {
+        st.profile.daily_xp_goal = Math.max(20, Math.min(300, Number(body.daily_xp_goal)));
+      }
+      if (body.habit_reminder_time) st.profile.habit_reminder_time = String(body.habit_reminder_time).trim();
+      if (body.habit_reminder_enabled !== undefined) {
+        st.profile.habit_reminder_enabled = Boolean(body.habit_reminder_enabled);
+      }
+      return saveState(st);
+    }
+
+    if (url === "/api/module/switch") {
+      st.progress.active_module = String(body.module_id || st.progress.active_module);
+      return saveState(st);
+    }
+
+    if (url === "/api/srs/review") {
+      const card = (st.srs.cards || []).find((c) => c.id === body.card_id);
+      if (card) {
+        const cur = Math.max(1, Number(card.interval_days || 1));
+        const q = body.quality || "good";
+        const nextInt =
+          q === "again"
+            ? 1
+            : q === "hard"
+            ? Math.max(1, Math.round(cur * 1.2))
+            : q === "easy"
+            ? Math.max(3, Math.round(cur * 2.5))
+            : Math.max(2, Math.round(cur * 1.8));
+        card.interval_days = nextInt;
+        const d = new Date(`${today}T00:00:00Z`);
+        d.setUTCDate(d.getUTCDate() + nextInt);
+        card.next_review = d.toISOString().slice(0, 10);
+      }
+      applyGamification(st, (st.gamification.xp_rewards || {}).srs_review || 5, { srsReviewInc: 1 });
+      return saveState(st);
+    }
+
+    if (url === "/api/srs/add") {
+      const cards = (st.srs.cards = st.srs.cards || []);
+      cards.push({
+        id: `c1-${String(cards.length + 1).padStart(3, "0")}`,
+        module: body.module || "shared",
+        category: body.category || "Wortschatz",
+        sentence_cloze: body.sentence_cloze,
+        answer: body.answer,
+        translation_uk: body.translation_uk || "",
+        note: body.note || "",
+        interval_days: 1,
+        next_review: today,
+      });
+      applyGamification(st, (st.gamification.xp_rewards || {}).srs_add || 15);
+      return saveState(st);
+    }
+
+    if (url === "/api/srs/import") {
+      const items = Array.isArray(body.cards) ? body.cards : [];
+      const cards = (st.srs.cards = st.srs.cards || []);
+      const existing = new Set(cards.map((c) => (c.sentence_cloze || "").toLowerCase().trim()));
+      let addedCount = 0;
+      for (const item of items) {
+        if (!item || !item.sentence_cloze || !item.answer) continue;
+        const key = String(item.sentence_cloze).toLowerCase().trim();
+        if (existing.has(key)) continue;
+        existing.add(key);
+        cards.push({
+          id: `c1-${String(cards.length + 1).padStart(3, "0")}`,
+          module: item.module || body.default_module || "shared",
+          category: item.category || "Wortschatz",
+          sentence_cloze: item.sentence_cloze,
+          answer: item.answer,
+          translation_uk: item.translation_uk || "",
+          note: item.note || "",
+          interval_days: 1,
+          next_review: today,
+        });
+        addedCount += 1;
+      }
+      if (addedCount > 0) {
+        applyGamification(st, addedCount * ((st.gamification.xp_rewards || {}).srs_add || 15));
+      }
+      saveState(st);
+      return { ...st, import_summary: { added_count: addedCount, skipped_duplicates: 0, skipped_invalid: 0 } };
+    }
+
+    if (url === "/api/skill/complete") {
+      const skillId = String(body.skill_id || "");
+      let target = null;
+      for (const br of (st.skill_tree && st.skill_tree.branches) || []) {
+        for (const n of br.nodes || []) {
+          if (n.id === skillId) target = n;
+        }
+      }
+      if (target) {
+        st.profile.completed_skills = st.profile.completed_skills || [];
+        if (!st.profile.completed_skills.includes(skillId)) {
+          st.profile.completed_skills.push(skillId);
+          applyGamification(st, target.xp || 45);
+        }
+      }
+      return saveState(st);
+    }
+
+    if (url === "/api/session/complete") {
+      const pillarId = String(body.pillar_id || "");
+      st.progress.completed_sessions = st.progress.completed_sessions || [];
+      st.progress.completed_sessions.push({
+        date: today,
+        pillar_id: pillarId,
+        module: st.progress.active_module,
+      });
+      const xpGain = (st.gamification.xp_rewards || {})[`pillar_${pillarId}`] || 25;
+      applyGamification(st, xpGain, { pillarId });
+      return saveState(st);
+    }
+
+    if (url === "/api/level-test/submit") {
+      const bank = st.level_test || {};
+      const questions = bank.questions || [];
+      const answers = body.answers || {};
+      let correct = 0;
+      const details = questions.map((q) => {
+        const chosen = answers[q.id];
+        const isCorrect = Number(chosen) === Number(q.correct_index);
+        if (isCorrect) correct += 1;
+        return { id: q.id, is_correct: isCorrect, chosen, correct_index: q.correct_index, explanation_uk: q.explanation_uk };
+      });
+      const total = questions.length;
+      const scorePct = total ? Math.round((correct / total) * 100) : 0;
+      const cefrCode = scorePct >= 85 ? "C1+" : scorePct >= 65 ? "C1" : scorePct >= 40 ? "B2+" : "B2";
+      const result = { date: today, correct, total, score_pct: scorePct, cefr_code: cefrCode, details };
+      const alreadyToday = (st.profile.last_level_check || {}).date === today;
+      st.profile.last_level_check = result;
+      st.profile.level_history = (st.profile.level_history || []).concat([{ date: today, cefr_code: cefrCode, score_pct: scorePct }]).slice(-10);
+      const xpEarned = alreadyToday ? 0 : bank.xp_reward || 30;
+      if (xpEarned > 0) applyGamification(st, xpEarned);
+      saveState(st);
+      return { ...st, level_test_result: { ...result, xp_earned: xpEarned } };
+    }
+
+    if (url === "/api/b2-audit/submit") {
+      const bank = st.b2_audit || {};
+      const topics = bank.topics || [];
+      const answers = body.answers || {};
+      const selected = Array.isArray(body.topic_ids) ? new Set(body.topic_ids) : null;
+      const prevAudit = st.profile.b2_audit || {};
+      const alreadyToday = prevAudit.date === today;
+
+      const evaluated = topics
+        .filter((t) => !selected || selected.has(t.id))
+        .map((t) => {
+          const qs = t.questions || [];
+          let c = 0;
+          const details = qs.map((q) => {
+            const ch = answers[q.id];
+            const ok = Number(ch) === Number(q.correct_index);
+            if (ok) c += 1;
+            return { id: q.id, is_correct: ok, chosen: ch, correct_index: q.correct_index, explanation_uk: q.explanation_uk };
+          });
+          const pct = qs.length ? Math.round((c / qs.length) * 100) : 0;
+          return { id: t.id, title: t.title, correct: c, total: qs.length, pct, has_gap: pct < 80, details };
+        });
+
+      let finalTopics = evaluated;
+      if (selected && Array.isArray(prevAudit.topics)) {
+        const merged = Object.fromEntries(prevAudit.topics.map((t) => [t.id, t]));
+        for (const t of evaluated) merged[t.id] = t;
+        finalTopics = topics.map((t) => merged[t.id]).filter(Boolean);
+      }
+      const totC = finalTopics.reduce((s, t) => s + t.correct, 0);
+      const totQ = finalTopics.reduce((s, t) => s + t.total, 0);
+      const result = {
+        date: today,
+        correct: totC,
+        total: totQ,
+        overall_pct: totQ ? Math.round((totC / totQ) * 100) : 0,
+        topics: finalTopics,
+        gaps: finalTopics.filter((t) => t.has_gap).map((t) => t.id),
+      };
+      st.profile.b2_audit = result;
+      const xpEarned = alreadyToday ? 0 : bank.xp_reward || 35;
+      if (xpEarned > 0) applyGamification(st, xpEarned);
+      saveState(st);
+      return { ...st, b2_audit_result: { ...result, xp_earned: xpEarned } };
+    }
+
+    if (url === "/api/vocab/add") {
+      const words = (st.vocab = st.vocab || { words: [] }).words;
+      words.push({
+        id: `v-${String(words.length + 1).padStart(3, "0")}`,
+        level: String(body.level || "C1").toUpperCase(),
+        word: String(body.word || "").trim(),
+        translation_uk: String(body.translation_uk || "").trim(),
+        example: String(body.example || "").trim(),
+        note: String(body.note || "").trim(),
+        status: "learning",
+        added_at: today,
+      });
+      applyGamification(st, 10);
+      return saveState(st);
+    }
+
+    if (url === "/api/vocab/toggle") {
+      const item = ((st.vocab && st.vocab.words) || []).find((w) => w.id === body.id);
+      if (item) item.status = item.status === "mastered" ? "learning" : "mastered";
+      return saveState(st);
+    }
+
+    if (url === "/api/vocab/delete") {
+      if (st.vocab && st.vocab.words) {
+        st.vocab.words = st.vocab.words.filter((w) => w.id !== body.id);
+      }
+      return saveState(st);
+    }
+
+    if (url === "/api/reading/complete") {
+      const textId = String(body.text_id || "");
+      st.profile.completed_readings = st.profile.completed_readings || [];
+      let xpEarned = 0;
+      if (!st.profile.completed_readings.includes(textId)) {
+        st.profile.completed_readings.push(textId);
+        xpEarned = (st.reading_texts && st.reading_texts.xp_reward) || 25;
+        applyGamification(st, xpEarned);
+      }
+      saveState(st);
+      return { ...st, reading_result: { text_id: textId, xp_earned: xpEarned } };
+    }
+
+    return st;
+  }
+
+  window.StaticBackend = {
+    handleGet,
+    handlePost,
+  };
+})();

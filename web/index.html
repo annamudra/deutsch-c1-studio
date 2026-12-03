@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deutsch C1 Studio — Ігрова підготовка B2 → C1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-hero-btn" id="brandAvatarBtn" title="Відкрити профіль і шлях до C1">
+        <div class="mini-avatar-ring" id="miniAvatarBox"></div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-name">Deutsch C1 Studio</span>
+            <span class="level-chip" id="topLevelChip">L1</span>
+          </div>
+          <span class="brand-sub" id="topXpSub">0 XP · B2 Beruf → C1</span>
+        </div>
+      </button>
+
+      <div class="topbar-stats">
+        <label class="module-select-wrap" title="Активний екзаменаційний модуль">
+          <span class="sr-only">Активний модуль</span>
+          <select id="moduleSelect" class="module-select"></select>
+        </label>
+
+        <div class="stat-pill stat-streak" id="streakPill" title="Серія днів без пропусків і щити звички">
+          🔥 0 дн. · 🛡️ 1
+        </div>
+        <div class="stat-pill stat-xp" id="todayXpPill" title="Денна ціль XP">
+          ⚡ 0 / 60 XP
+        </div>
+      </div>
+    </div>
+
+    <nav class="tabbar" role="tablist" aria-label="Основні розділи студії">
+      <div class="tabbar-inner">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="today">
+          <span class="tab-icon">🎯</span>
+          <span class="tab-label">Сьогодні</span>
+          <span class="tab-badge" id="tabBadgeDue" hidden>0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="journey">
+          <span class="tab-icon">🗺️</span>
+          <span class="tab-label">Шлях до C1</span>
+          <span class="tab-badge badge-gold" id="tabBadgeLevel">L1</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="exam">
+          <span class="tab-icon">⏱️</span>
+          <span class="tab-label">Екзамен і ШІ</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="vault">
+          <span class="tab-icon">🗂️</span>
+          <span class="tab-label">Картотека</span>
+          <span class="tab-badge badge-neutral" id="tabBadgeCards">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+    <!-- TAB 1: СЬОГОДНІ (DAILY FOCUS) -->
+    <section class="tab-panel active" id="panel-today" role="tabpanel">
+      <div class="card daily-banner" id="dailyBanner">
+        <div class="daily-banner-main">
+          <div>
+            <div class="eyebrow" id="dailyGreeting">План на сьогодні</div>
+            <h1 class="banner-title" id="dailyHeadline">Зроби перший крок до C1 сьогодні!</h1>
+            <p class="banner-sub" id="dailySubtext">Залишилось 60 XP до денної цілі — повтори картки або закрий блок методики.</p>
+          </div>
+          <div class="daily-progress-card">
+            <div class="daily-progress-head">
+              <span>Денна ціль</span>
+              <strong id="dailyXpText">0 / 60 XP</strong>
+            </div>
+            <div class="progress-track lg">
+              <div class="progress-fill green" id="dailyXpBar" style="width: 0%"></div>
+            </div>
+            <div class="daily-kpis">
+              <span id="dailyPillarsKpi">0/4 блоків</span>
+              <span id="dailyDueKpi">0 карток на сьогодні</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="today-workspace">
+        <!-- SRS Focus Arena -->
+        <article class="card srs-arena">
+          <div class="card-header">
+            <div>
+              <h2>⚡ Тренажер карток (пропуски)</h2>
+              <p class="muted">Активне пригадування C1-колокацій у живому контексті</p>
+            </div>
+            <span class="pill blue" id="dueCounter">0 на повторення</span>
+          </div>
+          <div id="srsBox" class="srs-box"></div>
+          <div class="srs-shortcuts muted" id="srsShortcutsHint">
+            Клавіші: <kbd>Пробіл</kbd> — показати відповідь · <kbd>1</kbd>–<kbd>4</kbd> — оцінити
+          </div>
+        </article>
+
+        <!-- 4 Daily Methodology Pillars -->
+        <article class="card pillars-panel">
+          <div class="card-header">
+            <div>
+              <h2>🧩 4 блоки дня (B2 → C1)</h2>
+              <p class="muted" id="moduleNoteShort">Закрий хоча б 1–2 блоки, щоб тримати серію</p>
+            </div>
+            <div class="prompt-action-row">
+              <button type="button" id="openReadingBtn" class="btn blue sm">📖 Короткі тексти</button>
+              <span class="pill green" id="pillarsDonePill">0 / 4</span>
+            </div>
+          </div>
+          <div id="pillarsGrid" class="pillars-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: ШЛЯХ ДО C1 (HERO, ROADMAP, SKILL TREE, HEATMAP, ACHIEVEMENTS) -->
+    <section class="tab-panel" id="panel-journey" role="tabpanel" hidden>
+      <article class="card hero-card">
+        <div class="hero-layout">
+          <div class="avatar-showcase">
+            <div class="avatar-stage-bg">
+              <div id="avatarSvgBox" class="avatar-svg-box"></div>
+            </div>
+            <div class="avatar-meta">
+              <strong id="avatarTitleDe">Startpunkt B2</strong>
+              <span class="muted" id="avatarCaption">Предметів: 1 / 9</span>
+            </div>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-header-row">
+              <div>
+                <div class="hero-name-row">
+                  <h2 id="profileName">Hanna Mudra</h2>
+                  <span class="pill gold" id="levelBadge">Рівень 1 / 10</span>
+                </div>
+                <p class="muted" id="xpSummary">0 / 2700 XP до Точки Б (Готова до C1)</p>
+              </div>
+              <div class="hero-actions-right">
+                <div class="hero-next-box" id="nextLevelBox">
+                  <span class="muted">До наступного рівня</span>
+                  <strong id="nextLevelText">100 XP</strong>
+                </div>
+                <button type="button" id="openLevelTestBtn" class="btn purple sm">🎯 Перевірити рівень</button>
+                <button type="button" id="openB2AuditBtn" class="btn gold sm">🩹 Аудит B2 і пробіли</button>
+              </div>
+            </div>
+
+            <div class="level-check-strip" id="levelCheckStrip">
+              <span class="muted">Замір рівня:</span>
+              <strong id="measuredCefrText">Ще не пройдено</strong>
+              <span class="muted">·</span>
+              <span class="muted">Пробіли B2:</span>
+              <strong id="b2AuditStatusText">Не перевірено</strong>
+            </div>
+
+            <div class="roadmap-box">
+              <div class="roadmap-head">
+                <span><strong>Точка А</strong> (B2 Beruf) → <strong>Точка Б</strong> (Рівень 10 · C1)</span>
+                <strong class="pct-label" id="pointBPercent">0%</strong>
+              </div>
+              <div class="progress-track lg">
+                <div class="progress-fill blue" id="pointBBar" style="width: 0%"></div>
+              </div>
+              <div id="roadmapNodes" class="roadmap-nodes"></div>
+            </div>
+
+            <div class="wardrobe-block">
+              <div class="wardrobe-head">
+                <strong>🎒 Екіпірування героїні</strong>
+                <span class="muted">Відкривається за ачівки, серії та босів</span>
+              </div>
+              <div id="gearList" class="gear-grid"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2>🌳 Дерево скілів B2 → C1</h2>
+            <p class="muted">Спільний стовбур + спеціалізація під обраний екзамен та боси міні-прюфунгу</p>
+          </div>
+          <span class="pill purple" id="skillsCounterPill">0 / 13</span>
+        </div>
+        <div id="skillTreeGrid" class="skill-tree-grid"></div>
+      </article>
+
+      <div class="journey-bottom-grid">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>📅 Календар звички (16 тижнів)</h2>
+              <p class="muted" id="habitStatusText"></p>
+            </div>
+            <div class="heatmap-legend">
+              <span class="muted">0</span>
+              <span class="heat-cell lvl-0"></span>
+              <span class="heat-cell lvl-1"></span>
+              <span class="heat-cell lvl-2"></span>
+              <span class="heat-cell lvl-3"></span>
+              <span class="heat-cell lvl-4"></span>
+              <span class="muted">C1+</span>
+            </div>
+          </div>
+          <div class="heatmap-frame">
+            <div class="heatmap-weekdays" aria-hidden="true">
+              <span>Пн</span>
+              <span></span>
+              <span>Ср</span>
+              <span></span>
+              <span>Пт</span>
+              <span></span>
+              <span>Нд</span>
+            </div>
+            <div id="heatmapContainer" class="heatmap-wrap"></div>
+          </div>
+          <div class="habit-bar">
+            <label class="habit-time">
+              <span>⏰ Нагадування щодня о:</span>
+              <input type="time" id="habitTimeInput" value="19:00" />
+            </label>
+            <div class="habit-actions">
+              <button type="button" id="saveHabitBtn" class="btn secondary sm">Зберегти</button>
+              <button type="button" id="enableNotifyBtn" class="btn blue sm">Увімкнути сповіщення</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>🏆 Досягнення</h2>
+              <p class="muted">Бонусний XP та нові речі для аватара</p>
+            </div>
+            <span class="pill gold" id="achievementsCounter">0 / 8</span>
+          </div>
+          <div id="achievementsGrid" class="achievements-grid"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: ЕКЗАМЕН І ШІ (EXAM SIMULATOR & PROMPT BRIDGE) -->
+    <section class="tab-panel" id="panel-exam" role="tabpanel" hidden>
+      <div class="card exam-header-card">
+        <div class="exam-header-top">
+          <div>
+            <span class="pill blue" id="examProviderBadge">Goethe-Institut</span>
+            <h2 id="examModuleTitle">Goethe-Zertifikat C1</h2>
+            <p class="muted" id="examModuleNote"></p>
+          </div>
+          <div class="module-switch-pills" id="examModulePills"></div>
+        </div>
+      </div>
+
+      <div class="exam-workspace">
+        <!-- Timer & Sections -->
+        <article class="card timer-card">
+          <div class="card-header">
+            <div>
+              <h2>⏱️ Тренажер таймінгу</h2>
+              <p class="muted">Обери секцію нижче, щоб тренуватись у реальному темпі іспиту</p>
+            </div>
+          </div>
+
+          <div class="timer-console" id="timerConsole">
+            <div class="timer-meta-row">
+              <span class="timer-active-label" id="timerSectionLabel">Обери секцію екзамену</span>
+              <span class="pill neutral" id="timerStatusBadge">Готовий</span>
+            </div>
+            <div class="timer-digits" id="timerDisplay">00:00</div>
+            <div class="progress-track">
+              <div class="progress-fill blue" id="timerProgressBar" style="width: 100%"></div>
+            </div>
+            <div class="timer-controls">
+              <button type="button" id="timerToggleBtn" class="btn green" disabled>▶ Старт</button>
+              <button type="button" id="timerResetBtn" class="btn secondary" disabled>↺ Скинути</button>
+              <button type="button" id="timerPlus5Btn" class="btn secondary" disabled>+5 хв</button>
+            </div>
+          </div>
+
+          <div id="sectionsList" class="sections-list"></div>
+        </article>
+
+        <!-- Gemini Pro Prompt Bridge -->
+        <article class="card prompt-card">
+          <div class="card-header">
+            <div>
+              <h2>🤖 ШІ-місток для Gemini Pro</h2>
+              <p class="muted">Без платного API: обери задачу, встав чернетку і скопіюй готовий промпт</p>
+            </div>
+          </div>
+
+          <div class="prompt-mode-pills" id="promptModePills">
+            <button type="button" class="mode-pill active" data-mode="schreiben">✍️ Перевірка Schreiben</button>
+            <button type="button" class="mode-pill" data-mode="mining">💎 Майнінг карток (JSON)</button>
+            <button type="button" class="mode-pill" data-mode="sprechen">🎙️ Спаринг Sprechen</button>
+          </div>
+
+          <label class="field-label" for="userDraftInput">Твій німецький текст, тема або уривок статті</label>
+          <textarea
+            id="userDraftInput"
+            rows="5"
+            placeholder="Встав сюди чернетку Forumbeitrag / Stellungnahme, тему для Sprechen або фрагмент статті..."
+          ></textarea>
+
+          <div class="prompt-preview-head">
+            <span class="field-label">Готовий промпт для Gemini Pro / Antigravity</span>
+            <div class="prompt-action-row">
+              <button type="button" id="goImportFromPromptBtn" class="btn green sm" hidden>⚡ Імпортувати відповідь →</button>
+              <button type="button" id="copyPromptBtn" class="btn blue sm">📋 Скопіювати промпт</button>
+            </div>
+          </div>
+          <pre id="promptPreview" class="prompt-preview"></pre>
+        </article>
+      </div>
+
+      <article class="card task-bank-card">
+        <div class="card-header">
+          <div>
+            <h2>🎯 Банк екзаменаційних тем (<span id="taskBankModuleName">Goethe C1</span>)</h2>
+            <p class="muted">Обери реальну тему для тренування — вона за один клік підставиться в ШІ-тренер і таймер</p>
+          </div>
+          <div class="filter-pills" id="taskBankFilters">
+            <button type="button" class="filter-pill active" data-task-filter="all">Усі</button>
+            <button type="button" class="filter-pill" data-task-filter="schreiben">✍️ Schreiben</button>
+            <button type="button" class="filter-pill" data-task-filter="sprechen">🎙️ Sprechen</button>
+          </div>
+        </div>
+        <div id="taskBankGrid" class="task-bank-grid"></div>
+      </article>
+    </section>
+
+    <!-- TAB 4: КАРТОТЕКА (SRS VAULT & VOCABULARY B2/C1) -->
+    <section class="tab-panel" id="panel-vault" role="tabpanel" hidden>
+      <div class="vault-subtabs-bar">
+        <button type="button" class="mode-pill active" data-vault-subtab="cards">
+          🃏 Картки з пропусками
+        </button>
+        <button type="button" class="mode-pill" data-vault-subtab="vocab">
+          📖 Словничок невідомих слів (B2 · C1)
+          <span class="tab-badge badge-neutral" id="vocabSubtabBadge">0</span>
+        </button>
+      </div>
+
+      <div id="vaultCardsLayout" class="vocab-single-layout">
+        <article class="card vault-list-panel">
+          <div class="card-header">
+            <div>
+              <h2>📚 Усі картки картотеки</h2>
+              <p class="muted" id="vaultCountSubtitle">Знайди потрібну конструкцію або перевір графік повторень</p>
+            </div>
+            <div class="prompt-action-row">
+              <button type="button" id="openCardAddBtn" class="btn green sm">➕ Додати картку (+15 XP)</button>
+              <button type="button" id="openCardImportBtn" class="btn blue sm">⚡ Імпорт із Gemini</button>
+            </div>
+          </div>
+
+          <div class="vault-toolbar">
+            <input type="search" id="vaultSearchInput" class="vault-search" placeholder="🔍 Пошук фрази, перекладу або примітки..." />
+            <div class="filter-pills" id="vaultFilterPills">
+              <button type="button" class="filter-pill active" data-filter="all">Усі</button>
+              <button type="button" class="filter-pill" data-filter="due">На сьогодні</button>
+              <button type="button" class="filter-pill" data-filter="shared">Спільна база</button>
+              <button type="button" class="filter-pill" data-filter="goethe_c1">Goethe C1</button>
+              <button type="button" class="filter-pill" data-filter="dtb_c1_beruf">DTB C1</button>
+            </div>
+          </div>
+
+          <div id="vaultCardsList" class="vault-cards-list vocab-cards-grid"></div>
+        </article>
+      </div>
+
+      <div id="vaultVocabLayout" class="vocab-single-layout" hidden>
+        <article class="card vault-list-panel">
+          <div class="card-header">
+            <div>
+              <h2>🗂️ Невідомі слова: B2 та C1</h2>
+              <p class="muted" id="vocabCountSubtitle">Окремі списки для закриття прогалин B2 і росту до C1</p>
+            </div>
+            <div class="vocab-header-right">
+              <div class="vocab-level-counters">
+                <span class="pill blue" id="vocabB2Counter">B2: 0</span>
+                <span class="pill purple" id="vocabC1Counter">C1: 0</span>
+              </div>
+              <button type="button" id="openVocabAddBtn" class="btn green sm">➕ Додати слово (+10 XP)</button>
+            </div>
+          </div>
+
+          <div class="vault-toolbar">
+            <input type="search" id="vocabSearchInput" class="vault-search" placeholder="🔍 Пошук слова, перекладу чи прикладу..." />
+            <div class="filter-pills" id="vocabFilterPills">
+              <button type="button" class="filter-pill active" data-vocab-filter="all">Усі</button>
+              <button type="button" class="filter-pill" data-vocab-filter="B2">Рівень B2</button>
+              <button type="button" class="filter-pill" data-vocab-filter="C1">Рівень C1</button>
+              <button type="button" class="filter-pill" data-vocab-filter="learning">📖 Вчу</button>
+              <button type="button" class="filter-pill" data-vocab-filter="mastered">✓ Вже знаю</button>
+            </div>
+          </div>
+
+          <div id="vocabWordsList" class="vault-cards-list vocab-cards-grid"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Skill Lesson & Quiz Modal -->
+  <div id="skillModalOverlay" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="skillModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 id="skillModalTitle">Урок C1</h2>
+          <span class="pill blue" id="skillModalBadge">+45 XP</span>
+        </div>
+        <button type="button" id="skillModalCloseBtn" class="modal-close-btn" aria-label="Закрити">✕</button>
+      </div>
+      <div id="skillModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Diagnostic Level Test Modal -->
+  <div id="levelTestModalOverlay" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="levelTestTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 id="levelTestTitle">🎯 Діагностика рівня (B1 → C1)</h2>
+          <span class="pill purple" id="levelTestBadge">+30 XP</span>
+        </div>
+        <button type="button" id="levelTestCloseBtn" class="modal-close-btn" aria-label="Закрити">✕</button>
+      </div>
+      <div id="levelTestModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- B2 Audit & Gap-Closing Modal -->
+  <div id="b2AuditModalOverlay" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="b2AuditTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 id="b2AuditTitle">🩹 Аудит B2 і закриття прогалин</h2>
+          <span class="pill gold" id="b2AuditBadge">+35 XP</span>
+        </div>
+        <button type="button" id="b2AuditCloseBtn" class="modal-close-btn" aria-label="Закрити">✕</button>
+      </div>
+      <div id="b2AuditModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Add / Import Cloze Card Modal -->
+  <div id="cardAddModalOverlay" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="cardAddModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 id="cardAddModalTitle">➕ Поповнити картотеку</h2>
+          <span class="pill green">+15 XP / картка</span>
+        </div>
+        <button type="button" id="cardAddCloseBtn" class="modal-close-btn" aria-label="Закрити">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="vault-mode-tabs" role="tablist" aria-label="Спосіб додавання карток">
+          <button type="button" class="mode-pill active" data-vault-mode="single">✍️ Одна картка</button>
+          <button type="button" class="mode-pill" data-vault-mode="import">⚡ Імпорт із Gemini (JSON)</button>
+        </div>
+
+        <form id="addCardForm" class="add-card-form">
+          <div class="form-group">
+            <label class="field-label" for="newSentence">Речення з <code>{{пропуском}}</code> *</label>
+            <input
+              id="newSentence"
+              type="text"
+              placeholder="Напр.: {{In Anbetracht}} der Lage müssen wir handeln."
+              required
+            />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="newAnswer">Правильна відповідь *</label>
+              <input id="newAnswer" type="text" placeholder="Напр.: In Anbetracht" required />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="newCategory">Категорія</label>
+              <select id="newCategory">
+                <option value="Konnektoren">Konnektoren</option>
+                <option value="Nomen-Verb-Verbindung">Nomen-Verb-Verbindung</option>
+                <option value="Argumentation">Argumentation</option>
+                <option value="Beruf &amp; E-Mail">Beruf &amp; E-Mail</option>
+                <option value="Wortschatz">Wortschatz</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="newTranslation">Переклад українською</label>
+              <input id="newTranslation" type="text" placeholder="З огляду на ситуацію ми маємо діяти." />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="newCardModule">Модуль</label>
+              <select id="newCardModule">
+                <option value="shared">Спільна база</option>
+                <option value="goethe_c1">Goethe C1</option>
+                <option value="dtb_c1_beruf">DTB C1 Beruf</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="newNote">Коротка примітка (граматика / регістр)</label>
+            <input id="newNote" type="text" placeholder="Напр.: Genitiv, офіційний / академічний стиль" />
+          </div>
+
+          <div class="live-cloze-preview" id="liveClozePreview" hidden></div>
+
+          <div class="lesson-footer">
+            <button type="button" class="btn secondary" id="cardAddCancelBtn">Скасувати</button>
+            <button type="submit" class="btn green">Зберегти картку (+15 XP)</button>
+          </div>
+        </form>
+
+        <div id="geminiImportPanel" class="gemini-import-panel" hidden>
+          <div class="import-tip-box">
+            <span>Встав повну відповідь Gemini Pro (можна разом із текстом і <code>```json</code> — я сама виділю картки).</span>
+            <button type="button" id="openMiningPromptBtn" class="link-btn">🤖 Взяти промпт «Майнінг»</button>
+          </div>
+
+          <div class="import-controls-row">
+            <div class="form-group">
+              <label class="field-label" for="importDefaultModule">Модуль для карток</label>
+              <select id="importDefaultModule">
+                <option value="shared">Спільна база</option>
+                <option value="goethe_c1">Goethe C1</option>
+                <option value="dtb_c1_beruf">DTB C1 Beruf</option>
+              </select>
+            </div>
+            <div class="import-quick-btns">
+              <button type="button" id="pasteClipboardBtn" class="btn blue sm">📋 Вставити з буфера</button>
+              <button type="button" id="clearImportBtn" class="btn secondary sm">Очистити</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="geminiImportInput">Відповідь Gemini (JSON-масив карток)</label>
+            <textarea
+              id="geminiImportInput"
+              rows="7"
+              class="import-textarea"
+              placeholder='[
+  {
+    "sentence_cloze": "Wir müssen diese Frage {{in Betracht ziehen}}.",
+    "answer": "in Betracht ziehen",
+    "category": "Nomen-Verb-Verbindung",
+    "translation_uk": "Ми маємо взяти це питання до уваги.",
+    "note": "Офіційний стиль C1"
+  }
+]'
+            ></textarea>
+          </div>
+
+          <div id="importPreviewBox" class="import-preview-box" hidden></div>
+
+          <div class="lesson-footer">
+            <button type="button" class="btn secondary" id="cardImportCancelBtn">Скасувати</button>
+            <button type="button" id="runImportBtn" class="btn green" disabled>
+              ⚡ Імпортувати картки
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Unknown Word Modal -->
+  <div id="vocabAddModalOverlay" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="vocabAddModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 id="vocabAddModalTitle">📖 Додати невідоме слово</h2>
+          <span class="pill green">+10 XP</span>
+        </div>
+        <button type="button" id="vocabAddCloseBtn" class="modal-close-btn" aria-label="Закрити">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="addVocabForm" class="add-card-form">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="vocabWordInput">Слово або вираз *</label>
+              <input id="vocabWordInput" type="text" placeholder="Напр.: unerlässlich / die Voraussetzung" required />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="vocabLevelSelect">Рівень *</label>
+              <select id="vocabLevelSelect">
+                <option value="C1">C1 (Високий)</option>
+                <option value="B2">B2 (База / Beruf)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="vocabTranslationInput">Переклад українською *</label>
+            <input id="vocabTranslationInput" type="text" placeholder="Напр.: необхідний, невід'ємний" required />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="vocabExampleInput">Приклад речення (контекст)</label>
+            <input id="vocabExampleInput" type="text" placeholder="Напр.: Eine klare Kommunikation ist unerlässlich." />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="vocabNoteInput">Примітка (рід, керування, синонім)</label>
+            <input id="vocabNoteInput" type="text" placeholder="Напр.: C1-синонім до 'sehr wichtig'" />
+          </div>
+
+          <div class="lesson-footer">
+            <button type="button" class="btn secondary" id="vocabAddCancelBtn">Скасувати</button>
+            <button type="submit" class="btn green">Зберегти в словничок (+10 XP)</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Reading (i+1) & Word Mining Modal -->
+  <div id="readingModalOverlay" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="readingModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 id="readingModalTitle">📖 Читання коротких текстів (B2+ / C1)</h2>
+          <span class="pill blue" id="readingModalBadge">0 / 6</span>
+        </div>
+        <button type="button" id="readingModalCloseBtn" class="modal-close-btn" aria-label="Закрити">✕</button>
+      </div>
+      <div id="readingModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="skill_modal.js"></script>
+  <script src="level_test_modal.js"></script>
+  <script src="b2_audit_modal.js"></script>
+  <script src="vocab_panel.js"></script>
+  <script src="reading_modal.js"></script>
+  <script src="static_backend.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

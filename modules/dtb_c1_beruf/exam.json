@@ -1,0 +1,143 @@
+{
+  "id": "dtb_c1_beruf",
+  "name": "DTB C1 (Deutsch-Test für den Beruf C1)",
+  "provider": "telc / BAMF",
+  "format_note": "Комплексний професійний екзамен (письмова частина 135 хв без перерв + усна ~16 хв без часу на підготовку).",
+  "sections": [
+    {
+      "id": "lesen",
+      "title": "Lesen (Читання)",
+      "duration_min": 45,
+      "parts": 4,
+      "tasks_summary": "Робочі інструкції, правила, інформація про ринок праці, професійні тексти."
+    },
+    {
+      "id": "lesen_schreiben",
+      "title": "Lesen und Schreiben",
+      "duration_min": 20,
+      "parts": 1,
+      "tasks_summary": "Опрацювання вхідного тексту та написання ділової відповіді або робочого листа."
+    },
+    {
+      "id": "hoeren",
+      "title": "Hören (Аудіювання)",
+      "duration_min": 20,
+      "parts": 4,
+      "tasks_summary": "Оголошення, інструкції, наради, радіорепортажі (аудіо переважно звучить один раз)."
+    },
+    {
+      "id": "hoeren_schreiben",
+      "title": "Hören und Schreiben",
+      "duration_min": 5,
+      "parts": 1,
+      "tasks_summary": "Швидке фіксування телефонної нотатки або структурованого повідомлення за аудіо."
+    },
+    {
+      "id": "sprachbausteine_schreiben",
+      "title": "Sprachbausteine und Schreiben",
+      "duration_min": 45,
+      "parts": 3,
+      "tasks_summary": "Граматико-лексичні конструкції + розгорнута офіційна позиція (Stellungnahme) для керівництва або клієнта."
+    },
+    {
+      "id": "muendlich",
+      "title": "Mündliche Prüfung (Усна частина)",
+      "duration_min": 16,
+      "prep_min": 0,
+      "parts": 3,
+      "tasks_summary": "1: Презентація теми та відповіді екзаменаторам. 2: Обговорення робочої ситуації з колегою. 3: Спільний пошук рішення."
+    }
+  ],
+  "sample_tasks": [
+    {
+      "id": "dtb_stellungnahme_desksharing",
+      "prompt_mode": "schreiben",
+      "part_label": "Schreiben · Stellungnahme an die Geschäftsleitung",
+      "duration_min": 35,
+      "title": "Einführung von Desk-Sharing und flexiblen Arbeitszeiten im Betrieb",
+      "situation": "Die Geschäftsleitung plant, feste Arbeitsplätze abzuschaffen und ein Desk-Sharing-Konzept einzuführen. Schreiben Sie im Namen Ihrer Abteilung eine sachliche Stellungnahme.",
+      "points": [
+        "Beziehen Sie klar Stellung zum geplanten Konzept.",
+        "Nennen Sie konkrete Chancen (Kostenersparnis, Flexibilität) und Herausforderungen (Konzentration, Ergonomie).",
+        "Unterbreiten Sie realistische Vorschläge für eine schrittweise Einführung (z. B. Ruhezonen, Buchungssystem)."
+      ],
+      "redemittel": [
+        "Im Folgenden möchte ich zu dem geplanten Vorhaben Stellung beziehen.",
+        "Dabei sollte den unterschiedlichen Anforderungen der Abteilungen Rechnung getragen werden.",
+        "Wir schlagen daher vor, zunächst eine dreimonatige Testphase in Betracht zu ziehen."
+      ]
+    },
+    {
+      "id": "dtb_lesen_schreiben_reklamation",
+      "prompt_mode": "schreiben",
+      "part_label": "Lesen und Schreiben · Geschäftliche E-Mail (20 хв)",
+      "duration_min": 20,
+      "title": "Kundenbeschwerde wegen wiederholter Lieferverzögerung beantworten",
+      "situation": "Ein langjähriger Geschäftskunde beschwert sich schriftlich darüber, dass zwei Bestellungen zu spät und unvollständig eingetroffen sind. Antworten Sie höflich, professionell und lösungsorientiert.",
+      "points": [
+        "Entschuldigen Sie sich angemessen für die entstandenen Unannehmlichkeiten.",
+        "Erklären Sie kurz die Ursache (Systemumstellung im Lager), ohne Ausreden zu suchen.",
+        "Nennen Sie konkrete Maßnahmen zur sofortigen Nachlieferung und ein Kulanzangebot."
+      ],
+      "redemittel": [
+        "Für die entstandenen Unannehmlichkeiten bitten wir Sie ausdrücklich um Entschuldigung.",
+        "Wir haben bereits entsprechende Maßnahmen ergriffen, um zeitnah Abhilfe zu schaffen.",
+        "Als Zeichen unseres Entgegenkommens gewähren wir Ihnen ..."
+      ]
+    },
+    {
+      "id": "dtb_stellungnahme_ki_budget",
+      "prompt_mode": "schreiben",
+      "part_label": "Schreiben · Antrag / Stellungnahme",
+      "duration_min": 35,
+      "title": "Weiterbildungsbudget für KI- und Automatisierungstools im Team",
+      "situation": "Ihr Unternehmen überlegt, ob es ein Weiterbildungsbudget für digitale KI-Werkzeuge bereitstellen soll. Verfassen Sie eine überzeugende Stellungnahme für die Personalabteilung.",
+      "points": [
+        "Begründen Sie den konkreten Nutzen für die täglichen Arbeitsabläufe.",
+        "Gehen Sie auf Bedenken hinsichtlich Datenschutz und Einarbeitungszeit ein.",
+        "Skizzieren Sie ein konkretes Schulungsformat (Workshops, Richtlinien)."
+      ],
+      "redemittel": [
+        "In Anbetracht des zunehmenden Wettbewerbsdrucks ist es unerlässlich, ...",
+        "Durch gezielte Schulungen lässt sich ein wesentlicher Beitrag zur Effizienzsteigerung leisten.",
+        "Für eine vertiefende Rücksprache stehe ich Ihnen jederzeit gerne zur Verfügung."
+      ]
+    },
+    {
+      "id": "dtb_sprechen_praesentation",
+      "prompt_mode": "sprechen",
+      "part_label": "Mündlich Teil 1 · Präsentation ohne Vorbereitung",
+      "duration_min": 6,
+      "title": "Ein erfolgreiches Projekt oder eine Prozessverbesserung im Beruf",
+      "situation": "Stellen Sie spontan (ca. 3 Minuten) ein Projekt, ein Produkt oder eine Arbeitsverbesserung aus Ihrem Berufsfeld vor und beantworten Sie anschließend Rückfragen der Prüfenden.",
+      "points": [
+        "Beschreiben Sie Ausgangslage, Ziel und Ihre eigene Rolle.",
+        "Erklären Sie, welche Hürden aufgetreten sind und wie sie gelöst wurden.",
+        "Ziehen Sie ein Fazit: Was hat das Projekt nachhaltig verändert?"
+      ],
+      "redemittel": [
+        "Ich möchte Ihnen heute ein Projekt vorstellen, das mir besonders am Herzen liegt.",
+        "Die größte Herausforderung bestand darin, ... unter einen Hut zu bringen.",
+        "Rückblickend hat sich gezeigt, dass sich dieser Aufwand eindeutig gelohnt hat."
+      ]
+    },
+    {
+      "id": "dtb_sprechen_problemloesung",
+      "prompt_mode": "sprechen",
+      "part_label": "Mündlich Teil 2 & 3 · Kollegengespräch + Lösung",
+      "duration_min": 10,
+      "title": "Kurzfristige Umverteilung von Aufgaben vor einer wichtigen Deadline",
+      "situation": "Zwei Teammitglieder sind kurzfristig erkrankt, während am Freitag eine wichtige Kundenpräsentation ansteht. Besprechen Sie die Situation mit einer Kollegin / einem Kollegen und finden Sie gemeinsam eine tragfähige Lösung.",
+      "points": [
+        "Priorisieren Sie gemeinsam die dringendsten Aufgabenpakete.",
+        "Verhandeln Sie fair über Kapazitäten, Überstunden oder externe Unterstützung.",
+        "Einigen Sie sich auf einen verbindlichen Zeitplan bis Freitag."
+      ],
+      "redemittel": [
+        "Ich schlage vor, dass wir zunächst die kritischen Punkte zur Sprache bringen.",
+        "Unter diesen Umständen müssen wir wohl einen Kompromiss eingehen.",
+        "Halten wir also fest: Du übernimmst ..., und ich kümmere mich um ..."
+      ]
+    }
+  ]
+}

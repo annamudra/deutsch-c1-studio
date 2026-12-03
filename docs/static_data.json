@@ -1,0 +1,3605 @@
+{
+  "profile": {
+    "name": "Hanna Mudra",
+    "current_level_cefr": "B2 Beruf",
+    "target_level_cefr": "C1",
+    "xp": 935,
+    "level": 5,
+    "streak_days": 1,
+    "streak_shields": 1,
+    "daily_xp_goal": 60,
+    "habit_reminder_time": "19:00",
+    "habit_reminder_enabled": true,
+    "unlocked_achievements": [
+      "card_creator",
+      "daily_goal",
+      "first_step",
+      "srs_sprinter"
+    ],
+    "completed_skills": [
+      "core_input"
+    ],
+    "unlocked_gear": [
+      "book_c1",
+      "boots_basic",
+      "boots_traveler",
+      "cloak_scholar",
+      "headphones_pro"
+    ],
+    "daily_activity": {
+      "2026-12-03": {
+        "xp": 935,
+        "actions": 74,
+        "pillars": [],
+        "srs_reviews": 40
+      }
+    },
+    "last_level_check": {
+      "date": "2026-12-03",
+      "correct": 10,
+      "total": 14,
+      "score_pct": 68,
+      "cefr_code": "B2+",
+      "cefr_label": "B2+ (Перехід до C1)",
+      "topics": [
+        {
+          "topic": "Граматика",
+          "correct": 4,
+          "total": 5,
+          "pct": 80
+        },
+        {
+          "topic": "Діловий стиль",
+          "correct": 3,
+          "total": 3,
+          "pct": 100
+        },
+        {
+          "topic": "Конектори",
+          "correct": 2,
+          "total": 3,
+          "pct": 67
+        },
+        {
+          "topic": "Nomen-Verb-Verbindungen",
+          "correct": 1,
+          "total": 3,
+          "pct": 33
+        }
+      ],
+      "recommended_skills": [
+        "core_grammar",
+        "core_konnektoren",
+        "core_nvv"
+      ]
+    },
+    "level_history": [
+      {
+        "date": "2026-12-03",
+        "cefr_code": "B2+",
+        "score_pct": 68
+      }
+    ],
+    "b2_audit": {
+      "date": "2026-12-03",
+      "correct": 14,
+      "total": 18,
+      "overall_pct": 78,
+      "topics": [
+        {
+          "id": "b2_passiv",
+          "title": "Passiv & Alternativen",
+          "correct": 3,
+          "total": 3,
+          "pct": 100,
+          "has_gap": false
+        },
+        {
+          "id": "b2_konjunktiv2",
+          "title": "Konjunktiv II (Нереальність і ввічливість)",
+          "correct": 3,
+          "total": 3,
+          "pct": 100,
+          "has_gap": false
+        },
+        {
+          "id": "b2_relativ",
+          "title": "Relativsätze (Відносні речення)",
+          "correct": 2,
+          "total": 3,
+          "pct": 67,
+          "has_gap": true
+        },
+        {
+          "id": "b2_praep_verben",
+          "title": "Verben mit Präpositionen & Rektion",
+          "correct": 2,
+          "total": 3,
+          "pct": 67,
+          "has_gap": true
+        },
+        {
+          "id": "b2_konnektoren",
+          "title": "Konnektoren & Wortstellung (B2)",
+          "correct": 2,
+          "total": 3,
+          "pct": 67,
+          "has_gap": true
+        },
+        {
+          "id": "b2_nvv_beruf",
+          "title": "Nomen-Verb-Verbindungen & Beruf B2",
+          "correct": 2,
+          "total": 3,
+          "pct": 67,
+          "has_gap": true
+        }
+      ],
+      "gaps": [
+        "b2_relativ",
+        "b2_praep_verben",
+        "b2_konnektoren",
+        "b2_nvv_beruf"
+      ]
+    },
+    "completed_readings": [
+      "rt-01",
+      "rt-02",
+      "rt-03"
+    ]
+  },
+  "level_info": {
+    "current": {
+      "level": 5,
+      "min_xp": 700,
+      "title_uk": "Майстриня стилю",
+      "title_de": "Stil-Meisterin",
+      "milestone": "Екватор шляху до C1"
+    },
+    "next": {
+      "level": 6,
+      "min_xp": 1000,
+      "title_uk": "Ділова дипломатка",
+      "title_de": "Berufs-Diplomatin",
+      "milestone": "Регістр і нюанси C1"
+    }
+  },
+  "gamification": {
+    "xp_rewards": {
+      "pillar_input": 30,
+      "pillar_capture": 20,
+      "pillar_srs": 25,
+      "pillar_output": 40,
+      "srs_review": 5,
+      "srs_add": 15,
+      "skill_complete": 45,
+      "boss_defeat": 120
+    },
+    "max_level": 10,
+    "levels": [
+      {
+        "level": 1,
+        "min_xp": 0,
+        "title_uk": "Старт (B2 Beruf)",
+        "title_de": "Startpunkt B2",
+        "milestone": "Точка А: база B2 Beruf"
+      },
+      {
+        "level": 2,
+        "min_xp": 100,
+        "title_uk": "Архітекторка речень",
+        "title_de": "Satz-Architektin",
+        "milestone": "Перші C1-конектори в активі"
+      },
+      {
+        "level": 3,
+        "min_xp": 250,
+        "title_uk": "Мисливиця за колокаціями",
+        "title_de": "Kollokations-Jägerin",
+        "milestone": "Nomen-Verb-Verbindungen"
+      },
+      {
+        "level": 4,
+        "min_xp": 450,
+        "title_uk": "Будівнича мосту B2→C1",
+        "title_de": "Brückenbauerin",
+        "milestone": "Упевнене читання на рівні C1"
+      },
+      {
+        "level": 5,
+        "min_xp": 700,
+        "title_uk": "Майстриня стилю",
+        "title_de": "Stil-Meisterin",
+        "milestone": "Екватор шляху до C1"
+      },
+      {
+        "level": 6,
+        "min_xp": 1000,
+        "title_uk": "Ділова дипломатка",
+        "title_de": "Berufs-Diplomatin",
+        "milestone": "Регістр і нюанси C1"
+      },
+      {
+        "level": 7,
+        "min_xp": 1350,
+        "title_uk": "Голос аргументів",
+        "title_de": "Argumentations-Profi",
+        "milestone": "Складні дебати й есеї"
+      },
+      {
+        "level": 8,
+        "min_xp": 1750,
+        "title_uk": "Переможниця міні-прюфунгів",
+        "title_de": "Prüfungs-Bezwingerin",
+        "milestone": "Пробні іспити на 60%+"
+      },
+      {
+        "level": 9,
+        "min_xp": 2200,
+        "title_uk": "Передфінішна пряма",
+        "title_de": "Kurz vor C1",
+        "milestone": "Автоматизація під таймер"
+      },
+      {
+        "level": 10,
+        "min_xp": 2700,
+        "title_uk": "Точка Б: Готова до C1!",
+        "title_de": "C1-Prüfungsreif",
+        "milestone": "Точка Б: повна готовність до C1 Prüfung"
+      }
+    ],
+    "avatar_gear": [
+      {
+        "id": "boots_basic",
+        "slot": "boots",
+        "name": "Стартові кеди",
+        "description": "Базове взуття на старті шляху.",
+        "unlock_rule": "always"
+      },
+      {
+        "id": "boots_traveler",
+        "slot": "boots",
+        "name": "Шкіряні чобітки мандрівниці",
+        "description": "Відкривається за першу дію або серію 3 дні.",
+        "unlock_rule": "achievement:first_step"
+      },
+      {
+        "id": "boots_gold",
+        "slot": "boots",
+        "name": "Золоті чобітки C1",
+        "description": "Відкривається за серію 7 днів без пропусків.",
+        "unlock_rule": "achievement:streak_7"
+      },
+      {
+        "id": "cloak_scholar",
+        "slot": "cloak",
+        "name": "Шалик / Плащ дослідниці",
+        "description": "Відкривається за виконання денної норми XP.",
+        "unlock_rule": "achievement:daily_goal"
+      },
+      {
+        "id": "book_c1",
+        "slot": "hand_left",
+        "name": "Гримуар колокацій C1",
+        "description": "Відкривається за власну картку в картотеці.",
+        "unlock_rule": "achievement:card_creator"
+      },
+      {
+        "id": "headphones_pro",
+        "slot": "head",
+        "name": "Навушники Hören Pro",
+        "description": "Відкривається за активне пригадування (5+ карток).",
+        "unlock_rule": "achievement:srs_sprinter"
+      },
+      {
+        "id": "badge_goethe",
+        "slot": "badge",
+        "name": "Медальйон Goethe C1",
+        "description": "Відкривається за перемогу над босом Goethe C1.",
+        "unlock_rule": "skill:goethe_boss"
+      },
+      {
+        "id": "briefcase_dtb",
+        "slot": "hand_right",
+        "name": "Дипломат DTB C1 Beruf",
+        "description": "Відкривається за перемогу над босом DTB C1 Beruf.",
+        "unlock_rule": "skill:dtb_boss"
+      },
+      {
+        "id": "crown_c1",
+        "slot": "crown",
+        "name": "Корона C1-Souveränin",
+        "description": "Точка Б: досягнення максимального 10-го рівня!",
+        "unlock_rule": "level:10"
+      }
+    ],
+    "achievements": [
+      {
+        "id": "first_step",
+        "icon": "🌱",
+        "title": "Перший крок до C1",
+        "description": "Виконати першу навчальну дію в студії (відкриває чобітки!).",
+        "xp_bonus": 20,
+        "rule": "total_actions >= 1"
+      },
+      {
+        "id": "daily_goal",
+        "icon": "🔥",
+        "title": "Денна норма виконана",
+        "description": "Набрати денну ціль XP за один день (відкриває плащ).",
+        "xp_bonus": 30,
+        "rule": "any_day_goal_met"
+      },
+      {
+        "id": "full_cycle",
+        "icon": "🧩",
+        "title": "Повний цикл B2→C1",
+        "description": "Закрити всі 4 щоденні блоки методики за один день.",
+        "xp_bonus": 50,
+        "rule": "full_4_pillars_day"
+      },
+      {
+        "id": "card_creator",
+        "icon": "✍️",
+        "title": "Власна картотека",
+        "description": "Додати власну C1-картку (відкриває гримуар колокацій).",
+        "xp_bonus": 25,
+        "rule": "cards_count >= 4"
+      },
+      {
+        "id": "srs_sprinter",
+        "icon": "⚡",
+        "title": "Активне пригадування",
+        "description": "Повторити щонайменше 5 карток (відкриває навушники).",
+        "xp_bonus": 25,
+        "rule": "srs_reviews >= 5"
+      },
+      {
+        "id": "dual_explorer",
+        "icon": "🧭",
+        "title": "Подвійний приціл",
+        "description": "Спробувати обидва модулі: Goethe C1 та DTB C1 Beruf.",
+        "xp_bonus": 30,
+        "rule": "modules_used >= 2"
+      },
+      {
+        "id": "streak_3",
+        "icon": "🛡️",
+        "title": "Залізна звичка: 3 дні",
+        "description": "Тримати серію активності 3 дні поспіль.",
+        "xp_bonus": 40,
+        "rule": "streak >= 3"
+      },
+      {
+        "id": "streak_7",
+        "icon": "👑",
+        "title": "Тиждень без пропусків",
+        "description": "Тримати серію 7 днів (відкриває золоті чобітки C1!).",
+        "xp_bonus": 100,
+        "rule": "streak >= 7"
+      }
+    ]
+  },
+  "skill_tree": {
+    "branches": [
+      {
+        "id": "core",
+        "title": "Спільний стовбур B2 → C1",
+        "subtitle": "База, потрібна для будь-якого C1-іспиту",
+        "nodes": [
+          {
+            "id": "core_konnektoren",
+            "title": "Конектори та структура C1",
+            "description": "In Anbetracht, ungeachtet, nichtsdestotrotz, infolgedessen.",
+            "xp": 45,
+            "is_boss": false,
+            "lesson": {
+              "pass_threshold": 3,
+              "summary": "На рівні C1 замість базових сполучників B2 (weil, obwohl, deshalb, trotzdem) використовують точні номінативні та прислівникові конструкції.",
+              "rules": [
+                {
+                  "b2": "wegen + Genitiv/Dativ",
+                  "c1": "in Anbetracht / angesichts + Genitiv",
+                  "example": "In Anbetracht der aktuellen Lage müssen wir schnell handeln."
+                },
+                {
+                  "b2": "trotzdem",
+                  "c1": "dessen ungeachtet / nichtsdestotrotz (Позиція 1)",
+                  "example": "Die Kritik war laut; dessen ungeachtet hielt das Team am Plan fest."
+                },
+                {
+                  "b2": "deshalb",
+                  "c1": "infolgedessen / demzufolge (Позиція 1)",
+                  "example": "Der Server fiel aus; infolgedessen verzögerte sich der Bericht."
+                },
+                {
+                  "b2": "obwohl",
+                  "c1": "wenngleich / obgleich (підрядне, дієслово в кінці)",
+                  "example": "Wenngleich das Budget knapp ist, bleibt die Qualität hoch."
+                }
+              ],
+              "quiz": [
+                {
+                  "question": "Обери правильний відмінок і форму після «In Anbetracht»:",
+                  "prompt_de": "___ der steigenden Kosten suchen wir nach Alternativen.",
+                  "options": [
+                    "In Anbetracht",
+                    "In Anbetracht zu",
+                    "In Anbetracht mit",
+                    "In Anbetracht über"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "«In Anbetracht + Genitiv» вживається без прийменника (In Anbetracht der steigenden Kosten = з огляду на зростання витрат)."
+                },
+                {
+                  "question": "Який порядок слів правильний після «dessen ungeachtet»?",
+                  "prompt_de": "Das Risiko war hoch; ___.",
+                  "options": [
+                    "dessen ungeachtet wir das Projekt gestartet haben",
+                    "dessen ungeachtet haben wir das Projekt gestartet",
+                    "dessen ungeachtet wir haben das Projekt gestartet",
+                    "wir dessen ungeachtet haben das Projekt gestartet"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Конектори на кшталт «dessen ungeachtet», «infolgedessen», «nichtsdestotrotz» стоять на 1-й позиції, тому одразу за ними йде дієслово (інверсія)."
+                },
+                {
+                  "question": "Який варіант C1 найкраще замінює B2-сполучник «obwohl»?",
+                  "prompt_de": "___ die Frist kurz war, gelang uns eine präzise Analyse.",
+                  "options": [
+                    "Infolgedessen",
+                    "Wenngleich",
+                    "Demzufolge",
+                    "Angesichts"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "«Wenngleich» (хоча) вводить підрядне допустове речення, де дієслово стоїть у кінці."
+                },
+                {
+                  "question": "Обери точний C1-конектор наслідку (замість «deshalb»):",
+                  "prompt_de": "Zwei Kolleginnen sind erkrankt; ___ müssen wir die Aufgaben neu verteilen.",
+                  "options": [
+                    "ungeachtet",
+                    "wenngleich",
+                    "infolgedessen",
+                    "obschon"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "«Infolgedessen» означає «унаслідок цього» і виражає логічний наслідок."
+                }
+              ]
+            }
+          },
+          {
+            "id": "core_nvv",
+            "title": "Nomen-Verb-Verbindungen",
+            "description": "Zur Sprache bringen, in Kauf nehmen, Stellung beziehen.",
+            "xp": 45,
+            "is_boss": false,
+            "lesson": {
+              "pass_threshold": 3,
+              "summary": "Стійкі сполуки «іменник + дієслово» (Funktionsverbgefüge) — візитівка стилю C1 у ділових листах, есеях і презентаціях.",
+              "rules": [
+                {
+                  "b2": "etwas diskutieren / erwähnen",
+                  "c1": "etwas zur Sprache bringen",
+                  "example": "Ich möchte diesen Punkt im Meeting zur Sprache bringen."
+                },
+                {
+                  "b2": "einen Nachteil akzeptieren",
+                  "c1": "etwas in Kauf nehmen",
+                  "example": "Für mehr Ruhe nehmen viele längere Wege in Kauf."
+                },
+                {
+                  "b2": "seine Meinung sagen",
+                  "c1": "zu etwas (Dat.) Stellung beziehen",
+                  "example": "Wir bitten Sie, zu dem Vorschlag Stellung zu beziehen."
+                },
+                {
+                  "b2": "etwas berücksichtigen",
+                  "c1": "einer Sache (Dat.) Rechnung tragen",
+                  "example": "Der Plan trägt den Kundenwünschen Rechnung."
+                }
+              ],
+              "quiz": [
+                {
+                  "question": "Доповни сталу конструкцію значенням «свідомо змиритися з недоліком»:",
+                  "prompt_de": "Um Kosten zu sparen, muss die Firma längere Lieferzeiten ___.",
+                  "options": [
+                    "in Kauf nehmen",
+                    "zur Sprache bringen",
+                    "in Frage stellen",
+                    "Stellung beziehen"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "«Etwas in Kauf nehmen» = прийняти певний мінус заради іншої мети."
+                },
+                {
+                  "question": "Яке дієслово утворює правильну C1-колокацію з «Maßnahmen»?",
+                  "prompt_de": "Die Leitung hat umgehend konkrete Maßnahmen ___.",
+                  "options": [
+                    "gemacht",
+                    "getan",
+                    "ergriffen",
+                    "gestellt"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Правильна колокація: «Maßnahmen ergreifen» (вжити заходів), а не machen."
+                },
+                {
+                  "question": "Який відмінок потрібен у конструкції «Rechnung tragen»?",
+                  "prompt_de": "Die neue Arbeitszeitregelung trägt ___ Rechnung.",
+                  "options": [
+                    "die Bedürfnisse (Akk.)",
+                    "den Bedürfnissen (Dat.)",
+                    "der Bedürfnisse (Gen.)",
+                    "über die Bedürfnisse"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "«Einer Sache (Dativ) Rechnung tragen» = належно враховувати щось."
+                },
+                {
+                  "question": "Обери діловий синонім до «das Problem schnell lösen / beheben»:",
+                  "prompt_de": "Bei diesem technischen Fehler müssen wir sofort ___.",
+                  "options": [
+                    "Abhilfe schaffen",
+                    "Abschied nehmen",
+                    "in Kauf nehmen",
+                    "Kritik üben"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "«Abhilfe schaffen» — елегантний діловий зворот C1 у значенні «усунути недолік / виправити ситуацію»."
+                }
+              ]
+            }
+          },
+          {
+            "id": "core_grammar",
+            "title": "Складна граматика C1",
+            "description": "Nominalisierung, Partizipialattribute, Konjunktiv I/II.",
+            "xp": 45,
+            "is_boss": false,
+            "lesson": {
+              "pass_threshold": 3,
+              "summary": "Граматика C1 дозволяє стисло передавати складні зв'язки: перетворювати підрядні речення на іменникові групи (Nominalisierung) та використовувати поширені означення.",
+              "rules": [
+                {
+                  "b2": "Weil die Preise steigen, ...",
+                  "c1": "Aufgrund der steigenden Preise ...",
+                  "example": "Durch die Einführung der Software sinkt der Aufwand."
+                },
+                {
+                  "b2": "ein Plan, der gestern beschlossen wurde",
+                  "c1": "ein gestern beschlossener Plan (Partizip II)",
+                  "example": "Die rechtzeitig eingereichten Unterlagen wurden geprüft."
+                },
+                {
+                  "b2": "Der Chef sagt, er hat keine Zeit.",
+                  "c1": "Der Chef sagt, er habe keine Zeit. (Konjunktiv I)",
+                  "example": "Laut Bericht steige die Nachfrage weiter."
+                }
+              ],
+              "quiz": [
+                {
+                  "question": "Перетвори підрядне речення на іменникову конструкцію (Nominalisierung):",
+                  "prompt_de": "«Obwohl es stark regnete» → ___ fand das Fest draußen statt.",
+                  "options": [
+                    "Wegen des starken Regens",
+                    "Trotz des starken Regens",
+                    "Während des starken Regens",
+                    "Anstatt des starken Regens"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Допустовий сполучник «obwohl» при номіналізації замінюється на «trotz + Genitiv»."
+                },
+                {
+                  "question": "Обери правильне поширене означення (Partizipialattribut) для завершеної пасивної дії:",
+                  "prompt_de": "Das von unserem Team ___ Konzept überzeugte den Kunden.",
+                  "options": [
+                    "entwickelnde",
+                    "entwickelte",
+                    "zu entwickelnde",
+                    "entwickelt"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Дія вже завершена (пасив у минулому: das Konzept, das entwickelt wurde) → Partizip II із закінченням середнього роду: «entwickelte»."
+                },
+                {
+                  "question": "Яка форма Konjunktiv I правильна для непрямої мови (3-тя особа однини)?",
+                  "prompt_de": "Die Expertin betonte, das System ___ absolut sicher.",
+                  "options": [
+                    "ist",
+                    "sei",
+                    "war",
+                    "wird"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Для непрямої мови в пресі та формальних звітах використовують Konjunktiv I: від «sein» це «sei»."
+                },
+                {
+                  "question": "Обери значення конструкції «zu + Partizip I» (Gerundiv):",
+                  "prompt_de": "Die noch ___ Aufgaben stehen ganz oben auf der Liste.",
+                  "options": [
+                    "erledigten",
+                    "zu erledigenden",
+                    "erledigenden",
+                    "erledigen"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "«Die zu erledigenden Aufgaben» = завдання, які ще ПОТРІБНО/МОЖНА виконати (Passive + müssen/können)."
+                }
+              ]
+            }
+          },
+          {
+            "id": "core_input",
+            "title": "Неадаптовані медіа B2 → C1",
+            "description": "10 годин подкастів/статей рівня C1 без спрощень.",
+            "xp": 45,
+            "is_boss": false,
+            "lesson": {
+              "pass_threshold": 3,
+              "summary": "Щоб перестрибнути з B2 на C1, важливо читати й слухати живі медіа (Deutschlandfunk, Die Zeit, Handelsblatt) та витягувати звідти цілі фрази (Sentence Mining), а не окремі слова.",
+              "rules": [
+                {
+                  "b2": "виписувати окремі слова зі словника",
+                  "c1": "зберігати цілі речення з {{пропуском}} у контексті",
+                  "example": "Die Digitalisierung geht mit tiefgreifenden Veränderungen einher."
+                },
+                {
+                  "b2": "розуміти кожне окреме слово",
+                  "c1": "фіксувати позицію автора за маркерами (einerseits, kritisch sehen)",
+                  "example": "Kritiker wenden ein, dass ..."
+                },
+                {
+                  "b2": "пасивне фонове прослуховування",
+                  "c1": "активний переказ 3 головних тез після 10 хв подкасту",
+                  "example": "Im Mittelpunkt des Beitrags steht die Frage, ob ..."
+                }
+              ],
+              "quiz": [
+                {
+                  "question": "Що означає вираз «etwas geht mit ... einher», який часто трапляється у статтях C1?",
+                  "prompt_de": "Technischer Fortschritt geht oft mit neuen Anforderungen an Beschäftigte einher.",
+                  "options": [
+                    "суперечить чомусь",
+                    "супроводжується чимось / йде пліч-о-пліч",
+                    "повністю скасовує щось",
+                    "запізнюється"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "«Mit etwas einhergehen» = супроводжуватися чимось, відбуватися одночасно."
+                },
+                {
+                  "question": "Який маркер у статті чи подкасті сигналізує про контраргумент опонентів?",
+                  "prompt_de": "___, dass diese Reform zu teuer sei.",
+                  "options": [
+                    "Kritiker wenden jedoch ein",
+                    "Befürworter betonen stets",
+                    "Zusammenfassend lässt sich sagen",
+                    "Infolgedessen zeigt sich"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "«Einwenden» (заперечувати, наводити контраргумент) — ключове дієслово для Lesen Teil 3/4 і Hören."
+                },
+                {
+                  "question": "Яка стратегія Sentence Mining дає найшвидший приріст на C1?",
+                  "prompt_de": "Виберіть найефективніший формат картки для SRS:",
+                  "options": [
+                    "Одне слово: «einhergehen = супроводжуватися»",
+                    "Лише граматична таблиця без прикладів",
+                    "Повне речення з {{конектором або колокацією}} + примітка про керування",
+                    "Переклад окремих прийменників"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Контекстне речення з пропуском тренує одразу лексику, граматичне керування й природний порядок слів."
+                },
+                {
+                  "question": "Як автор зазвичай м'яко висловлює сумнів у публіцистиці C1?",
+                  "prompt_de": "Es bleibt ___, ob dieses Modell langfristig tragfähig ist.",
+                  "options": [
+                    "völlig sicher",
+                    "fraglich / dahingestellt",
+                    "ausnahmslos",
+                    "selbstverständlich"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "«Es bleibt fraglich / dahingestellt» = залишається під питанням / відкритим."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "goethe_c1",
+        "title": "Гілка Goethe-Zertifikat C1",
+        "subtitle": "Академічно-публіцистичний модульний формат",
+        "nodes": [
+          {
+            "id": "goethe_forum",
+            "title": "Forumbeitrag (~230 слів)",
+            "description": "Розгорнута аргументація на суспільну чи наукову тему.",
+            "xp": 45,
+            "is_boss": false,
+            "lesson": {
+              "pass_threshold": 3,
+              "summary": "У Schreiben Teil 1 (60/100 балів) ти пишеш розгорнутий коментар для онлайн-форуму: чіткий вступ, 4 пункти завдання з прикладами, баланс «за і проти» та виважений висновок.",
+              "rules": [
+                {
+                  "b2": "Ich denke, dass das gut ist.",
+                  "c1": "Es lässt sich nicht von der Hand weisen, dass ...",
+                  "example": "Es lässt sich nicht von der Hand weisen, dass KI das Lernen verändert."
+                },
+                {
+                  "b2": "Das hat Vor- und Nachteile.",
+                  "c1": "Dies erweist sich als zweischneidiges Schwert.",
+                  "example": "Ständige Erreichbarkeit erweist sich als zweischneidiges Schwert."
+                },
+                {
+                  "b2": "Zum Schluss möchte ich sagen...",
+                  "c1": "Zusammenfassend komme ich zu dem Schluss, dass ...",
+                  "example": "Angesichts dieser Argumente komme ich zu dem Schluss, dass ..."
+                }
+              ],
+              "quiz": [
+                {
+                  "question": "Яка орієнтовна кількість слів та вага у балах для Forumbeitrag (Goethe C1)?",
+                  "prompt_de": "Schreiben Teil 1:",
+                  "options": [
+                    "~120 слів, 40 балів",
+                    "~230 слів, 60 балів",
+                    "~350 слів, 80 балів",
+                    "~150 слів, 50 балів"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "У модульному Goethe C1 частина 1 (Forumbeitrag) має обсяг ~230 слів і дає 60 із 100 балів."
+                },
+                {
+                  "question": "Який вступ найкраще відповідає академічно-публіцистичному регістру Forumbeitrag?",
+                  "prompt_de": "Початок дискусії про 4-денний робочий тиждень:",
+                  "options": [
+                    "Hallo zusammen! Heute schreibe ich euch über die Arbeit.",
+                    "Sehr geehrte Damen und Herren, hiermit bewerbe ich mich...",
+                    "In der aktuellen Debatte um flexible Arbeitsmodelle wird häufig kontrovers diskutiert, ob ...",
+                    "Ich finde das Thema voll super und möchte etwas sagen."
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Forumbeitrag вимагає нейтрально-публіцистичного стилю: без «Sehr geehrte Damen und Herren» і без розмовного «voll super»."
+                },
+                {
+                  "question": "Яка конструкція означає «не варто залишати поза увагою»?",
+                  "prompt_de": "Allerdings darf man die sozialen Folgen nicht ___.",
+                  "options": [
+                    "außer Acht lassen",
+                    "in Kauf nehmen",
+                    "zu Ende bringen",
+                    "unter Druck setzen"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "«Etwas nicht außer Acht lassen» — сильний C1-перехід до контраргументу."
+                },
+                {
+                  "question": "Обери найкращий спосіб ввести приклад у Forumbeitrag:",
+                  "prompt_de": "___ zeigt sich dies besonders deutlich im Bereich der Weiterbildung.",
+                  "options": [
+                    "Zum Beispiel ja",
+                    "Exemplarisch hierfür",
+                    "Wie zum Beispiel",
+                    "Deswegen nämlich"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "«Exemplarisch hierfür» (як показовий приклад цього) піднімає лексику на чистий рівень C1."
+                }
+              ]
+            }
+          },
+          {
+            "id": "goethe_brief",
+            "title": "Офіційний лист (~120 слів)",
+            "description": "Чіткий регістр для скарг, запитів і пропозицій.",
+            "xp": 45,
+            "is_boss": false,
+            "lesson": {
+              "pass_threshold": 3,
+              "summary": "У Schreiben Teil 2 (~120 слів, 40 балів) ти пишеш короткий, але максимально точний офіційний чи напівофіційний лист (скарга, пропозиція, запит). Жодної води — кожне речення працює на пункт завдання.",
+              "rules": [
+                {
+                  "b2": "Ich bin unzufrieden mit dem Kurs.",
+                  "c1": "Mit großem Bedauern musste ich feststellen, dass ...",
+                  "example": "Mit großem Bedauern musste ich feststellen, dass mehrere Termine ausfielen."
+                },
+                {
+                  "b2": "Bitte machen Sie etwas dagegen.",
+                  "c1": "Ich wäre Ihnen sehr verbunden, wenn Sie zeitnah Abhilfe schaffen könnten.",
+                  "example": "Konjunktiv II робить вимогу ввічливою та діловою."
+                },
+                {
+                  "b2": "Danke für die Antwort.",
+                  "c1": "Für Ihr Verständnis und eine baldige Rückmeldung danke ich Ihnen im Voraus.",
+                  "example": "Стандартне завершення перед Mit freundlichen Grüßen."
+                }
+              ],
+              "quiz": [
+                {
+                  "question": "Яка формула ввічливості в Konjunktiv II найкраща для офіційного прохання?",
+                  "prompt_de": "___, wenn Sie mir die Unterlagen bis Freitag zusenden könnten.",
+                  "options": [
+                    "Es wäre toll",
+                    "Ich wäre Ihnen sehr verbunden",
+                    "Ich will Sie bitten",
+                    "Sie müssen mir helfen"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "«Ich wäre Ihnen sehr verbunden, wenn Sie ... könnten» — еталонний ввічливий регістр C1."
+                },
+                {
+                  "question": "Як тактовно описати наслідки проблеми в листі-скарзі?",
+                  "prompt_de": "Durch die kurzfristigen Ausfälle ___ meine Prüfungsvorbereitung erheblich.",
+                  "options": [
+                    "wird beeinträchtigt",
+                    "macht kaputt",
+                    "geht schlecht",
+                    "fällt runter"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "«Beeinträchtigen» (негативно впливати, заважати) — точне дієслово для офіційної скарги."
+                },
+                {
+                  "question": "Що робити, якщо у листі лише ~120 слів, а пунктів завдання 3?",
+                  "prompt_de": "Стратегія на Goethe Schreiben Teil 2:",
+                  "options": [
+                    "Написати 6 рядків про погоду та власну біографію",
+                    "Одразу перейти до мети листа (1 речення) і лаконічно закрити всі 3 пункти",
+                    "Пропустити 3-й пункт, щоб вкластися в обсяг",
+                    "Використати неформальне звертання «Liebe Leute»"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "У Teil 2 оцінюється точність і стиль при малому обсязі: чіткий привід листа + по 2–3 змістовні речення на кожен пункт."
+                },
+                {
+                  "question": "Обери коректне завершення офіційного листа незнайомій особі:",
+                  "prompt_de": "Після «Für eine baldige Rückmeldung danke ich Ihnen im Voraus.»:",
+                  "options": [
+                    "Viele liebe Grüße",
+                    "Bis dann",
+                    "Mit freundlichen Grüßen",
+                    "Alles Gute und Tschüss"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Для формального листа до установи чи керівництва єдиний стандарт — «Mit freundlichen Grüßen»."
+                }
+              ]
+            }
+          },
+          {
+            "id": "goethe_sprechen",
+            "title": "Презентація + Дебати",
+            "description": "20 хв підготовки, структурований виступ і дискусія.",
+            "xp": 45,
+            "is_boss": false,
+            "lesson": {
+              "pass_threshold": 3,
+              "summary": "У Sprechen Goethe C1 у тебе є 20 хвилин підготовки на обидві частини: Teil 1 — структурована презентація (~4–5 хв) + питання; Teil 2 — живі дебати (~5 хв) із партнером, де важливо реагувати на його аргументи.",
+              "rules": [
+                {
+                  "b2": "Zuerst sage ich..., dann...",
+                  "c1": "Im Folgenden möchte ich zunächst auf ... eingehen und anschließend ...",
+                  "example": "Чіткий план на початку презентації одразу додає балів за зв'язність."
+                },
+                {
+                  "b2": "Du hast recht, aber...",
+                  "c1": "Da stimme ich Ihnen zwar teilweise zu, dennoch gebe ich zu bedenken, dass ...",
+                  "example": "Дипломатичне заперечення в Teil 2."
+                },
+                {
+                  "b2": "Machen wir das so.",
+                  "c1": "Könnten wir uns darauf verständigen, dass ...?",
+                  "example": "Елегантне підбиття підсумку в дискусії."
+                }
+              ],
+              "quiz": [
+                {
+                  "question": "Як найкраще реагувати на запитання екзаменатора після презентації?",
+                  "prompt_de": "___: Die Finanzierung ließe sich über ein Pilotprojekt testen.",
+                  "options": [
+                    "Das weiß ich nicht, nächstes Thema.",
+                    "Um auf Ihre Frage zurückzukommen / Das ist ein wichtiger Aspekt:",
+                    "Ich habe das schon gesagt!",
+                    "Auf jeden Fall nein."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "«Das ist ein wichtiger Aspekt / Um auf Ihre Frage zurückzukommen» дає секунду на роздуми й показує культуру діалогу C1."
+                },
+                {
+                  "question": "Як дипломатично не погодитися з партнером у дебатах (Teil 2)?",
+                  "prompt_de": "___, dass die Umsetzung in kleinen Betrieben schwierig wäre.",
+                  "options": [
+                    "Das ist totaler Quatsch",
+                    "Dem möchte ich entgegnen",
+                    "Sie liegen komplett falsch",
+                    "Ich höre nicht zu"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "«Dem möchte ich entgegnen, dass ...» (на це я хотіла б заперечити, що...) — класичний зворот для дебатів C1."
+                },
+                {
+                  "question": "Що критично важливо робити під час 20 хвилин підготовки?",
+                  "prompt_de": "Обери найкращу тактику для чернетки:",
+                  "options": [
+                    "Написати дослівно весь текст презентації і читати з аркуша",
+                    "Занотувати лише ключові слова, структуру (вступ/пункти/висновок) і 3–4 C1-Redemittel",
+                    "Перекладати все слово в слово з української",
+                    "Готувати тільки Teil 2, а Teil 1 імпровізувати"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Читання суцільного тексту знижує оцінку за говоріння! Нотатки зі структурою та Redemittel роблять мовлення живим і впевненим."
+                },
+                {
+                  "question": "Яка фраза допоможе завершити презентацію логічним містком?",
+                  "prompt_de": "Damit komme ich zum Schluss meiner Ausführungen und ___.",
+                  "options": [
+                    "bin jetzt fertig",
+                    "bedanke mich herzlich für Ihre Aufmerksamkeit",
+                    "gehe nach Hause",
+                    "habe keine Lust mehr"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Чіткий фінал («Damit komme ich zum Schluss meiner Ausführungen...») сигналізує екзаменатору завершення монологу."
+                }
+              ]
+            }
+          },
+          {
+            "id": "goethe_boss",
+            "title": "БОС: Міні-прюфунг Goethe C1",
+            "description": "Пробний модуль під таймер із результатом 60+ балів.",
+            "xp": 120,
+            "is_boss": true,
+            "reward_gear": "Медальйон Goethe C1",
+            "lesson": {
+              "pass_threshold": 4,
+              "summary": "Фінальний челендж гілки Goethe C1! Перевіряємо комплексне відчуття формату, точної лексики, граматики й аргументації, необхідне для впевнених 60+ балів.",
+              "rules": [
+                {
+                  "b2": "окремі фрази без зв'язків",
+                  "c1": "логічні містки (darüber hinaus, demgegenüber, folglich)",
+                  "example": "Кожен абзац Forumbeitrag має перехідне речення."
+                },
+                {
+                  "b2": "паузи й повтори в Sprechen",
+                  "c1": "впевнені кліше для структурування думки",
+                  "example": "Ein wesentlicher Punkt besteht darin, dass ..."
+                },
+                {
+                  "b2": "загальні слова (gut, schlecht, wichtig)",
+                  "c1": "точні прикметники (tragfähig, unerlässlich, zweischneidig)",
+                  "example": "Eine tragfähige Lösung ist unerlässlich."
+                }
+              ],
+              "quiz": [
+                {
+                  "question": "[Lesen / Логіка] Обери слово, що найкраще підходить за змістом і граматикою:",
+                  "prompt_de": "___ der anhaltenden Kritik wurde das Gesetz verabschiedet.",
+                  "options": [
+                    "Infolgedessen",
+                    "Ungeachtet",
+                    "Aufgrund",
+                    "Dank"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "«Ungeachtet + Genitiv» = незважаючи на (критику, закон ухвалили)."
+                },
+                {
+                  "question": "[Schreiben] Знайди речення з чистою стилістикою рівня C1 для Forumbeitrag:",
+                  "prompt_de": "Теза про цифрове навчання:",
+                  "options": [
+                    "Online lernen ist manchmal ganz okay, aber man sitzt viel am PC.",
+                    "Digitale Lernformate bieten zwar hohe zeitliche Flexibilität, bergen jedoch die Gefahr sozialer Isolation.",
+                    "Viele Leute mögen Zoom nicht, weil es langweilig macht.",
+                    "Ich bin sicher, dass alle bald nur noch online lernen werden."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Поєднання «zwar ..., bergen jedoch die Gefahr ...» (хоча дають гнучкість, але несуть ризик...) — ідеальний баланс C1."
+                },
+                {
+                  "question": "[Sprachkompetenz] Який прийменник і відмінок керує зворот «sich auseinandersetzen»?",
+                  "prompt_de": "Wir müssen uns intensiv ___ diesem Thema auseinandersetzen.",
+                  "options": [
+                    "über (Akk.)",
+                    "mit (Dat.)",
+                    "auf (Akk.)",
+                    "für (Akk.)"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "«Sich mit + Dativ auseinandersetzen» = глибоко розбиратися / опрацьовувати тему."
+                },
+                {
+                  "question": "[Sprechen Teil 2] Партнерка пропонує нереалістичний план. Як дипломатично повернути дискусію в конструктив?",
+                  "prompt_de": "Ваша репліка:",
+                  "options": [
+                    "Das funktioniert nie, wir machen meinen Plan.",
+                    "Das klingt im Ansatz vielversprechend; allerdings frage ich mich, wie wir das finanziell umsetzen könnten.",
+                    "Darüber will ich nicht reden.",
+                    "Ja, machen wir einfach alles."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Визнати плюс ідеї («im Ansatz vielversprechend») і поставити точне проблемне питання — найвищий бал за інтеракцію."
+                },
+                {
+                  "question": "[Формат Goethe C1] Скільки балів потрібно набрати в кожному модулі, щоб скласти іспит?",
+                  "prompt_de": "Поріг проходження модуля Goethe-Zertifikat C1:",
+                  "options": [
+                    "50 зі 100",
+                    "60 зі 100",
+                    "75 зі 100",
+                    "80 зі 100"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "У модульному Goethe-Zertifikat C1 прохідний поріг — 60 зі 100 балів у кожному модулі."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "dtb_c1_beruf",
+        "title": "Гілка DTB C1 Beruf (telc)",
+        "subtitle": "Професійно-діловий формат (продовження B2 Beruf)",
+        "nodes": [
+          {
+            "id": "dtb_lesen_schreiben",
+            "title": "Lesen + Schreiben (20 хв)",
+            "description": "Швидке опрацювання робочого тексту й ділова відповідь.",
+            "xp": 45,
+            "is_boss": false,
+            "lesson": {
+              "pass_threshold": 3,
+              "summary": "У блоці «Lesen und Schreiben» усього 20 хвилин! Потрібно миттєво вихопити суть вхідного листа/скарги й написати ввічливу, структуровану ділову відповідь (вибачення + причина без виправдань + рішення).",
+              "rules": [
+                {
+                  "b2": "Es tut mir sehr leid wegen dem Fehler.",
+                  "c1": "Für die entstandenen Unannehmlichkeiten bitten wir ausdrücklich um Entschuldigung.",
+                  "example": "Готова формула першого абзацу для рекламації."
+                },
+                {
+                  "b2": "Wir schicken Ihnen das bald.",
+                  "c1": "Wir haben bereits entsprechende Maßnahmen ergriffen, um zeitnah Abhilfe zu schaffen.",
+                  "example": "Показує активну відповідальність компанії."
+                },
+                {
+                  "b2": "Als Geschenk bekommen Sie 10%.",
+                  "c1": "Als Zeichen unseres Entgegenkommens gewähren wir Ihnen einen Rabatt von 10 %.",
+                  "example": "Kulanzangebot — стандарт у діловій переписці DTB."
+                }
+              ],
+              "quiz": [
+                {
+                  "question": "Який початок відповіді на скаргу клієнта звучить найбільш професійно (C1)?",
+                  "prompt_de": "Клієнт отримав неповну поставку вдруге:",
+                  "options": [
+                    "Sorry, unser Lager hat gerade Chaos.",
+                    "Vielen Dank für Ihre Nachricht. Für die entstandenen Unannehmlichkeiten bitten wir Sie ausdrücklich um Entschuldigung.",
+                    "Das war nicht unsere Schuld, die Post ist schuld.",
+                    "Warum schreiben Sie uns erst jetzt?"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Подяка за звернення + формальне вибачення («Für die entstandenen Unannehmlichkeiten...») задає правильний діловий тон."
+                },
+                {
+                  "question": "Як коректно запропонувати клієнту компенсацію (Kulanz)?",
+                  "prompt_de": "Als Zeichen unseres ___ gewähren wir Ihnen eine Gutschrift.",
+                  "options": [
+                    "Entgegenkommens",
+                    "Widerstands",
+                    "Zweifels",
+                    "Auftrags"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "«Als Zeichen unseres Entgegenkommens» = на знак нашої готовності піти назустріч."
+                },
+                {
+                  "question": "Скільки часу відводиться на весь блок «Lesen und Schreiben» у DTB C1 Beruf?",
+                  "prompt_de": "Таймінг на іспиті:",
+                  "options": [
+                    "10 хвилин",
+                    "20 хвилин",
+                    "45 хвилин",
+                    "60 хвилин"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "20 хвилин — тому тут критично мати готові ділові кліше, щоб не витрачати час на пошук слів."
+                },
+                {
+                  "question": "Обери правильний зворот для підтвердження подальшого контакту:",
+                  "prompt_de": "Für Rückfragen ___ ich Ihnen jederzeit gerne zur Verfügung.",
+                  "options": [
+                    "bleibe",
+                    "stehe",
+                    "bin",
+                    "gehe"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Усталена формула: «Für Rückfragen stehe ich Ihnen jederzeit gerne zur Verfügung.»"
+                }
+              ]
+            }
+          },
+          {
+            "id": "dtb_hoeren_schreiben",
+            "title": "Hören + Schreiben (5 хв)",
+            "description": "Точна фіксація телефонного повідомлення з одного прослуховування.",
+            "xp": 45,
+            "is_boss": false,
+            "lesson": {
+              "pass_threshold": 3,
+              "summary": "У «Hören und Schreiben» аудіо звучить лише ОДИН раз, а на оформлення нотатки є 5 хвилин. Головне — не пропустити цифри, дати, імена, зворотний зв'язок і точне доручення.",
+              "rules": [
+                {
+                  "b2": "намагатися записати кожне слово під час аудіо",
+                  "c1": "фіксувати ключові дані скорочено: Wer? Wann? Was? Rückruf?",
+                  "example": "Fr. Weber (0176-...), Termin verschoben auf Do, 14:30."
+                },
+                {
+                  "b2": "пропустити прохання про передзвін",
+                  "c1": "обов'язково вказати дедлайн і номер телефону",
+                  "example": "Sie bittet um Rückruf bis spätestens 16 Uhr."
+                },
+                {
+                  "b2": "розмовний переказ",
+                  "c1": "чіткий діловий стиль (Konjunktiv I / безособові звороти)",
+                  "example": "Herr Klein teilte mit, dass die Lieferung sich verzögere."
+                }
+              ],
+              "quiz": [
+                {
+                  "question": "Що ОБОВ'ЯЗКОВО перевірити перед початком аудіо в «Hören und Schreiben»?",
+                  "prompt_de": "Підготовка за 30 секунд до запису:",
+                  "options": [
+                    "Переглянути формуляр-бланк (які поля треба заповнити: тема, дата, контакт, дія)",
+                    "Написати привітання заздалегідь на півсторінки",
+                    "Вивчити імена всіх міст Німеччини",
+                    "Нічого, просто чекати"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Попередній перегляд полів бланка фокусує слух саме на тих фактах, які потрібно зафіксувати з одного разу."
+                },
+                {
+                  "question": "Як правильно зафіксувати телефонне прохання «Könnten Sie mich heute noch vor 17 Uhr zurückrufen?»?",
+                  "prompt_de": "Запис у діловій нотатці:",
+                  "options": [
+                    "Er will reden.",
+                    "Er bittet um Rückruf noch heute bis 17:00 Uhr.",
+                    "Rufen Sie morgen an.",
+                    "Er hat keine Zeit."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Фіксуємо і саму дію (Rückruf), і точний часовий ліміт (heute bis 17:00 Uhr)."
+                },
+                {
+                  "question": "Яка конструкція найточніше передає скасування або перенесення зустрічі?",
+                  "prompt_de": "Der Termin wurde ___ nächsten Dienstag verschoben.",
+                  "options": [
+                    "auf (Akk.)",
+                    "in (Dat.)",
+                    "bei (Dat.)",
+                    "zu (Dat.)"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "«Einen Termin auf + Akkusativ verschieben» = перенести зустріч на (нову дату)."
+                },
+                {
+                  "question": "Скільки разів програється аудіо в частині «Hören und Schreiben»?",
+                  "prompt_de": "Стандарт DTB C1 Beruf:",
+                  "options": [
+                    "Три рази",
+                    "Два рази",
+                    "Один раз",
+                    "Залежить від екзаменатора"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "У DTB C1 аудіозвучання одноразове — тому швидкі скорочення (Abkürzungen) дуже рятують."
+                }
+              ]
+            }
+          },
+          {
+            "id": "dtb_stellungnahme",
+            "title": "Sprachbausteine + Stellungnahme",
+            "description": "Офіційна позиція для керівництва з професійною лексикою.",
+            "xp": 45,
+            "is_boss": false,
+            "lesson": {
+              "pass_threshold": 3,
+              "summary": "У цьому 45-хвилинному блоці поєднані граматико-лексичні тести (Sprachbausteine) та розгорнута офіційна позиція (Stellungnahme) для керівництва чи відділу кадрів.",
+              "rules": [
+                {
+                  "b2": "Ich schreibe über das neue Büro.",
+                  "c1": "Im Folgenden möchte ich zu dem geplanten Vorhaben Stellung beziehen.",
+                  "example": "Сильний офіційний вступ для Stellungnahme."
+                },
+                {
+                  "b2": "Wir sollten das erstmal testen.",
+                  "c1": "Wir schlagen vor, zunächst eine dreimonatige Testphase in Betracht zu ziehen.",
+                  "example": "Конструктивна пропозиція замість простої критики."
+                },
+                {
+                  "b2": "Das hilft der Firma.",
+                  "c1": "Dadurch lässt sich ein wesentlicher Beitrag zur Effizienzsteigerung leisten.",
+                  "example": "Пасивна альтернатива з «sich lassen»."
+                }
+              ],
+              "quiz": [
+                {
+                  "question": "Обери найкращий перехід до конструктивної пропозиції у Stellungnahme:",
+                  "prompt_de": "Um mögliche Engpässe zu vermeiden, ___ eine schrittweise Einführung.",
+                  "options": [
+                    "empfiehlt sich",
+                    "macht sich",
+                    "sagt sich",
+                    "braucht sich"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "«Es empfiehlt sich ...» (доцільно / рекомендується...) — типова безособова формула C1."
+                },
+                {
+                  "question": "[Sprachbausteine] Який сполучник правильний у парі з «weder»?",
+                  "prompt_de": "Die alte Software ist weder benutzerfreundlich ___ datenschutzkonform.",
+                  "options": [
+                    "oder",
+                    "noch",
+                    "aber",
+                    "sondern"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Парний сполучник завжди «weder ... noch ...» (ані ..., ані ...)."
+                },
+                {
+                  "question": "Як професійно висловити застереження керівництву, не звучачи вороже?",
+                  "prompt_de": "___ sollte jedoch bedacht werden, dass die Einarbeitung Zeit beansprucht.",
+                  "options": [
+                    "Das ist blöd, aber",
+                    "Dabei",
+                    "Weil",
+                    "Niemals"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "«Dabei sollte jedoch bedacht werden, dass ...» (при цьому варто врахувати, що...) звучить зріло й дипломатично."
+                },
+                {
+                  "question": "Який варіант C1 замінює «man kann das nicht ändern»?",
+                  "prompt_de": "Diese Entwicklung lässt sich kaum ___.",
+                  "options": [
+                    "aufhalten",
+                    "aufgehört",
+                    "aufzuhalten",
+                    "aufhaltend"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Після «sich lassen» завжди йде чистий інфінітив без zu: «lässt sich kaum aufhalten»."
+                }
+              ]
+            }
+          },
+          {
+            "id": "dtb_muendlich",
+            "title": "Усна частина без підготовки",
+            "description": "16 хв: презентація, обговорення з колегою, пошук рішення.",
+            "xp": 45,
+            "is_boss": false,
+            "lesson": {
+              "pass_threshold": 3,
+              "summary": "Особливість DTB C1 Beruf: усна частина триває ~16 хв БЕЗ часу на підготовку! Частина 1 — спонтанна презентація робочої теми (~3 хв); Частина 2–3 — обговорення кейсу з колегою та спільне рішення.",
+              "rules": [
+                {
+                  "b2": "Імпровізувати без структури",
+                  "c1": "тримати в голові скелет: Ausgangslage → Herausforderung → Ergebnis",
+                  "example": "«Die größte Herausforderung bestand darin, ... unter einen Hut zu bringen.»"
+                },
+                {
+                  "b2": "перебивати або мовчати",
+                  "c1": "активно передавати слово й резюмувати домовленості",
+                  "example": "«Wie siehst du diesen Punkt?» / «Halten wir also fest: ...»"
+                },
+                {
+                  "b2": "все брати на себе",
+                  "c1": "ділити задачі за пріоритетами та ресурсами",
+                  "example": "«Unter diesen Umständen müssen wir einen Kompromiss eingehen.»"
+                }
+              ],
+              "quiz": [
+                {
+                  "question": "Яка особливість усної частини DTB C1 Beruf на відміну від Goethe C1?",
+                  "prompt_de": "Підготовка до усної частини DTB C1 Beruf:",
+                  "options": [
+                    "Дають 30 хвилин зі словником",
+                    "Дають 20 хвилин на чернетку",
+                    "Часу на підготовку немає (0 хв) — виступ і діалог одразу",
+                    "Можна відповідати письмово"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "У DTB C1 Beruf 0 хвилин підготовки! Тому шаблон структури презентації має бути доведений до автоматизму."
+                },
+                {
+                  "question": "Що означає ідіома «alles unter einen Hut bringen» у робочому контексті?",
+                  "prompt_de": "Es war schwer, Qualität und knappe Fristen unter einen Hut zu bringen.",
+                  "options": [
+                    "скасувати проєкт",
+                    "поєднати / узгодити різні вимоги одночасно",
+                    "покласти документи в шухляду",
+                    "звільнити співробітника"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "«Etwas unter einen Hut bringen» = успішно поєднати кілька суперечливих завдань або інтересів."
+                },
+                {
+                  "question": "Яка фраза найкраще підходить для фіналу Teil 3 (спільний пошук рішення з колегою)?",
+                  "prompt_de": "___: Ich übernehme die Präsentation, und du stimmst die Zahlen mit dem Controlling ab.",
+                  "options": [
+                    "Mir ist alles egal",
+                    "Halten wir also verbindlich fest",
+                    "Vergessen wir das Thema",
+                    "Vielleicht irgendwann"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "«Halten wir also verbindlich fest: ...» чітко фіксує розподіл відповідальності та завершує кейс."
+                },
+                {
+                  "question": "Як виграти 3 секунди на роздуми при несподіваному питанні екзаменатора без незручної паузи?",
+                  "prompt_de": "Складна реакція без підготовки:",
+                  "options": [
+                    "Мовчати 10 секунд",
+                    "«Das ist eine sehr berechtigte Frage. Rückblickend lässt sich sagen, dass ...»",
+                    "Перейти на українську мову",
+                    "Сказати «Kein Kommentar»"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Фрази-мости («Das ist eine sehr berechtigte Frage...») зберігають темп мовлення й дають мозку час сформулювати думку."
+                }
+              ]
+            }
+          },
+          {
+            "id": "dtb_boss",
+            "title": "БОС: Міні-прюфунг DTB C1 Beruf",
+            "description": "Симуляція письмового й усного блоку на час.",
+            "xp": 120,
+            "is_boss": true,
+            "reward_gear": "Дипломат DTB C1 Beruf",
+            "lesson": {
+              "pass_threshold": 4,
+              "summary": "Фінальний бос ділової гілки DTB C1 Beruf! Перевір готовність до 135-хвилинного письмового марафону без перерв та спонтанної усної частини.",
+              "rules": [
+                {
+                  "b2": "змішувати Sie і du в одному контексті",
+                  "c1": "чіткий регістр: клієнти/керівництво — Sie, колега в кейсі — du/Sie за домовленістю",
+                  "example": "З колегами на іспиті можна зафіксувати на початку: «Bleiben wir beim Sie oder Du?»"
+                },
+                {
+                  "b2": "слабкі дієслова (machen, haben, geben)",
+                  "c1": "ділова лексика (ergreifen, gewährleisten, vereinbaren, abstimmen)",
+                  "example": "Um die Qualität zu gewährleisten, ..."
+                },
+                {
+                  "b2": "втрата структури під час стресу",
+                  "c1": "чіткі конектори + готові блоки відкриття й закриття",
+                  "example": "Rückblickend hat sich gezeigt, dass ..."
+                }
+              ],
+              "quiz": [
+                {
+                  "question": "[Письмовий марафон] Скільки триває письмова частина DTB C1 Beruf без перерв?",
+                  "prompt_de": "Загальний час усіх письмових блоків:",
+                  "options": [
+                    "60 хвилин",
+                    "90 хвилин",
+                    "135 хвилин (2 год 15 хв)",
+                    "180 хвилин"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Lesen (45) + Lesen & Schreiben (20) + Hören (20) + Hören & Schreiben (5) + Sprachbausteine & Schreiben (45) = 135 хвилин поспіль."
+                },
+                {
+                  "question": "[Ділова лексика] Обери точне дієслово у значенні «гарантувати / забезпечувати якість»:",
+                  "prompt_de": "Durch klare Prozesse können wir eine pünktliche Lieferung ___.",
+                  "options": [
+                    "gewährleisten",
+                    "beeinflussen",
+                    "widersprechen",
+                    "vermeiden"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "«Etwas gewährleisten» (гарантувати, забезпечувати) — одне з найчастіших слів у DTB C1 Beruf."
+                },
+                {
+                  "question": "[Граматика Sprachbausteine] Обери правильну форму інфінітивного звороту:",
+                  "prompt_de": "Wir haben die Abläufe optimiert, ___ die Wartezeiten zu verkürzen.",
+                  "options": [
+                    "damit",
+                    "um",
+                    "ohne",
+                    "statt"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Мета дії з інфінітивом (однаковий підмет) → «um ... zu + Infinitiv»."
+                },
+                {
+                  "question": "[Робоча комунікація] Яка фраза означає «узгодити щось із іншим відділом»?",
+                  "prompt_de": "Bevor wir antworten, muss ich kurz ___ mit der Buchhaltung.",
+                  "options": [
+                    "Rücksprache halten",
+                    "Abschied nehmen",
+                    "in Kauf nehmen",
+                    "Kritik einstecken"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "«Mit jemandem Rücksprache halten» — проконсультуватися / узгодити перед рішенням."
+                },
+                {
+                  "question": "[Усний кейс] Два колеги захворіли перед дедлайном у п'ятницю. Що ти запропонуєш першим кроком?",
+                  "prompt_de": "Обери найбільш структуровану відповідь C1:",
+                  "options": [
+                    "Alles ist verloren, wir sagen dem Kunden ab.",
+                    "Ich schlage vor, dass wir zunächst die kritischen Aufgaben priorisieren und prüfen, was wir intern umverteilen können.",
+                    "Mach du einfach alles allein.",
+                    "Warten wir bis Freitag, vielleicht werden sie gesund."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Пріоритезація + перевірка внутрішніх ресурсів показує лідерську та мовну зрілість рівня C1."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "methodology": {
+    "version": "1.0",
+    "target_transition": "B2 -> C1",
+    "daily_pillars": [
+      {
+        "id": "input",
+        "title": "Живі матеріали (B2 → C1)",
+        "duration_min": 30,
+        "description": "Неадаптовані німецькі матеріали трохи вище поточного рівня: подкасти, статті, професійні дискусії.",
+        "examples": [
+          "Deutschlandfunk / ARD Audiothek",
+          "Die Zeit / Süddeutsche Zeitung",
+          "Професійні кейси та ділова переписка"
+        ]
+      },
+      {
+        "id": "capture",
+        "title": "Майнінг фраз (Sentence Mining)",
+        "duration_min": 10,
+        "description": "Фіксація 3–5 живих C1-конструкцій, колокацій або Nomen-Verb-Verbindungen у контексті цілого речення."
+      },
+      {
+        "id": "srs",
+        "title": "Повторення карток із пропусками",
+        "duration_min": 15,
+        "description": "Активне пригадування слів у реченнях із пропусками (cloze-картки) замість пасивного перечитування."
+      },
+      {
+        "id": "output",
+        "title": "Активний вихід (Output + Feedback)",
+        "duration_min": 25,
+        "description": "Написання абзацу/есею або усний переказ тез із пам'яті з обов'язковим використанням 2–3 нових C1-конструкцій."
+      }
+    ]
+  },
+  "progress": {
+    "active_module": "dtb_c1_beruf",
+    "streak_days": 1,
+    "completed_sessions": [],
+    "mistake_log": []
+  },
+  "srs": {
+    "cards": [
+      {
+        "id": "c1-001",
+        "module": "shared",
+        "category": "Konnektoren",
+        "sentence_cloze": "{{In Anbetracht}} der steigenden Energiekosten müssen Unternehmen neue Strategien entwickeln.",
+        "answer": "In Anbetracht",
+        "translation_uk": "З огляду на зростання витрат на енергію підприємства мають розробляти нові стратегії.",
+        "note": "Керування родовим відмінком (Genitiv). Синонім рівня C1 до 'wegen'.",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-002",
+        "module": "dtb_c1_beruf",
+        "category": "Nomen-Verb-Verbindung",
+        "sentence_cloze": "Wir sollten diese Angelegenheit morgen im Team {{zur Sprache bringen}}.",
+        "answer": "zur Sprache bringen",
+        "translation_uk": "Нам варто порушити це питання завтра в команді.",
+        "note": "Діловий стиль: 'щось обговорити / винести на обговорення'.",
+        "interval_days": 2,
+        "next_review": "2026-12-05"
+      },
+      {
+        "id": "c1-003",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "Es lässt sich nicht {{von der Hand weisen}}, dass die Digitalisierung den Arbeitsmarkt verändert.",
+        "answer": "von der Hand weisen",
+        "translation_uk": "Не можна заперечувати, що цифровізація змінює ринок праці.",
+        "note": "Сильна конструкція для вступу чи аргументації у Forumbeitrag.",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-004",
+        "module": "shared",
+        "category": "Konnektoren",
+        "sentence_cloze": "Die Maßnahme stieß auf Kritik; {{dessen ungeachtet}} hielt die Leitung an dem Plan fest.",
+        "answer": "dessen ungeachtet",
+        "translation_uk": "Цей захід викликав критику; попри це керівництво продовжило дотримуватися плану.",
+        "note": "Високий стиль (C1) замість 'trotzdem'. Ставиться на позицію 1 (інверсія дієслова).",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-005",
+        "module": "shared",
+        "category": "Konnektoren",
+        "sentence_cloze": "Die Lieferkette war wochenlang unterbrochen; {{infolgedessen}} kam es zu erheblichen Verzögerungen.",
+        "answer": "infolgedessen",
+        "translation_uk": "Ланцюг постачання був перерваний на тижні; унаслідок цього виникли значні затримки.",
+        "note": "Консекутивний конектор C1 замість 'deshalb'. Позиція 1 перед дієсловом.",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-006",
+        "module": "shared",
+        "category": "Konnektoren",
+        "sentence_cloze": "{{Wenngleich}} das Projekt kostenintensiv ist, verspricht es langfristig hohe Einsparungen.",
+        "answer": "Wenngleich",
+        "translation_uk": "Хоча проєкт є витратним, у довгостроковій перспективі він обіцяє значну економію.",
+        "note": "Концесивний сполучник C1 замість 'obwohl' (дієслово йде в кінець підрядного речення).",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-007",
+        "module": "shared",
+        "category": "Konnektoren",
+        "sentence_cloze": "Die Datenlage ist noch unvollständig; {{nichtsdestotrotz}} müssen wir heute eine Entscheidung treffen.",
+        "answer": "nichtsdestotrotz",
+        "translation_uk": "Даних ще недостатньо; тим не менш ми маємо ухвалити рішення сьогодні.",
+        "note": "Виразний C1-маркер протиставлення для дебатів та есеїв.",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-008",
+        "module": "shared",
+        "category": "Nomen-Verb-Verbindung",
+        "sentence_cloze": "Bei der Planung neuer Arbeitsmodelle sollten wir alle Perspektiven {{in Betracht ziehen}}.",
+        "answer": "in Betracht ziehen",
+        "translation_uk": "Під час планування нових моделей роботи нам варто взяти до уваги всі перспективи.",
+        "note": "Рівень C1 замість 'überlegen / bedenken'. Керує знахідним відмінком (Akkusativ).",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-009",
+        "module": "shared",
+        "category": "Nomen-Verb-Verbindung",
+        "sentence_cloze": "Für mehr Flexibilität nehmen viele Beschäftigte längere Pendelzeiten {{in Kauf}}.",
+        "answer": "in Kauf",
+        "translation_uk": "Заради більшої гнучкості багато працівників миряться з довшою дорогою на роботу.",
+        "note": "etwas (Akk.) in Kauf nehmen = свідомо приймати неминучий недолік заради вигоди.",
+        "interval_days": 2,
+        "next_review": "2026-12-05"
+      },
+      {
+        "id": "c1-010",
+        "module": "goethe_c1",
+        "category": "Nomen-Verb-Verbindung",
+        "sentence_cloze": "In diesem Beitrag möchte ich zu der aktuellen Debatte über KI {{Stellung beziehen}}.",
+        "answer": "Stellung beziehen",
+        "translation_uk": "У цьому дописі я хочу висловити свою позицію щодо актуальної дискусії про ШІ.",
+        "note": "zu + Dativ Stellung beziehen — ідеальна формула для вступу у Forumbeitrag та Stellungnahme.",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-011",
+        "module": "dtb_c1_beruf",
+        "category": "Nomen-Verb-Verbindung",
+        "sentence_cloze": "Die neue Regelung muss den Bedürfnissen junger Familien stärker {{Rechnung tragen}}.",
+        "answer": "Rechnung tragen",
+        "translation_uk": "Нове правило має більшою мірою враховувати потреби молодих сімей.",
+        "note": "einer Sache (Dativ!) Rechnung tragen = належно враховувати щось (офіційний стиль C1).",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-012",
+        "module": "dtb_c1_beruf",
+        "category": "Nomen-Verb-Verbindung",
+        "sentence_cloze": "Um die Engpässe im Kundenservice zu beenden, müssen wir umgehend {{Abhilfe schaffen}}.",
+        "answer": "Abhilfe schaffen",
+        "translation_uk": "Щоб усунути затримки у клієнтському сервісі, ми маємо негайно вирішити проблему.",
+        "note": "Сильна ділова конструкція: 'усунути недолік / виправити ситуацію'.",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-013",
+        "module": "shared",
+        "category": "Nomen-Verb-Verbindung",
+        "sentence_cloze": "Gezielte Weiterbildungen können {{einen wesentlichen Beitrag}} zur Mitarbeiterbindung leisten.",
+        "answer": "einen wesentlichen Beitrag",
+        "translation_uk": "Цілеспрямоване підвищення кваліфікації може зробити суттєвий внесок в утримання працівників.",
+        "note": "einen Beitrag leisten zu + Dativ — базова C1-колокація для аргументації.",
+        "interval_days": 2,
+        "next_review": "2026-12-05"
+      },
+      {
+        "id": "c1-014",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "Es {{liegt auf der Hand}}, dass rein theoretisches Wissen im Berufsalltag nicht ausreicht.",
+        "answer": "liegt auf der Hand",
+        "translation_uk": "Очевидно, що суто теоретичних знань у повсякденній роботі недостатньо.",
+        "note": "Рівень C1 замість 'es ist klar / offensichtlich'. Чудово звучить у Sprechen і Schreiben.",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-015",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "Die ständige Erreichbarkeit im Homeoffice erweist sich oft als {{ein zweischneidiges Schwert}}.",
+        "answer": "ein zweischneidiges Schwert",
+        "translation_uk": "Постійна доступність під час віддаленої роботи часто виявляється палицею з двома кінцями.",
+        "note": "Ідіоматичний C1-зворот для збалансованої оцінки «за і проти».",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-016",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "Neben den wirtschaftlichen Aspekten sollten wir die ökologischen Folgen nicht {{außer Acht lassen}}.",
+        "answer": "außer Acht lassen",
+        "translation_uk": "Поряд з економічними аспектами ми не повинні залишати поза увагою екологічні наслідки.",
+        "note": "etwas (Akk.) außer Acht lassen = ігнорувати / не брати до уваги.",
+        "interval_days": 2,
+        "next_review": "2026-12-05"
+      },
+      {
+        "id": "c1-017",
+        "module": "dtb_c1_beruf",
+        "category": "Beruf & E-Mail",
+        "sentence_cloze": "Bevor wir dem Kunden ein Angebot zusenden, muss ich noch {{Rücksprache halten}} mit der Rechtsabteilung.",
+        "answer": "Rücksprache halten",
+        "translation_uk": "Перш ніж надіслати клієнту пропозицію, мені ще потрібно проконсультуватися з юридичним відділом.",
+        "note": "mit jemandem Rücksprache halten = узгодити / порадитися (типова фраза DTB C1 Beruf).",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-018",
+        "module": "dtb_c1_beruf",
+        "category": "Beruf & E-Mail",
+        "sentence_cloze": "Unser Vorschlag für gleitende Arbeitszeiten ist bei der Belegschaft {{auf große Zustimmung gestoßen}}.",
+        "answer": "auf große Zustimmung gestoßen",
+        "translation_uk": "Наша пропозиція щодо гнучкого графіка знайшла широке схвалення серед колективу.",
+        "note": "auf Zustimmung / Kritik / Verständnis stoßen = викликати схвалення / критику / розуміння.",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-019",
+        "module": "dtb_c1_beruf",
+        "category": "Beruf & E-Mail",
+        "sentence_cloze": "Um den Zeitplan einzuhalten, haben wir bereits konkrete {{Maßnahmen ergriffen}}.",
+        "answer": "Maßnahmen ergriffen",
+        "translation_uk": "Щоб дотриматися графіка, ми вже вжили конкретних заходів.",
+        "note": "Maßnahmen ergreifen — стандартна ділова колокація C1 (не 'Maßnahmen machen'!).",
+        "interval_days": 2,
+        "next_review": "2026-12-05"
+      },
+      {
+        "id": "c1-020",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "Angesichts dieser Argumente komme ich {{zu dem Schluss}}, dass ein Pilotprojekt am sinnvollsten ist.",
+        "answer": "zu dem Schluss",
+        "translation_uk": "З огляду на ці аргументи я доходжу висновку, що пілотний проєкт є найдоцільнішим.",
+        "note": "zu dem Schluss kommen, dass ... — елегантне завершення Forumbeitrag або презентації.",
+        "interval_days": 3,
+        "next_review": "2026-12-06"
+      },
+      {
+        "id": "c1-021",
+        "module": "shared",
+        "category": "Grammatik B2",
+        "sentence_cloze": "Die Mitarbeiterinnen, {{deren}} Vorschläge angenommen wurden, leiten das Projekt.",
+        "answer": "deren",
+        "translation_uk": "Працівниці, чиї пропозиції були прийняті, керують проєктом.",
+        "note": "Для жіночого роду та множини у родовому відмінку завжди «deren».",
+        "interval_days": 3,
+        "next_review": "2026-12-06"
+      },
+      {
+        "id": "c1-022",
+        "module": "shared",
+        "category": "Grammatik B2",
+        "sentence_cloze": "Das Team hat die Frist eingehalten, {{was}} beim Kunden gut ankam.",
+        "answer": "was",
+        "translation_uk": "Команда дотрималася дедлайну, що сподобалося клієнту.",
+        "note": "Віднесення до всього попереднього речення — завжди через «was».",
+        "interval_days": 2,
+        "next_review": "2026-12-05"
+      },
+      {
+        "id": "c1-023",
+        "module": "shared",
+        "category": "Rektion B2",
+        "sentence_cloze": "Der Erfolg hängt {{davon}} ab, wie gut wir im Team kommunizieren.",
+        "answer": "davon",
+        "translation_uk": "Успіх залежить від того, наскільки добре ми комунікуємо в команді.",
+        "note": "abhängen von + перед підрядним реченням вимагає «davon».",
+        "interval_days": 3,
+        "next_review": "2026-12-06"
+      },
+      {
+        "id": "c1-024",
+        "module": "shared",
+        "category": "Rektion B2",
+        "sentence_cloze": "Auf eine lange Pause müssen wir heute leider {{verzichten}}.",
+        "answer": "verzichten",
+        "translation_uk": "Від довгої перерви нам сьогодні, на жаль, доведеться відмовитися.",
+        "note": "auf + Akkusativ verzichten = відмовлятися / обходитися без чогось.",
+        "interval_days": 3,
+        "next_review": "2026-12-06"
+      },
+      {
+        "id": "c1-025",
+        "module": "shared",
+        "category": "Konnektoren B2",
+        "sentence_cloze": "{{Je}} früher wir mit der Vorbereitung beginnen, {{desto}} ruhiger wird die Prüfung.",
+        "answer": "Je",
+        "translation_uk": "Чим раніше ми почнемо підготовку, тим спокійнішим буде іспит.",
+        "note": "У частині з «je» дієслово йде в кінець, у частині з «desto» — одразу після прикметника.",
+        "interval_days": 3,
+        "next_review": "2026-12-06"
+      },
+      {
+        "id": "c1-026",
+        "module": "shared",
+        "category": "Konnektoren B2",
+        "sentence_cloze": "Das Projekt läuft planmäßig, {{sofern}} keine weiteren Lieferengpässe auftreten.",
+        "answer": "sofern",
+        "translation_uk": "Проєкт іде за планом, якщо не виникнуть нові перебої з постачанням.",
+        "note": "Умовний сполучник B2/C1: «за умови, що / якщо».",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-027",
+        "module": "shared",
+        "category": "Beruf B2",
+        "sentence_cloze": "Unsere Abteilung legt großen {{Wert}} auf pünktliche Rückmeldungen.",
+        "answer": "Wert",
+        "translation_uk": "Наш відділ надає великого значення вчасним відповідям.",
+        "note": "auf etwas (Akk.) Wert legen = цінувати / вважати важливим.",
+        "interval_days": 3,
+        "next_review": "2026-12-06"
+      },
+      {
+        "id": "c1-028",
+        "module": "shared",
+        "category": "Beruf B2",
+        "sentence_cloze": "Wer möchte die {{Verantwortung}} für die Koordination der Kunden übernehmen?",
+        "answer": "Verantwortung",
+        "translation_uk": "Хто хоче взяти на себе відповідальність за координацію клієнтів?",
+        "note": "die Verantwortung für + Akk. übernehmen.",
+        "interval_days": 3,
+        "next_review": "2026-12-06"
+      },
+      {
+        "id": "c1-029",
+        "module": "shared",
+        "category": "Wortschatz C1",
+        "sentence_cloze": "Wir brauchen eine langfristig {{tragfähig}}e Lösung.",
+        "answer": "tragfähig",
+        "translation_uk": "життєздатний, надійний, обґрунтований",
+        "note": "сильний прикметник для Forumbeitrag і Stellungnahme",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-030",
+        "module": "shared",
+        "category": "Wortschatz C1",
+        "sentence_cloze": "Niemand möchte die Qualität unserer Arbeit in Frage stellen. ({{etwas in Frage stellen}})",
+        "answer": "etwas in Frage stellen",
+        "translation_uk": "ставити щось під сумнів",
+        "note": "Nomen-Verb-Verbindung C1",
+        "interval_days": 3,
+        "next_review": "2026-12-06"
+      },
+      {
+        "id": "c1-031",
+        "module": "shared",
+        "category": "Wortschatz C1",
+        "sentence_cloze": "Eine klare Kommunikation ist für den Projekterfolg {{unerlässlich}}.",
+        "answer": "unerlässlich",
+        "translation_uk": "необхідний, невід'ємний",
+        "note": "C1-синонім до 'sehr wichtig / notwendig'",
+        "interval_days": 3,
+        "next_review": "2026-12-06"
+      },
+      {
+        "id": "c1-032",
+        "module": "dtb_c1_beruf",
+        "category": "Wortschatz C1",
+        "sentence_cloze": "Führungskräfte weisen auf eine zunehmende {{Entfremdung}} im Team hin.",
+        "answer": "Entfremdung",
+        "translation_uk": "відчуження, втрата зв'язку",
+        "note": "від дієслова sich entfremden",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-033",
+        "module": "dtb_c1_beruf",
+        "category": "Wortschatz C1",
+        "sentence_cloze": "{{In Anbetracht dieser Entwicklung}} setzen Unternehmen auf hybride Modelle.",
+        "answer": "In Anbetracht dieser Entwicklung",
+        "translation_uk": "з огляду на такий розвиток подій",
+        "note": "конектор C1 замість 'wegen'",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-034",
+        "module": "dtb_c1_beruf",
+        "category": "Wortschatz B2",
+        "sentence_cloze": "Vor Ort kann man Missverständnisse schneller {{ausräumen}}.",
+        "answer": "ausräumen",
+        "translation_uk": "усувати / залагоджувати непорозуміння",
+        "note": "корисна ділова колокація",
+        "interval_days": 2,
+        "next_review": "2026-12-05"
+      },
+      {
+        "id": "c1-035",
+        "module": "goethe_c1",
+        "category": "Wortschatz C1",
+        "sentence_cloze": "Kaum eine Technologie wird derzeit so {{kontrovers}} diskutiert.",
+        "answer": "kontrovers",
+        "translation_uk": "жваво / суперечливо обговорювати",
+        "note": "ідеально для вступу у Forumbeitrag",
+        "interval_days": 2,
+        "next_review": "2026-12-05"
+      },
+      {
+        "id": "c1-036",
+        "module": "goethe_c1",
+        "category": "Wortschatz C1",
+        "sentence_cloze": "Es {{lässt sich nicht von der Hand weisen}}, dass KI Routineaufgaben beschleunigt.",
+        "answer": "lässt sich nicht von der Hand weisen",
+        "translation_uk": "не можна заперечувати",
+        "note": "ключовий зворот аргументації C1",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-037",
+        "module": "goethe_c1",
+        "category": "Wortschatz C1",
+        "sentence_cloze": "Der Einsatz erweist sich oft als {{zweischneidiges Schwert}}.",
+        "answer": "zweischneidiges Schwert",
+        "translation_uk": "палиця з двома кінцями",
+        "note": "для збалансованої оцінки 'за і проти'",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-038",
+        "module": "goethe_c1",
+        "category": "Wortschatz C1",
+        "sentence_cloze": "Langfristig leidet die eigene {{Urteilskraft}}.",
+        "answer": "Urteilskraft",
+        "translation_uk": "здатність до критичної оцінки / судження",
+        "note": "іменник жіночого роду (die Kraft)",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-039",
+        "module": "goethe_c1",
+        "category": "Wortschatz C1",
+        "sentence_cloze": "Experten {{plädieren}} dafür, digitale Kompetenzen zu fördern.",
+        "answer": "plädieren",
+        "translation_uk": "виступати за, обстоювати",
+        "note": "високий стиль замість 'sind dafür'",
+        "interval_days": 1,
+        "next_review": "2026-12-04"
+      },
+      {
+        "id": "c1-040",
+        "module": "goethe_c1",
+        "category": "Wortschatz B2",
+        "sentence_cloze": "Mitarbeitende müssen lernen, Ergebnisse {{fundiert}} zu überprüfen.",
+        "answer": "fundiert",
+        "translation_uk": "ґрунтовний, обґрунтований",
+        "note": "часто: fundiertes Wissen, fundierte Kritik",
+        "interval_days": 2,
+        "next_review": "2026-12-05"
+      }
+    ]
+  },
+  "level_test": {
+    "version": "1.0",
+    "title": "Діагностика рівня німецької мови (B1 → B2 → C1)",
+    "description": "14 практичних запитань за зростанням складності: від базової граматики B1 до точних конструкцій C1 та ділового регістру.",
+    "xp_reward": 30,
+    "questions": [
+      {
+        "id": "lt-01",
+        "cefr": "B1",
+        "weight": 1,
+        "topic": "Граматика",
+        "recommended_skill": "core_grammar",
+        "question": "Обери правильний сполучник і порядок слів (B1):",
+        "prompt_de": "Ich lerne intensiv Deutsch, ___ ich eine bessere Stelle finden möchte.",
+        "options": [
+          "denn",
+          "weil",
+          "deshalb",
+          "obwohl"
+        ],
+        "correct_index": 1,
+        "explanation": "Дієслово «möchte» стоїть у кінці підрядного речення, тому потрібен підрядний сполучник причини «weil»."
+      },
+      {
+        "id": "lt-02",
+        "cefr": "B1",
+        "weight": 1,
+        "topic": "Граматика",
+        "recommended_skill": "core_grammar",
+        "question": "Яке керування прийменника правильне (B1)?",
+        "prompt_de": "Wir freuen uns sehr ___ Ihren Besuch nächste Woche.",
+        "options": [
+          "über",
+          "auf",
+          "an",
+          "für"
+        ],
+        "correct_index": 1,
+        "explanation": "«Sich auf + Akkusativ freuen» — радіти події, яка ще попереду (наступного тижня)."
+      },
+      {
+        "id": "lt-03",
+        "cefr": "B1",
+        "weight": 1,
+        "topic": "Діловий стиль",
+        "recommended_skill": "dtb_lesen_schreiben",
+        "question": "Як ввічливо попросити про інформацію у робочому листі (B1)?",
+        "prompt_de": "___ Sie mir bitte mitteilen, wann der Termin stattfindet?",
+        "options": [
+          "Müssen",
+          "Könnten",
+          "Sollen",
+          "Dürfen"
+        ],
+        "correct_index": 1,
+        "explanation": "«Könnten Sie mir bitte mitteilen...» (Konjunktiv II) — стандартне ввічливе прохання."
+      },
+      {
+        "id": "lt-04",
+        "cefr": "B2",
+        "weight": 2,
+        "topic": "Конектори",
+        "recommended_skill": "core_konnektoren",
+        "question": "Обери правильну пару сполучників для зіставлення (B2):",
+        "prompt_de": "___ hat das Team wenig Zeit, andererseits ist das Projekt sehr wichtig.",
+        "options": [
+          "Einerseits",
+          "Sowohl",
+          "Weder",
+          "Je"
+        ],
+        "correct_index": 0,
+        "explanation": "Парна структура «Einerseits ..., andererseits ...» (з одного боку ..., з іншого боку ...)."
+      },
+      {
+        "id": "lt-05",
+        "cefr": "B2",
+        "weight": 2,
+        "topic": "Граматика",
+        "recommended_skill": "core_grammar",
+        "question": "Обери правильну форму пасиву в минулому часі (B2):",
+        "prompt_de": "Der Vertrag ___ bereits gestern von beiden Seiten unterschrieben.",
+        "options": [
+          "hat",
+          "wurde",
+          "ist worden",
+          "wird"
+        ],
+        "correct_index": 1,
+        "explanation": "Präteritum Passiv («wurde unterschrieben») — стандартна письмова форма для завершеної дії в минулому."
+      },
+      {
+        "id": "lt-06",
+        "cefr": "B2",
+        "weight": 2,
+        "topic": "Nomen-Verb-Verbindungen",
+        "recommended_skill": "core_nvv",
+        "question": "Яке дієслово поєднується з «Entscheidung» (B2)?",
+        "prompt_de": "Nach langer Diskussion haben wir endlich eine Entscheidung ___.",
+        "options": [
+          "gemacht",
+          "getroffen",
+          "gegeben",
+          "gestellt"
+        ],
+        "correct_index": 1,
+        "explanation": "Стійка сполука: «eine Entscheidung treffen» (ухвалити рішення)."
+      },
+      {
+        "id": "lt-07",
+        "cefr": "B2+",
+        "weight": 2,
+        "topic": "Діловий стиль",
+        "recommended_skill": "dtb_lesen_schreiben",
+        "question": "Обери ділову формулу вибачення (B2 Beruf):",
+        "prompt_de": "Für die entstandenen Unannehmlichkeiten bitten wir Sie ausdrücklich ___.",
+        "options": [
+          "um Entschuldigung",
+          "für Entschuldigung",
+          "mit Entschuldigung",
+          "zur Entschuldigung"
+        ],
+        "correct_index": 0,
+        "explanation": "«Jemanden um Entschuldigung bitten» — класична формула офіційної кореспонденції."
+      },
+      {
+        "id": "lt-08",
+        "cefr": "B2+",
+        "weight": 2,
+        "topic": "Конектори",
+        "recommended_skill": "core_konnektoren",
+        "question": "Який відмінок вимагає прийменник «angesichts» (B2+)?",
+        "prompt_de": "Angesichts ___ Fachkräftemangels investieren Firmen verstärkt in Weiterbildung.",
+        "options": [
+          "dem wachsenden",
+          "des wachsenden",
+          "den wachsenden",
+          "der wachsende"
+        ],
+        "correct_index": 1,
+        "explanation": "«Angesichts + Genitiv» (чоловічий рід: des wachsenden Fachkräftemangels)."
+      },
+      {
+        "id": "lt-09",
+        "cefr": "C1",
+        "weight": 3,
+        "topic": "Конектори",
+        "recommended_skill": "core_konnektoren",
+        "question": "Обери точний C1-конектор і порядок слів (C1):",
+        "prompt_de": "Die neue Richtlinie stieß auf Skepsis; ___ wurde sie fristgerecht umgesetzt.",
+        "options": [
+          "dessen ungeachtet",
+          "trotzdem dass",
+          "obgleich",
+          "infolgedessen"
+        ],
+        "correct_index": 0,
+        "explanation": "«Dessen ungeachtet» (попри це) — конектор рівня C1, який стоїть на позиції 1 перед дієсловом."
+      },
+      {
+        "id": "lt-10",
+        "cefr": "C1",
+        "weight": 3,
+        "topic": "Nomen-Verb-Verbindungen",
+        "recommended_skill": "core_nvv",
+        "question": "Яка форма правильна у конструкції «Rechnung tragen» (C1)?",
+        "prompt_de": "Ein zukunftsfähiges Konzept muss ___ der Mitarbeitenden Rechnung tragen.",
+        "options": [
+          "die Bedürfnisse",
+          "den Bedürfnissen",
+          "der Bedürfnisse",
+          "auf die Bedürfnisse"
+        ],
+        "correct_index": 1,
+        "explanation": "«Einer Sache (Dativ!) Rechnung tragen» = належно враховувати щось (множина Dativ: den Bedürfnissen)."
+      },
+      {
+        "id": "lt-11",
+        "cefr": "C1",
+        "weight": 3,
+        "topic": "Граматика",
+        "recommended_skill": "core_grammar",
+        "question": "Обери правильне поширене означення (Partizipialattribut, C1):",
+        "prompt_de": "Die noch ___ Unterlagen müssen bis morgen Mittag eingereicht werden.",
+        "options": [
+          "geprüften",
+          "zu prüfenden",
+          "prüfenden",
+          "geprüft"
+        ],
+        "correct_index": 1,
+        "explanation": "«Die noch zu prüfenden Unterlagen» (Gerundiv: zu + Partizip I) = документи, які ще потрібно перевірити."
+      },
+      {
+        "id": "lt-12",
+        "cefr": "C1",
+        "weight": 3,
+        "topic": "Граматика",
+        "recommended_skill": "core_grammar",
+        "question": "Обери коректну форму непрямої мови Konjunktiv I (C1):",
+        "prompt_de": "Die Sprecherin erklärte, das Unternehmen ___ für die Umstellung gut gerüstet.",
+        "options": [
+          "ist",
+          "sei",
+          "war",
+          "würde"
+        ],
+        "correct_index": 1,
+        "explanation": "Для непрямої мови в офіційних звітах і пресі C1 використовують Konjunktiv I («sei»)."
+      },
+      {
+        "id": "lt-13",
+        "cefr": "C1",
+        "weight": 3,
+        "topic": "Діловий стиль",
+        "recommended_skill": "goethe_forum",
+        "question": "Яка конструкція найкраще висловлює баланс аргументів на рівні C1?",
+        "prompt_de": "Es lässt sich nicht ___, dass die Automatisierung sowohl Chancen als auch Risiken birgt.",
+        "options": [
+          "von der Hand weisen",
+          "in Kauf nehmen",
+          "zur Sprache bringen",
+          "Abhilfe schaffen"
+        ],
+        "correct_index": 0,
+        "explanation": "«Es lässt sich nicht von der Hand weisen, dass ...» (не можна заперечувати, що...) — виразний зворот C1."
+      },
+      {
+        "id": "lt-14",
+        "cefr": "C1",
+        "weight": 3,
+        "topic": "Nomen-Verb-Verbindungen",
+        "recommended_skill": "dtb_stellungnahme",
+        "question": "Доповни ділову колокацію зі значенням «негайно усунути проблему» (C1):",
+        "prompt_de": "Um weitere Beschwerden zu vermeiden, müssen wir hier unverzüglich ___.",
+        "options": [
+          "Abhilfe schaffen",
+          "Stellung beziehen",
+          "Rücksprache halten",
+          "in Betracht ziehen"
+        ],
+        "correct_index": 0,
+        "explanation": "«Abhilfe schaffen» = усунути недолік / виправити ситуацію."
+      }
+    ]
+  },
+  "b2_audit": {
+    "version": "1.0",
+    "title": "Аудит рівня B2 та закриття прогалин",
+    "xp_reward": 35,
+    "topics": [
+      {
+        "id": "b2_passiv",
+        "title": "Passiv & Alternativen",
+        "description": "Vorgangspassiv, Zustandspassiv, Passiv mit Modalverben, man / sich lassen.",
+        "guide": {
+          "summary": "На B2 часто плутають процес (werden + Partizip II) і стан результату (sein + Partizip II), а також порядок дієслів у пасиві з модальними дієсловами.",
+          "tips": [
+            "Процес (дія триває зараз чи відбулася): «Das Dokument wird / wurde geprüft.»",
+            "Результат (вже готовий стан): «Das Dokument ist / war bereits geprüft.»",
+            "Модальний пасив: «Das Problem muss sofort gelöst werden.» (Partizip II + werden)."
+          ],
+          "examples": [
+            "Der Bericht muss bis Freitag fertiggestellt werden.",
+            "Die Türen sind ab 20 Uhr abgeschlossen (стан)."
+          ]
+        },
+        "srs_cards": [
+          {
+            "category": "Grammatik B2",
+            "sentence_cloze": "Der Antrag muss bis Ende der Woche {{eingereicht werden}}.",
+            "answer": "eingereicht werden",
+            "translation_uk": "Заяву потрібно подати до кінця тижня.",
+            "note": "Пасив із модальним дієсловом: Partizip II + werden у кінці."
+          },
+          {
+            "category": "Grammatik B2",
+            "sentence_cloze": "Als ich ankam, {{war}} das Büro bereits {{abgeschlossen}}.",
+            "answer": "war",
+            "translation_uk": "Коли я прийшла, офіс уже був замкнений (стан).",
+            "note": "Zustandspassiv у Präteritum: war + Partizip II (без worden!)."
+          }
+        ],
+        "questions": [
+          {
+            "id": "b2p-1",
+            "question": "Обери правильний пасив із модальним дієсловом:",
+            "prompt_de": "Alle Rechnungen müssen bis zum Monatsende ___.",
+            "options": [
+              "bezahlen werden",
+              "bezahlt werden",
+              "bezahlt worden",
+              "zu bezahlen"
+            ],
+            "correct_index": 1,
+            "explanation": "У теперішньому часі модального пасиву завжди: Partizip II («bezahlt») + інфінітив «werden»."
+          },
+          {
+            "id": "b2p-2",
+            "question": "Де в реченні описано СТАН (Zustandspassiv), а не процес?",
+            "prompt_de": "Die Besprechung ist vorbei, die Ergebnisse ___ schon protokolliert.",
+            "options": [
+              "werden",
+              "sind",
+              "wurden",
+              "haben"
+            ],
+            "correct_index": 1,
+            "explanation": "Результат дії вже готовий на теперішній момент → «sind protokolliert» (Zustandspassiv)."
+          },
+          {
+            "id": "b2p-3",
+            "question": "Як замінити пасив із «können» конструкцією «sich lassen»?",
+            "prompt_de": "«Das Problem kann schnell gelöst werden.» → Das Problem lässt sich schnell ___.",
+            "options": [
+              "gelöst",
+              "lösen",
+              "zu lösen",
+              "lösend"
+            ],
+            "correct_index": 1,
+            "explanation": "«Sich lassen + чистий Infinitiv (без zu)» = пасив можливості (kann gelöst werden)."
+          }
+        ]
+      },
+      {
+        "id": "b2_konjunktiv2",
+        "title": "Konjunktiv II (Нереальність і ввічливість)",
+        "description": "Минулий Konjunktiv II (hätte/wäre + Partizip II), нереальні умови та порівняння.",
+        "guide": {
+          "summary": "На B2 важливо впевнено будувати нереальні умови у минулому (якби тоді зробили інакше...) і не змішувати «hätte» з «wäre».",
+          "tips": [
+            "Нереальне минуле: «hätte / wäre + Partizip II» (якщо з модальним: «hätte + Infinitiv + Modalverb»).",
+            "Нереальне порівняння: «als ob + дієслово в кінці у Konjunktiv II».",
+            "Ввічливі формули: «Ich wäre Ihnen dankbar, wenn ...»"
+          ],
+          "examples": [
+            "Wenn wir früher losgefahren wären, hätten wir den Zug erreicht.",
+            "Sie spricht, als ob sie alles wüsste."
+          ]
+        },
+        "srs_cards": [
+          {
+            "category": "Grammatik B2",
+            "sentence_cloze": "Wenn ich das gewusst hätte, {{hätte}} ich anders {{reagiert}}.",
+            "answer": "hätte",
+            "translation_uk": "Якби я це знала, я б відреагувала інакше.",
+            "note": "Konjunktiv II минулого часу для дієслів із haben."
+          },
+          {
+            "category": "Grammatik B2",
+            "sentence_cloze": "Er tut so, {{als ob}} er von dem Problem nichts {{wüsste}}.",
+            "answer": "als ob",
+            "translation_uk": "Він вдає, ніби нічого не знає про цю проблему.",
+            "note": "«als ob» вимагає дієслова в кінці речення у Konjunktiv II."
+          }
+        ],
+        "questions": [
+          {
+            "id": "b2k-1",
+            "question": "Обери правильну форму нереальної умови в минулому:",
+            "prompt_de": "Wenn wir mehr Zeit gehabt ___, ___ wir das Konzept besser getestet.",
+            "options": [
+              "haben / würden",
+              "hätten / hätten",
+              "wären / hätten",
+              "hätten / würden"
+            ],
+            "correct_index": 1,
+            "explanation": "Обидві частини описують минулу нереальну ситуацію з дієсловами на haben: «gehabt hätten ... hätten getestet»."
+          },
+          {
+            "id": "b2k-2",
+            "question": "Як правильно сказати «Я мав би це перевірити (але не зробив)»?",
+            "prompt_de": "Ich ___ das gestern noch prüfen ___.",
+            "options": [
+              "hätte / müssen",
+              "wäre / gemusst",
+              "hätte / gemusst",
+              "würde / müssen"
+            ],
+            "correct_index": 0,
+            "explanation": "З модальним дієсловом у минулому Konjunktiv II використовується подвійний інфінітив: «hätte ... prüfen müssen»."
+          },
+          {
+            "id": "b2k-3",
+            "question": "Який порядок слів правильний після «als ob»?",
+            "prompt_de": "Es sieht so aus, ___.",
+            "options": [
+              "als ob das System hätte einen Fehler",
+              "als ob das System einen Fehler hätte",
+              "als ob hätte das System einen Fehler",
+              "als das System einen Fehler hätte"
+            ],
+            "correct_index": 1,
+            "explanation": "Після «als ob» — підрядний порядок слів (дієслово у Konjunktiv II стоїть у самому кінці)."
+          }
+        ]
+      },
+      {
+        "id": "b2_relativ",
+        "title": "Relativsätze (Відносні речення)",
+        "description": "Genitiv (dessen/deren), відносні речення з прийменниками, was / wo.",
+        "guide": {
+          "summary": "Типові прогалини на B2 — вибір між «dessen» і «deren», а також відносні займенники після «alles», «nichts», «das» чи цілого речення.",
+          "tips": [
+            "«dessen» = чоловічий/середній рід однина («der Kollege, dessen Idee...»).",
+            "«deren» = жіночий рід однина ТА вся множина («die Kollegen, deren Ideen...»).",
+            "Після «alles / etwas / nichts» або до всього попереднього речення завжди ставимо «was» (або «worüber / wofür» з прийменником)."
+          ],
+          "examples": [
+            "Die Kundin, deren Bestellung verspätet ankam, erhielt eine Gutschrift.",
+            "Er kam pünktlich, was uns sehr gefreut hat."
+          ]
+        },
+        "srs_cards": [
+          {
+            "category": "Grammatik B2",
+            "sentence_cloze": "Die Mitarbeiterinnen, {{deren}} Vorschläge angenommen wurden, leiten das Projekt.",
+            "answer": "deren",
+            "translation_uk": "Працівниці, чиї пропозиції були прийняті, керують проєктом.",
+            "note": "Для жіночого роду та множини у родовому відмінку завжди «deren»."
+          },
+          {
+            "category": "Grammatik B2",
+            "sentence_cloze": "Das Team hat die Frist eingehalten, {{was}} beim Kunden gut ankam.",
+            "answer": "was",
+            "translation_uk": "Команда дотрималася дедлайну, що сподобалося клієнту.",
+            "note": "Віднесення до всього попереднього речення — завжди через «was»."
+          }
+        ],
+        "questions": [
+          {
+            "id": "b2r-1",
+            "question": "Обери правильний відносний займенник у Genitiv:",
+            "prompt_de": "Die Firma, ___ Produkte weltweit bekannt sind, expandiert weiter.",
+            "options": [
+              "dessen",
+              "deren",
+              "derer",
+              "welchen"
+            ],
+            "correct_index": 1,
+            "explanation": "«Die Firma» — жіночий рід (die), тому в родовому відмінку («чиї продукти») потрібне «deren»."
+          },
+          {
+            "id": "b2r-2",
+            "question": "Який займенник посилається на все попереднє речення?",
+            "prompt_de": "Die Kosten sind stark gestiegen, ___ zu Problemen im Budget führte.",
+            "options": [
+              "das",
+              "welches",
+              "was",
+              "wie"
+            ],
+            "correct_index": 2,
+            "explanation": "Коли відносне речення коментує цілу попередню думку/факт, використовується «was»."
+          },
+          {
+            "id": "b2r-3",
+            "question": "Обери правильний прийменник + відносний займенник:",
+            "prompt_de": "Das ist der Punkt, ___ wir noch sprechen müssen.",
+            "options": [
+              "über den",
+              "über dem",
+              "worüber",
+              "darüber"
+            ],
+            "correct_index": 0,
+            "explanation": "Посилаємось на конкретний іменник чоловічого роду («der Punkt») + sprechen über Akkusativ → «über den»."
+          }
+        ]
+      },
+      {
+        "id": "b2_praep_verben",
+        "title": "Verben mit Präpositionen & Rektion",
+        "description": "Керування дієслів і прикметників B2 (abhängen von, achten auf, verzichten auf, da-/wo-).",
+        "guide": {
+          "summary": "Неправильний прийменник або відмінок після дієслова миттєво видає прогалину на іспиті B2/C1. Важливо тримати в голові також заміну через «da(r)- / wo(r)-».",
+          "tips": [
+            "Про неістот (речі/факти): «wo(r)+Präposition» у питанні, «da(r)+Präposition» перед підрядним «dass / zu».",
+            "Про людей: завжди прийменник + займенник («auf ihn / von ihr / mit wem?»).",
+            "Ключові пари B2: abhängen von (Dat.), achten auf (Akk.), verzichten auf (Akk.), sich eignen für (Akk.)."
+          ],
+          "examples": [
+            "Wir achten darauf, dass alle Daten geschützt sind.",
+            "Auf diese Zusatzkosten können wir verzichten."
+          ]
+        },
+        "srs_cards": [
+          {
+            "category": "Rektion B2",
+            "sentence_cloze": "Der Erfolg hängt {{davon}} ab, wie gut wir im Team kommunizieren.",
+            "answer": "davon",
+            "translation_uk": "Успіх залежить від того, наскільки добре ми комунікуємо в команді.",
+            "note": "abhängen von + перед підрядним реченням вимагає «davon»."
+          },
+          {
+            "category": "Rektion B2",
+            "sentence_cloze": "Auf eine lange Pause müssen wir heute leider {{verzichten}}.",
+            "answer": "verzichten",
+            "translation_uk": "Від довгої перерви нам сьогодні, на жаль, доведеться відмовитися.",
+            "note": "auf + Akkusativ verzichten = відмовлятися / обходитися без чогось."
+          }
+        ],
+        "questions": [
+          {
+            "id": "b2v-1",
+            "question": "Який прийменник керує дієсловом «sich verlassen»?",
+            "prompt_de": "Sie können sich voll und ganz ___ unsere Unterstützung verlassen.",
+            "options": [
+              "an",
+              "auf",
+              "über",
+              "mit"
+            ],
+            "correct_index": 1,
+            "explanation": "«Sich auf + Akkusativ verlassen» = покладатися на когось/щось."
+          },
+          {
+            "id": "b2v-2",
+            "question": "Обери правильне корелятивне слово перед «dass»:",
+            "prompt_de": "Wir weisen ausdrücklich ___ hin, dass die Frist morgen abläuft.",
+            "options": [
+              "daran",
+              "darauf",
+              "damit",
+              "dafür"
+            ],
+            "correct_index": 1,
+            "explanation": "Дієслово «auf + Akkusativ hinweisen» (вказувати на щось) → перед «dass» дає «darauf»."
+          },
+          {
+            "id": "b2v-3",
+            "question": "Як правильно запитати про людину з дієсловом «warten»?",
+            "prompt_de": "___ wartest du hier vor dem Konferenzraum? — Auf meinen Kollegen.",
+            "options": [
+              "Worauf",
+              "Auf wen",
+              "Auf wem",
+              "Darauf"
+            ],
+            "correct_index": 1,
+            "explanation": "Якщо йдеться про людину, «wo(r)-» не вживається! Потрібно «Auf wen» (warten auf + Akkusativ)."
+          }
+        ]
+      },
+      {
+        "id": "b2_konnektoren",
+        "title": "Konnektoren & Wortstellung (B2)",
+        "description": "Двоскладові сполучники, obwohl/trotzdem, während, sofern, je... desto.",
+        "guide": {
+          "summary": "Головна помилка на B2 — плутати позицію дієслова після сполучників: підрядні («obwohl, während, sofern») відправляють дієслово в кінець, а прислівники («trotzdem, allerdings, folglich») тримають його на 2-й позиції.",
+          "tips": [
+            "«je + Komparativ ... (дієслово в кінці), desto + Komparativ + дієслово + підмет».",
+            "«während» може означати не лише «під час», а й контраст («тоді як»).",
+            "«sofern / vorausgesetzt, dass» = за умови, якщо."
+          ],
+          "examples": [
+            "Je genauer wir planen, desto weniger Fehler passieren später.",
+            "Wir können starten, sofern alle Unterlagen vorliegen."
+          ]
+        },
+        "srs_cards": [
+          {
+            "category": "Konnektoren B2",
+            "sentence_cloze": "{{Je}} früher wir mit der Vorbereitung beginnen, {{desto}} ruhiger wird die Prüfung.",
+            "answer": "Je",
+            "translation_uk": "Чим раніше ми почнемо підготовку, тим спокійнішим буде іспит.",
+            "note": "У частині з «je» дієслово йде в кінець, у частині з «desto» — одразу після прикметника."
+          },
+          {
+            "category": "Konnektoren B2",
+            "sentence_cloze": "Das Projekt läuft planmäßig, {{sofern}} keine weiteren Lieferengpässe auftreten.",
+            "answer": "sofern",
+            "translation_uk": "Проєкт іде за планом, якщо не виникнуть нові перебої з постачанням.",
+            "note": "Умовний сполучник B2/C1: «за умови, що / якщо»."
+          }
+        ],
+        "questions": [
+          {
+            "id": "b2c-1",
+            "question": "Обери правильний порядок слів у конструкції «je ... desto»:",
+            "prompt_de": "Je länger die Besprechung dauerte, ___.",
+            "options": [
+              "desto ungeduldiger die Teilnehmer wurden",
+              "desto ungeduldiger wurden die Teilnehmer",
+              "desto wurden die Teilnehmer ungeduldiger",
+              "umso die Teilnehmer ungeduldiger wurden"
+            ],
+            "correct_index": 1,
+            "explanation": "У другій частині формула завжди: «desto/umso + Komparativ + дієслово + підмет»."
+          },
+          {
+            "id": "b2c-2",
+            "question": "Який сполучник показує контраст між двома фактами («тоді як»)?",
+            "prompt_de": "In der IT-Branche steigt der Bedarf, ___ in anderen Sektoren Stellen abgebaut werden.",
+            "options": [
+              "während",
+              "deshalb",
+              "seitdem",
+              "damit"
+            ],
+            "correct_index": 0,
+            "explanation": "«Während» (тоді як) — базовий засіб протиставлення для B2 та C1."
+          },
+          {
+            "id": "b2c-3",
+            "question": "Де стоїть дієслово після «allerdings»?",
+            "prompt_de": "Die Idee ist gut; ___.",
+            "options": [
+              "allerdings sie kostet viel Zeit",
+              "allerdings kostet sie viel Zeit",
+              "allerdings viel Zeit sie kostet",
+              "dass allerdings sie viel Zeit kostet"
+            ],
+            "correct_index": 1,
+            "explanation": "«Allerdings» (щоправда / однак) займає позицію 1, тому на 2-й позиції стоїть дієслово («kostet»)."
+          }
+        ]
+      },
+      {
+        "id": "b2_nvv_beruf",
+        "title": "Nomen-Verb-Verbindungen & Beruf B2",
+        "description": "Базові професійні сполуки B2, без яких неможливо будувати C1-стиль.",
+        "guide": {
+          "summary": "Перед C1-зворотами варто безпомилково володіти базою B2 Beruf: «eine Frage stellen», «Kritik üben», «Verständnis haben», «Bescheid geben», «einen Termin vereinbaren».",
+          "tips": [
+            "«Kritik an + Dativ üben» (критикувати, а не Kritik machen).",
+            "«Verantwortung für + Akkusativ übernehmen» (брати відповідальність).",
+            "«auf + Akkusativ Wert legen» (надавати великого значення чомусь)."
+          ],
+          "examples": [
+            "Unser Team legt großen Wert auf transparente Kommunikation.",
+            "Ich möchte einen Termin mit der Personalabteilung vereinbaren."
+          ]
+        },
+        "srs_cards": [
+          {
+            "category": "Beruf B2",
+            "sentence_cloze": "Unsere Abteilung legt großen {{Wert}} auf pünktliche Rückmeldungen.",
+            "answer": "Wert",
+            "translation_uk": "Наш відділ надає великого значення вчасним відповідям.",
+            "note": "auf etwas (Akk.) Wert legen = цінувати / вважати важливим."
+          },
+          {
+            "category": "Beruf B2",
+            "sentence_cloze": "Wer möchte die {{Verantwortung}} für die Koordination der Kunden übernehmen?",
+            "answer": "Verantwortung",
+            "translation_uk": "Хто хоче взяти на себе відповідальність за координацію клієнтів?",
+            "note": "die Verantwortung für + Akk. übernehmen."
+          }
+        ],
+        "questions": [
+          {
+            "id": "b2n-1",
+            "question": "Яке дієслово поєднується з «einen Termin» в офіційному стилі?",
+            "prompt_de": "Gerne würde ich mit Ihnen ein Gespräch für nächste Woche ___.",
+            "options": [
+              "vereinbaren",
+              "machen",
+              "stellen",
+              "nehmen"
+            ],
+            "correct_index": 0,
+            "explanation": "«Einen Termin / ein Gespräch vereinbaren» — стандартна ділова колокація."
+          },
+          {
+            "id": "b2n-2",
+            "question": "Доповни сталу сполуку «auf ... Wert legen»:",
+            "prompt_de": "Kunden ___ großen Wert auf zuverlässigen Service.",
+            "options": [
+              "geben",
+              "machen",
+              "legen",
+              "bringen"
+            ],
+            "correct_index": 2,
+            "explanation": "«Wert auf etwas legen» — незмінна сполука рівня B2/C1."
+          },
+          {
+            "id": "b2n-3",
+            "question": "Обери правильний прийменник у фразі «Kritik üben»:",
+            "prompt_de": "Der Betriebsrat übte deutliche Kritik ___ der neuen Regelung.",
+            "options": [
+              "über",
+              "an",
+              "auf",
+              "für"
+            ],
+            "correct_index": 1,
+            "explanation": "«Kritik an + Dativ üben» = критикувати щось."
+          }
+        ]
+      }
+    ]
+  },
+  "vocab": {
+    "words": [
+      {
+        "id": "v-001",
+        "level": "B2",
+        "word": "die Voraussetzung",
+        "translation_uk": "передумова, необхідна умова",
+        "example": "Gute Deutschkenntnisse sind eine wichtige Voraussetzung für diese Stelle.",
+        "note": "зазвичай із прийменником für + Akk.",
+        "status": "mastered",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-002",
+        "level": "B2",
+        "word": "berücksichtigen",
+        "translation_uk": "брати до уваги, враховувати",
+        "example": "Bei der Planung müssen wir das Budget berücksichtigen.",
+        "note": "перехідне дієслово (Akk.), не потребує прийменника",
+        "status": "mastered",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-003",
+        "level": "B2",
+        "word": "die Rückmeldung",
+        "translation_uk": "зворотний зв'язок, відповідь",
+        "example": "Vielen Dank für Ihre schnelle Rückmeldung.",
+        "note": "ділове листування B2 Beruf",
+        "status": "mastered",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-004",
+        "level": "C1",
+        "word": "unerlässlich",
+        "translation_uk": "необхідний, невід'ємний",
+        "example": "Eine klare Kommunikation ist für den Projekterfolg unerlässlich.",
+        "note": "C1-синонім до 'sehr wichtig / notwendig'",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-005",
+        "level": "C1",
+        "word": "etwas in Frage stellen",
+        "translation_uk": "ставити щось під сумнів",
+        "example": "Niemand möchte die Qualität unserer Arbeit in Frage stellen.",
+        "note": "Nomen-Verb-Verbindung C1",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-006",
+        "level": "C1",
+        "word": "tragfähig",
+        "translation_uk": "життєздатний, надійний, обґрунтований",
+        "example": "Wir brauchen eine langfristig tragfähige Lösung.",
+        "note": "сильний прикметник для Forumbeitrag і Stellungnahme",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-007",
+        "level": "C1",
+        "word": "die Entfremdung",
+        "translation_uk": "відчуження, втрата зв'язку",
+        "example": "Führungskräfte weisen auf eine zunehmende Entfremdung im Team hin.",
+        "note": "від дієслова sich entfremden",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-008",
+        "level": "C1",
+        "word": "in Anbetracht + Gen.",
+        "translation_uk": "з огляду на такий розвиток подій",
+        "example": "In Anbetracht dieser Entwicklung setzen Unternehmen auf hybride Modelle.",
+        "note": "конектор C1 замість 'wegen'",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-009",
+        "level": "B2",
+        "word": "Missverständnisse ausräumen",
+        "translation_uk": "усувати / залагоджувати непорозуміння",
+        "example": "Vor Ort kann man Missverständnisse schneller ausräumen.",
+        "note": "корисна ділова колокація",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-010",
+        "level": "C1",
+        "word": "kontrovers diskutieren",
+        "translation_uk": "жваво / суперечливо обговорювати",
+        "example": "Kaum eine Technologie wird derzeit so kontrovers diskutiert.",
+        "note": "ідеально для вступу у Forumbeitrag",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-011",
+        "level": "C1",
+        "word": "sich nicht von der Hand weisen lassen",
+        "translation_uk": "не можна заперечувати",
+        "example": "Es lässt sich nicht von der Hand weisen, dass KI Routineaufgaben beschleunigt.",
+        "note": "ключовий зворот аргументації C1",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-012",
+        "level": "C1",
+        "word": "ein zweischneidiges Schwert",
+        "translation_uk": "палиця з двома кінцями",
+        "example": "Der Einsatz erweist sich oft als zweischneidiges Schwert.",
+        "note": "для збалансованої оцінки 'за і проти'",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-013",
+        "level": "C1",
+        "word": "die Urteilskraft",
+        "translation_uk": "здатність до критичної оцінки / судження",
+        "example": "Langfristig leidet die eigene Urteilskraft.",
+        "note": "іменник жіночого роду (die Kraft)",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-014",
+        "level": "C1",
+        "word": "plädieren für + Akk.",
+        "translation_uk": "виступати за, обстоювати",
+        "example": "Experten plädieren dafür, digitale Kompetenzen zu fördern.",
+        "note": "високий стиль замість 'sind dafür'",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-015",
+        "level": "B2",
+        "word": "fundiert",
+        "translation_uk": "ґрунтовний, обґрунтований",
+        "example": "Mitarbeitende müssen lernen, Ergebnisse fundiert zu überprüfen.",
+        "note": "часто: fundiertes Wissen, fundierte Kritik",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-016",
+        "level": "C1",
+        "word": "beschleunigen",
+        "translation_uk": "прискорити",
+        "example": "Es lässt sich nicht von der Hand weisen, dass KI-gestützte Werkzeuge Routineaufgaben erheblich beschleunigen.",
+        "note": "З тексту: Künstliche Intelligenz im Arbeitsalltag: Chance oder Risiko?",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-017",
+        "level": "C1",
+        "word": "einer Sache (Dat.) Bedeutung zukommen",
+        "translation_uk": "мати важливе значення",
+        "example": "Einer offenen Feedbackkultur kommt eine zentrale Bedeutung zu.",
+        "note": "Nomen-Verb-Verbindung C1 (відокремлюваний префікс zu-)",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-018",
+        "level": "C1",
+        "word": "etwas würdigen",
+        "translation_uk": "належно оцінити, відзначити",
+        "example": "Wichtig ist, zunächst positive Aspekte zu würdigen.",
+        "note": "вищий стиль замість 'loben'",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-019",
+        "level": "C1",
+        "word": "Vorschläge unterbreiten",
+        "translation_uk": "вносити / подавати пропозиції",
+        "example": "Es ist hilfreich, konkrete Verbesserungsvorschläge zu unterbreiten.",
+        "note": "ділова колокація C1 замість 'Vorschläge machen'",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-020",
+        "level": "C1",
+        "word": "auf Akzeptanz stoßen",
+        "translation_uk": "знаходити схвалення / прийняття",
+        "example": "Sachliche Rückmeldung stößt eher auf Akzeptanz.",
+        "note": "стосується також auf Kritik / auf Verständnis stoßen",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      },
+      {
+        "id": "v-021",
+        "level": "B2",
+        "word": "Abwehr",
+        "translation_uk": "Захист",
+        "example": "Auf diese Weise stößt selbst kritische Rückmeldung bei Kolleginnen und Kollegen eher auf Akzeptanz statt auf Abwehr.",
+        "note": "З тексту: Konstruktives Feedback als Motor der Zusammenarbeit",
+        "status": "learning",
+        "added_at": "2026-12-03"
+      }
+    ]
+  },
+  "reading_texts": {
+    "version": "1.0",
+    "xp_reward": 25,
+    "texts": [
+      {
+        "id": "rt-01",
+        "level": "B2+",
+        "module": "dtb_c1_beruf",
+        "title": "Hybrides Arbeiten: Zwischen Freiheit und Teamgeist",
+        "read_time_min": 3,
+        "body": "Seit einigen Jahren hat sich die Arbeitswelt grundlegend verändert. Während viele Beschäftigte die zeitliche Flexibilität im Homeoffice schätzen, weisen Führungskräfte auf eine zunehmende Entfremdung im Team hin. In Anbetracht dieser Entwicklung setzen zahlreiche Unternehmen auf hybride Modelle. Dabei gilt es, eine tragfähige Balance zu finden: Einerseits sollen Mitarbeitende ungestört von zu Hause aus arbeiten können, andererseits ist der persönliche Austausch im Büro für kreative Prozesse unerlässlich. Wer regelmäßig vor Ort zusammenarbeitet, kann Missverständnisse schneller ausräumen und Vertrauen aufbauen.",
+        "vocab_items": [
+          {
+            "match": "grundlegend",
+            "word": "grundlegend",
+            "level": "B2",
+            "translation_uk": "докорінно, фундаментально",
+            "example": "Seit einigen Jahren hat sich die Arbeitswelt grundlegend verändert.",
+            "note": "сильний прислівник/прикметник замість 'sehr stark'"
+          },
+          {
+            "match": "Entfremdung",
+            "word": "die Entfremdung",
+            "level": "C1",
+            "translation_uk": "відчуження, втрата зв'язку",
+            "example": "Führungskräfte weisen auf eine zunehmende Entfremdung im Team hin.",
+            "note": "від дієслова sich entfremden"
+          },
+          {
+            "match": "In Anbetracht dieser Entwicklung",
+            "word": "in Anbetracht + Gen.",
+            "level": "C1",
+            "translation_uk": "з огляду на такий розвиток подій",
+            "example": "In Anbetracht dieser Entwicklung setzen Unternehmen auf hybride Modelle.",
+            "note": "конектор C1 замість 'wegen'"
+          },
+          {
+            "match": "tragfähige",
+            "word": "tragfähig",
+            "level": "C1",
+            "translation_uk": "життєздатний, надійний",
+            "example": "Dabei gilt es, eine tragfähige Balance zu finden.",
+            "note": "часто з Lösung, Konzept, Balance"
+          },
+          {
+            "match": "unerlässlich",
+            "word": "unerlässlich",
+            "level": "C1",
+            "translation_uk": "необхідний, невід'ємний",
+            "example": "Der persönliche Austausch ist für kreative Prozesse unerlässlich.",
+            "note": "академічний і діловий регістр C1"
+          },
+          {
+            "match": "ausräumen",
+            "word": "Missverständnisse ausräumen",
+            "level": "B2",
+            "translation_uk": "усувати / залагоджувати непорозуміння",
+            "example": "Vor Ort kann man Missverständnisse schneller ausräumen.",
+            "note": "корисна ділова колокація"
+          }
+        ],
+        "questions": [
+          {
+            "question": "Який головний ризик чистої віддаленої роботи називають керівники?",
+            "options": [
+              "Високі витрати на оренду офісу",
+              "Зростання відчуження в команді (Entfremdung)",
+              "Брак технічного обладнання"
+            ],
+            "correct_index": 1
+          },
+          {
+            "question": "Чому компанії обирають гібридні моделі?",
+            "options": [
+              "Щоб поєднати спокійну роботу вдома й живий обмін ідеями в офісі",
+              "Щоб повністю заборонити Homeoffice",
+              "Щоб скоротити робочий тиждень до 2 днів"
+            ],
+            "correct_index": 0
+          }
+        ]
+      },
+      {
+        "id": "rt-02",
+        "level": "C1",
+        "module": "goethe_c1",
+        "title": "Künstliche Intelligenz im Arbeitsalltag: Chance oder Risiko?",
+        "read_time_min": 4,
+        "body": "Kaum eine Technologie wird derzeit so kontrovers diskutiert wie künstliche Intelligenz. Es lässt sich nicht von der Hand weisen, dass KI-gestützte Werkzeuge Routineaufgaben erheblich beschleunigen. Dennoch erweist sich der Einsatz oft als zweischneidiges Schwert: Werden Texte oder Analysen unkritisch übernommen, leidet langfristig die eigene Urteilskraft. Aus diesem Grund plädieren Bildungsexperten dafür, digitale Kompetenzen gezielt zu fördern. Entscheidend ist, dass Mitarbeitende lernen, Ergebnisse fundiert zu überprüfen, statt sich blind auf Algorithmen zu verlassen.",
+        "vocab_items": [
+          {
+            "match": "kontrovers",
+            "word": "kontrovers diskutieren",
+            "level": "C1",
+            "translation_uk": "жваво / суперечливо обговорювати",
+            "example": "Kaum eine Technologie wird derzeit so kontrovers diskutiert.",
+            "note": "ідеально для вступу у Forumbeitrag"
+          },
+          {
+            "match": "lässt sich nicht von der Hand weisen",
+            "word": "sich nicht von der Hand weisen lassen",
+            "level": "C1",
+            "translation_uk": "не можна заперечувати",
+            "example": "Es lässt sich nicht von der Hand weisen, dass KI Routineaufgaben beschleunigt.",
+            "note": "ключовий зворот аргументації C1"
+          },
+          {
+            "match": "zweischneidiges Schwert",
+            "word": "ein zweischneidiges Schwert",
+            "level": "C1",
+            "translation_uk": "палиця з двома кінцями",
+            "example": "Der Einsatz erweist sich oft als zweischneidiges Schwert.",
+            "note": "для збалансованої оцінки 'за і проти'"
+          },
+          {
+            "match": "Urteilskraft",
+            "word": "die Urteilskraft",
+            "level": "C1",
+            "translation_uk": "здатність до критичної оцінки / судження",
+            "example": "Langfristig leidet die eigene Urteilskraft.",
+            "note": "іменник жіночого роду (die Kraft)"
+          },
+          {
+            "match": "plädieren",
+            "word": "plädieren für + Akk.",
+            "level": "C1",
+            "translation_uk": "виступати за, обстоювати",
+            "example": "Experten plädieren dafür, digitale Kompetenzen zu fördern.",
+            "note": "високий стиль замість 'sind dafür'"
+          },
+          {
+            "match": "fundiert",
+            "word": "fundiert",
+            "level": "B2",
+            "translation_uk": "ґрунтовний, обґрунтований",
+            "example": "Mitarbeitende müssen lernen, Ergebnisse fundiert zu überprüfen.",
+            "note": "часто: fundiertes Wissen, fundierte Kritik"
+          }
+        ],
+        "questions": [
+          {
+            "question": "Що може постраждати, якщо безкритично приймати результати ШІ?",
+            "options": [
+              "Швидкість інтернету в офісі",
+              "Власна здатність до критичного оцінювання (Urteilskraft)",
+              "Кількість вільних місць на парковці"
+            ],
+            "correct_index": 1
+          },
+          {
+            "question": "До чого закликають освітні експерти?",
+            "options": [
+              "Повністю заборонити алгоритми на роботі",
+              "Цілеспрямовано розвивати цифрові компетенції та перевірку результатів",
+              "Замінити всіх керівників на ШІ"
+            ],
+            "correct_index": 1
+          }
+        ]
+      },
+      {
+        "id": "rt-03",
+        "level": "B2+",
+        "module": "dtb_c1_beruf",
+        "title": "Konstruktives Feedback als Motor der Zusammenarbeit",
+        "read_time_min": 3,
+        "body": "In vielen Betrieben wird Kritik noch immer als persönlicher Angriff wahrgenommen. Dabei kommt einer offenen Feedbackkultur eine zentrale Bedeutung zu. Wenn Rückmeldungen sachlich und zeitnah erfolgen, lassen sich Fehler frühzeitig beheben, bevor größere Schäden entstehen. Wichtig ist, zunächst positive Aspekte zu würdigen und anschließend konkrete Verbesserungsvorschläge zu unterbreiten. Auf diese Weise stößt selbst kritische Rückmeldung bei Kolleginnen und Kollegen eher auf Akzeptanz statt auf Abwehr.",
+        "vocab_items": [
+          {
+            "match": "wahrgenommen",
+            "word": "wahrnehmen als + Akk.",
+            "level": "B2",
+            "translation_uk": "сприймати як",
+            "example": "Kritik wird oft als persönlicher Angriff wahrgenommen.",
+            "note": "неправильне дієслово: wahrnehmen – nahm wahr – wahrgenommen"
+          },
+          {
+            "match": "kommt",
+            "word": "einer Sache (Dat.) Bedeutung zukommen",
+            "level": "C1",
+            "translation_uk": "мати важливе значення",
+            "example": "Einer offenen Feedbackkultur kommt eine zentrale Bedeutung zu.",
+            "note": "Nomen-Verb-Verbindung C1 (відокремлюваний префікс zu-)"
+          },
+          {
+            "match": "zeitnah",
+            "word": "zeitnah",
+            "level": "B2",
+            "translation_uk": "оперативно, своєчасно",
+            "example": "Wenn Rückmeldungen sachlich und zeitnah erfolgen, hilft das dem Team.",
+            "note": "улюблене ділове слово на DTB B2/C1"
+          },
+          {
+            "match": "würdigen",
+            "word": "etwas würdigen",
+            "level": "C1",
+            "translation_uk": "належно оцінити, відзначити",
+            "example": "Wichtig ist, zunächst positive Aspekte zu würdigen.",
+            "note": "вищий стиль замість 'loben'"
+          },
+          {
+            "match": "unterbreiten",
+            "word": "Vorschläge unterbreiten",
+            "level": "C1",
+            "translation_uk": "вносити / подавати пропозиції",
+            "example": "Es ist hilfreich, konkrete Verbesserungsvorschläge zu unterbreiten.",
+            "note": "ділова колокація C1 замість 'Vorschläge machen'"
+          },
+          {
+            "match": "stößt",
+            "word": "auf Akzeptanz stoßen",
+            "level": "C1",
+            "translation_uk": "знаходити схвалення / прийняття",
+            "example": "Sachliche Rückmeldung stößt eher auf Akzeptanz.",
+            "note": "стосується також auf Kritik / auf Verständnis stoßen"
+          }
+        ],
+        "questions": [
+          {
+            "question": "Яка перевага вчасного й предметного фідбеку?",
+            "options": [
+              "Помилки можна усунути на ранньому етапі до серйозних наслідків",
+              "Колеги перестають спілкуватися",
+              "Можна скасувати всі наради"
+            ],
+            "correct_index": 0
+          },
+          {
+            "question": "Що допомагає уникнути захисної реакції при критиці?",
+            "options": [
+              "Писати лише анонімні скарги",
+              "Спочатку відзначити позитивне й запропонувати конкретні покращення",
+              "Говорити максимально емоційно"
+            ],
+            "correct_index": 1
+          }
+        ]
+      },
+      {
+        "id": "rt-04",
+        "level": "C1",
+        "module": "goethe_c1",
+        "title": "Lebenslanges Lernen im Wandel der Berufe",
+        "read_time_min": 4,
+        "body": "Früher reichte eine einmalige Ausbildung oft für das gesamte Berufsleben aus. Heute veralten Fachkenntnisse jedoch rasant, weshalb kontinuierliche Weiterbildung unumgänglich geworden ist. Wenngleich regelmäßiges Lernen neben dem Vollzeitjob viel Disziplin erfordert, eröffnet es neue berufliche Perspektiven. Zudem legen Personalabteilungen großen Wert auf Lernbereitschaft. Wer sich aktiv mit neuen Entwicklungen auseinandersetzt, bleibt auf dem Arbeitsmarkt langfristig wettbewerbsfähig.",
+        "vocab_items": [
+          {
+            "match": "veralten",
+            "word": "veralten",
+            "level": "B2",
+            "translation_uk": "застарівати",
+            "example": "Heute veralten Fachkenntnisse rasant.",
+            "note": "невіддільний префікс ver-"
+          },
+          {
+            "match": "unumgänglich",
+            "word": "unumgänglich",
+            "level": "C1",
+            "translation_uk": "неминучий, абсолютно необхідний",
+            "example": "Kontinuierliche Weiterbildung ist unumgänglich geworden.",
+            "note": "сильний C1-синонім до 'unvermeidlich / notwendig'"
+          },
+          {
+            "match": "Wenngleich",
+            "word": "wenngleich",
+            "level": "C1",
+            "translation_uk": "хоча, попри те що",
+            "example": "Wenngleich Lernen Disziplin erfordert, eröffnet es neue Perspektiven.",
+            "note": "підрядний сполучник C1 замість 'obwohl'"
+          },
+          {
+            "match": "legen",
+            "word": "Wert auf + Akk. legen",
+            "level": "B2",
+            "translation_uk": "надавати великого значення чомусь",
+            "example": "Personalabteilungen legen großen Wert auf Lernbereitschaft.",
+            "note": "базова колокація B2/C1"
+          },
+          {
+            "match": "auseinandersetzt",
+            "word": "sich mit + Dat. auseinandersetzen",
+            "level": "C1",
+            "translation_uk": "глибоко розбиратися, опрацьовувати",
+            "example": "Wer sich mit neuen Entwicklungen auseinandersetzt, bleibt flexibel.",
+            "note": "зворотне дієслово з керуванням mit + Dat."
+          },
+          {
+            "match": "wettbewerbsfähig",
+            "word": "wettbewerbsfähig",
+            "level": "C1",
+            "translation_uk": "конкурентоспроможний",
+            "example": "Man bleibt auf dem Arbeitsmarkt langfristig wettbewerbsfähig.",
+            "note": "важливий прикметник для економічних і кар'єрних тем"
+          }
+        ],
+        "questions": [
+          {
+            "question": "Чому одноразової освіти сьогодні вже недостатньо?",
+            "options": [
+              "Бо фахові знання дуже швидко застарівають",
+              "Бо університети закриваються",
+              "Бо роботодавці не перевіряють резюме"
+            ],
+            "correct_index": 0
+          },
+          {
+            "question": "Що особливо цінують HR-відділи за текстом?",
+            "options": [
+              "Бажання ніколи не змінювати задачі",
+              "Готовність до навчання (Lernbereitschaft)",
+              "Тільки знання теорії без практики"
+            ],
+            "correct_index": 1
+          }
+        ]
+      },
+      {
+        "id": "rt-05",
+        "level": "B2+",
+        "module": "dtb_c1_beruf",
+        "title": "Nachhaltigkeit im Büro: Kleine Schritte mit großer Wirkung",
+        "read_time_min": 3,
+        "body": "Umweltbewusstes Handeln beschränkt sich längst nicht mehr auf den privaten Bereich. Immer mehr Firmen prüfen, wie sie Ressourcen sparen und ihren ökologischen Fußabdruck verringern können. In vielen Fällen lassen sich bereits durch einfache Maßnahmen beachtliche Einsparungen erzielen – etwa durch papierlose Prozesse oder energieeffiziente Geräte. Dessen ungeachtet scheitern manche Initiativen an mangelnder Akzeptanz, sofern die Belegschaft nicht frühzeitig einbezogen wird.",
+        "vocab_items": [
+          {
+            "match": "beschränkt sich",
+            "word": "sich beschränken auf + Akk.",
+            "level": "B2",
+            "translation_uk": "обмежуватися чимось",
+            "example": "Umweltbewusstes Handeln beschränkt sich nicht auf den Privatbereich.",
+            "note": "керування auf + Akkusativ"
+          },
+          {
+            "match": "ökologischen Fußabdruck",
+            "word": "der ökologische Fußabdruck",
+            "level": "B2",
+            "translation_uk": "екологічний слід",
+            "example": "Firmen wollen ihren ökologischen Fußabdruck verringern.",
+            "note": "стійке словосполучення для тем екології"
+          },
+          {
+            "match": "beachtliche",
+            "word": "beachtlich",
+            "level": "C1",
+            "translation_uk": "помітний, значний, вартий уваги",
+            "example": "Durch einfache Maßnahmen lassen sich beachtliche Einsparungen erzielen.",
+            "note": "виразний замінник до 'groß'"
+          },
+          {
+            "match": "erzielen",
+            "word": "Einsparungen / Ergebnisse erzielen",
+            "level": "C1",
+            "translation_uk": "досягати (економії, результатів)",
+            "example": "Wir konnten beachtliche Einsparungen erzielen.",
+            "note": "ділова колокація C1"
+          },
+          {
+            "match": "Dessen ungeachtet",
+            "word": "dessen ungeachtet",
+            "level": "C1",
+            "translation_uk": "попри це, незважаючи на це",
+            "example": "Dessen ungeachtet scheitern manche Initiativen.",
+            "note": "конектор C1 на позиції 1"
+          },
+          {
+            "match": "sofern",
+            "word": "sofern",
+            "level": "B2",
+            "translation_uk": "якщо, за умови що",
+            "example": "Initiativen scheitern, sofern das Team nicht einbezogen wird.",
+            "note": "точніший синонім до 'wenn'"
+          }
+        ],
+        "questions": [
+          {
+            "question": "Як компанії можуть досягти помітної економії ресурсів?",
+            "options": [
+              "Через безпаперові процеси та енергоощадну техніку",
+              "Через повне вимкнення опалення",
+              "Через збільшення кількості друкованих звітів"
+            ],
+            "correct_index": 0
+          },
+          {
+            "question": "Чому частина екоініціатив у компаніях провалюється?",
+            "options": [
+              "Бо вони завжди занадто дешеві",
+              "Бо колектив не залучають на ранньому етапі",
+              "Бо клієнти проти екології"
+            ],
+            "correct_index": 1
+          }
+        ]
+      },
+      {
+        "id": "rt-06",
+        "level": "C1",
+        "module": "goethe_c1",
+        "title": "Zeitdruck und Konzentration in der digitalen Welt",
+        "read_time_min": 4,
+        "body": "Ständige Benachrichtigungen und parallele Aufgaben prägen heute den Alltag vieler Berufstätiger. Zwar entsteht oft der Eindruck hoher Produktivität, doch tatsächlich führt häufiges Wechseln zwischen Tätigkeiten zu erheblichen Reibungsverlusten. Fachleute raten daher dazu, feste Fokuszeiten einzurichten und digitale Störquellen bewusst auszublenden. Nur wer den Anforderungen moderner Kommunikation klare Grenzen setzt, kann komplexe Aufgaben souverän bewältigen.",
+        "vocab_items": [
+          {
+            "match": "prägen",
+            "word": "prägen",
+            "level": "B2",
+            "translation_uk": "формувати, визначати характер",
+            "example": "Ständige Benachrichtigungen prägen heute den Alltag.",
+            "note": "перехідне дієслово (Akk.)"
+          },
+          {
+            "match": "Reibungsverlusten",
+            "word": "der Reibungsverlust",
+            "level": "C1",
+            "translation_uk": "втрата ефективності, «тертя» в роботі",
+            "example": "Häufiges Wechseln führt zu erheblichen Reibungsverlusten.",
+            "note": "метафора рівня C1 для проєктного менеджменту"
+          },
+          {
+            "match": "erheblichen",
+            "word": "erheblich",
+            "level": "C1",
+            "translation_uk": "суттєвий, значний",
+            "example": "Das führt zu erheblichen Verzögerungen.",
+            "note": "часто в офіційних звітах і есеях"
+          },
+          {
+            "match": "auszublenden",
+            "word": "Störquellen ausblenden",
+            "level": "C1",
+            "translation_uk": "відсіювати / ігнорувати подразники",
+            "example": "Es hilft, digitale Störquellen bewusst auszublenden.",
+            "note": "відокремлюваний префікс aus-"
+          },
+          {
+            "match": "souverän",
+            "word": "souverän",
+            "level": "C1",
+            "translation_uk": "впевнено, майстерно",
+            "example": "Man kann komplexe Aufgaben souverän bewältigen.",
+            "note": "висока оцінка стилю виконання"
+          },
+          {
+            "match": "bewältigen",
+            "word": "Aufgaben / Krisen bewältigen",
+            "level": "B2",
+            "translation_uk": "долати, справлятися з (завданнями/кризою)",
+            "example": "Gemeinsam können wir diese Herausforderung bewältigen.",
+            "note": "сильніше за 'schaffen'"
+          }
+        ],
+        "questions": [
+          {
+            "question": "До чого насправді призводить постійне перемикання між задачами?",
+            "options": [
+              "До миттєвого зростання якості",
+              "До суттєвих втрат ефективності (Reibungsverluste)",
+              "До повного зникнення стресу"
+            ],
+            "correct_index": 1
+          },
+          {
+            "question": "Що радять фахівці для збереження концентрації?",
+            "options": [
+              "Встановити фіксований час фокусу й вимикати цифрові подразники",
+              "Перевіряти месенджери щохвилини",
+              "Працювати без жодних перерв по 12 годин"
+            ],
+            "correct_index": 0
+          }
+        ]
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "dtb_c1_beruf",
+      "name": "DTB C1 (Deutsch-Test für den Beruf C1)",
+      "provider": "telc / BAMF",
+      "format_note": "Комплексний професійний екзамен (письмова частина 135 хв без перерв + усна ~16 хв без часу на підготовку).",
+      "sections": [
+        {
+          "id": "lesen",
+          "title": "Lesen (Читання)",
+          "duration_min": 45,
+          "parts": 4,
+          "tasks_summary": "Робочі інструкції, правила, інформація про ринок праці, професійні тексти."
+        },
+        {
+          "id": "lesen_schreiben",
+          "title": "Lesen und Schreiben",
+          "duration_min": 20,
+          "parts": 1,
+          "tasks_summary": "Опрацювання вхідного тексту та написання ділової відповіді або робочого листа."
+        },
+        {
+          "id": "hoeren",
+          "title": "Hören (Аудіювання)",
+          "duration_min": 20,
+          "parts": 4,
+          "tasks_summary": "Оголошення, інструкції, наради, радіорепортажі (аудіо переважно звучить один раз)."
+        },
+        {
+          "id": "hoeren_schreiben",
+          "title": "Hören und Schreiben",
+          "duration_min": 5,
+          "parts": 1,
+          "tasks_summary": "Швидке фіксування телефонної нотатки або структурованого повідомлення за аудіо."
+        },
+        {
+          "id": "sprachbausteine_schreiben",
+          "title": "Sprachbausteine und Schreiben",
+          "duration_min": 45,
+          "parts": 3,
+          "tasks_summary": "Граматико-лексичні конструкції + розгорнута офіційна позиція (Stellungnahme) для керівництва або клієнта."
+        },
+        {
+          "id": "muendlich",
+          "title": "Mündliche Prüfung (Усна частина)",
+          "duration_min": 16,
+          "prep_min": 0,
+          "parts": 3,
+          "tasks_summary": "1: Презентація теми та відповіді екзаменаторам. 2: Обговорення робочої ситуації з колегою. 3: Спільний пошук рішення."
+        }
+      ],
+      "sample_tasks": [
+        {
+          "id": "dtb_stellungnahme_desksharing",
+          "prompt_mode": "schreiben",
+          "part_label": "Schreiben · Stellungnahme an die Geschäftsleitung",
+          "duration_min": 35,
+          "title": "Einführung von Desk-Sharing und flexiblen Arbeitszeiten im Betrieb",
+          "situation": "Die Geschäftsleitung plant, feste Arbeitsplätze abzuschaffen und ein Desk-Sharing-Konzept einzuführen. Schreiben Sie im Namen Ihrer Abteilung eine sachliche Stellungnahme.",
+          "points": [
+            "Beziehen Sie klar Stellung zum geplanten Konzept.",
+            "Nennen Sie konkrete Chancen (Kostenersparnis, Flexibilität) und Herausforderungen (Konzentration, Ergonomie).",
+            "Unterbreiten Sie realistische Vorschläge für eine schrittweise Einführung (z. B. Ruhezonen, Buchungssystem)."
+          ],
+          "redemittel": [
+            "Im Folgenden möchte ich zu dem geplanten Vorhaben Stellung beziehen.",
+            "Dabei sollte den unterschiedlichen Anforderungen der Abteilungen Rechnung getragen werden.",
+            "Wir schlagen daher vor, zunächst eine dreimonatige Testphase in Betracht zu ziehen."
+          ]
+        },
+        {
+          "id": "dtb_lesen_schreiben_reklamation",
+          "prompt_mode": "schreiben",
+          "part_label": "Lesen und Schreiben · Geschäftliche E-Mail (20 хв)",
+          "duration_min": 20,
+          "title": "Kundenbeschwerde wegen wiederholter Lieferverzögerung beantworten",
+          "situation": "Ein langjähriger Geschäftskunde beschwert sich schriftlich darüber, dass zwei Bestellungen zu spät und unvollständig eingetroffen sind. Antworten Sie höflich, professionell und lösungsorientiert.",
+          "points": [
+            "Entschuldigen Sie sich angemessen für die entstandenen Unannehmlichkeiten.",
+            "Erklären Sie kurz die Ursache (Systemumstellung im Lager), ohne Ausreden zu suchen.",
+            "Nennen Sie konkrete Maßnahmen zur sofortigen Nachlieferung und ein Kulanzangebot."
+          ],
+          "redemittel": [
+            "Für die entstandenen Unannehmlichkeiten bitten wir Sie ausdrücklich um Entschuldigung.",
+            "Wir haben bereits entsprechende Maßnahmen ergriffen, um zeitnah Abhilfe zu schaffen.",
+            "Als Zeichen unseres Entgegenkommens gewähren wir Ihnen ..."
+          ]
+        },
+        {
+          "id": "dtb_stellungnahme_ki_budget",
+          "prompt_mode": "schreiben",
+          "part_label": "Schreiben · Antrag / Stellungnahme",
+          "duration_min": 35,
+          "title": "Weiterbildungsbudget für KI- und Automatisierungstools im Team",
+          "situation": "Ihr Unternehmen überlegt, ob es ein Weiterbildungsbudget für digitale KI-Werkzeuge bereitstellen soll. Verfassen Sie eine überzeugende Stellungnahme für die Personalabteilung.",
+          "points": [
+            "Begründen Sie den konkreten Nutzen für die täglichen Arbeitsabläufe.",
+            "Gehen Sie auf Bedenken hinsichtlich Datenschutz und Einarbeitungszeit ein.",
+            "Skizzieren Sie ein konkretes Schulungsformat (Workshops, Richtlinien)."
+          ],
+          "redemittel": [
+            "In Anbetracht des zunehmenden Wettbewerbsdrucks ist es unerlässlich, ...",
+            "Durch gezielte Schulungen lässt sich ein wesentlicher Beitrag zur Effizienzsteigerung leisten.",
+            "Für eine vertiefende Rücksprache stehe ich Ihnen jederzeit gerne zur Verfügung."
+          ]
+        },
+        {
+          "id": "dtb_sprechen_praesentation",
+          "prompt_mode": "sprechen",
+          "part_label": "Mündlich Teil 1 · Präsentation ohne Vorbereitung",
+          "duration_min": 6,
+          "title": "Ein erfolgreiches Projekt oder eine Prozessverbesserung im Beruf",
+          "situation": "Stellen Sie spontan (ca. 3 Minuten) ein Projekt, ein Produkt oder eine Arbeitsverbesserung aus Ihrem Berufsfeld vor und beantworten Sie anschließend Rückfragen der Prüfenden.",
+          "points": [
+            "Beschreiben Sie Ausgangslage, Ziel und Ihre eigene Rolle.",
+            "Erklären Sie, welche Hürden aufgetreten sind und wie sie gelöst wurden.",
+            "Ziehen Sie ein Fazit: Was hat das Projekt nachhaltig verändert?"
+          ],
+          "redemittel": [
+            "Ich möchte Ihnen heute ein Projekt vorstellen, das mir besonders am Herzen liegt.",
+            "Die größte Herausforderung bestand darin, ... unter einen Hut zu bringen.",
+            "Rückblickend hat sich gezeigt, dass sich dieser Aufwand eindeutig gelohnt hat."
+          ]
+        },
+        {
+          "id": "dtb_sprechen_problemloesung",
+          "prompt_mode": "sprechen",
+          "part_label": "Mündlich Teil 2 & 3 · Kollegengespräch + Lösung",
+          "duration_min": 10,
+          "title": "Kurzfristige Umverteilung von Aufgaben vor einer wichtigen Deadline",
+          "situation": "Zwei Teammitglieder sind kurzfristig erkrankt, während am Freitag eine wichtige Kundenpräsentation ansteht. Besprechen Sie die Situation mit einer Kollegin / einem Kollegen und finden Sie gemeinsam eine tragfähige Lösung.",
+          "points": [
+            "Priorisieren Sie gemeinsam die dringendsten Aufgabenpakete.",
+            "Verhandeln Sie fair über Kapazitäten, Überstunden oder externe Unterstützung.",
+            "Einigen Sie sich auf einen verbindlichen Zeitplan bis Freitag."
+          ],
+          "redemittel": [
+            "Ich schlage vor, dass wir zunächst die kritischen Punkte zur Sprache bringen.",
+            "Unter diesen Umständen müssen wir wohl einen Kompromiss eingehen.",
+            "Halten wir also fest: Du übernimmst ..., und ich kümmere mich um ..."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goethe_c1",
+      "name": "Goethe-Zertifikat C1",
+      "provider": "Goethe-Institut",
+      "format_note": "Модульний формат із 2024 року: кожен із 4 модулів можна складати окремо. Прохідний бал — 60/100.",
+      "sections": [
+        {
+          "id": "lesen",
+          "title": "Lesen (Читання)",
+          "duration_min": 65,
+          "parts": 4,
+          "tasks_summary": "Науково-популярні й журналістські тексти, реконструкція тексту, зіставлення позицій експертів."
+        },
+        {
+          "id": "hoeren",
+          "title": "Hören (Аудіювання)",
+          "duration_min": 40,
+          "parts": 4,
+          "tasks_summary": "Подкасти, радіоінтерв'ю, дискусії, лекції. Розуміння деталей, підтексту та ставлення мовців."
+        },
+        {
+          "id": "schreiben",
+          "title": "Schreiben (Письмо)",
+          "duration_min": 75,
+          "parts": 2,
+          "tasks_summary": "Частина 1: розгорнутий коментар на форумі (~230 слів, 60 балів). Частина 2: офіційний/напівофіційний лист (~120 слів, 40 балів)."
+        },
+        {
+          "id": "sprechen",
+          "title": "Sprechen (Говоріння)",
+          "duration_min": 20,
+          "prep_min": 20,
+          "parts": 2,
+          "tasks_summary": "Частина 1: структурована презентація на складну тему + відповіді на запитання. Частина 2: дебати й пошук спільного рішення."
+        }
+      ],
+      "sample_tasks": [
+        {
+          "id": "goethe_forum_homeoffice",
+          "prompt_mode": "schreiben",
+          "part_label": "Schreiben Teil 1 · Forumbeitrag (~230 слів)",
+          "duration_min": 50,
+          "title": "Homeoffice vs. Präsenzpflicht: Wie arbeiten wir in Zukunft?",
+          "situation": "In einem Online-Forum wird diskutiert, ob Unternehmen wieder eine verpflichtende Präsenz im Büro einführen sollten. Verfassen Sie einen strukturierten Forumsbeitrag (ca. 230 Wörter).",
+          "points": [
+            "Äußern Sie Ihre Meinung zur Rückkehr ins Büro.",
+            "Nennen Sie Gründe, warum hybride Arbeitsmodelle für viele attraktiv sind.",
+            "Wägen Sie mögliche Nachteile von reinem Homeoffice für die Teamkultur ab.",
+            "Schlagen Sie eine praktikable Lösung für Unternehmen und Beschäftigte vor."
+          ],
+          "redemittel": [
+            "Es lässt sich nicht von der Hand weisen, dass ...",
+            "Einerseits ..., andererseits sollte man nicht außer Acht lassen, dass ...",
+            "In Anbetracht dieser Entwicklung wäre es ratsam, ..."
+          ]
+        },
+        {
+          "id": "goethe_forum_ki_bildung",
+          "prompt_mode": "schreiben",
+          "part_label": "Schreiben Teil 1 · Forumbeitrag (~230 слів)",
+          "duration_min": 50,
+          "title": "Künstliche Intelligenz im Studium und in der Weiterbildung",
+          "situation": "Immer mehr Lernende nutzen KI-Werkzeuge für Texte, Recherchen und Übersetzungen. Schreiben Sie einen fundierten Forumsbeitrag (ca. 230 Wörter).",
+          "points": [
+            "Nehmen Sie Stellung zum Einsatz von KI beim Lernen.",
+            "Erläutern Sie Chancen für individuelles Lernen und Effizienz.",
+            "Gehen Sie auf Risiken für kritisches Denken und Eigenständigkeit ein.",
+            "Formulieren Sie konkrete Regeln für einen sinnvollen Umgang mit KI."
+          ],
+          "redemittel": [
+            "Zweifellos stellt diese Technologie ein zweischneidiges Schwert dar.",
+            "Dessen ungeachtet darf die Eigenleistung nicht in den Hintergrund rücken.",
+            "Zusammenfassend lässt sich festhalten, dass ..."
+          ]
+        },
+        {
+          "id": "goethe_brief_weiterbildung",
+          "prompt_mode": "schreiben",
+          "part_label": "Schreiben Teil 2 · Offizieller Brief (~120 слів)",
+          "duration_min": 25,
+          "title": "Beschwerde und Verbesserungsvorschlag an eine Sprachakademie",
+          "situation": "Sie besuchen einen berufsbegleitenden C1-Abendkurs. In letzter Zeit fiel der Unterricht mehrfach kurzfristig aus und die Gruppengröße wurde stark erhöht. Schreiben Sie an die Kursleitung (ca. 120 Wörter).",
+          "points": [
+            "Schildern Sie sachlich die aufgetretenen Probleme.",
+            "Erklären Sie, welche Folgen dies für Ihre Prüfungsvorbereitung hat.",
+            "Bitten Sie um konkrete Maßnahmen oder einen Ausgleich."
+          ],
+          "redemittel": [
+            "Mit großem Bedauern musste ich feststellen, dass ...",
+            "Ich wäre Ihnen sehr verbunden, wenn Sie zeitnah Abhilfe schaffen könnten.",
+            "Für Ihr Verständnis und eine baldige Rückmeldung danke ich Ihnen im Voraus."
+          ]
+        },
+        {
+          "id": "goethe_sprechen_vortrag",
+          "prompt_mode": "sprechen",
+          "part_label": "Sprechen Teil 1 · Vortrag + Rückfragen",
+          "duration_min": 10,
+          "title": "Lebenslanges Lernen: Chance zur Selbstverwirklichung oder ständiger Druck?",
+          "situation": "Halten Sie einen strukturierten Kurzvortrag (ca. 4–5 Minuten) und beantworten Sie anschließend Rückfragen.",
+          "points": [
+            "Beschreiben Sie mehrere Möglichkeiten der beruflichen Weiterbildung.",
+            "Gehen Sie auf Vor- und Nachteile von ständigem Weiterbildungsdruck ein.",
+            "Wägen Sie ab, wer die Verantwortung tragen sollte (Staat, Arbeitgeber, Einzelperson)."
+          ],
+          "redemittel": [
+            "Im Folgenden möchte ich zunächst auf ... eingehen und anschließend ...",
+            "Aus meiner Sicht liegt es auf der Hand, dass ...",
+            "Um auf Ihre Frage zurückzukommen: ..."
+          ]
+        },
+        {
+          "id": "goethe_sprechen_debatte",
+          "prompt_mode": "sprechen",
+          "part_label": "Sprechen Teil 2 · Diskussion",
+          "duration_min": 10,
+          "title": "Vier-Tage-Woche bei vollem Lohnausgleich einführen?",
+          "situation": "Diskutieren Sie mit Ihrer Gesprächspartnerin / Ihrem Gesprächspartner das Für und Wider der Vier-Tage-Woche und versuchen Sie, zu einer gemeinsamen Einschätzung zu gelangen.",
+          "points": [
+            "Vertreten Sie eine klare Position mit Beispielen aus verschiedenen Branchen.",
+            "Reagieren Sie differenziert auf Gegenargumente (Produktivität, Fachkräftemangel).",
+            "Erarbeiten Sie ein mögliches Pilotmodell."
+          ],
+          "redemittel": [
+            "Dem möchte ich entgegnen, dass ...",
+            "Da stimme ich Ihnen zwar teilweise zu, dennoch ...",
+            "Könnten wir uns darauf verständigen, dass ...?"
+          ]
+        }
+      ]
+    }
+  ],
+  "today": "2026-12-03"
+}

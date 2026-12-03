@@ -1,0 +1,131 @@
+{
+  "id": "goethe_c1",
+  "name": "Goethe-Zertifikat C1",
+  "provider": "Goethe-Institut",
+  "format_note": "Модульний формат із 2024 року: кожен із 4 модулів можна складати окремо. Прохідний бал — 60/100.",
+  "sections": [
+    {
+      "id": "lesen",
+      "title": "Lesen (Читання)",
+      "duration_min": 65,
+      "parts": 4,
+      "tasks_summary": "Науково-популярні й журналістські тексти, реконструкція тексту, зіставлення позицій експертів."
+    },
+    {
+      "id": "hoeren",
+      "title": "Hören (Аудіювання)",
+      "duration_min": 40,
+      "parts": 4,
+      "tasks_summary": "Подкасти, радіоінтерв'ю, дискусії, лекції. Розуміння деталей, підтексту та ставлення мовців."
+    },
+    {
+      "id": "schreiben",
+      "title": "Schreiben (Письмо)",
+      "duration_min": 75,
+      "parts": 2,
+      "tasks_summary": "Частина 1: розгорнутий коментар на форумі (~230 слів, 60 балів). Частина 2: офіційний/напівофіційний лист (~120 слів, 40 балів)."
+    },
+    {
+      "id": "sprechen",
+      "title": "Sprechen (Говоріння)",
+      "duration_min": 20,
+      "prep_min": 20,
+      "parts": 2,
+      "tasks_summary": "Частина 1: структурована презентація на складну тему + відповіді на запитання. Частина 2: дебати й пошук спільного рішення."
+    }
+  ],
+  "sample_tasks": [
+    {
+      "id": "goethe_forum_homeoffice",
+      "prompt_mode": "schreiben",
+      "part_label": "Schreiben Teil 1 · Forumbeitrag (~230 слів)",
+      "duration_min": 50,
+      "title": "Homeoffice vs. Präsenzpflicht: Wie arbeiten wir in Zukunft?",
+      "situation": "In einem Online-Forum wird diskutiert, ob Unternehmen wieder eine verpflichtende Präsenz im Büro einführen sollten. Verfassen Sie einen strukturierten Forumsbeitrag (ca. 230 Wörter).",
+      "points": [
+        "Äußern Sie Ihre Meinung zur Rückkehr ins Büro.",
+        "Nennen Sie Gründe, warum hybride Arbeitsmodelle für viele attraktiv sind.",
+        "Wägen Sie mögliche Nachteile von reinem Homeoffice für die Teamkultur ab.",
+        "Schlagen Sie eine praktikable Lösung für Unternehmen und Beschäftigte vor."
+      ],
+      "redemittel": [
+        "Es lässt sich nicht von der Hand weisen, dass ...",
+        "Einerseits ..., andererseits sollte man nicht außer Acht lassen, dass ...",
+        "In Anbetracht dieser Entwicklung wäre es ratsam, ..."
+      ]
+    },
+    {
+      "id": "goethe_forum_ki_bildung",
+      "prompt_mode": "schreiben",
+      "part_label": "Schreiben Teil 1 · Forumbeitrag (~230 слів)",
+      "duration_min": 50,
+      "title": "Künstliche Intelligenz im Studium und in der Weiterbildung",
+      "situation": "Immer mehr Lernende nutzen KI-Werkzeuge für Texte, Recherchen und Übersetzungen. Schreiben Sie einen fundierten Forumsbeitrag (ca. 230 Wörter).",
+      "points": [
+        "Nehmen Sie Stellung zum Einsatz von KI beim Lernen.",
+        "Erläutern Sie Chancen für individuelles Lernen und Effizienz.",
+        "Gehen Sie auf Risiken für kritisches Denken und Eigenständigkeit ein.",
+        "Formulieren Sie konkrete Regeln für einen sinnvollen Umgang mit KI."
+      ],
+      "redemittel": [
+        "Zweifellos stellt diese Technologie ein zweischneidiges Schwert dar.",
+        "Dessen ungeachtet darf die Eigenleistung nicht in den Hintergrund rücken.",
+        "Zusammenfassend lässt sich festhalten, dass ..."
+      ]
+    },
+    {
+      "id": "goethe_brief_weiterbildung",
+      "prompt_mode": "schreiben",
+      "part_label": "Schreiben Teil 2 · Offizieller Brief (~120 слів)",
+      "duration_min": 25,
+      "title": "Beschwerde und Verbesserungsvorschlag an eine Sprachakademie",
+      "situation": "Sie besuchen einen berufsbegleitenden C1-Abendkurs. In letzter Zeit fiel der Unterricht mehrfach kurzfristig aus und die Gruppengröße wurde stark erhöht. Schreiben Sie an die Kursleitung (ca. 120 Wörter).",
+      "points": [
+        "Schildern Sie sachlich die aufgetretenen Probleme.",
+        "Erklären Sie, welche Folgen dies für Ihre Prüfungsvorbereitung hat.",
+        "Bitten Sie um konkrete Maßnahmen oder einen Ausgleich."
+      ],
+      "redemittel": [
+        "Mit großem Bedauern musste ich feststellen, dass ...",
+        "Ich wäre Ihnen sehr verbunden, wenn Sie zeitnah Abhilfe schaffen könnten.",
+        "Für Ihr Verständnis und eine baldige Rückmeldung danke ich Ihnen im Voraus."
+      ]
+    },
+    {
+      "id": "goethe_sprechen_vortrag",
+      "prompt_mode": "sprechen",
+      "part_label": "Sprechen Teil 1 · Vortrag + Rückfragen",
+      "duration_min": 10,
+      "title": "Lebenslanges Lernen: Chance zur Selbstverwirklichung oder ständiger Druck?",
+      "situation": "Halten Sie einen strukturierten Kurzvortrag (ca. 4–5 Minuten) und beantworten Sie anschließend Rückfragen.",
+      "points": [
+        "Beschreiben Sie mehrere Möglichkeiten der beruflichen Weiterbildung.",
+        "Gehen Sie auf Vor- und Nachteile von ständigem Weiterbildungsdruck ein.",
+        "Wägen Sie ab, wer die Verantwortung tragen sollte (Staat, Arbeitgeber, Einzelperson)."
+      ],
+      "redemittel": [
+        "Im Folgenden möchte ich zunächst auf ... eingehen und anschließend ...",
+        "Aus meiner Sicht liegt es auf der Hand, dass ...",
+        "Um auf Ihre Frage zurückzukommen: ..."
+      ]
+    },
+    {
+      "id": "goethe_sprechen_debatte",
+      "prompt_mode": "sprechen",
+      "part_label": "Sprechen Teil 2 · Diskussion",
+      "duration_min": 10,
+      "title": "Vier-Tage-Woche bei vollem Lohnausgleich einführen?",
+      "situation": "Diskutieren Sie mit Ihrer Gesprächspartnerin / Ihrem Gesprächspartner das Für und Wider der Vier-Tage-Woche und versuchen Sie, zu einer gemeinsamen Einschätzung zu gelangen.",
+      "points": [
+        "Vertreten Sie eine klare Position mit Beispielen aus verschiedenen Branchen.",
+        "Reagieren Sie differenziert auf Gegenargumente (Produktivität, Fachkräftemangel).",
+        "Erarbeiten Sie ein mögliches Pilotmodell."
+      ],
+      "redemittel": [
+        "Dem möchte ich entgegnen, dass ...",
+        "Da stimme ich Ihnen zwar teilweise zu, dennoch ...",
+        "Könnten wir uns darauf verständigen, dass ...?"
+      ]
+    }
+  ]
+}

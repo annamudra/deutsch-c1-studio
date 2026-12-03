@@ -1,0 +1,451 @@
+{
+  "version": "1.0",
+  "title": "Аудит рівня B2 та закриття прогалин",
+  "xp_reward": 35,
+  "topics": [
+    {
+      "id": "b2_passiv",
+      "title": "Passiv & Alternativen",
+      "description": "Vorgangspassiv, Zustandspassiv, Passiv mit Modalverben, man / sich lassen.",
+      "guide": {
+        "summary": "На B2 часто плутають процес (werden + Partizip II) і стан результату (sein + Partizip II), а також порядок дієслів у пасиві з модальними дієсловами.",
+        "tips": [
+          "Процес (дія триває зараз чи відбулася): «Das Dokument wird / wurde geprüft.»",
+          "Результат (вже готовий стан): «Das Dokument ist / war bereits geprüft.»",
+          "Модальний пасив: «Das Problem muss sofort gelöst werden.» (Partizip II + werden)."
+        ],
+        "examples": [
+          "Der Bericht muss bis Freitag fertiggestellt werden.",
+          "Die Türen sind ab 20 Uhr abgeschlossen (стан)."
+        ]
+      },
+      "srs_cards": [
+        {
+          "category": "Grammatik B2",
+          "sentence_cloze": "Der Antrag muss bis Ende der Woche {{eingereicht werden}}.",
+          "answer": "eingereicht werden",
+          "translation_uk": "Заяву потрібно подати до кінця тижня.",
+          "note": "Пасив із модальним дієсловом: Partizip II + werden у кінці."
+        },
+        {
+          "category": "Grammatik B2",
+          "sentence_cloze": "Als ich ankam, {{war}} das Büro bereits {{abgeschlossen}}.",
+          "answer": "war",
+          "translation_uk": "Коли я прийшла, офіс уже був замкнений (стан).",
+          "note": "Zustandspassiv у Präteritum: war + Partizip II (без worden!)."
+        }
+      ],
+      "questions": [
+        {
+          "id": "b2p-1",
+          "question": "Обери правильний пасив із модальним дієсловом:",
+          "prompt_de": "Alle Rechnungen müssen bis zum Monatsende ___.",
+          "options": [
+            "bezahlen werden",
+            "bezahlt werden",
+            "bezahlt worden",
+            "zu bezahlen"
+          ],
+          "correct_index": 1,
+          "explanation": "У теперішньому часі модального пасиву завжди: Partizip II («bezahlt») + інфінітив «werden»."
+        },
+        {
+          "id": "b2p-2",
+          "question": "Де в реченні описано СТАН (Zustandspassiv), а не процес?",
+          "prompt_de": "Die Besprechung ist vorbei, die Ergebnisse ___ schon protokolliert.",
+          "options": [
+            "werden",
+            "sind",
+            "wurden",
+            "haben"
+          ],
+          "correct_index": 1,
+          "explanation": "Результат дії вже готовий на теперішній момент → «sind protokolliert» (Zustandspassiv)."
+        },
+        {
+          "id": "b2p-3",
+          "question": "Як замінити пасив із «können» конструкцією «sich lassen»?",
+          "prompt_de": "«Das Problem kann schnell gelöst werden.» → Das Problem lässt sich schnell ___.",
+          "options": [
+            "gelöst",
+            "lösen",
+            "zu lösen",
+            "lösend"
+          ],
+          "correct_index": 1,
+          "explanation": "«Sich lassen + чистий Infinitiv (без zu)» = пасив можливості (kann gelöst werden)."
+        }
+      ]
+    },
+    {
+      "id": "b2_konjunktiv2",
+      "title": "Konjunktiv II (Нереальність і ввічливість)",
+      "description": "Минулий Konjunktiv II (hätte/wäre + Partizip II), нереальні умови та порівняння.",
+      "guide": {
+        "summary": "На B2 важливо впевнено будувати нереальні умови у минулому (якби тоді зробили інакше...) і не змішувати «hätte» з «wäre».",
+        "tips": [
+          "Нереальне минуле: «hätte / wäre + Partizip II» (якщо з модальним: «hätte + Infinitiv + Modalverb»).",
+          "Нереальне порівняння: «als ob + дієслово в кінці у Konjunktiv II».",
+          "Ввічливі формули: «Ich wäre Ihnen dankbar, wenn ...»"
+        ],
+        "examples": [
+          "Wenn wir früher losgefahren wären, hätten wir den Zug erreicht.",
+          "Sie spricht, als ob sie alles wüsste."
+        ]
+      },
+      "srs_cards": [
+        {
+          "category": "Grammatik B2",
+          "sentence_cloze": "Wenn ich das gewusst hätte, {{hätte}} ich anders {{reagiert}}.",
+          "answer": "hätte",
+          "translation_uk": "Якби я це знала, я б відреагувала інакше.",
+          "note": "Konjunktiv II минулого часу для дієслів із haben."
+        },
+        {
+          "category": "Grammatik B2",
+          "sentence_cloze": "Er tut so, {{als ob}} er von dem Problem nichts {{wüsste}}.",
+          "answer": "als ob",
+          "translation_uk": "Він вдає, ніби нічого не знає про цю проблему.",
+          "note": "«als ob» вимагає дієслова в кінці речення у Konjunktiv II."
+        }
+      ],
+      "questions": [
+        {
+          "id": "b2k-1",
+          "question": "Обери правильну форму нереальної умови в минулому:",
+          "prompt_de": "Wenn wir mehr Zeit gehabt ___, ___ wir das Konzept besser getestet.",
+          "options": [
+            "haben / würden",
+            "hätten / hätten",
+            "wären / hätten",
+            "hätten / würden"
+          ],
+          "correct_index": 1,
+          "explanation": "Обидві частини описують минулу нереальну ситуацію з дієсловами на haben: «gehabt hätten ... hätten getestet»."
+        },
+        {
+          "id": "b2k-2",
+          "question": "Як правильно сказати «Я мав би це перевірити (але не зробив)»?",
+          "prompt_de": "Ich ___ das gestern noch prüfen ___.",
+          "options": [
+            "hätte / müssen",
+            "wäre / gemusst",
+            "hätte / gemusst",
+            "würde / müssen"
+          ],
+          "correct_index": 0,
+          "explanation": "З модальним дієсловом у минулому Konjunktiv II використовується подвійний інфінітив: «hätte ... prüfen müssen»."
+        },
+        {
+          "id": "b2k-3",
+          "question": "Який порядок слів правильний після «als ob»?",
+          "prompt_de": "Es sieht so aus, ___.",
+          "options": [
+            "als ob das System hätte einen Fehler",
+            "als ob das System einen Fehler hätte",
+            "als ob hätte das System einen Fehler",
+            "als das System einen Fehler hätte"
+          ],
+          "correct_index": 1,
+          "explanation": "Після «als ob» — підрядний порядок слів (дієслово у Konjunktiv II стоїть у самому кінці)."
+        }
+      ]
+    },
+    {
+      "id": "b2_relativ",
+      "title": "Relativsätze (Відносні речення)",
+      "description": "Genitiv (dessen/deren), відносні речення з прийменниками, was / wo.",
+      "guide": {
+        "summary": "Типові прогалини на B2 — вибір між «dessen» і «deren», а також відносні займенники після «alles», «nichts», «das» чи цілого речення.",
+        "tips": [
+          "«dessen» = чоловічий/середній рід однина («der Kollege, dessen Idee...»).",
+          "«deren» = жіночий рід однина ТА вся множина («die Kollegen, deren Ideen...»).",
+          "Після «alles / etwas / nichts» або до всього попереднього речення завжди ставимо «was» (або «worüber / wofür» з прийменником)."
+        ],
+        "examples": [
+          "Die Kundin, deren Bestellung verspätet ankam, erhielt eine Gutschrift.",
+          "Er kam pünktlich, was uns sehr gefreut hat."
+        ]
+      },
+      "srs_cards": [
+        {
+          "category": "Grammatik B2",
+          "sentence_cloze": "Die Mitarbeiterinnen, {{deren}} Vorschläge angenommen wurden, leiten das Projekt.",
+          "answer": "deren",
+          "translation_uk": "Працівниці, чиї пропозиції були прийняті, керують проєктом.",
+          "note": "Для жіночого роду та множини у родовому відмінку завжди «deren»."
+        },
+        {
+          "category": "Grammatik B2",
+          "sentence_cloze": "Das Team hat die Frist eingehalten, {{was}} beim Kunden gut ankam.",
+          "answer": "was",
+          "translation_uk": "Команда дотрималася дедлайну, що сподобалося клієнту.",
+          "note": "Віднесення до всього попереднього речення — завжди через «was»."
+        }
+      ],
+      "questions": [
+        {
+          "id": "b2r-1",
+          "question": "Обери правильний відносний займенник у Genitiv:",
+          "prompt_de": "Die Firma, ___ Produkte weltweit bekannt sind, expandiert weiter.",
+          "options": [
+            "dessen",
+            "deren",
+            "derer",
+            "welchen"
+          ],
+          "correct_index": 1,
+          "explanation": "«Die Firma» — жіночий рід (die), тому в родовому відмінку («чиї продукти») потрібне «deren»."
+        },
+        {
+          "id": "b2r-2",
+          "question": "Який займенник посилається на все попереднє речення?",
+          "prompt_de": "Die Kosten sind stark gestiegen, ___ zu Problemen im Budget führte.",
+          "options": [
+            "das",
+            "welches",
+            "was",
+            "wie"
+          ],
+          "correct_index": 2,
+          "explanation": "Коли відносне речення коментує цілу попередню думку/факт, використовується «was»."
+        },
+        {
+          "id": "b2r-3",
+          "question": "Обери правильний прийменник + відносний займенник:",
+          "prompt_de": "Das ist der Punkt, ___ wir noch sprechen müssen.",
+          "options": [
+            "über den",
+            "über dem",
+            "worüber",
+            "darüber"
+          ],
+          "correct_index": 0,
+          "explanation": "Посилаємось на конкретний іменник чоловічого роду («der Punkt») + sprechen über Akkusativ → «über den»."
+        }
+      ]
+    },
+    {
+      "id": "b2_praep_verben",
+      "title": "Verben mit Präpositionen & Rektion",
+      "description": "Керування дієслів і прикметників B2 (abhängen von, achten auf, verzichten auf, da-/wo-).",
+      "guide": {
+        "summary": "Неправильний прийменник або відмінок після дієслова миттєво видає прогалину на іспиті B2/C1. Важливо тримати в голові також заміну через «da(r)- / wo(r)-».",
+        "tips": [
+          "Про неістот (речі/факти): «wo(r)+Präposition» у питанні, «da(r)+Präposition» перед підрядним «dass / zu».",
+          "Про людей: завжди прийменник + займенник («auf ihn / von ihr / mit wem?»).",
+          "Ключові пари B2: abhängen von (Dat.), achten auf (Akk.), verzichten auf (Akk.), sich eignen für (Akk.)."
+        ],
+        "examples": [
+          "Wir achten darauf, dass alle Daten geschützt sind.",
+          "Auf diese Zusatzkosten können wir verzichten."
+        ]
+      },
+      "srs_cards": [
+        {
+          "category": "Rektion B2",
+          "sentence_cloze": "Der Erfolg hängt {{davon}} ab, wie gut wir im Team kommunizieren.",
+          "answer": "davon",
+          "translation_uk": "Успіх залежить від того, наскільки добре ми комунікуємо в команді.",
+          "note": "abhängen von + перед підрядним реченням вимагає «davon»."
+        },
+        {
+          "category": "Rektion B2",
+          "sentence_cloze": "Auf eine lange Pause müssen wir heute leider {{verzichten}}.",
+          "answer": "verzichten",
+          "translation_uk": "Від довгої перерви нам сьогодні, на жаль, доведеться відмовитися.",
+          "note": "auf + Akkusativ verzichten = відмовлятися / обходитися без чогось."
+        }
+      ],
+      "questions": [
+        {
+          "id": "b2v-1",
+          "question": "Який прийменник керує дієсловом «sich verlassen»?",
+          "prompt_de": "Sie können sich voll und ganz ___ unsere Unterstützung verlassen.",
+          "options": [
+            "an",
+            "auf",
+            "über",
+            "mit"
+          ],
+          "correct_index": 1,
+          "explanation": "«Sich auf + Akkusativ verlassen» = покладатися на когось/щось."
+        },
+        {
+          "id": "b2v-2",
+          "question": "Обери правильне корелятивне слово перед «dass»:",
+          "prompt_de": "Wir weisen ausdrücklich ___ hin, dass die Frist morgen abläuft.",
+          "options": [
+            "daran",
+            "darauf",
+            "damit",
+            "dafür"
+          ],
+          "correct_index": 1,
+          "explanation": "Дієслово «auf + Akkusativ hinweisen» (вказувати на щось) → перед «dass» дає «darauf»."
+        },
+        {
+          "id": "b2v-3",
+          "question": "Як правильно запитати про людину з дієсловом «warten»?",
+          "prompt_de": "___ wartest du hier vor dem Konferenzraum? — Auf meinen Kollegen.",
+          "options": [
+            "Worauf",
+            "Auf wen",
+            "Auf wem",
+            "Darauf"
+          ],
+          "correct_index": 1,
+          "explanation": "Якщо йдеться про людину, «wo(r)-» не вживається! Потрібно «Auf wen» (warten auf + Akkusativ)."
+        }
+      ]
+    },
+    {
+      "id": "b2_konnektoren",
+      "title": "Konnektoren & Wortstellung (B2)",
+      "description": "Двоскладові сполучники, obwohl/trotzdem, während, sofern, je... desto.",
+      "guide": {
+        "summary": "Головна помилка на B2 — плутати позицію дієслова після сполучників: підрядні («obwohl, während, sofern») відправляють дієслово в кінець, а прислівники («trotzdem, allerdings, folglich») тримають його на 2-й позиції.",
+        "tips": [
+          "«je + Komparativ ... (дієслово в кінці), desto + Komparativ + дієслово + підмет».",
+          "«während» може означати не лише «під час», а й контраст («тоді як»).",
+          "«sofern / vorausgesetzt, dass» = за умови, якщо."
+        ],
+        "examples": [
+          "Je genauer wir planen, desto weniger Fehler passieren später.",
+          "Wir können starten, sofern alle Unterlagen vorliegen."
+        ]
+      },
+      "srs_cards": [
+        {
+          "category": "Konnektoren B2",
+          "sentence_cloze": "{{Je}} früher wir mit der Vorbereitung beginnen, {{desto}} ruhiger wird die Prüfung.",
+          "answer": "Je",
+          "translation_uk": "Чим раніше ми почнемо підготовку, тим спокійнішим буде іспит.",
+          "note": "У частині з «je» дієслово йде в кінець, у частині з «desto» — одразу після прикметника."
+        },
+        {
+          "category": "Konnektoren B2",
+          "sentence_cloze": "Das Projekt läuft planmäßig, {{sofern}} keine weiteren Lieferengpässe auftreten.",
+          "answer": "sofern",
+          "translation_uk": "Проєкт іде за планом, якщо не виникнуть нові перебої з постачанням.",
+          "note": "Умовний сполучник B2/C1: «за умови, що / якщо»."
+        }
+      ],
+      "questions": [
+        {
+          "id": "b2c-1",
+          "question": "Обери правильний порядок слів у конструкції «je ... desto»:",
+          "prompt_de": "Je länger die Besprechung dauerte, ___.",
+          "options": [
+            "desto ungeduldiger die Teilnehmer wurden",
+            "desto ungeduldiger wurden die Teilnehmer",
+            "desto wurden die Teilnehmer ungeduldiger",
+            "umso die Teilnehmer ungeduldiger wurden"
+          ],
+          "correct_index": 1,
+          "explanation": "У другій частині формула завжди: «desto/umso + Komparativ + дієслово + підмет»."
+        },
+        {
+          "id": "b2c-2",
+          "question": "Який сполучник показує контраст між двома фактами («тоді як»)?",
+          "prompt_de": "In der IT-Branche steigt der Bedarf, ___ in anderen Sektoren Stellen abgebaut werden.",
+          "options": [
+            "während",
+            "deshalb",
+            "seitdem",
+            "damit"
+          ],
+          "correct_index": 0,
+          "explanation": "«Während» (тоді як) — базовий засіб протиставлення для B2 та C1."
+        },
+        {
+          "id": "b2c-3",
+          "question": "Де стоїть дієслово після «allerdings»?",
+          "prompt_de": "Die Idee ist gut; ___.",
+          "options": [
+            "allerdings sie kostet viel Zeit",
+            "allerdings kostet sie viel Zeit",
+            "allerdings viel Zeit sie kostet",
+            "dass allerdings sie viel Zeit kostet"
+          ],
+          "correct_index": 1,
+          "explanation": "«Allerdings» (щоправда / однак) займає позицію 1, тому на 2-й позиції стоїть дієслово («kostet»)."
+        }
+      ]
+    },
+    {
+      "id": "b2_nvv_beruf",
+      "title": "Nomen-Verb-Verbindungen & Beruf B2",
+      "description": "Базові професійні сполуки B2, без яких неможливо будувати C1-стиль.",
+      "guide": {
+        "summary": "Перед C1-зворотами варто безпомилково володіти базою B2 Beruf: «eine Frage stellen», «Kritik üben», «Verständnis haben», «Bescheid geben», «einen Termin vereinbaren».",
+        "tips": [
+          "«Kritik an + Dativ üben» (критикувати, а не Kritik machen).",
+          "«Verantwortung für + Akkusativ übernehmen» (брати відповідальність).",
+          "«auf + Akkusativ Wert legen» (надавати великого значення чомусь)."
+        ],
+        "examples": [
+          "Unser Team legt großen Wert auf transparente Kommunikation.",
+          "Ich möchte einen Termin mit der Personalabteilung vereinbaren."
+        ]
+      },
+      "srs_cards": [
+        {
+          "category": "Beruf B2",
+          "sentence_cloze": "Unsere Abteilung legt großen {{Wert}} auf pünktliche Rückmeldungen.",
+          "answer": "Wert",
+          "translation_uk": "Наш відділ надає великого значення вчасним відповідям.",
+          "note": "auf etwas (Akk.) Wert legen = цінувати / вважати важливим."
+        },
+        {
+          "category": "Beruf B2",
+          "sentence_cloze": "Wer möchte die {{Verantwortung}} für die Koordination der Kunden übernehmen?",
+          "answer": "Verantwortung",
+          "translation_uk": "Хто хоче взяти на себе відповідальність за координацію клієнтів?",
+          "note": "die Verantwortung für + Akk. übernehmen."
+        }
+      ],
+      "questions": [
+        {
+          "id": "b2n-1",
+          "question": "Яке дієслово поєднується з «einen Termin» в офіційному стилі?",
+          "prompt_de": "Gerne würde ich mit Ihnen ein Gespräch für nächste Woche ___.",
+          "options": [
+            "vereinbaren",
+            "machen",
+            "stellen",
+            "nehmen"
+          ],
+          "correct_index": 0,
+          "explanation": "«Einen Termin / ein Gespräch vereinbaren» — стандартна ділова колокація."
+        },
+        {
+          "id": "b2n-2",
+          "question": "Доповни сталу сполуку «auf ... Wert legen»:",
+          "prompt_de": "Kunden ___ großen Wert auf zuverlässigen Service.",
+          "options": [
+            "geben",
+            "machen",
+            "legen",
+            "bringen"
+          ],
+          "correct_index": 2,
+          "explanation": "«Wert auf etwas legen» — незмінна сполука рівня B2/C1."
+        },
+        {
+          "id": "b2n-3",
+          "question": "Обери правильний прийменник у фразі «Kritik üben»:",
+          "prompt_de": "Der Betriebsrat übte deutliche Kritik ___ der neuen Regelung.",
+          "options": [
+            "über",
+            "an",
+            "auf",
+            "für"
+          ],
+          "correct_index": 1,
+          "explanation": "«Kritik an + Dativ üben» = критикувати щось."
+        }
+      ]
+    }
+  ]
+}

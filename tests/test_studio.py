@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+"""Automated unit and API integration tests for Deutsch C1 Studio.
+
+All tests run against isolated temporary copies of core/ and modules/ so
+the user's real study progress and cards are never modified.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import shutil
+import tempfile
+import threading
+import unittest
+import urllib.error
+import urllib.request
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+import server
+
+
+class PersistenceTests(unittest.TestCase):
+    """Verify atomic JSON writes, rolling backups, and corruption recovery."""
+
+    def test_atomic_write_creates_backup_and_recovers_corrupted_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "profile.json"
+            server.write_json(target, {"xp": 100, "name": "Hanna"})
+            server.write_json(target, {"xp": 250, "name": "Hanna"})
+
+            bak = server.backup_path_for(target)
+            self.assertTrue(bak.exists(), "Rolling backup should be created on overwrite")
+            self.assertEqual(json.loads(bak.read_text(encoding="utf-8"))["xp"], 100)
+
+            # Simulate an interrupted/corrupted primary file
+            target.write_text("{corrupted json", encoding="utf-8")
+            recovered = server.read_json(target)
+            self.assertEqual(recovered["xp"], 100)
+            # Primary file should also be repaired on disk
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8"))["xp"], 100)
+
+            # No leftover .tmp files should remain
+            leftovers = list(Path(tmp).glob("*.tmp"))
+            self.assertEqual(leftovers, [])
+
+
+class LogicUnitTests(unittest.TestCase):
+    """Verify pure gamification and Gemini JSON import helpers."""
+
+    def test_compute_level_boundaries(self) -> None:
+        levels = server.read_json(server.ROOT_DIR / "core" / "gamification.json")["levels"]
+        lvl1 = server.compute_level(0, levels)
+        self.assertEqual(lvl1["current"]["level"], 1)
+        self.assertEqual(lvl1["next"]["level"], 2)
+
+        lvl_max = server.compute_level(5000, levels)
+        self.assertEqual(lvl_max["current"]["level"], 10)
+        self.assertIsNone(lvl_max["next"])
+
+    def test_compute_streak(self) -> None:
+        today = dt.date(2026, 12, 10)
+        self.assertEqual(server.compute_streak({}, today), 0)
+
+        # Active yesterday & day before (streak still alive today)
+        activity = {
+            "2026-12-09": {"xp": 60},
+            "2026-12-08": {"xp": 45},
+            "2026-12-06": {"xp": 80},
+        }
+        self.assertEqual(server.compute_streak(activity, today), 2)
+
+        # Active today too -> 3-day streak
+        activity["2026-12-10"] = {"xp": 30}
+        self.assertEqual(server.compute_streak(activity, today), 3)
+
+    def test_extract_and_prepare_gemini_import(self) -> None:
+        raw_gemini = """Ось твої картки:
+```json
+[
+  {
+    "sentence_cloze": "{{In Anbetracht}} der Lage müssen wir handeln.",
+    "answer": "In Anbetracht",
+    "category": "Konnektoren",
+    "translation_uk": "З огляду на ситуацію ми маємо діяти."
+  },
+  {
+    "sentence_cloze": "Das Projekt hat {{Anklang gefunden}}.",
+    "category": "Nomen-Verb-Verbindung",
+    "translation_uk": "Проєкт знайшов відгук."
+  },
+  {
+    "sentence_cloze": "Wir ziehen diese Option in Betracht.",
+    "answer": "in Betracht",
+    "category": "Nomen-Verb-Verbindung"
+  },
+  {
+    "sentence_cloze": "Неповна картка без відповіді"
+  }
+]
+```
+Готово!"""
+        items = server.extract_json_cards(raw_gemini)
+        existing = [
+            {
+                "id": "c1-020",
+                "sentence_cloze": "{{In Anbetracht}} der Lage müssen wir handeln.",
+            }
+        ]
+        added, dupes, invalid = server.prepare_cards_import(
+            items, existing, default_module="goethe_c1", today_str="2026-12-02"
+        )
+        self.assertEqual(len(added), 2)
+        self.assertEqual(dupes, 1)
+        self.assertEqual(invalid, 1)
+        self.assertEqual(added[0]["id"], "c1-021")
+        self.assertEqual(added[0]["answer"], "Anklang gefunden")
+        self.assertEqual(added[1]["id"], "c1-022")
+        self.assertIn("{{in Betracht}}", added[1]["sentence_cloze"])
+        self.assertEqual(added[1]["module"], "goethe_c1")
+
+
+class ApiIntegrationTests(unittest.TestCase):
+    """End-to-end HTTP API tests against an isolated temporary workspace."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        tmp_root = Path(self._tmp.name)
+        shutil.copytree(server.ROOT_DIR / "core", tmp_root / "core")
+        shutil.copytree(server.ROOT_DIR / "modules", tmp_root / "modules")
+
+        self._orig_core = server.CORE_DIR
+        self._orig_modules = server.MODULES_DIR
+        server.CORE_DIR = tmp_root / "core"
+        server.MODULES_DIR = tmp_root / "modules"
+
+        # Normalize temporary profile so tests are independent of user's live progress
+        tmp_profile = server.read_json(server.CORE_DIR / "profile.json")
+        tmp_profile.pop("last_level_check", None)
+        tmp_profile.pop("level_history", None)
+        tmp_profile.pop("b2_audit", None)
+        tmp_profile.pop("completed_readings", None)
+        server.write_json(server.CORE_DIR / "profile.json", tmp_profile)
+
+        self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.StudioHandler)
+        self.port = self.httpd.server_address[1]
+        self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
+        self.thread.start()
+
+    def tearDown(self) -> None:
+        self.httpd.shutdown()
+        self.httpd.server_close()
+        server.CORE_DIR = self._orig_core
+        server.MODULES_DIR = self._orig_modules
+        self._tmp.cleanup()
+
+    def _get(self, path: str) -> dict:
+        with urllib.request.urlopen(f"http://127.0.0.1:{self.port}{path}") as res:
+            return json.loads(res.read().decode("utf-8"))
+
+    def _post(self, path: str, payload: dict) -> tuple[int, dict]:
+        data = json.dumps(payload).encode("utf-8")
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}{path}",
+            data=data,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req) as res:
+                return res.status, json.loads(res.read().decode("utf-8"))
+        except urllib.error.HTTPError as err:
+            return err.code, json.loads(err.read().decode("utf-8"))
+
+    def test_state_and_seeded_content(self) -> None:
+        state = self._get("/api/state")
+        self.assertGreaterEqual(len(state["srs"]["cards"]), 20)
+        self.assertEqual(len(state["modules"]), 2)
+        for mod in state["modules"]:
+            self.assertGreaterEqual(len(mod.get("sample_tasks", [])), 5)
+
+    def test_session_complete_prevents_same_day_duplicate(self) -> None:
+        status1, state1 = self._post("/api/session/complete", {"pillar_id": "input"})
+        self.assertEqual(status1, 200)
+        xp_after_first = state1["profile"]["xp"]
+        self.assertGreaterEqual(xp_after_first, 30)
+
+        status2, state2 = self._post("/api/session/complete", {"pillar_id": "input"})
+        self.assertEqual(status2, 200)
+        self.assertEqual(state2["profile"]["xp"], xp_after_first)
+
+    def test_srs_review_and_add_and_import(self) -> None:
+        initial_count = len(self._get("/api/state")["srs"]["cards"])
+        status, state = self._post(
+            "/api/srs/review", {"card_id": "c1-001", "quality": "easy"}
+        )
+        self.assertEqual(status, 200)
+        c1 = next(c for c in state["srs"]["cards"] if c["id"] == "c1-001")
+        self.assertGreaterEqual(c1["interval_days"], 3)
+
+        status, state = self._post(
+            "/api/srs/add",
+            {
+                "module": "goethe_c1",
+                "category": "Konnektoren",
+                "sentence_cloze": "{{Ungeachtet}} der Risiken startete das Pilotprojekt.",
+                "answer": "Ungeachtet",
+                "translation_uk": "Попри ризики пілотний проєкт стартував.",
+                "note": "Genitiv",
+            },
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(len(state["srs"]["cards"]), initial_count + 1)
+        self.assertIn("card_creator", state["profile"]["unlocked_achievements"])
+        self.assertIn("book_c1", state["profile"]["unlocked_gear"])
+
+        # Import via raw_text: 1 duplicate + 1 brand new card
+        raw_text = """```json
+[
+  {
+    "sentence_cloze": "{{Ungeachtet}} der Risiken startete das Pilotprojekt.",
+    "answer": "Ungeachtet"
+  },
+  {
+    "sentence_cloze": "Diese Lösung hat sich {{als tragfähig erwiesen}}.",
+    "answer": "als tragfähig erwiesen",
+    "category": "Argumentation",
+    "translation_uk": "Це рішення виявилося життєздатним."
+  }
+]
+```"""
+        status, imp = self._post(
+            "/api/srs/import",
+            {"raw_text": raw_text, "default_module": "dtb_c1_beruf"},
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(imp["import_summary"]["added"], 1)
+        self.assertEqual(imp["import_summary"]["skipped_duplicates"], 1)
+        self.assertEqual(imp["import_summary"]["xp_earned"], 15)
+        self.assertEqual(len(imp["srs"]["cards"]), initial_count + 2)
+
+    def test_skill_boss_and_module_switch(self) -> None:
+        status, state = self._post("/api/skill/complete", {"skill_id": "goethe_boss"})
+        self.assertEqual(status, 200)
+        self.assertIn("badge_goethe", state["profile"]["unlocked_gear"])
+        xp_once = state["profile"]["xp"]
+
+        # Completing the same skill again must not double XP
+        status2, state2 = self._post("/api/skill/complete", {"skill_id": "goethe_boss"})
+        self.assertEqual(status2, 200)
+        self.assertEqual(state2["profile"]["xp"], xp_once)
+
+        # Valid vs invalid module switch
+        status_ok, switched = self._post(
+            "/api/module/switch", {"module_id": "dtb_c1_beruf"}
+        )
+        self.assertEqual(status_ok, 200)
+        self.assertEqual(switched["progress"]["active_module"], "dtb_c1_beruf")
+
+        status_bad, err = self._post("/api/module/switch", {"module_id": "unknown"})
+        self.assertEqual(status_bad, 400)
+        self.assertIn("error", err)
+
+    def test_level_test_submit_and_xp_cap(self) -> None:
+        state = self._get("/api/state")
+        questions = state["level_test"]["questions"]
+        self.assertEqual(len(questions), 14)
+
+        all_correct = {q["id"]: q["correct_index"] for q in questions}
+        status, res = self._post("/api/level-test/submit", {"answers": all_correct})
+        self.assertEqual(status, 200)
+        self.assertEqual(res["level_test_result"]["cefr_code"], "C1")
+        self.assertEqual(res["level_test_result"]["score_pct"], 100)
+        self.assertEqual(res["level_test_result"]["xp_earned"], 30)
+        self.assertEqual(res["profile"]["last_level_check"]["cefr_code"], "C1")
+
+        # Retaking on the same day should update assessment without awarding duplicate XP
+        partial = {q["id"]: 3 if q["correct_index"] != 3 else 0 for q in questions[:7]}
+        status2, res2 = self._post("/api/level-test/submit", {"answers": partial})
+        self.assertEqual(status2, 200)
+        self.assertEqual(res2["level_test_result"]["xp_earned"], 0)
+        self.assertEqual(res2["profile"]["xp"], res["profile"]["xp"])
+        self.assertEqual(len(res2["profile"]["level_history"]), 2)
+
+    def test_b2_audit_gap_detection_and_partial_retest(self) -> None:
+        state = self._get("/api/state")
+        topics = state["b2_audit"]["topics"]
+        self.assertEqual(len(topics), 6)
+
+        # Make topic 0 fail 1 question, all other topics 100%
+        answers = {}
+        for t_idx, t in enumerate(topics):
+            for q_idx, q in enumerate(t["questions"]):
+                if t_idx == 0 and q_idx == 0:
+                    answers[q["id"]] = (q["correct_index"] + 1) % 4
+                else:
+                    answers[q["id"]] = q["correct_index"]
+
+        status, res = self._post("/api/b2-audit/submit", {"answers": answers})
+        self.assertEqual(status, 200)
+        audit = res["b2_audit_result"]
+        self.assertEqual(audit["gaps"], [topics[0]["id"]])
+        self.assertEqual(audit["xp_earned"], 35)
+
+        # Re-test only the gap topic with 100% correct -> gap should close, no extra XP same day
+        gap_answers = {q["id"]: q["correct_index"] for q in topics[0]["questions"]}
+        status2, res2 = self._post(
+            "/api/b2-audit/submit",
+            {"answers": gap_answers, "topic_ids": [topics[0]["id"]]},
+        )
+        self.assertEqual(status2, 200)
+        audit2 = res2["b2_audit_result"]
+        self.assertEqual(audit2["gaps"], [])
+        self.assertEqual(audit2["overall_pct"], 100)
+        self.assertEqual(audit2["xp_earned"], 0)
+
+    def test_vocab_add_toggle_and_delete(self) -> None:
+        state = self._get("/api/state")
+        initial_count = len(state["vocab"]["words"])
+        self.assertGreaterEqual(initial_count, 6)
+
+        status, res = self._post(
+            "/api/vocab/add",
+            {
+                "word": "die Zumutung",
+                "level": "C1",
+                "translation_uk": "нахабство, надмірна вимога",
+                "example": "Diese Arbeitsbedingungen sind eine echte Zumutung.",
+            },
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(len(res["vocab"]["words"]), initial_count + 1)
+        added = res["vocab"]["words"][-1]
+        self.assertEqual(added["level"], "C1")
+        self.assertEqual(added["status"], "learning")
+
+        # Duplicate word at same level should be rejected
+        status_dup, err = self._post(
+            "/api/vocab/add",
+            {"word": "die Zumutung", "level": "C1", "translation_uk": "дубль"},
+        )
+        self.assertEqual(status_dup, 400)
+        self.assertIn("error", err)
+
+        # Toggle learning -> mastered
+        status_t, res_t = self._post("/api/vocab/toggle", {"id": added["id"]})
+        self.assertEqual(status_t, 200)
+        toggled = next(w for w in res_t["vocab"]["words"] if w["id"] == added["id"])
+        self.assertEqual(toggled["status"], "mastered")
+
+        # Delete word
+        status_d, res_d = self._post("/api/vocab/delete", {"id": added["id"]})
+        self.assertEqual(status_d, 200)
+        self.assertEqual(len(res_d["vocab"]["words"]), initial_count)
+
+    def test_reading_texts_integrity_and_complete(self) -> None:
+        state = self._get("/api/state")
+        texts = state["reading_texts"]["texts"]
+        self.assertEqual(len(texts), 6)
+        for t in texts:
+            body_low = t["body"].lower()
+            self.assertGreaterEqual(len(t["vocab_items"]), 5)
+            for item in t["vocab_items"]:
+                self.assertIn(item["match"].lower(), body_low)
+
+        status, res = self._post("/api/reading/complete", {"text_id": "rt-01"})
+        self.assertEqual(status, 200)
+        self.assertEqual(res["reading_xp_earned"], 25)
+        self.assertIn("rt-01", res["profile"]["completed_readings"])
+
+        # Completing the same text again should not duplicate XP
+        status2, res2 = self._post("/api/reading/complete", {"text_id": "rt-01"})
+        self.assertEqual(status2, 200)
+        self.assertEqual(res2["reading_xp_earned"], 0)
+        self.assertEqual(res2["profile"]["xp"], res["profile"]["xp"])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

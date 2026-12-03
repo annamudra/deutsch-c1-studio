@@ -1,0 +1,156 @@
+{
+  "xp_rewards": {
+    "pillar_input": 30,
+    "pillar_capture": 20,
+    "pillar_srs": 25,
+    "pillar_output": 40,
+    "srs_review": 5,
+    "srs_add": 15,
+    "skill_complete": 45,
+    "boss_defeat": 120
+  },
+  "max_level": 10,
+  "levels": [
+    { "level": 1, "min_xp": 0, "title_uk": "Старт (B2 Beruf)", "title_de": "Startpunkt B2", "milestone": "Точка А: база B2 Beruf" },
+    { "level": 2, "min_xp": 100, "title_uk": "Архітекторка речень", "title_de": "Satz-Architektin", "milestone": "Перші C1-конектори в активі" },
+    { "level": 3, "min_xp": 250, "title_uk": "Мисливиця за колокаціями", "title_de": "Kollokations-Jägerin", "milestone": "Nomen-Verb-Verbindungen" },
+    { "level": 4, "min_xp": 450, "title_uk": "Будівнича мосту B2→C1", "title_de": "Brückenbauerin", "milestone": "Упевнене читання на рівні C1" },
+    { "level": 5, "min_xp": 700, "title_uk": "Майстриня стилю", "title_de": "Stil-Meisterin", "milestone": "Екватор шляху до C1" },
+    { "level": 6, "min_xp": 1000, "title_uk": "Ділова дипломатка", "title_de": "Berufs-Diplomatin", "milestone": "Регістр і нюанси C1" },
+    { "level": 7, "min_xp": 1350, "title_uk": "Голос аргументів", "title_de": "Argumentations-Profi", "milestone": "Складні дебати й есеї" },
+    { "level": 8, "min_xp": 1750, "title_uk": "Переможниця міні-прюфунгів", "title_de": "Prüfungs-Bezwingerin", "milestone": "Пробні іспити на 60%+" },
+    { "level": 9, "min_xp": 2200, "title_uk": "Передфінішна пряма", "title_de": "Kurz vor C1", "milestone": "Автоматизація під таймер" },
+    { "level": 10, "min_xp": 2700, "title_uk": "Точка Б: Готова до C1!", "title_de": "C1-Prüfungsreif", "milestone": "Точка Б: повна готовність до C1 Prüfung" }
+  ],
+  "avatar_gear": [
+    {
+      "id": "boots_basic",
+      "slot": "boots",
+      "name": "Стартові кеди",
+      "description": "Базове взуття на старті шляху.",
+      "unlock_rule": "always"
+    },
+    {
+      "id": "boots_traveler",
+      "slot": "boots",
+      "name": "Шкіряні чобітки мандрівниці",
+      "description": "Відкривається за першу дію або серію 3 дні.",
+      "unlock_rule": "achievement:first_step"
+    },
+    {
+      "id": "boots_gold",
+      "slot": "boots",
+      "name": "Золоті чобітки C1",
+      "description": "Відкривається за серію 7 днів без пропусків.",
+      "unlock_rule": "achievement:streak_7"
+    },
+    {
+      "id": "cloak_scholar",
+      "slot": "cloak",
+      "name": "Шалик / Плащ дослідниці",
+      "description": "Відкривається за виконання денної норми XP.",
+      "unlock_rule": "achievement:daily_goal"
+    },
+    {
+      "id": "book_c1",
+      "slot": "hand_left",
+      "name": "Гримуар колокацій C1",
+      "description": "Відкривається за власну картку в картотеці.",
+      "unlock_rule": "achievement:card_creator"
+    },
+    {
+      "id": "headphones_pro",
+      "slot": "head",
+      "name": "Навушники Hören Pro",
+      "description": "Відкривається за активне пригадування (5+ карток).",
+      "unlock_rule": "achievement:srs_sprinter"
+    },
+    {
+      "id": "badge_goethe",
+      "slot": "badge",
+      "name": "Медальйон Goethe C1",
+      "description": "Відкривається за перемогу над босом Goethe C1.",
+      "unlock_rule": "skill:goethe_boss"
+    },
+    {
+      "id": "briefcase_dtb",
+      "slot": "hand_right",
+      "name": "Дипломат DTB C1 Beruf",
+      "description": "Відкривається за перемогу над босом DTB C1 Beruf.",
+      "unlock_rule": "skill:dtb_boss"
+    },
+    {
+      "id": "crown_c1",
+      "slot": "crown",
+      "name": "Корона C1-Souveränin",
+      "description": "Точка Б: досягнення максимального 10-го рівня!",
+      "unlock_rule": "level:10"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first_step",
+      "icon": "🌱",
+      "title": "Перший крок до C1",
+      "description": "Виконати першу навчальну дію в студії (відкриває чобітки!).",
+      "xp_bonus": 20,
+      "rule": "total_actions >= 1"
+    },
+    {
+      "id": "daily_goal",
+      "icon": "🔥",
+      "title": "Денна норма виконана",
+      "description": "Набрати денну ціль XP за один день (відкриває плащ).",
+      "xp_bonus": 30,
+      "rule": "any_day_goal_met"
+    },
+    {
+      "id": "full_cycle",
+      "icon": "🧩",
+      "title": "Повний цикл B2→C1",
+      "description": "Закрити всі 4 щоденні блоки методики за один день.",
+      "xp_bonus": 50,
+      "rule": "full_4_pillars_day"
+    },
+    {
+      "id": "card_creator",
+      "icon": "✍️",
+      "title": "Власна картотека",
+      "description": "Додати власну C1-картку (відкриває гримуар колокацій).",
+      "xp_bonus": 25,
+      "rule": "cards_count >= 4"
+    },
+    {
+      "id": "srs_sprinter",
+      "icon": "⚡",
+      "title": "Активне пригадування",
+      "description": "Повторити щонайменше 5 карток (відкриває навушники).",
+      "xp_bonus": 25,
+      "rule": "srs_reviews >= 5"
+    },
+    {
+      "id": "dual_explorer",
+      "icon": "🧭",
+      "title": "Подвійний приціл",
+      "description": "Спробувати обидва модулі: Goethe C1 та DTB C1 Beruf.",
+      "xp_bonus": 30,
+      "rule": "modules_used >= 2"
+    },
+    {
+      "id": "streak_3",
+      "icon": "🛡️",
+      "title": "Залізна звичка: 3 дні",
+      "description": "Тримати серію активності 3 дні поспіль.",
+      "xp_bonus": 40,
+      "rule": "streak >= 3"
+    },
+    {
+      "id": "streak_7",
+      "icon": "👑",
+      "title": "Тиждень без пропусків",
+      "description": "Тримати серію 7 днів (відкриває золоті чобітки C1!).",
+      "xp_bonus": 100,
+      "rule": "streak >= 7"
+    }
+  ]
+}

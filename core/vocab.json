@@ -1,0 +1,214 @@
+{
+  "words": [
+    {
+      "id": "v-001",
+      "level": "B2",
+      "word": "die Voraussetzung",
+      "translation_uk": "передумова, необхідна умова",
+      "example": "Gute Deutschkenntnisse sind eine wichtige Voraussetzung für diese Stelle.",
+      "note": "зазвичай із прийменником für + Akk.",
+      "status": "mastered",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-002",
+      "level": "B2",
+      "word": "berücksichtigen",
+      "translation_uk": "брати до уваги, враховувати",
+      "example": "Bei der Planung müssen wir das Budget berücksichtigen.",
+      "note": "перехідне дієслово (Akk.), не потребує прийменника",
+      "status": "mastered",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-003",
+      "level": "B2",
+      "word": "die Rückmeldung",
+      "translation_uk": "зворотний зв'язок, відповідь",
+      "example": "Vielen Dank für Ihre schnelle Rückmeldung.",
+      "note": "ділове листування B2 Beruf",
+      "status": "mastered",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-004",
+      "level": "C1",
+      "word": "unerlässlich",
+      "translation_uk": "необхідний, невід'ємний",
+      "example": "Eine klare Kommunikation ist für den Projekterfolg unerlässlich.",
+      "note": "C1-синонім до 'sehr wichtig / notwendig'",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-005",
+      "level": "C1",
+      "word": "etwas in Frage stellen",
+      "translation_uk": "ставити щось під сумнів",
+      "example": "Niemand möchte die Qualität unserer Arbeit in Frage stellen.",
+      "note": "Nomen-Verb-Verbindung C1",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-006",
+      "level": "C1",
+      "word": "tragfähig",
+      "translation_uk": "життєздатний, надійний, обґрунтований",
+      "example": "Wir brauchen eine langfristig tragfähige Lösung.",
+      "note": "сильний прикметник для Forumbeitrag і Stellungnahme",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-007",
+      "level": "C1",
+      "word": "die Entfremdung",
+      "translation_uk": "відчуження, втрата зв'язку",
+      "example": "Führungskräfte weisen auf eine zunehmende Entfremdung im Team hin.",
+      "note": "від дієслова sich entfremden",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-008",
+      "level": "C1",
+      "word": "in Anbetracht + Gen.",
+      "translation_uk": "з огляду на такий розвиток подій",
+      "example": "In Anbetracht dieser Entwicklung setzen Unternehmen auf hybride Modelle.",
+      "note": "конектор C1 замість 'wegen'",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-009",
+      "level": "B2",
+      "word": "Missverständnisse ausräumen",
+      "translation_uk": "усувати / залагоджувати непорозуміння",
+      "example": "Vor Ort kann man Missverständnisse schneller ausräumen.",
+      "note": "корисна ділова колокація",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-010",
+      "level": "C1",
+      "word": "kontrovers diskutieren",
+      "translation_uk": "жваво / суперечливо обговорювати",
+      "example": "Kaum eine Technologie wird derzeit so kontrovers diskutiert.",
+      "note": "ідеально для вступу у Forumbeitrag",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-011",
+      "level": "C1",
+      "word": "sich nicht von der Hand weisen lassen",
+      "translation_uk": "не можна заперечувати",
+      "example": "Es lässt sich nicht von der Hand weisen, dass KI Routineaufgaben beschleunigt.",
+      "note": "ключовий зворот аргументації C1",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-012",
+      "level": "C1",
+      "word": "ein zweischneidiges Schwert",
+      "translation_uk": "палиця з двома кінцями",
+      "example": "Der Einsatz erweist sich oft als zweischneidiges Schwert.",
+      "note": "для збалансованої оцінки 'за і проти'",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-013",
+      "level": "C1",
+      "word": "die Urteilskraft",
+      "translation_uk": "здатність до критичної оцінки / судження",
+      "example": "Langfristig leidet die eigene Urteilskraft.",
+      "note": "іменник жіночого роду (die Kraft)",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-014",
+      "level": "C1",
+      "word": "plädieren für + Akk.",
+      "translation_uk": "виступати за, обстоювати",
+      "example": "Experten plädieren dafür, digitale Kompetenzen zu fördern.",
+      "note": "високий стиль замість 'sind dafür'",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-015",
+      "level": "B2",
+      "word": "fundiert",
+      "translation_uk": "ґрунтовний, обґрунтований",
+      "example": "Mitarbeitende müssen lernen, Ergebnisse fundiert zu überprüfen.",
+      "note": "часто: fundiertes Wissen, fundierte Kritik",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-016",
+      "level": "C1",
+      "word": "beschleunigen",
+      "translation_uk": "прискорити",
+      "example": "Es lässt sich nicht von der Hand weisen, dass KI-gestützte Werkzeuge Routineaufgaben erheblich beschleunigen.",
+      "note": "З тексту: Künstliche Intelligenz im Arbeitsalltag: Chance oder Risiko?",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-017",
+      "level": "C1",
+      "word": "einer Sache (Dat.) Bedeutung zukommen",
+      "translation_uk": "мати важливе значення",
+      "example": "Einer offenen Feedbackkultur kommt eine zentrale Bedeutung zu.",
+      "note": "Nomen-Verb-Verbindung C1 (відокремлюваний префікс zu-)",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-018",
+      "level": "C1",
+      "word": "etwas würdigen",
+      "translation_uk": "належно оцінити, відзначити",
+      "example": "Wichtig ist, zunächst positive Aspekte zu würdigen.",
+      "note": "вищий стиль замість 'loben'",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-019",
+      "level": "C1",
+      "word": "Vorschläge unterbreiten",
+      "translation_uk": "вносити / подавати пропозиції",
+      "example": "Es ist hilfreich, konkrete Verbesserungsvorschläge zu unterbreiten.",
+      "note": "ділова колокація C1 замість 'Vorschläge machen'",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-020",
+      "level": "C1",
+      "word": "auf Akzeptanz stoßen",
+      "translation_uk": "знаходити схвалення / прийняття",
+      "example": "Sachliche Rückmeldung stößt eher auf Akzeptanz.",
+      "note": "стосується також auf Kritik / auf Verständnis stoßen",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    },
+    {
+      "id": "v-021",
+      "level": "B2",
+      "word": "Abwehr",
+      "translation_uk": "Захист",
+      "example": "Auf diese Weise stößt selbst kritische Rückmeldung bei Kolleginnen und Kollegen eher auf Akzeptanz statt auf Abwehr.",
+      "note": "З тексту: Konstruktives Feedback als Motor der Zusammenarbeit",
+      "status": "learning",
+      "added_at": "2026-12-03"
+    }
+  ]
+}

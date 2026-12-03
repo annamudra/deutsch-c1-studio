@@ -1,0 +1,999 @@
+#!/usr/bin/env python3
+"""Local HTTP server for the German C1 modular study studio."""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import shutil
+import tempfile
+import threading
+import urllib.parse
+import urllib.request
+from http import HTTPStatus
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+ROOT_DIR = Path(__file__).resolve().parent
+CORE_DIR = ROOT_DIR / "core"
+MODULES_DIR = ROOT_DIR / "modules"
+WEB_DIR = ROOT_DIR / "web"
+DATA_LOCK = threading.RLock()
+TRANSLATION_CACHE: dict[str, str] = {}
+
+
+def translate_de_uk(word: str) -> str:
+    """Translate a German word or short phrase into Ukrainian using free public translation."""
+    cleaned = str(word or "").strip()
+    if not cleaned:
+        return ""
+    cache_key = cleaned.lower()
+    if cache_key in TRANSLATION_CACHE:
+        return TRANSLATION_CACHE[cache_key]
+
+    try:
+        url = (
+            "https://translate.googleapis.com/translate_a/single"
+            "?client=gtx&sl=de&tl=uk&dt=t&q="
+            + urllib.parse.quote(cleaned)
+        )
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=5) as res:
+            data = json.loads(res.read().decode("utf-8"))
+        translated = "".join(
+            str(part[0]) for part in (data[0] or []) if part and part[0]
+        ).strip()
+        if translated:
+            TRANSLATION_CACHE[cache_key] = translated
+        return translated
+    except Exception:
+        return ""
+
+
+def backup_path_for(path: Path) -> Path:
+    """Return the hidden backup path for a JSON data file."""
+    return path.parent / ".backups" / f"{path.name}.bak"
+
+
+def read_json(path: Path) -> Any:
+    """Read and parse a UTF-8 JSON file, falling back to its backup if corrupted."""
+    with DATA_LOCK:
+        try:
+            with path.open("r", encoding="utf-8") as handle:
+                return json.load(handle)
+        except (json.JSONDecodeError, OSError):
+            bak = backup_path_for(path)
+            if bak.exists():
+                with bak.open("r", encoding="utf-8") as handle:
+                    data = json.load(handle)
+                write_json(path, data)
+                return data
+            raise
+
+
+def write_json(path: Path, data: Any) -> None:
+    """Atomically write JSON to disk with fsync and a rolling backup copy."""
+    with DATA_LOCK:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if path.exists():
+            bak = backup_path_for(path)
+            bak.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                with path.open("r", encoding="utf-8") as check_handle:
+                    json.load(check_handle)
+                shutil.copy2(path, bak)
+            except (json.JSONDecodeError, OSError):
+                pass
+
+        serialized = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+        fd, tmp_name = tempfile.mkstemp(
+            prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent)
+        )
+        tmp_path = Path(tmp_name)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                handle.write(serialized)
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(tmp_path, path)
+        except Exception:
+            tmp_path.unlink(missing_ok=True)
+            raise
+
+
+def load_modules() -> list[dict[str, Any]]:
+    """Load all exam modules from the modules/ directory."""
+    modules: list[dict[str, Any]] = []
+    if not MODULES_DIR.exists():
+        return modules
+    for exam_file in sorted(MODULES_DIR.glob("*/exam.json")):
+        modules.append(read_json(exam_file))
+    return modules
+
+
+def compute_level(xp: int, levels: list[dict[str, Any]]) -> dict[str, Any]:
+    """Determine the current level object and next-level threshold."""
+    sorted_levels = sorted(levels, key=lambda item: item["min_xp"])
+    current = sorted_levels[0]
+    next_level = None
+    for lvl in sorted_levels:
+        if xp >= lvl["min_xp"]:
+            current = lvl
+        elif next_level is None:
+            next_level = lvl
+            break
+    return {"current": current, "next": next_level}
+
+
+def compute_streak(daily_activity: dict[str, Any], today: dt.date) -> int:
+    """Count consecutive active days ending today or yesterday."""
+    active_dates = {
+        date_str
+        for date_str, info in daily_activity.items()
+        if info.get("xp", 0) > 0
+    }
+    if not active_dates:
+        return 0
+    cursor = today if today.isoformat() in active_dates else today - dt.timedelta(days=1)
+    if cursor.isoformat() not in active_dates:
+        return 0
+    streak = 0
+    while cursor.isoformat() in active_dates:
+        streak += 1
+        cursor -= dt.timedelta(days=1)
+    return streak
+
+
+def apply_gamification(
+    xp_gain: int,
+    pillar_id: str | None = None,
+    srs_review_inc: int = 0,
+) -> None:
+    """Record activity, award XP, update level/streak, and unlock achievements."""
+    profile_path = CORE_DIR / "profile.json"
+    progress_path = CORE_DIR / "progress.json"
+    gamification = read_json(CORE_DIR / "gamification.json")
+    profile = read_json(profile_path)
+    progress = read_json(progress_path)
+    srs_data = read_json(CORE_DIR / "srs_cards.json")
+
+    today = dt.date.today()
+    today_str = today.isoformat()
+
+    activity = profile.setdefault("daily_activity", {})
+    day_entry = activity.setdefault(
+        today_str, {"xp": 0, "actions": 0, "pillars": [], "srs_reviews": 0}
+    )
+    day_entry["xp"] = int(day_entry.get("xp", 0)) + xp_gain
+    day_entry["actions"] = int(day_entry.get("actions", 0)) + 1
+    day_entry["srs_reviews"] = int(day_entry.get("srs_reviews", 0)) + srs_review_inc
+    if pillar_id and pillar_id not in day_entry.setdefault("pillars", []):
+        day_entry["pillars"].append(pillar_id)
+
+    profile["xp"] = int(profile.get("xp", 0)) + xp_gain
+    profile["streak_days"] = compute_streak(activity, today)
+    progress["streak_days"] = profile["streak_days"]
+
+    total_actions = sum(int(d.get("actions", 0)) for d in activity.values())
+    total_reviews = sum(int(d.get("srs_reviews", 0)) for d in activity.values())
+    daily_goal = int(profile.get("daily_xp_goal", 60))
+    any_day_goal_met = any(int(d.get("xp", 0)) >= daily_goal for d in activity.values())
+    full_4_pillars = any(len(d.get("pillars", [])) >= 4 for d in activity.values())
+    modules_used = len(
+        {s.get("module") for s in progress.get("completed_sessions", []) if s.get("module")}
+        | {progress.get("active_module")}
+    )
+
+    rules_met = {
+        "total_actions >= 1": total_actions >= 1,
+        "any_day_goal_met": any_day_goal_met,
+        "full_4_pillars_day": full_4_pillars,
+        "cards_count >= 4": len(srs_data.get("cards", [])) >= 4,
+        "srs_reviews >= 5": total_reviews >= 5,
+        "modules_used >= 2": modules_used >= 2,
+        "streak >= 3": profile["streak_days"] >= 3,
+        "streak >= 7": profile["streak_days"] >= 7,
+    }
+
+    unlocked = set(profile.get("unlocked_achievements", []))
+    for ach in gamification.get("achievements", []):
+        if ach["id"] not in unlocked and rules_met.get(ach["rule"], False):
+            unlocked.add(ach["id"])
+            bonus = int(ach.get("xp_bonus", 0))
+            profile["xp"] += bonus
+            day_entry["xp"] += bonus
+
+    profile["unlocked_achievements"] = sorted(unlocked)
+    lvl_info = compute_level(profile["xp"], gamification.get("levels", []))
+    profile["level"] = lvl_info["current"]["level"]
+
+    completed_skills = set(profile.get("completed_skills", []))
+    gear_ids = set(profile.get("unlocked_gear", ["boots_basic"]))
+    for gear in gamification.get("avatar_gear", []):
+        rule = gear.get("unlock_rule", "")
+        if rule == "always":
+            gear_ids.add(gear["id"])
+        elif rule.startswith("achievement:") and rule.split(":", 1)[1] in unlocked:
+            gear_ids.add(gear["id"])
+        elif rule.startswith("skill:") and rule.split(":", 1)[1] in completed_skills:
+            gear_ids.add(gear["id"])
+        elif rule.startswith("level:") and profile["level"] >= int(rule.split(":", 1)[1]):
+            gear_ids.add(gear["id"])
+    profile["unlocked_gear"] = sorted(gear_ids)
+
+    write_json(profile_path, profile)
+    write_json(progress_path, progress)
+
+
+def build_state_payload() -> dict[str, Any]:
+    """Aggregate profile, gamification, skill tree, methodology, progress, SRS, and modules."""
+    profile = read_json(CORE_DIR / "profile.json")
+    gamification = read_json(CORE_DIR / "gamification.json")
+    lvl_info = compute_level(int(profile.get("xp", 0)), gamification.get("levels", []))
+    level_test_path = CORE_DIR / "level_test.json"
+    level_test = read_json(level_test_path) if level_test_path.exists() else {"questions": []}
+    b2_audit_path = CORE_DIR / "b2_audit.json"
+    b2_audit = read_json(b2_audit_path) if b2_audit_path.exists() else {"topics": []}
+    vocab_path = CORE_DIR / "vocab.json"
+    vocab = read_json(vocab_path) if vocab_path.exists() else {"words": []}
+    reading_path = CORE_DIR / "reading_texts.json"
+    reading_texts = (
+        read_json(reading_path) if reading_path.exists() else {"texts": []}
+    )
+    return {
+        "profile": profile,
+        "level_info": lvl_info,
+        "gamification": gamification,
+        "skill_tree": read_json(CORE_DIR / "skill_tree.json"),
+        "methodology": read_json(CORE_DIR / "methodology.json"),
+        "progress": read_json(CORE_DIR / "progress.json"),
+        "srs": read_json(CORE_DIR / "srs_cards.json"),
+        "level_test": level_test,
+        "b2_audit": b2_audit,
+        "vocab": vocab,
+        "reading_texts": reading_texts,
+        "modules": load_modules(),
+        "today": dt.date.today().isoformat(),
+    }
+
+
+def evaluate_b2_audit(
+    answers: dict[str, int], b2_data: dict[str, Any], topic_ids: list[str] | None = None
+) -> dict[str, Any]:
+    """Evaluate B2 topic mastery and identify specific grammar/lexical gaps."""
+    topics = b2_data.get("topics", [])
+    selected_set = set(topic_ids) if topic_ids else None
+    topic_results: list[dict[str, Any]] = []
+    gaps: list[str] = []
+    total_q = 0
+    total_correct = 0
+
+    for topic in topics:
+        tid = str(topic.get("id", ""))
+        if selected_set is not None and tid not in selected_set:
+            continue
+        questions = topic.get("questions", [])
+        correct = 0
+        for q in questions:
+            qid = str(q.get("id", ""))
+            chosen = answers.get(qid)
+            if chosen is not None and int(chosen) == int(q.get("correct_index", -1)):
+                correct += 1
+        q_count = len(questions)
+        pct = round((correct / q_count) * 100) if q_count > 0 else 0
+        has_gap = pct < 100
+        if has_gap:
+            gaps.append(tid)
+        total_q += q_count
+        total_correct += correct
+        topic_results.append(
+            {
+                "id": tid,
+                "title": topic.get("title", tid),
+                "correct": correct,
+                "total": q_count,
+                "pct": pct,
+                "has_gap": has_gap,
+            }
+        )
+
+    overall_pct = round((total_correct / total_q) * 100) if total_q > 0 else 0
+    return {
+        "date": dt.date.today().isoformat(),
+        "correct": total_correct,
+        "total": total_q,
+        "overall_pct": overall_pct,
+        "topics": topic_results,
+        "gaps": gaps,
+    }
+
+
+def evaluate_level_test(
+    answers: dict[str, int], level_test_data: dict[str, Any]
+) -> dict[str, Any]:
+    """Score a diagnostic placement test and determine estimated CEFR level."""
+    questions = level_test_data.get("questions", [])
+    total_count = len(questions)
+    correct_count = 0
+    earned_weight = 0
+    max_weight = 0
+    topic_stats: dict[str, dict[str, int]] = {}
+    weak_skills: list[str] = []
+
+    for q in questions:
+        qid = str(q.get("id", ""))
+        weight = int(q.get("weight", 1))
+        topic = str(q.get("topic", "Загальне"))
+        max_weight += weight
+        t_entry = topic_stats.setdefault(topic, {"correct": 0, "total": 0})
+        t_entry["total"] += 1
+
+        chosen = answers.get(qid)
+        if chosen is not None and int(chosen) == int(q.get("correct_index", -1)):
+            correct_count += 1
+            earned_weight += weight
+            t_entry["correct"] += 1
+        else:
+            rec_skill = str(q.get("recommended_skill", "")).strip()
+            if rec_skill and rec_skill not in weak_skills:
+                weak_skills.append(rec_skill)
+
+    score_pct = round((earned_weight / max_weight) * 100) if max_weight > 0 else 0
+    if score_pct >= 85:
+        cefr_code, cefr_label = "C1", "Впевнений C1"
+    elif score_pct >= 68:
+        cefr_code, cefr_label = "B2+", "B2+ (Перехід до C1)"
+    elif score_pct >= 50:
+        cefr_code, cefr_label = "B2.2", "B2 Beruf (Стійкий B2)"
+    elif score_pct >= 32:
+        cefr_code, cefr_label = "B2.1", "Початковий B2"
+    else:
+        cefr_code, cefr_label = "B1", "База B1 (потрібне зміцнення)"
+
+    return {
+        "date": dt.date.today().isoformat(),
+        "correct": correct_count,
+        "total": total_count,
+        "score_pct": score_pct,
+        "cefr_code": cefr_code,
+        "cefr_label": cefr_label,
+        "topics": [
+            {
+                "topic": name,
+                "correct": stat["correct"],
+                "total": stat["total"],
+                "pct": round((stat["correct"] / stat["total"]) * 100)
+                if stat["total"] > 0
+                else 0,
+            }
+            for name, stat in topic_stats.items()
+        ],
+        "recommended_skills": weak_skills[:3],
+    }
+
+
+def _normalize_sentence_key(sentence: str) -> str:
+    """Create a canonical key for duplicate detection."""
+    cleaned = re.sub(r"\s+", " ", sentence.strip().lower())
+    return cleaned
+
+
+def next_card_number(cards: list[dict[str, Any]]) -> int:
+    """Return the next sequential numeric suffix for c1-NNN card IDs."""
+    max_num = len(cards)
+    for card in cards:
+        match = re.match(r"^c1-(\d+)$", str(card.get("id", "")))
+        if match:
+            max_num = max(max_num, int(match.group(1)))
+    return max_num + 1
+
+
+def extract_json_cards(raw_text: str) -> list[Any]:
+    """Extract a JSON array (or single object) of cards from raw Gemini output."""
+    text = raw_text.strip()
+    if not text:
+        raise ValueError("Empty input")
+    fence_match = re.search(r"```(?:json)?\s*([\s\S]*?)```", text, flags=re.IGNORECASE)
+    if fence_match:
+        text = fence_match.group(1).strip()
+    try:
+        parsed = json.loads(text)
+    except json.JSONDecodeError:
+        arr_start = text.find("[")
+        arr_end = text.rfind("]")
+        if arr_start != -1 and arr_end > arr_start:
+            parsed = json.loads(text[arr_start : arr_end + 1])
+        else:
+            obj_start = text.find("{")
+            obj_end = text.rfind("}")
+            if obj_start != -1 and obj_end > obj_start:
+                parsed = json.loads(text[obj_start : obj_end + 1])
+            else:
+                raise
+    if isinstance(parsed, dict):
+        if isinstance(parsed.get("cards"), list):
+            return parsed["cards"]
+        return [parsed]
+    if isinstance(parsed, list):
+        return parsed
+    raise ValueError("Expected a JSON array of cards")
+
+
+def normalize_card_item(
+    raw: Any,
+    default_module: str = "shared",
+    valid_modules: set[str] | None = None,
+) -> dict[str, Any] | None:
+    """Validate and normalize a single card payload."""
+    if not isinstance(raw, dict):
+        return None
+    sentence = str(raw.get("sentence_cloze") or raw.get("sentence") or "").strip()
+    answer = str(raw.get("answer") or "").strip()
+    if not sentence:
+        return None
+
+    cloze_match = re.search(r"\{\{(.*?)\}\}", sentence)
+    if cloze_match and not answer:
+        answer = cloze_match.group(1).strip()
+    elif not cloze_match and answer:
+        pattern = re.compile(re.escape(answer), flags=re.IGNORECASE)
+        if pattern.search(sentence):
+            sentence = pattern.sub(lambda m: f"{{{{{m.group(0)}}}}}", sentence, count=1)
+        else:
+            return None
+
+    if not answer or "{{" not in sentence or "}}" not in sentence:
+        return None
+
+    allowed_mods = valid_modules or {"shared", "goethe_c1", "dtb_c1_beruf"}
+    raw_mod = str(raw.get("module") or default_module or "shared").strip()
+    module_val = raw_mod if raw_mod in allowed_mods else (
+        default_module if default_module in allowed_mods else "shared"
+    )
+    category_val = str(raw.get("category") or "Wortschatz").strip() or "Wortschatz"
+
+    return {
+        "module": module_val,
+        "category": category_val,
+        "sentence_cloze": sentence,
+        "answer": answer,
+        "translation_uk": str(raw.get("translation_uk") or "").strip(),
+        "note": str(raw.get("note") or "").strip(),
+    }
+
+
+def prepare_cards_import(
+    raw_items: list[Any],
+    existing_cards: list[dict[str, Any]],
+    default_module: str = "shared",
+    today_str: str | None = None,
+    valid_modules: set[str] | None = None,
+) -> tuple[list[dict[str, Any]], int, int]:
+    """Filter, deduplicate, and assign IDs to imported cards without mutating input."""
+    today_iso = today_str or dt.date.today().isoformat()
+    seen_keys = {
+        _normalize_sentence_key(str(c.get("sentence_cloze", "")))
+        for c in existing_cards
+    }
+    seq = next_card_number(existing_cards)
+    added: list[dict[str, Any]] = []
+    skipped_duplicates = 0
+    skipped_invalid = 0
+
+    for item in raw_items:
+        norm = normalize_card_item(
+            item, default_module=default_module, valid_modules=valid_modules
+        )
+        if norm is None:
+            skipped_invalid += 1
+            continue
+        key = _normalize_sentence_key(norm["sentence_cloze"])
+        if key in seen_keys:
+            skipped_duplicates += 1
+            continue
+        seen_keys.add(key)
+        added.append(
+            {
+                "id": f"c1-{seq:03d}",
+                **norm,
+                "interval_days": 1,
+                "next_review": today_iso,
+            }
+        )
+        seq += 1
+
+    return added, skipped_duplicates, skipped_invalid
+
+
+class StudioHandler(SimpleHTTPRequestHandler):
+    """Serve static frontend assets and local JSON API endpoints."""
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, directory=str(WEB_DIR), **kwargs)
+
+    def log_message(self, format: str, *args: Any) -> None:
+        """Keep console output concise."""
+        return
+
+    def end_headers(self) -> None:
+        """Prevent browser caching of local studio assets and API responses."""
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+    def _send_json(self, status: HTTPStatus, payload: Any) -> None:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _read_body(self) -> dict[str, Any]:
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length) if length > 0 else b"{}"
+        return json.loads(raw.decode("utf-8"))
+
+    def do_GET(self) -> None:
+        if self.path == "/api/state":
+            with DATA_LOCK:
+                self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+        if self.path.startswith("/api/translate"):
+            parsed = urllib.parse.urlparse(self.path)
+            params = urllib.parse.parse_qs(parsed.query)
+            word = (params.get("word") or [""])[0].strip()
+            translation = translate_de_uk(word)
+            self._send_json(
+                HTTPStatus.OK, {"word": word, "translation_uk": translation}
+            )
+            return
+        if self.path == "/":
+            self.path = "/index.html"
+        super().do_GET()
+
+    def do_POST(self) -> None:
+        try:
+            body = self._read_body()
+        except json.JSONDecodeError:
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid JSON"})
+            return
+        with DATA_LOCK:
+            self._handle_post(body)
+
+    def _handle_post(self, body: dict[str, Any]) -> None:
+
+        if self.path == "/api/profile/update":
+            profile = read_json(CORE_DIR / "profile.json")
+            if "name" in body and str(body["name"]).strip():
+                profile["name"] = str(body["name"]).strip()
+            if "daily_xp_goal" in body:
+                profile["daily_xp_goal"] = max(20, min(300, int(body["daily_xp_goal"])))
+            if "habit_reminder_time" in body and str(body["habit_reminder_time"]).strip():
+                profile["habit_reminder_time"] = str(body["habit_reminder_time"]).strip()
+            if "habit_reminder_enabled" in body:
+                profile["habit_reminder_enabled"] = bool(body["habit_reminder_enabled"])
+            write_json(CORE_DIR / "profile.json", profile)
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
+        if self.path == "/api/module/switch":
+            module_id = str(body.get("module_id", "")).strip()
+            valid_ids = {m["id"] for m in load_modules()}
+            if module_id not in valid_ids:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Unknown module"})
+                return
+            progress = read_json(CORE_DIR / "progress.json")
+            progress["active_module"] = module_id
+            write_json(CORE_DIR / "progress.json", progress)
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
+        if self.path == "/api/srs/review":
+            card_id = str(body.get("card_id", "")).strip()
+            quality = str(body.get("quality", "good"))
+            srs_data = read_json(CORE_DIR / "srs_cards.json")
+            today = dt.date.today()
+            for card in srs_data.get("cards", []):
+                if card.get("id") == card_id:
+                    current_interval = max(1, int(card.get("interval_days", 1)))
+                    if quality == "again":
+                        next_interval = 1
+                    elif quality == "hard":
+                        next_interval = max(1, round(current_interval * 1.2))
+                    elif quality == "easy":
+                        next_interval = max(3, round(current_interval * 2.5))
+                    else:
+                        next_interval = max(2, round(current_interval * 1.8))
+                    card["interval_days"] = next_interval
+                    card["next_review"] = (
+                        today + dt.timedelta(days=next_interval)
+                    ).isoformat()
+                    break
+            write_json(CORE_DIR / "srs_cards.json", srs_data)
+            gamification = read_json(CORE_DIR / "gamification.json")
+            apply_gamification(
+                int(gamification["xp_rewards"].get("srs_review", 5)),
+                srs_review_inc=1,
+            )
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
+        if self.path == "/api/srs/add":
+            sentence = str(body.get("sentence_cloze", "")).strip()
+            answer = str(body.get("answer", "")).strip()
+            if not sentence or not answer:
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {"error": "Both sentence_cloze and answer are required"},
+                )
+                return
+            srs_data = read_json(CORE_DIR / "srs_cards.json")
+            cards = srs_data.setdefault("cards", [])
+            new_card = {
+                "id": f"c1-{next_card_number(cards):03d}",
+                "module": str(body.get("module", "shared")).strip() or "shared",
+                "category": str(body.get("category", "Wortschatz")).strip()
+                or "Wortschatz",
+                "sentence_cloze": sentence,
+                "answer": answer,
+                "translation_uk": str(body.get("translation_uk", "")).strip(),
+                "note": str(body.get("note", "")).strip(),
+                "interval_days": 1,
+                "next_review": dt.date.today().isoformat(),
+            }
+            cards.append(new_card)
+            write_json(CORE_DIR / "srs_cards.json", srs_data)
+            gamification = read_json(CORE_DIR / "gamification.json")
+            apply_gamification(int(gamification["xp_rewards"].get("srs_add", 15)))
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
+        if self.path == "/api/srs/import":
+            default_module = str(body.get("default_module", "shared")).strip() or "shared"
+            valid_modules = {"shared"} | {m["id"] for m in load_modules()}
+            raw_items: list[Any]
+            if isinstance(body.get("cards"), list):
+                raw_items = body["cards"]
+            elif isinstance(body.get("raw_text"), str):
+                try:
+                    raw_items = extract_json_cards(body["raw_text"])
+                except (json.JSONDecodeError, ValueError) as exc:
+                    self._send_json(
+                        HTTPStatus.BAD_REQUEST,
+                        {"error": f"Не вдалося розпізнати JSON-масив карток: {exc}"},
+                    )
+                    return
+            else:
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {"error": "Очікується масив cards або текст raw_text із JSON."},
+                )
+                return
+
+            srs_data = read_json(CORE_DIR / "srs_cards.json")
+            cards = srs_data.setdefault("cards", [])
+            added_cards, skipped_duplicates, skipped_invalid = prepare_cards_import(
+                raw_items=raw_items,
+                existing_cards=cards,
+                default_module=default_module,
+                valid_modules=valid_modules,
+            )
+
+            xp_earned = 0
+            if added_cards:
+                cards.extend(added_cards)
+                write_json(CORE_DIR / "srs_cards.json", srs_data)
+                gamification = read_json(CORE_DIR / "gamification.json")
+                xp_per_card = int(gamification["xp_rewards"].get("srs_add", 15))
+                xp_earned = len(added_cards) * xp_per_card
+                apply_gamification(xp_earned)
+
+            payload = build_state_payload()
+            payload["import_summary"] = {
+                "added": len(added_cards),
+                "skipped_duplicates": skipped_duplicates,
+                "skipped_invalid": skipped_invalid,
+                "xp_earned": xp_earned,
+            }
+            self._send_json(HTTPStatus.OK, payload)
+            return
+
+        if self.path == "/api/skill/complete":
+            skill_id = str(body.get("skill_id", "")).strip()
+            skill_tree = read_json(CORE_DIR / "skill_tree.json")
+            target_node = None
+            for branch in skill_tree.get("branches", []):
+                for node in branch.get("nodes", []):
+                    if node.get("id") == skill_id:
+                        target_node = node
+                        break
+            if not target_node:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Unknown skill"})
+                return
+            profile = read_json(CORE_DIR / "profile.json")
+            completed = profile.setdefault("completed_skills", [])
+            if skill_id not in completed:
+                completed.append(skill_id)
+                write_json(CORE_DIR / "profile.json", profile)
+                apply_gamification(int(target_node.get("xp", 45)))
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
+        if self.path == "/api/session/complete":
+            pillar_id = str(body.get("pillar_id", "")).strip()
+            progress = read_json(CORE_DIR / "progress.json")
+            today = dt.date.today().isoformat()
+            sessions = progress.setdefault("completed_sessions", [])
+            already_done = any(
+                s.get("date") == today and s.get("pillar_id") == pillar_id
+                for s in sessions
+            )
+            if already_done:
+                self._send_json(HTTPStatus.OK, build_state_payload())
+                return
+            entry = {
+                "date": today,
+                "pillar_id": pillar_id,
+                "module": progress.get("active_module"),
+            }
+            sessions.append(entry)
+            write_json(CORE_DIR / "progress.json", progress)
+
+            gamification = read_json(CORE_DIR / "gamification.json")
+            xp_key = f"pillar_{pillar_id}"
+            xp_gain = int(gamification["xp_rewards"].get(xp_key, 25))
+            apply_gamification(xp_gain, pillar_id=pillar_id)
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
+        if self.path == "/api/level-test/submit":
+            answers_raw = body.get("answers", {})
+            if not isinstance(answers_raw, dict):
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST, {"error": "Expected answers mapping"}
+                )
+                return
+            level_test_path = CORE_DIR / "level_test.json"
+            if not level_test_path.exists():
+                self._send_json(
+                    HTTPStatus.NOT_FOUND, {"error": "Level test bank not found"}
+                )
+                return
+            level_test_data = read_json(level_test_path)
+            parsed_answers: dict[str, int] = {}
+            for k, v in answers_raw.items():
+                try:
+                    parsed_answers[str(k)] = int(v)
+                except (TypeError, ValueError):
+                    continue
+
+            result = evaluate_level_test(parsed_answers, level_test_data)
+            profile = read_json(CORE_DIR / "profile.json")
+            prev_check = profile.get("last_level_check") or {}
+            today_iso = dt.date.today().isoformat()
+            already_checked_today = prev_check.get("date") == today_iso
+
+            profile["last_level_check"] = result
+            history = profile.setdefault("level_history", [])
+            history.append(
+                {
+                    "date": result["date"],
+                    "cefr_code": result["cefr_code"],
+                    "score_pct": result["score_pct"],
+                }
+            )
+            profile["level_history"] = history[-10:]
+            write_json(CORE_DIR / "profile.json", profile)
+
+            xp_earned = 0
+            if not already_checked_today:
+                xp_earned = int(level_test_data.get("xp_reward", 30))
+                apply_gamification(xp_earned)
+
+            payload = build_state_payload()
+            payload["level_test_result"] = {**result, "xp_earned": xp_earned}
+            self._send_json(HTTPStatus.OK, payload)
+            return
+
+        if self.path == "/api/b2-audit/submit":
+            answers_raw = body.get("answers", {})
+            topic_ids = body.get("topic_ids")
+            if not isinstance(answers_raw, dict):
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST, {"error": "Expected answers mapping"}
+                )
+                return
+            b2_path = CORE_DIR / "b2_audit.json"
+            if not b2_path.exists():
+                self._send_json(
+                    HTTPStatus.NOT_FOUND, {"error": "B2 audit bank not found"}
+                )
+                return
+            b2_data = read_json(b2_path)
+            parsed_answers: dict[str, int] = {}
+            for k, v in answers_raw.items():
+                try:
+                    parsed_answers[str(k)] = int(v)
+                except (TypeError, ValueError):
+                    continue
+
+            selected_topics = (
+                [str(t) for t in topic_ids] if isinstance(topic_ids, list) else None
+            )
+            result = evaluate_b2_audit(parsed_answers, b2_data, topic_ids=selected_topics)
+            profile = read_json(CORE_DIR / "profile.json")
+            prev_audit = profile.get("b2_audit") or {}
+            today_iso = dt.date.today().isoformat()
+            already_done_today = prev_audit.get("date") == today_iso
+
+            # Merge partial re-checks with previous topic scores if applicable
+            if selected_topics is not None and prev_audit.get("topics"):
+                merged_map = {t["id"]: t for t in prev_audit["topics"]}
+                for t in result["topics"]:
+                    merged_map[t["id"]] = t
+                ordered_topics = [
+                    merged_map[str(t["id"])]
+                    for t in b2_data.get("topics", [])
+                    if str(t["id"]) in merged_map
+                ]
+                tot_c = sum(t["correct"] for t in ordered_topics)
+                tot_q = sum(t["total"] for t in ordered_topics)
+                result = {
+                    "date": today_iso,
+                    "correct": tot_c,
+                    "total": tot_q,
+                    "overall_pct": round((tot_c / tot_q) * 100) if tot_q > 0 else 0,
+                    "topics": ordered_topics,
+                    "gaps": [t["id"] for t in ordered_topics if t["has_gap"]],
+                }
+
+            profile["b2_audit"] = result
+            write_json(CORE_DIR / "profile.json", profile)
+
+            xp_earned = 0
+            if not already_done_today:
+                xp_earned = int(b2_data.get("xp_reward", 35))
+                apply_gamification(xp_earned)
+
+            payload = build_state_payload()
+            payload["b2_audit_result"] = {**result, "xp_earned": xp_earned}
+            self._send_json(HTTPStatus.OK, payload)
+            return
+
+        if self.path == "/api/vocab/add":
+            word = str(body.get("word", "")).strip()
+            translation_uk = str(body.get("translation_uk", "")).strip()
+            level_raw = str(body.get("level", "C1")).strip().upper()
+            level_val = level_raw if level_raw in {"B2", "C1"} else "C1"
+            if not word or not translation_uk:
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {"error": "Потрібно вказати слово та переклад українською."},
+                )
+                return
+
+            vocab_path = CORE_DIR / "vocab.json"
+            vocab_data = (
+                read_json(vocab_path) if vocab_path.exists() else {"words": []}
+            )
+            words = vocab_data.setdefault("words", [])
+            norm_key = re.sub(r"\s+", " ", word.lower())
+            if any(
+                re.sub(r"\s+", " ", str(w.get("word", "")).lower()) == norm_key
+                and str(w.get("level", "")).upper() == level_val
+                for w in words
+            ):
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {"error": f"Слово «{word}» ({level_val}) вже є у словничку."},
+                )
+                return
+
+            max_num = len(words)
+            for item in words:
+                m = re.match(r"^v-(\d+)$", str(item.get("id", "")))
+                if m:
+                    max_num = max(max_num, int(m.group(1)))
+
+            new_entry = {
+                "id": f"v-{max_num + 1:03d}",
+                "level": level_val,
+                "word": word,
+                "translation_uk": translation_uk,
+                "example": str(body.get("example", "")).strip(),
+                "note": str(body.get("note", "")).strip(),
+                "status": "learning",
+                "added_at": dt.date.today().isoformat(),
+            }
+            words.append(new_entry)
+            write_json(vocab_path, vocab_data)
+            apply_gamification(10)
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
+        if self.path == "/api/vocab/toggle":
+            word_id = str(body.get("id", "")).strip()
+            vocab_path = CORE_DIR / "vocab.json"
+            if not vocab_path.exists():
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "Vocab not found"})
+                return
+            vocab_data = read_json(vocab_path)
+            found = False
+            for item in vocab_data.get("words", []):
+                if item.get("id") == word_id:
+                    item["status"] = (
+                        "mastered" if item.get("status") != "mastered" else "learning"
+                    )
+                    found = True
+                    break
+            if not found:
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "Word not found"})
+                return
+            write_json(vocab_path, vocab_data)
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
+        if self.path == "/api/vocab/delete":
+            word_id = str(body.get("id", "")).strip()
+            vocab_path = CORE_DIR / "vocab.json"
+            if not vocab_path.exists():
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "Vocab not found"})
+                return
+            vocab_data = read_json(vocab_path)
+            before = len(vocab_data.get("words", []))
+            vocab_data["words"] = [
+                w for w in vocab_data.get("words", []) if w.get("id") != word_id
+            ]
+            if len(vocab_data["words"]) == before:
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "Word not found"})
+                return
+            write_json(vocab_path, vocab_data)
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
+        if self.path == "/api/reading/complete":
+            text_id = str(body.get("text_id", "")).strip()
+            reading_path = CORE_DIR / "reading_texts.json"
+            if not reading_path.exists():
+                self._send_json(
+                    HTTPStatus.NOT_FOUND, {"error": "Reading texts not found"}
+                )
+                return
+            reading_data = read_json(reading_path)
+            valid_ids = {t.get("id") for t in reading_data.get("texts", [])}
+            if text_id not in valid_ids:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Unknown text_id"})
+                return
+
+            profile = read_json(CORE_DIR / "profile.json")
+            completed = profile.setdefault("completed_readings", [])
+            xp_earned = 0
+            if text_id not in completed:
+                completed.append(text_id)
+                write_json(CORE_DIR / "profile.json", profile)
+                xp_earned = int(reading_data.get("xp_reward", 25))
+                apply_gamification(xp_earned)
+
+            payload = build_state_payload()
+            payload["reading_xp_earned"] = xp_earned
+            self._send_json(HTTPStatus.OK, payload)
+            return
+
+        self._send_json(HTTPStatus.NOT_FOUND, {"error": "Endpoint not found"})
+
+
+def main(host: str = "127.0.0.1", port: int = 8765) -> None:
+    """Start the local C1 studio server."""
+    server = ThreadingHTTPServer((host, port), StudioHandler)
+    print(f"Deutsch C1 Studio running at http://{host}:{port}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()
