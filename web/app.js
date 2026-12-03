@@ -1491,6 +1491,7 @@ function checkHabitReminderTick() {
 /* ---------- Master Render & Init ---------- */
 function renderAll() {
   renderHeader();
+  updateAuthPill();
   renderTodayBanner();
   renderSrs();
   renderPillars();
@@ -1880,8 +1881,12 @@ function updateAuthPill() {
   if (!btn) return;
   const user = window.SupabaseSync && window.SupabaseSync.getUser();
   if (user) {
+    const loginName =
+      (state && state.profile && state.profile.name) ||
+      (user.user_metadata && user.user_metadata.display_name) ||
+      user.email.split("@")[0];
     btn.classList.add("is-signed-in");
-    btn.textContent = `☁️ ${user.email.split("@")[0]}`;
+    btn.textContent = `☁️ ${loginName}`;
   } else {
     btn.classList.remove("is-signed-in");
     btn.textContent = "☁️ Увійти";
