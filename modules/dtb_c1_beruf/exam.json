@@ -138,6 +138,96 @@
         "Unter diesen Umständen müssen wir wohl einen Kompromiss eingehen.",
         "Halten wir also fest: Du übernimmst ..., und ich kümmere mich um ..."
       ]
+    },
+    {
+      "id": "dtb_stellungnahme_gesundheit",
+      "prompt_mode": "schreiben",
+      "part_label": "Schreiben · Stellungnahme im Betrieb",
+      "duration_min": 35,
+      "title": "Betriebliches Gesundheitsmanagement: Zuschuss für Sport oder ergonomische Arbeitsplätze?",
+      "situation": "Die Geschäftsleitung bittet um Ihre Stellungnahme, wofür das diesjährige Gesundheitsbudget verwendet werden soll.",
+      "points": [
+        "Bedarf im Büroalltag analysieren",
+        "Beide Optionen (Sportangebot vs. Ergonomie) bewerten",
+        "Eine klare Priorität empfehlen und begründen"
+      ],
+      "redemittel": [
+        "Aus Sicht der Belegschaft wäre es besonders sinnvoll, ...",
+        "Im Vergleich zu ... bietet diese Maßnahme den Vorteil, dass...",
+        "Ich plädiere daher dafür, das Budget vorrangig für ... einzusetzen."
+      ]
+    },
+    {
+      "id": "dtb_email_vertrag",
+      "prompt_mode": "schreiben",
+      "part_label": "Schreiben · Geschäftliche E-Mail",
+      "duration_min": 25,
+      "title": "Verhandlung über Verlängerung eines Dienstleistungsvertrags",
+      "situation": "Ein langjähriger Lieferant hat eine Preiserhöhung von 12 % angekündigt. Schreiben Sie eine professionelle Antwort.",
+      "points": [
+        "Bisherige gute Zusammenarbeit würdigen",
+        "Preiserhöhung als zu hoch zurückweisen",
+        "Gegenvorschlag (z. B. Stufenmodell oder längere Laufzeit) unterbreiten"
+      ],
+      "redemittel": [
+        "Vielen Dank für Ihr Angebot sowie die bisherige vertrauensvolle Zusammenarbeit.",
+        "Eine Erhöhung in dieser Höhe ist für uns leider nicht tragbar.",
+        "Gerne sind wir bereit, über eine einvernehmliche Lösung zu sprechen."
+      ]
+    },
+    {
+      "id": "dtb_protokoll_notiz",
+      "prompt_mode": "schreiben",
+      "part_label": "Schreiben · Interne Mitteilung",
+      "duration_min": 30,
+      "title": "Einführung einer neuen Projektmanagement-Software",
+      "situation": "Informieren Sie Ihr Team per Rundmail über die Umstellung auf ein neues Tool und bitten Sie um Teilnahme an der Schulung.",
+      "points": [
+        "Gründe für den Systemwechsel kurz erklären",
+        "Zeitplan der Umstellung nennen",
+        "Verbindliche Schulungstermine und Ansprechperson angeben"
+      ],
+      "redemittel": [
+        "Um unsere Arbeitsabläufe weiter zu optimieren, stellen wir ab ... auf ... um.",
+        "Die Umstellung erfolgt in zwei Phasen.",
+        "Bei technischen Rückfragen steht Ihnen das IT-Team jederzeit zur Verfügung."
+      ]
+    },
+    {
+      "id": "dtb_sprechen_onboarding",
+      "prompt_mode": "sprechen",
+      "part_label": "Sprechen · Teil 1 (Fachvortrag)",
+      "duration_min": 4,
+      "title": "Wie gelingt ein erfolgreiches Onboarding neuer Kolleginnen und Kollegen?",
+      "situation": "Präsentieren Sie im Teammeeting konkrete Maßnahmen, um neue Mitarbeitende schneller und besser einzuarbeiten.",
+      "points": [
+        "Typische Hürden in den ersten Wochen nennen",
+        "Strukturiertes Einarbeitungskonzept vorstellen",
+        "Nutzen für Team und Unternehmen zusammenfassen"
+      ],
+      "redemittel": [
+        "Ein strukturierter Einstieg ist der Schlüssel zu geringer Fluktuation.",
+        "In der Praxis hat sich ein Patenprogramm besonders bewährt.",
+        "Langfristig profitieren davon sowohl die Neuen als auch das gesamte Team."
+      ]
+    },
+    {
+      "id": "dtb_sprechen_konflikt",
+      "prompt_mode": "sprechen",
+      "part_label": "Sprechen · Teil 2 (Mitarbeitergespräch)",
+      "duration_min": 5,
+      "title": "Umgang mit widersprüchlichen Prioritäten zwischen zwei Abteilungen",
+      "situation": "Vertrieb und Entwicklung haben unterschiedliche Vorstellungen zum Produkt-Launch. Finden Sie im Gespräch eine tragfähige Lösung.",
+      "points": [
+        "Interessen beider Abteilungen sachlich anerkennen",
+        "Risiken eines überstürzten Launches aufzeigen",
+        "Stufenplan als Kompromiss vorschlagen"
+      ],
+      "redemittel": [
+        "Ich verstehe Ihr Anliegen aus Sicht des Vertriebs sehr gut, gleichzeitig müssen wir...",
+        "Um die Qualität nicht zu gefährden, schlage ich vor, ...",
+        "Wäre ein gestaffelter Start für beide Seiten akzeptabel?"
+      ]
     }
   ]
 }

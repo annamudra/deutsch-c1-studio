@@ -384,7 +384,7 @@ class ApiIntegrationTests(unittest.TestCase):
     def test_reading_texts_integrity_and_complete(self) -> None:
         state = self._get("/api/state")
         texts = state["reading_texts"]["texts"]
-        self.assertEqual(len(texts), 6)
+        self.assertGreaterEqual(len(texts), 14)
         for t in texts:
             body_low = t["body"].lower()
             self.assertGreaterEqual(len(t["vocab_items"]), 5)

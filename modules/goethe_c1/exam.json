@@ -126,6 +126,100 @@
         "Da stimme ich Ihnen zwar teilweise zu, dennoch ...",
         "Könnten wir uns darauf verständigen, dass ...?"
       ]
+    },
+    {
+      "id": "goethe_forum_stadtleben",
+      "prompt_mode": "schreiben",
+      "part_label": "Schreiben · Teil 1 (Forumbeitrag)",
+      "duration_min": 40,
+      "title": "Autofreie Innenstädte: Mehr Lebensqualität oder Nachteil für den Handel?",
+      "situation": "In einem Online-Diskussionsforum wird über autofreie Innenstädte debattiert. Verfassen Sie einen fundierten Beitrag.",
+      "points": [
+        "Ihre persönliche Position darstellen",
+        "Auswirkungen auf Umwelt und Aufenthaltsqualität erläutern",
+        "Mögliche Nachteile für Pendler und Geschäfte abwägen",
+        "Einen konkreten Kompromissvorschlag machen"
+      ],
+      "redemittel": [
+        "In der aktuellen Debatte um autofreie Zentren prallen zwei Interessen aufeinander...",
+        "Ein wesentlicher Vorteil besteht darin, dass...",
+        "Dennoch darf nicht außer Acht gelassen werden, dass..."
+      ]
+    },
+    {
+      "id": "goethe_forum_social_media",
+      "prompt_mode": "schreiben",
+      "part_label": "Schreiben · Teil 1 (Forumbeitrag)",
+      "duration_min": 40,
+      "title": "Soziale Medien: Informationsquelle oder Gefahr für die Demokratie?",
+      "situation": "Sie schreiben einen Forumsbeitrag zur Rolle sozialer Netzwerke in der öffentlichen Meinungsbildung.",
+      "points": [
+        "Chancen der schnellen Information benennen",
+        "Risiken durch Algorithmen und Desinformation aufzeigen",
+        "Verantwortung der Plattformen vs. Medienkompetenz diskutieren",
+        "Ein abschließendes Fazit ziehen"
+      ],
+      "redemittel": [
+        "Es steht außer Frage, dass soziale Netzwerke...",
+        "Problematisch erscheint mir vor allem die Tatsache, dass...",
+        "Vor diesem Hintergrund wäre es wünschenswert, wenn..."
+      ]
+    },
+    {
+      "id": "goethe_brief_praktikum",
+      "prompt_mode": "schreiben",
+      "part_label": "Schreiben · Teil 2 (Formelle E-Mail)",
+      "duration_min": 25,
+      "title": "Anfrage und Beschwerde wegen fehlender Betreuung im Praktikum",
+      "situation": "Sie absolvieren ein Fachpraktikum, erhalten jedoch kaum fachliche Anleitung. Schreiben Sie höflich, aber bestimmt an die Praktikumsleitung.",
+      "points": [
+        "Anlass des Schreibens sachlich schildern",
+        "Konkrete Beispiele fehlender Einarbeitung nennen",
+        "Auswirkungen auf Ihre Lernziele erklären",
+        "Um ein klärendes Gespräch und feste Ansprechperson bitten"
+      ],
+      "redemittel": [
+        "Ich wende mich heute mit einem wichtigen Anliegen an Sie...",
+        "Leider musste ich feststellen, dass...",
+        "Ich wäre Ihnen sehr dankbar, wenn wir zeitnah eine Lösung finden könnten."
+      ]
+    },
+    {
+      "id": "goethe_sprechen_umwelt",
+      "prompt_mode": "sprechen",
+      "part_label": "Sprechen · Teil 1 (Vortrag)",
+      "duration_min": 4,
+      "title": "Verantwortung für den Klimaschutz: Individuum oder Staat?",
+      "situation": "Halten Sie einen strukturierten Kurzvortrag darüber, wer beim Klimaschutz den entscheidenden Beitrag leisten muss.",
+      "points": [
+        "Einstieg mit aktuellem Bezug",
+        "Möglichkeiten des Einzelnen (Konsum, Mobilität)",
+        "Grenzen individueller Maßnahmen und Rolle der Politik",
+        "Eigenes Fazit und Ausblick"
+      ],
+      "redemittel": [
+        "Lassen Sie mich zunächst auf die Rolle des Einzelnen eingehen.",
+        "Dem lässt sich jedoch entgegenhalten, dass...",
+        "Zusammenfassend lässt sich festhalten, dass beide Ebenen ineinandergreifen müssen."
+      ]
+    },
+    {
+      "id": "goethe_sprechen_sprachen",
+      "prompt_mode": "sprechen",
+      "part_label": "Sprechen · Teil 2 (Diskussion)",
+      "duration_min": 5,
+      "title": "Englisch als einzige Unternehmenssprache in internationalen Teams?",
+      "situation": "Diskutieren Sie mit Ihrer Gesprächspartnerin, ob internationale Firmen in Deutschland komplett auf Englisch umstellen sollten.",
+      "points": [
+        "Vorteile für internationale Fachkräfte abwägen",
+        "Bedeutung der Landessprache für Integration nennen",
+        "Mögliche Zwischenlösungen vorschlagen"
+      ],
+      "redemittel": [
+        "Auf den ersten Blick erscheint Englisch als naheliegende Lösung, allerdings...",
+        "Wie stehen Sie zu dem Argument, dass...?",
+        "Könnten wir uns darauf verständigen, dass...?"
+      ]
     }
   ]
 }

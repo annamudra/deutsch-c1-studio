@@ -469,6 +469,566 @@
           "correct_index": 0
         }
       ]
+    },
+    {
+      "id": "rt-07",
+      "level": "C1",
+      "module": "goethe_c1",
+      "title": "Künstliche Intelligenz im Klassenzimmer",
+      "read_time_min": 3,
+      "body": "Sprachmodelle verändern die Art und Weise, wie Schülerinnen und Schüler recherchieren und Texte verfassen. Während einige Lehrkräfte ein striktes Verbot fordern, plädieren Bildungsforscher dafür, den kritischen Umgang mit KI systematisch einzuüben. Schließlich geht es nicht mehr allein um das Auswendiglernen von Fakten, sondern um die Fähigkeit, Quellen zu überprüfen und eigene Argumente schlüssig zu begründen.",
+      "vocab_items": [
+        {
+          "match": "plädieren",
+          "word": "plädieren für + Akk.",
+          "level": "C1",
+          "translation_uk": "виступати за щось, аргументувати на користь",
+          "example": "Bildungsforscher plädieren für einen kritischen Umgang mit KI.",
+          "note": "чудово замінює 'sind für'"
+        },
+        {
+          "match": "schlüssig",
+          "word": "schlüssig",
+          "level": "C1",
+          "translation_uk": "переконливий, логічно послідовний",
+          "example": "Man muss eigene Argumente schlüssig begründen.",
+          "note": "з Argumente, Erklärung"
+        },
+        {
+          "match": "Sprachmodelle",
+          "word": "das Sprachmodell",
+          "level": "C1",
+          "translation_uk": "мовна модель (ШІ)",
+          "example": "Moderne Sprachmodelle verändern die Recherche.",
+          "note": "актуальна ІТ/освітня лексика"
+        },
+        {
+          "match": "striktes",
+          "word": "strikt",
+          "level": "B2+",
+          "translation_uk": "суворий, категоричний",
+          "example": "Ein striktes Verbot löst das Problem selten.",
+          "note": "синонім до 'streng'"
+        },
+        {
+          "match": "Auswendiglernen",
+          "word": "das Auswendiglernen",
+          "level": "B2+",
+          "translation_uk": "зазубрювання напам'ять",
+          "example": "Reines Auswendiglernen verliert an Bedeutung.",
+          "note": "субстантивований інфінітив"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Was empfehlen Bildungsforscher im Umgang mit KI?",
+          "options": [
+            "Ein vollständiges Verbot an Schulen.",
+            "Den kritischen Umgang gezielt zu trainieren.",
+            "Auf Hausarbeiten komplett zu verzichten."
+          ],
+          "correct_index": 1
+        },
+        {
+          "question": "Welche Kompetenz wird laut Text wichtiger?",
+          "options": [
+            "Fakten auswendig zu lernen.",
+            "Quellen zu prüfen und logisch zu argumentieren.",
+            "Schneller zu tippen."
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "id": "rt-08",
+      "level": "C1",
+      "module": "dtb_c1_beruf",
+      "title": "Fehlerkultur als Motor für Innovation",
+      "read_time_min": 3,
+      "body": "In vielen traditionellen Betrieben gelten Fehler noch immer als Makel, den man möglichst rasch vertuschen sollte. Moderne Unternehmen hingegen fördern bewusst eine offene Fehlerkultur. Wer ein Scheitern sachlich analysiert, statt sofort einen Schuldigen zu suchen, gewinnt wertvolle Erkenntnisse für künftige Projekte. Entscheidend ist jedoch, dass aus jedem Missgeschick konkrete Verbesserungen abgeleitet werden.",
+      "vocab_items": [
+        {
+          "match": "vertuschen",
+          "word": "vertuschen",
+          "level": "C1",
+          "translation_uk": "приховувати, заминати",
+          "example": "Fehler sollte man nicht vertuschen, sondern ansprechen.",
+          "note": "сильне дієслово C1"
+        },
+        {
+          "match": "abgeleitet",
+          "word": "etwas aus + Dat. ableiten",
+          "level": "C1",
+          "translation_uk": "виводити висновки / заходи з чогось",
+          "example": "Aus Fehlern lassen sich konkrete Verbesserungen ableiten.",
+          "note": "часто в ділових текстах"
+        },
+        {
+          "match": "Makel",
+          "word": "der Makel",
+          "level": "C1",
+          "translation_uk": "вада, пляма на репутації",
+          "example": "Fehler sollten nicht als persönlicher Makel gelten.",
+          "note": "виразне слово C1"
+        },
+        {
+          "match": "Scheitern",
+          "word": "das Scheitern",
+          "level": "C1",
+          "translation_uk": "невдача, провал",
+          "example": "Aus jedem Scheitern kann ein Team lernen.",
+          "note": "від дієслова scheitern"
+        },
+        {
+          "match": "Erkenntnisse",
+          "word": "die Erkenntnis",
+          "level": "C1",
+          "translation_uk": "висновок, пізнання",
+          "example": "Die Analyse brachte wichtige Erkenntnisse.",
+          "note": "часто: Erkenntnisse gewinnen"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Wie reagieren moderne Unternehmen auf Fehler?",
+          "options": [
+            "Sie bestrafen Fehler sofort.",
+            "Sie analysieren sie sachlich und offen.",
+            "Sie ignorieren kleine Probleme."
+          ],
+          "correct_index": 1
+        },
+        {
+          "question": "Was ist laut Text entscheidend?",
+          "options": [
+            "Konkrete Verbesserungen aus Fehlern abzuleiten.",
+            "Weniger Projekte zu starten.",
+            "Einen Schuldigen zu benennen."
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "rt-09",
+      "level": "C1",
+      "module": "goethe_c1",
+      "title": "Nachhaltiger Konsum: Mehr als ein Trend",
+      "read_time_min": 3,
+      "body": "Immer mehr Verbraucher achten beim Einkauf auf faire Produktionsbedingungen und kurze Lieferketten. Dennoch klafft zwischen dem guten Vorsatz und dem tatsächlichen Kaufverhalten oft eine Lücke. Hohe Preise und mangelnde Transparenz erschweren bewusste Entscheidungen. Damit nachhaltiger Konsum zur Selbstverständlichkeit wird, müssen sowohl die Politik als auch die Hersteller verlässliche Rahmenbedingungen schaffen.",
+      "vocab_items": [
+        {
+          "match": "klafft",
+          "word": "eine Lücke klafft zwischen...",
+          "level": "C1",
+          "translation_uk": "зіяє розрив між...",
+          "example": "Zwischen Anspruch und Wirklichkeit klafft oft eine Lücke.",
+          "note": "образна стала конструкція C1"
+        },
+        {
+          "match": "Rahmenbedingungen",
+          "word": "die Rahmenbedingungen (Pl.)",
+          "level": "C1",
+          "translation_uk": "рамкові умови",
+          "example": "Die Politik muss verlässliche Rahmenbedingungen schaffen.",
+          "note": "обов'язкова лексика для есеїв"
+        },
+        {
+          "match": "Lieferketten",
+          "word": "die Lieferkette",
+          "level": "C1",
+          "translation_uk": "ланцюг постачання",
+          "example": "Kurze Lieferketten sparen Emissionen.",
+          "note": "економіка та екологія"
+        },
+        {
+          "match": "Vorsatz",
+          "word": "der Vorsatz",
+          "level": "C1",
+          "translation_uk": "намір, обіцянка собі",
+          "example": "Zwischen gutem Vorsatz und Tat liegt oft ein weiter Weg.",
+          "note": "часто: gute Vorsätze"
+        },
+        {
+          "match": "Transparenz",
+          "word": "die Transparenz",
+          "level": "C1",
+          "translation_uk": "прозорість",
+          "example": "Kunden wünschen sich mehr Transparenz bei den Preisen.",
+          "note": "ключове слово в дискусіях"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Was erschwert laut Text nachhaltiges Einkaufen?",
+          "options": [
+            "Zu viele kleine Läden.",
+            "Hohe Preise und fehlende Transparenz.",
+            "Mangelndes Interesse an Qualität."
+          ],
+          "correct_index": 1
+        },
+        {
+          "question": "Wer trägt Verantwortung für bessere Bedingungen?",
+          "options": [
+            "Nur die Konsumenten.",
+            "Politik und Hersteller gemeinsam.",
+            "Ausschließlich Supermärkte."
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "id": "rt-10",
+      "level": "B2+",
+      "module": "dtb_c1_beruf",
+      "title": "Effektive Meetings: Weniger ist mehr",
+      "read_time_min": 2,
+      "body": "Kaum etwas raubt im Büroalltag so viel Zeit wie unstrukturierte Besprechungen ohne klares Ziel. Zahlreiche Teams führen daher verbindliche Spielregeln ein: Eine Tagesordnung wird vorab verschickt, die Dauer auf dreißig Minuten begrenzt und am Ende ein kurzes Ergebnisprotokoll festgehalten. So bleibt mehr Raum für konzentrierte Projektarbeit.",
+      "vocab_items": [
+        {
+          "match": "Tagesordnung",
+          "word": "die Tagesordnung",
+          "level": "B2+",
+          "translation_uk": "порядок денний наради",
+          "example": "Bitte senden Sie die Tagesordnung rechtzeitig vor dem Meeting.",
+          "note": "ділове слово №1 для нарад"
+        },
+        {
+          "match": "festgehalten",
+          "word": "etwas schriftlich festhalten",
+          "level": "C1",
+          "translation_uk": "зафіксувати письмово",
+          "example": "Die Beschlüsse wurden im Protokoll festgehalten.",
+          "note": "замість 'aufschreiben'"
+        },
+        {
+          "match": "unstrukturierte",
+          "word": "unstrukturiert",
+          "level": "B2+",
+          "translation_uk": "неструктурований, хаотичний",
+          "example": "Unstrukturierte Treffen kosten unnötig Zeit.",
+          "note": "антонім: strukturiert"
+        },
+        {
+          "match": "verbindliche",
+          "word": "verbindlich",
+          "level": "C1",
+          "translation_uk": "обов'язковий, зобов'язуючий",
+          "example": "Wir brauchen verbindliche Spielregeln im Team.",
+          "note": "ділова лексика"
+        },
+        {
+          "match": "Ergebnisprotokoll",
+          "word": "das Ergebnisprotokoll",
+          "level": "C1",
+          "translation_uk": "протокол результатів/рішень",
+          "example": "Nach der Sitzung folgt ein kurzes Ergebnisprotokoll.",
+          "note": "фіксує лише рішення, не кожне слово"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Was hilft gegen endlose Besprechungen?",
+          "options": [
+            "Eine vorher versendete Tagesordnung und feste Zeitlimits.",
+            "Meetings nur am Freitag abzuhalten.",
+            "Auf Protokolle zu verzichten."
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Welcher Vorteil entsteht dadurch?",
+          "options": [
+            "Weniger E-Mails.",
+            "Mehr Zeit für konzentrierte Arbeit.",
+            "Höhere Reisekosten."
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "id": "rt-11",
+      "level": "C1",
+      "module": "goethe_c1",
+      "title": "Ehrenamtliches Engagement im digitalen Zeitalter",
+      "read_time_min": 3,
+      "body": "Das klassische Vereinsleben verliert mancherorts an Zulauf, doch das Bedürfnis, gesellschaftlich etwas zu bewegen, bleibt ungebrochen. Projektbezogenes Engagement gewinnt an Beliebtheit: Viele Menschen unterstützen Initiativen zeitlich begrenzt, etwa durch Online-Nachhilfe oder Nachbarschaftshilfe über lokale Plattformen. Flexibilität ersetzt zunehmend die langfristige Bindung an feste Strukturen.",
+      "vocab_items": [
+        {
+          "match": "Zulauf",
+          "word": "an Zulauf verlieren / gewinnen",
+          "level": "C1",
+          "translation_uk": "втрачати / набирати приплив учасників",
+          "example": "Klassische Vereine verlieren mancherorts an Zulauf.",
+          "note": "C1-вираз для соціальних тем"
+        },
+        {
+          "match": "ungebrochen",
+          "word": "ungebrochen",
+          "level": "C1",
+          "translation_uk": "незламний, незгасний",
+          "example": "Das Interesse an sozialem Engagement bleibt ungebrochen.",
+          "note": "виразний прикметник"
+        },
+        {
+          "match": "Vereinsleben",
+          "word": "das Vereinsleben",
+          "level": "B2+",
+          "translation_uk": "життя клубів/товариств",
+          "example": "Das traditionelle Vereinsleben verändert sich.",
+          "note": "важливе поняття культури DACH"
+        },
+        {
+          "match": "zeitlich begrenzt",
+          "word": "zeitlich begrenzt",
+          "level": "C1",
+          "translation_uk": "обмежений у часі",
+          "example": "Viele bevorzugen zeitlich begrenzte Einsätze.",
+          "note": "точна конструкція C1"
+        },
+        {
+          "match": "Bindung",
+          "word": "die Bindung",
+          "level": "C1",
+          "translation_uk": "прив'язаність, зобов'язання",
+          "example": "Eine langfristige Bindung fällt heute vielen schwer.",
+          "note": "також: Mitarbeiterbindung"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Wie engagieren sich heute viele Menschen lieber?",
+          "options": [
+            "In zeitlich begrenzten Projekten.",
+            "Nur in großen politischen Parteien.",
+            "Gar nicht mehr."
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Welches Beispiel nennt der Text?",
+          "options": [
+            "Sportturniere.",
+            "Online-Nachhilfe und Nachbarschaftshilfe.",
+            "Steuerberatung."
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "id": "rt-12",
+      "level": "C1",
+      "module": "dtb_c1_beruf",
+      "title": "Fachkräftemangel und gezieltes Onboarding",
+      "read_time_min": 3,
+      "body": "Angesichts des verschärften Wettbewerbs um qualifizierte Fachkräfte genügt ein attraktives Gehalt längst nicht mehr. Entscheidend ist bereits die Einarbeitungsphase: Wer neuen Mitarbeitenden einen erfahrenen Mentor an die Seite stellt und klare Meilensteine definiert, senkt die Fluktuation spürbar. Wertschätzung von Beginn an zahlt sich langfristig für beide Seiten aus.",
+      "vocab_items": [
+        {
+          "match": "Fluktuation",
+          "word": "die Fluktuation",
+          "level": "C1",
+          "translation_uk": "плинність кадрів",
+          "example": "Gutes Onboarding senkt die Fluktuation im Betrieb.",
+          "note": "HR-лексика C1"
+        },
+        {
+          "match": "zahlt sich",
+          "word": "sich auszahlen",
+          "level": "B2+",
+          "translation_uk": "окупатися, приносити плоди",
+          "example": "Sorgfältige Planung zahlt sich langfristig aus.",
+          "note": "зворотне дієслово"
+        },
+        {
+          "match": "verschärften",
+          "word": "verschärft",
+          "level": "C1",
+          "translation_uk": "загострений, посилений",
+          "example": "Angesichts des verschärften Wettbewerbs handeln Firmen schnell.",
+          "note": "від sich verschärfen"
+        },
+        {
+          "match": "Einarbeitungsphase",
+          "word": "die Einarbeitungsphase",
+          "level": "C1",
+          "translation_uk": "період адаптації / введення в посаду",
+          "example": "Eine gute Einarbeitungsphase verhindert Kündigungen.",
+          "note": "німецький синонім Onboarding"
+        },
+        {
+          "match": "Meilensteine",
+          "word": "der Meilenstein",
+          "level": "B2+",
+          "translation_uk": "віха, ключовий етап проєкту",
+          "example": "Wir haben alle Meilensteine pünktlich erreicht.",
+          "note": "проєктний менеджмент"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Was reduziert laut Text die Fluktuation?",
+          "options": [
+            "Höhere Boni am Jahresende.",
+            "Ein strukturiertes Onboarding mit Mentor.",
+            "Weniger Urlaubstage."
+          ],
+          "correct_index": 1
+        },
+        {
+          "question": "Reicht ein gutes Gehalt allein aus?",
+          "options": [
+            "Ja, das ist der einzige Faktor.",
+            "Nein, Wertschätzung und Einarbeitung sind ebenso wichtig.",
+            "Nur in Großstädten."
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "id": "rt-13",
+      "level": "C1",
+      "module": "goethe_c1",
+      "title": "Mehrsprachigkeit als kognitiver Vorteil",
+      "read_time_min": 3,
+      "body": "Lange Zeit hielt sich das Vorurteil, das Aufwachsen mit mehreren Sprachen könne Kinder überfordern. Neuere neurowissenschaftliche Untersuchungen widerlegen diese Annahme eindeutig: Wer regelmäßig zwischen zwei Sprachsystemen wechselt, trainiert exekutive Funktionen wie Aufmerksamkeit und geistige Flexibilität. Mehrsprachigkeit erweist sich somit als wertvolle Ressource für das gesamte Leben.",
+      "vocab_items": [
+        {
+          "match": "widerlegen",
+          "word": "eine Annahme widerlegen",
+          "level": "C1",
+          "translation_uk": "спростувати припущення",
+          "example": "Aktuelle Studien widerlegen dieses alte Vorurteil.",
+          "note": "сильне дієслово для аргументації"
+        },
+        {
+          "match": "erweist sich",
+          "word": "sich als + Nom. erweisen",
+          "level": "C1",
+          "translation_uk": "виявитися чимось",
+          "example": "Die Methode erweist sich als äußerst wirksam.",
+          "note": "C1-заміна для 'ist'"
+        },
+        {
+          "match": "Vorurteil",
+          "word": "das Vorurteil",
+          "level": "B2+",
+          "translation_uk": "упередження",
+          "example": "Alte Vorurteile halten sich oft hartnäckig.",
+          "note": "часто: Vorurteile abbauen"
+        },
+        {
+          "match": "überfordern",
+          "word": "überfordern",
+          "level": "B2+",
+          "translation_uk": "перевантажувати, вимагати забагато",
+          "example": "Man sollte Lernende nicht überfordern.",
+          "note": "антонім: unterfordern"
+        },
+        {
+          "match": "exekutive",
+          "word": "exekutiv",
+          "level": "C1",
+          "translation_uk": "виконавчий (про когнітивні функції)",
+          "example": "Schach trainiert exekutive Funktionen.",
+          "note": "науково-популярний стиль"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Was zeigen neuere Untersuchungen zur Mehrsprachigkeit?",
+          "options": [
+            "Sie überfordert das Gehirn.",
+            "Sie stärkt Aufmerksamkeit und Flexibilität.",
+            "Sie verlangsamt das Lesenlernen dauerhaft."
+          ],
+          "correct_index": 1
+        },
+        {
+          "question": "Wie bewertet der Text frühere Vorurteile?",
+          "options": [
+            "Als wissenschaftlich widerlegt.",
+            "Als teilweise bestätigt.",
+            "Als unwichtig."
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "rt-14",
+      "level": "C1",
+      "module": "dtb_c1_beruf",
+      "title": "Konstruktives Feedback im Teamgespräch",
+      "read_time_min": 2,
+      "body": "Kritik anzubringen, ohne das Gegenüber zu verletzen, gehört zu den anspruchsvollsten Führungsaufgaben. Bewährt hat sich die sogenannte Ich-Botschaft: Statt pauschaler Vorwürfe beschreibt man konkrete Beobachtungen und schlägt gemeinsam nächste Schritte vor. Auf diese Weise bleibt die Gesprächsatmosphäre sachlich, und die Bereitschaft zur Veränderung steigt erheblich.",
+      "vocab_items": [
+        {
+          "match": "pauschaler",
+          "word": "pauschal",
+          "level": "C1",
+          "translation_uk": "узагальнений, голослівний",
+          "example": "Man sollte pauschale Vorwürfe im Gespräch vermeiden.",
+          "note": "антонім до 'differenziert'"
+        },
+        {
+          "match": "Bewährt hat sich",
+          "word": "sich bewähren",
+          "level": "C1",
+          "translation_uk": "виправдати себе на практиці",
+          "example": "Dieses Verfahren hat sich seit Jahren bewährt.",
+          "note": "чудово для вступів"
+        },
+        {
+          "match": "Führungsaufgaben",
+          "word": "die Führungsaufgabe",
+          "level": "C1",
+          "translation_uk": "управлінське завдання",
+          "example": "Konfliktklärung ist eine zentrale Führungsaufgabe.",
+          "note": "бізнес-лексика"
+        },
+        {
+          "match": "Ich-Botschaft",
+          "word": "die Ich-Botschaft",
+          "level": "C1",
+          "translation_uk": "Я-повідомлення (без звинувачень)",
+          "example": "Mit einer Ich-Botschaft bleibt das Gespräch sachlich.",
+          "note": "комунікативна стратегія"
+        },
+        {
+          "match": "Bereitschaft",
+          "word": "die Bereitschaft zu + Dat.",
+          "level": "C1",
+          "translation_uk": "готовність до чогось",
+          "example": "Die Bereitschaft zur Zusammenarbeit ist hoch.",
+          "note": "номіналізація від bereit"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Was empfiehlt der Text bei kritischem Feedback?",
+          "options": [
+            "Pauschale Vorwürfe.",
+            "Konkrete Beobachtungen als Ich-Botschaft.",
+            "Kritik nur per E-Mail."
+          ],
+          "correct_index": 1
+        },
+        {
+          "question": "Welchen Effekt hat sachliches Feedback?",
+          "options": [
+            "Die Bereitschaft zur Veränderung steigt.",
+            "Gespräche dauern doppelt so lange.",
+            "Mitarbeitende ziehen sich zurück."
+          ],
+          "correct_index": 0
+        }
+      ]
     }
   ]
 }
