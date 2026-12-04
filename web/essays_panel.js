@@ -179,6 +179,9 @@
         updateTotalPreview();
         showToast("Есей збережено в журнал! +25 XP", "green");
         renderAll();
+        if (typeof window.autoCompletePillar === "function") {
+          await window.autoCompletePillar("output");
+        }
       });
     }
 

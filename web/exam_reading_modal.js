@@ -277,6 +277,9 @@
             );
           }
           renderAll();
+          if (typeof window.autoCompletePillar === "function") {
+            await window.autoCompletePillar("input");
+          }
         }
         renderModal();
       });

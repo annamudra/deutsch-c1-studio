@@ -198,6 +198,13 @@
     srsSessionDone += 1;
     state = await apiPost("/api/srs/review", { card_id: cardId, quality });
     renderAll();
+    const limitNum = srsSessionLimit === "all" ? null : Number(srsSessionLimit);
+    const remaining = getFilteredDueCards().length;
+    if ((limitNum && srsSessionDone >= limitNum) || remaining === 0) {
+      if (typeof window.autoCompletePillar === "function") {
+        await window.autoCompletePillar("srs");
+      }
+    }
   }
 
   async function undoLastSrsReview() {

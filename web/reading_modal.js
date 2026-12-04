@@ -513,6 +513,9 @@
         selectedCustomWord = null;
         renderAll();
         renderModal();
+        if (typeof window.autoCompletePillar === "function") {
+          await window.autoCompletePillar("capture");
+        }
       });
     }
 
@@ -544,6 +547,9 @@
         selectedCustomWord = null;
         renderAll();
         renderModal();
+        if (typeof window.autoCompletePillar === "function") {
+          await window.autoCompletePillar("capture");
+        }
       });
     }
 
@@ -565,6 +571,9 @@
         showToast(`📖 «${selectedItem.word}» додано у словничок!`, "blue");
         renderAll();
         renderModal();
+        if (typeof window.autoCompletePillar === "function") {
+          await window.autoCompletePillar("capture");
+        }
       });
     }
 
@@ -590,6 +599,9 @@
         showToast(`⚡ «${selectedItem.word}» додано в тренажер карток!`, "green");
         renderAll();
         renderModal();
+        if (typeof window.autoCompletePillar === "function") {
+          await window.autoCompletePillar("capture");
+        }
       });
     }
 
@@ -622,6 +634,9 @@
           text_id: activeText.id,
         });
         renderAll();
+        if (typeof window.autoCompletePillar === "function") {
+          await window.autoCompletePillar("input");
+        }
         stepMode = "list";
         activeText = null;
         renderModal();

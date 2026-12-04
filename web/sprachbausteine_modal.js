@@ -319,6 +319,9 @@
             );
           }
           renderAll();
+          if (typeof window.autoCompletePillar === "function") {
+            await window.autoCompletePillar("srs");
+          }
         }
         renderModal();
       });

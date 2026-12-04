@@ -524,6 +524,28 @@ function handlePillarQuickAction(action) {
   }
 }
 
+async function autoCompletePillar(pillarId) {
+  if (!state || !state.progress || !pillarId) return false;
+  const alreadyDone = (state.progress.completed_sessions || []).some(
+    (s) => s.date === state.today && s.pillar_id === pillarId
+  );
+  if (alreadyDone) return false;
+
+  const pillar = (state.methodology?.daily_pillars || []).find(
+    (p) => p.id === pillarId
+  );
+  const xpRewards = (state.gamification && state.gamification.xp_rewards) || {};
+  const xpVal = xpRewards[`pillar_${pillarId}`] || 25;
+
+  state = await apiPost("/api/session/complete", { pillar_id: pillarId });
+  const label = pillar ? `«${pillar.title}»` : pillarId;
+  showToast(`✅ Блок ${label} зараховано автоматично (+${xpVal} XP)`, "green");
+  renderAll();
+  return true;
+}
+
+window.autoCompletePillar = autoCompletePillar;
+
 function renderPillars() {
   const xpRewards = state.gamification.xp_rewards || {};
   const doneToday = new Set(
@@ -1738,6 +1760,7 @@ async function init() {
         }`,
         "blue"
       );
+      await autoCompletePillar("capture");
     }
   });
 
@@ -1769,6 +1792,7 @@ async function init() {
       updateLiveClozePreview();
       closeCardAddModal();
       renderAll();
+      await autoCompletePillar("capture");
     });
 
   // Vault edit card modal

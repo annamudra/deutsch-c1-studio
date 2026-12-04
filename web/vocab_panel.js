@@ -176,6 +176,9 @@
         });
         showToast(`⚡ «${wordObj.word}» додано в тренажер карток!`, "green");
         renderAll();
+        if (typeof window.autoCompletePillar === "function") {
+          await window.autoCompletePillar("capture");
+        }
       });
     });
   }
@@ -253,6 +256,9 @@
         document.getElementById("vocabLevelSelect").value = level;
         closeVocabAddModal();
         renderAll();
+        if (typeof window.autoCompletePillar === "function") {
+          await window.autoCompletePillar("capture");
+        }
       });
     }
 

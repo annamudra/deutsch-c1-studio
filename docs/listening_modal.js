@@ -265,6 +265,9 @@
         state = await apiPost("/api/listening/complete", { track_id: track.id });
         showToast("🎧 Аудіювання зараховано!", "green");
         renderAll();
+        if (typeof window.autoCompletePillar === "function") {
+          await window.autoCompletePillar("input");
+        }
         renderBody();
       });
     }
@@ -284,6 +287,9 @@
         btn.textContent = "✓ У словничку";
         showToast(`Додано до словничка: ${p.word}`, "blue");
         renderAll();
+        if (typeof window.autoCompletePillar === "function") {
+          await window.autoCompletePillar("capture");
+        }
       });
     });
   }
