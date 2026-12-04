@@ -23,18 +23,18 @@
       </button>
 
       <div class="topbar-stats">
-        <label class="module-select-wrap" title="Активний екзаменаційний модуль">
+        <label class="module-select-wrap" title="Обери іспит, до якого готуєшся">
           <span class="sr-only">Активний модуль</span>
           <select id="moduleSelect" class="module-select"></select>
         </label>
 
-        <div class="stat-pill stat-streak" id="streakPill" title="Серія днів без пропусків і щити звички">
+        <div class="stat-pill stat-streak" id="streakPill" title="Серія днів без пропусків і захист від пропуску (щит)">
           🔥 0 дн. · 🛡️ 1
         </div>
-        <div class="stat-pill stat-xp" id="todayXpPill" title="Денна ціль XP">
+        <div class="stat-pill stat-xp" id="todayXpPill" title="Денна норма балів активності (XP)">
           ⚡ 0 / 60 XP
         </div>
-        <button type="button" class="stat-pill stat-auth" id="authStatusBtn" title="Акаунт і хмарна синхронізація">
+        <button type="button" class="stat-pill stat-auth" id="authStatusBtn" title="Хмарна синхронізація (необов'язково: прогрес уже зберігається локально)">
           ☁️ Увійти
         </button>
       </div>
@@ -54,7 +54,7 @@
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="exam">
           <span class="tab-icon">⏱️</span>
-          <span class="tab-label">Екзамен і ШІ</span>
+          <span class="tab-label">Екзамен і письмо</span>
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="vault">
           <span class="tab-icon">🗂️</span>
@@ -68,6 +68,37 @@
   <main class="app-shell">
     <!-- TAB 1: СЬОГОДНІ (DAILY FOCUS) -->
     <section class="tab-panel active" id="panel-today" role="tabpanel">
+      <div class="card welcome-start-card" id="welcomeStartCard" hidden>
+        <div class="welcome-start-head">
+          <div>
+            <div class="eyebrow">Швидкий старт</div>
+            <h2 class="welcome-start-title">👋 З чого почати? 3 прості кроки</h2>
+            <p class="muted welcome-start-sub">Усе зберігається автоматично. Обери перший крок, щоб студія підлаштувалась під твій рівень:</p>
+          </div>
+          <button type="button" class="btn secondary sm" id="dismissWelcomeBtn" title="Сховати підказку">✕ Сховати</button>
+        </div>
+        <div class="welcome-steps-grid">
+          <div class="welcome-step-box">
+            <div class="welcome-step-num">Крок 1</div>
+            <strong>Обери свій іспит</strong>
+            <p class="muted">Зараз обрано: <span id="welcomeModuleLabel">Goethe C1</span></p>
+            <button type="button" class="btn secondary sm" id="welcomeSwitchModuleBtn">🔄 Змінити іспит</button>
+          </div>
+          <div class="welcome-step-box">
+            <div class="welcome-step-num">Крок 2</div>
+            <strong>Перевір свій рівень</strong>
+            <p class="muted">Короткий тест на 5 хв підкаже, де твої сильні й слабкі місця.</p>
+            <button type="button" class="btn purple sm" id="welcomeLevelTestBtn">🎯 Пройти тест</button>
+          </div>
+          <div class="welcome-step-box">
+            <div class="welcome-step-num">Крок 3</div>
+            <strong>Спробуй 10 карток</strong>
+            <p class="muted">Згадуй пропущене слово за українською підказкою нижче.</p>
+            <button type="button" class="btn blue sm" id="welcomeStartSrsBtn">⚡ До тренажера</button>
+          </div>
+        </div>
+      </div>
+
       <div class="card daily-banner" id="dailyBanner">
         <div class="daily-banner-main">
           <div>
@@ -111,7 +142,7 @@
           <div class="card-header">
             <div>
               <h2>4 блоки дня</h2>
-              <p class="muted" id="moduleNoteShort">Обери будь-який блок, щоб тримати темп</p>
+              <p class="muted" id="moduleNoteShort">Обери вправу, щоб тренуватись у своєму темпі</p>
             </div>
             <span class="pill green" id="pillarsDonePill">0 / 4</span>
           </div>

@@ -7,6 +7,7 @@
   let srsLastSnapshot = null;
   let srsTypedResult = null;
   let srsShuffleRanks = new Map();
+  let srsSettingsOpen = false;
 
   function getShuffleRank(id) {
     if (!srsShuffleRanks.has(id)) {
@@ -69,20 +70,7 @@
 
     return `
       <div class="srs-toolbar">
-        <div class="srs-limit-pills" role="group" aria-label="Розмір спринту">
-          ${limitOptions
-            .map(
-              (opt) => `
-            <button type="button" class="filter-pill ${
-              srsSessionLimit === opt.id ? "active" : ""
-            }" data-srs-limit="${opt.id}">
-              ${escapeHtml(opt.label)}
-            </button>
-          `
-            )
-            .join("")}
-        </div>
-        <div class="srs-toolbar-right">
+        <div class="srs-toolbar-left">
           ${
             cats.length > 1
               ? `
@@ -100,17 +88,43 @@
                 .join("")}
             </select>
           `
-              : ""
+              : `<span class="muted">Усього карток: <strong>${allDue.length}</strong></span>`
           }
+        </div>
+        <div class="srs-toolbar-right">
           ${
             srsLastSnapshot
               ? `<button type="button" id="srsUndoBtn" class="btn secondary sm" title="Повернути попередню картку (Z)">↩ Скасувати</button>`
               : ""
           }
-          <button type="button" id="srsTypingToggleBtn" class="btn secondary sm srs-mode-btn ${srsTypingMode ? "active" : ""}" title="Перемкнути введення відповіді з клавіатури">⌨️ Ввід: ${srsTypingMode ? "Увімк." : "Вимк."}</button>
-          <button type="button" id="srsShuffleBtn" class="btn secondary sm" title="Перемішати картки у черзі">🔀 Перемішати</button>
+          <button type="button" id="srsSettingsToggleBtn" class="btn secondary sm ${srsSettingsOpen ? "active" : ""}" aria-expanded="${srsSettingsOpen ? "true" : "false"}" title="Розмір спринту, режим вводу та перемішування">⚙️ Налаштування</button>
         </div>
       </div>
+      ${
+        srsSettingsOpen
+          ? `
+        <div class="srs-settings-drawer">
+          <div class="srs-limit-pills" role="group" aria-label="Розмір спринту">
+            ${limitOptions
+              .map(
+                (opt) => `
+              <button type="button" class="filter-pill ${
+                srsSessionLimit === opt.id ? "active" : ""
+              }" data-srs-limit="${opt.id}">
+                ${escapeHtml(opt.label)}
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+          <div class="srs-settings-actions">
+            <button type="button" id="srsTypingToggleBtn" class="btn secondary sm srs-mode-btn ${srsTypingMode ? "active" : ""}" title="Перемкнути введення відповіді з клавіатури">⌨️ Ввід: ${srsTypingMode ? "Увімк." : "Вимк."}</button>
+            <button type="button" id="srsShuffleBtn" class="btn secondary sm" title="Перемішати картки у черзі">🔀 Перемішати</button>
+          </div>
+        </div>
+      `
+          : ""
+      }
     `;
   }
 
@@ -131,6 +145,14 @@
         srsCategoryFilter = catSelect.value;
         srsSessionDone = 0;
         revealAnswer = false;
+        renderSrs();
+      });
+    }
+
+    const settingsBtn = document.getElementById("srsSettingsToggleBtn");
+    if (settingsBtn) {
+      settingsBtn.addEventListener("click", () => {
+        srsSettingsOpen = !srsSettingsOpen;
         renderSrs();
       });
     }
@@ -286,7 +308,15 @@
           </div>
         </div>
       `;
-      const undoBtn = document.getElementById("srsUndoBtn");
+      const settingsBtn = document.getElementById("srsSettingsToggleBtn");
+    if (settingsBtn) {
+      settingsBtn.addEventListener("click", () => {
+        srsSettingsOpen = !srsSettingsOpen;
+        renderSrs();
+      });
+    }
+
+    const undoBtn = document.getElementById("srsUndoBtn");
       if (undoBtn) undoBtn.addEventListener("click", undoLastSrsReview);
       document
         .getElementById("goAddCardBtn")
@@ -401,6 +431,11 @@
             `
         }
       </div>
+      ${
+        !revealAnswer && srsSessionDone === 0 && Number((state.profile && state.profile.xp) || 0) === 0
+          ? `<p class="srs-first-hint muted">Підказка: згадай пропущене німецьке слово → відкрий відповідь → оціни, чи було легко</p>`
+          : ""
+      }
     `;
 
     bindToolbarEvents(box);

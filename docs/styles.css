@@ -658,6 +658,62 @@ kbd {
   color: var(--muted);
 }
 
+/* Welcome First-Run Card */
+.welcome-start-card {
+  background: linear-gradient(135deg, #f8faff 0%, #f3f0ff 100%);
+  border: 1.5px solid #dbe4ff;
+  margin-bottom: 18px;
+}
+
+.welcome-start-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.welcome-start-title {
+  margin: 2px 0 4px;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.welcome-start-sub {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.welcome-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.welcome-step-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.welcome-step-box p {
+  margin: 0 0 6px;
+  font-size: 0.84rem;
+  flex: 1;
+}
+
+.welcome-step-num {
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--blue);
+}
+
 .today-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -922,6 +978,30 @@ kbd {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+}
+
+.pillar-details {
+  font-size: 0.84rem;
+}
+
+.pillar-details summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--muted);
+  user-select: none;
+  width: fit-content;
+}
+
+.pillar-details summary:hover {
+  color: var(--text);
+}
+
+.pillar-details-body {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 /* ---------- TAB 2: JOURNEY (HERO, SKILL TREE, HEATMAP, ACHIEVEMENTS) ---------- */
@@ -2632,6 +2712,7 @@ input[type="time"] {
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .today-workspace,
+  .welcome-steps-grid,
   .hero-layout,
   .skill-tree-grid,
   .journey-bottom-grid,
@@ -3174,11 +3255,32 @@ input[type="time"] {
 }
 
 .srs-limit-pills,
-.srs-toolbar-right {
+.srs-toolbar-left,
+.srs-toolbar-right,
+.srs-settings-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+}
+
+.srs-settings-drawer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.srs-first-hint {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  text-align: center;
 }
 
 .srs-cat-select {

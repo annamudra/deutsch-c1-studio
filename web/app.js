@@ -384,7 +384,23 @@ function renderHeader() {
 }
 
 /* ---------- Render: Tab 1 (Today) ---------- */
+function renderWelcomeStart() {
+  const card = document.getElementById("welcomeStartCard");
+  if (!card || !state || !state.profile) return;
+  const p = state.profile;
+  const dismissed = localStorage.getItem("c1_welcome_dismissed") === "1";
+  const isFirstRun =
+    Number(p.xp || 0) === 0 && !p.last_level_check && !p.b2_audit;
+  card.hidden = dismissed || !isFirstRun;
+
+  const modLabel = document.getElementById("welcomeModuleLabel");
+  if (modLabel && state.progress) {
+    modLabel.textContent = moduleShortLabel(state.progress.active_module);
+  }
+}
+
 function renderTodayBanner() {
+  renderWelcomeStart();
   const p = state.profile;
   const todayEntry = (p.daily_activity || {})[state.today] || { xp: 0 };
   const dailyXp = todayEntry.xp || 0;
@@ -531,15 +547,24 @@ function renderPillars() {
             .map((ex) => `<span class="example-chip">${escapeHtml(ex)}</span>`)
             .join("")}</div>`
         : "";
+      const hasDetails = Boolean(p.description || examplesHtml);
+      const detailsHtml = hasDetails
+        ? `<details class="pillar-details">
+            <summary>Детальніше</summary>
+            <div class="pillar-details-body">
+              ${p.description ? `<p class="pillar-desc">${escapeHtml(p.description)}</p>` : ""}
+              ${examplesHtml}
+            </div>
+          </details>`
+        : "";
       return `
         <div class="pillar-card ${isDone ? "done" : ""}">
           <div class="pillar-top">
             <h3>${escapeHtml(p.title)}</h3>
             <span class="pill ${isDone ? "green" : "neutral"}">${p.duration_min} хв</span>
           </div>
-          <p class="pillar-desc">${escapeHtml(p.description)}</p>
-          ${examplesHtml}
           ${renderPillarQuickActions(p.id)}
+          ${detailsHtml}
           <div class="pillar-footer">
             <span class="muted">Нагорода: <strong>+${xpVal} XP</strong></span>
             <button type="button" class="btn sm ${
@@ -1469,6 +1494,44 @@ async function init() {
       if (typeof window.openLevelTestModal === "function") {
         window.openLevelTestModal();
       }
+    });
+  }
+
+  const dismissWelcomeBtn = document.getElementById("dismissWelcomeBtn");
+  if (dismissWelcomeBtn) {
+    dismissWelcomeBtn.addEventListener("click", () => {
+      localStorage.setItem("c1_welcome_dismissed", "1");
+      renderWelcomeStart();
+    });
+  }
+
+  const welcomeSwitchModuleBtn = document.getElementById("welcomeSwitchModuleBtn");
+  if (welcomeSwitchModuleBtn) {
+    welcomeSwitchModuleBtn.addEventListener("click", async () => {
+      const mods = state.modules || [];
+      if (mods.length < 2) return;
+      const curIdx = mods.findIndex((m) => m.id === state.progress.active_module);
+      const nextMod = mods[(curIdx + 1) % mods.length];
+      state = await apiPost("/api/module/switch", { module_id: nextMod.id });
+      renderAll();
+      showToast(`📘 Обрано іспит: ${moduleShortLabel(nextMod.id)}`, "blue");
+    });
+  }
+
+  const welcomeLevelTestBtn = document.getElementById("welcomeLevelTestBtn");
+  if (welcomeLevelTestBtn) {
+    welcomeLevelTestBtn.addEventListener("click", () => {
+      if (typeof window.openLevelTestModal === "function") {
+        window.openLevelTestModal();
+      }
+    });
+  }
+
+  const welcomeStartSrsBtn = document.getElementById("welcomeStartSrsBtn");
+  if (welcomeStartSrsBtn) {
+    welcomeStartSrsBtn.addEventListener("click", () => {
+      const srsEl = document.getElementById("srsBox");
+      if (srsEl) srsEl.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   }
 
