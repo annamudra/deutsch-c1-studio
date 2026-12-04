@@ -1,0 +1,401 @@
+{
+  "xp_reward": 30,
+  "tasks": [
+    {
+      "id": "sb-dtb-1",
+      "module": "dtb_c1_beruf",
+      "title": "Beschwerde über verzögerte Software-Auslieferung",
+      "category": "Діловий лист (Reklamation)",
+      "time_minutes": 10,
+      "intro_uk": "Офіційний лист-претензія до постачальника ПЗ. Зверніть увагу на діловий регістр, прийменники з родовим відмінком (Genitiv) та конектори.",
+      "text": "Sehr geehrte Damen und Herren,\n\n[1] unseres Vertrags vom 12. September hatten Sie sich verpflichtet, die neue Buchhaltungssoftware bis spätestens Ende Oktober vollständig zu implementieren. Leider müssen wir feststellen, dass das System bis heute nicht einsatzbereit ist, [2] in unserer Finanzabteilung erhebliche Engpässe entstanden sind.\n\nTrotz mehrfacher telefonischer Rücksprache mit Ihrem Projektleiter wurden uns bislang weder ein verbindlicher neuer Termin noch eine Übergangslösung [3]. Dieser Zustand ist für unser Unternehmen nicht länger [4], da wir bereits ab kommendem Montag auf die automatische Rechnungsstellung angewiesen sind.\n\nWir fordern Sie daher nachdrücklich auf, die vereinbarten Leistungen innerhalb einer Frist von zehn Werktagen zu [5]. Sollte diese Frist ergebnislos [6], sehen wir uns gezwungen, vom Vertrag zurückzutreten und etwaige Schadensersatzansprüche geltend zu [7].\n\nÜber eine schriftliche Bestätigung des weiteren Vorgehens bis Freitag wären wir Ihnen [8].\n\nMit freundlichen Grüßen\nAnna Mudra",
+      "gaps": [
+        {
+          "num": 1,
+          "options": [
+            "Trotz",
+            "Wegen",
+            "Infolge",
+            "Gemäß"
+          ],
+          "correct": 3,
+          "explanation_uk": "«Gemäß + Genitiv» = «відповідно до (нашого договору)». Стандартна формула для офіційних листів і претензій."
+        },
+        {
+          "num": 2,
+          "options": [
+            "indem",
+            "damit",
+            "weshalb",
+            "obwohl"
+          ],
+          "correct": 2,
+          "explanation_uk": "«weshalb» = «внаслідок чого / через що» (наслідок попередньої частини речення)."
+        },
+        {
+          "num": 3,
+          "options": [
+            "gesagt",
+            "besprochen",
+            "erzählt",
+            "genannt"
+          ],
+          "correct": 3,
+          "explanation_uk": "Стійке ділове поєднання: «einen Termin / eine Lösung nennen» (у Passiv: «wurden ... genannt»)."
+        },
+        {
+          "num": 4,
+          "options": [
+            "machbar",
+            "sichtbar",
+            "tragbar",
+            "hörbar"
+          ],
+          "correct": 2,
+          "explanation_uk": "«nicht länger tragbar» = «більше неприйнятно / нестерпно» — класичний зворот рівня C1 для скарг."
+        },
+        {
+          "num": 5,
+          "options": [
+            "schaffen",
+            "geben",
+            "erreichen",
+            "erbringen"
+          ],
+          "correct": 3,
+          "explanation_uk": "Nomen-Verb-Verbindung: «eine Leistung erbringen» = «надати послугу / виконати зобов'язання»."
+        },
+        {
+          "num": 6,
+          "options": [
+            "vergehen",
+            "verlieren",
+            "ablaufen",
+            "verstreichen"
+          ],
+          "correct": 3,
+          "explanation_uk": "Офіційна колокація: «eine Frist verstreicht ergebnislos» (термін спливає безрезультатно)."
+        },
+        {
+          "num": 7,
+          "options": [
+            "nehmen",
+            "stellen",
+            "machen",
+            "bringen"
+          ],
+          "correct": 2,
+          "explanation_uk": "Стійкий юридично-діловий зворот: «Ansprüche geltend machen» = «висувати вимоги / претензії»."
+        },
+        {
+          "num": 8,
+          "options": [
+            "froh",
+            "glücklich",
+            "dankbar",
+            "zufrieden"
+          ],
+          "correct": 2,
+          "explanation_uk": "Ввічливе завершення листа у Konjunktiv II: «wären wir Ihnen dankbar» (були б вам вдячні)."
+        }
+      ]
+    },
+    {
+      "id": "sb-dtb-2",
+      "module": "dtb_c1_beruf",
+      "title": "Projektvorschlag: Einführung flexibler Arbeitszeiten",
+      "category": "Внутрішня пропозиція (Protokoll / Memo)",
+      "time_minutes": 10,
+      "intro_uk": "Службова записка керівництву щодо гібридного графіка. Тренує аргументаційні зв'язки та дієслівне керування.",
+      "text": "Liebe Kolleginnen und Kollegen, sehr geehrte Geschäftsleitung,\n\n[1] der steigenden Nachfrage nach moderneren Arbeitsmodellen möchte ich Ihnen heute ein Konzept für flexible Kernarbeitszeiten vorstellen. Zahlreiche Studien belegen, dass Mitarbeitende, die ihre Arbeitszeit eigenverantwortlich einteilen dürfen, [2] motivierter sind, sondern auch seltener krankheitsbedingt ausfallen.\n\n[3] eines Pilotprojekts in der Marketingabteilung ließe sich innerhalb von drei Monaten überprüfen, wie sich die neue Regelung auf die Produktivität auswirkt. Dabei sollte selbstverständlich [4] werden, dass die Erreichbarkeit für unsere Kundinnen und Kunden zwischen 9:00 und 15:00 Uhr uneingeschränkt gewährleistet bleibt.\n\nEin weiterer Vorteil besteht [5], dass wir als Arbeitgeber deutlich an Attraktivität für hochqualifizierte Fachkräfte gewinnen. Dies fällt insbesondere [6] des aktuellen Fachkräftemangels stark ins Gewicht.\n\nIch bin überzeugt, dass diese Maßnahme einen wichtigen Beitrag zur Mitarbeiterbindung [7] kann, und stehe für Rückfragen jederzeit zur [8].",
+      "gaps": [
+        {
+          "num": 1,
+          "options": [
+            "Angesichts",
+            "Ungeachtet",
+            "Während",
+            "Anstelle"
+          ],
+          "correct": 0,
+          "explanation_uk": "«Angesichts + Genitiv» = «з огляду на (зростаючий попит)»."
+        },
+        {
+          "num": 2,
+          "options": [
+            "sowohl",
+            "entweder",
+            "nicht nur",
+            "weder"
+          ],
+          "correct": 2,
+          "explanation_uk": "Парний сполучник: «nicht nur ..., sondern auch ...» (не лише ..., а й ...)."
+        },
+        {
+          "num": 3,
+          "options": [
+            "Aufgrund",
+            "Im Laufe",
+            "Infolge",
+            "Im Rahmen"
+          ],
+          "correct": 3,
+          "explanation_uk": "«Im Rahmen eines Pilotprojekts» = «у межах пілотного проєкту»."
+        },
+        {
+          "num": 4,
+          "options": [
+            "abgestellt",
+            "eingestellt",
+            "vorgestellt",
+            "sichergestellt"
+          ],
+          "correct": 3,
+          "explanation_uk": "«etwas sicherstellen» = «забезпечити / гарантувати щось» (у Passiv: «sollte sichergestellt werden»)."
+        },
+        {
+          "num": 5,
+          "options": [
+            "davon",
+            "darauf",
+            "darin",
+            "daran"
+          ],
+          "correct": 2,
+          "explanation_uk": "Керування дієслова: «bestehen in + Dativ» (полягати в чомусь) → «darin, dass...»."
+        },
+        {
+          "num": 6,
+          "options": [
+            "im Gegensatz",
+            "auf Kosten",
+            "am Rande",
+            "vor dem Hintergrund"
+          ],
+          "correct": 3,
+          "explanation_uk": "«vor dem Hintergrund + Genitiv» = «на тлі / в умовах (дефіциту кадрів)»."
+        },
+        {
+          "num": 7,
+          "options": [
+            "leisten",
+            "machen",
+            "geben",
+            "tun"
+          ],
+          "correct": 0,
+          "explanation_uk": "Nomen-Verb-Verbindung: «einen Beitrag zu + Dativ leisten» = «зробити внесок у щось»."
+        },
+        {
+          "num": 8,
+          "options": [
+            "Auswahl",
+            "Verfügung",
+            "Kenntnis",
+            "Entscheidung"
+          ],
+          "correct": 1,
+          "explanation_uk": "Стандартна фраза: «zur Verfügung stehen» = «бути в розпорядженні / готовим відповісти»."
+        }
+      ]
+    },
+    {
+      "id": "sb-goethe-1",
+      "module": "goethe_c1",
+      "title": "Digitalisierung der Hochschulen: Chancen und Grenzen",
+      "category": "Публіцистична стаття (Lesen / Sprachbausteine)",
+      "time_minutes": 10,
+      "intro_uk": "Академічний огляд про онлайн-навчання. Перевіряє номіналізацію, суб'єктивні/об'єктивні конектори та пасивні конструкції.",
+      "text": "Die zunehmende Digitalisierung hat den Hochschulalltag in den vergangenen Jahren grundlegend verändert. [1] digitale Lernplattformen vor einem Jahrzehnt noch als bloße Ergänzung galten, sind sie heute aus dem universitären Betrieb kaum noch wegzudenken.\n\nBefürworter heben vor allem die hohe Flexibilität hervor: Studierende können Vorlesungen zeit- und ortsunabhängig abrufen, [2] sich Berufstätigkeit und Studium besser miteinander vereinbaren lassen. Darüber hinaus ermöglicht der Einsatz interaktiver Tools eine gezieltere Anpassung an das individuelle Lerntempo.\n\nKritiker hingegen weisen darauf [3], dass die rein virtuelle Kommunikation den persönlichen Austausch auf dem Campus nicht vollständig [4] kann. Gerade für den wissenschaftlichen Diskurs sei die spontane Diskussion im Seminarraum von zentraler Bedeutung.\n\n[5] dieser Einwände deutet vieles darauf hin, dass sich langfristig sogenannte hybride Formate durchsetzen werden. Entscheidend wird dabei sein, inwieweit es den Universitäten gelingt, technische Innovationen sinnvoll in didaktische Konzepte zu [6], statt digitale Werkzeuge lediglich zum Selbstzweck zu nutzen. Nur [7] lässt sich sicherstellen, dass die Qualität der Lehre nicht unter der Technisierung [8].",
+      "gaps": [
+        {
+          "num": 1,
+          "options": [
+            "Obwohl",
+            "Nachdem",
+            "Weil",
+            "Während"
+          ],
+          "correct": 3,
+          "explanation_uk": "«Während» тут виражає контраст (тоді як десятиліття тому ... сьогодні вже ...)."
+        },
+        {
+          "num": 2,
+          "options": [
+            "worauf",
+            "wobei",
+            "wodurch",
+            "womit"
+          ],
+          "correct": 2,
+          "explanation_uk": "«wodurch» = «завдяки чому / через що» (вказує на спосіб або результат дії)."
+        },
+        {
+          "num": 3,
+          "options": [
+            "ab",
+            "an",
+            "auf",
+            "hin"
+          ],
+          "correct": 3,
+          "explanation_uk": "Дієслово з відокремлюваним префіксом: «darauf hinweisen, dass...» (вказувати на те, що...)."
+        },
+        {
+          "num": 4,
+          "options": [
+            "ersetzen",
+            "wechseln",
+            "tauschen",
+            "verändern"
+          ],
+          "correct": 0,
+          "explanation_uk": "«etwas ersetzen» = «замінити щось» (повноцінно замінити живе спілкування)."
+        },
+        {
+          "num": 5,
+          "options": [
+            "Ungeachtet",
+            "Zufolge",
+            "Dank",
+            "Wegen"
+          ],
+          "correct": 0,
+          "explanation_uk": "«Ungeachtet + Genitiv» = «попри / незважаючи на (ці заперечення)»."
+        },
+        {
+          "num": 6,
+          "options": [
+            "integrieren",
+            "schließen",
+            "sammeln",
+            "mischen"
+          ],
+          "correct": 0,
+          "explanation_uk": "Академічна лексика: «etwas in ein Konzept integrieren» (інтегрувати в концепцію)."
+        },
+        {
+          "num": 7,
+          "options": [
+            "denn",
+            "zwar",
+            "doch",
+            "so"
+          ],
+          "correct": 3,
+          "explanation_uk": "«Nur so lässt sich sicherstellen...» = «Тільки так можна забезпечити...» (зворотний порядок слів після «Nur so»)."
+        },
+        {
+          "num": 8,
+          "options": [
+            "fällt",
+            "bricht",
+            "leidet",
+            "sinkt"
+          ],
+          "correct": 2,
+          "explanation_uk": "Стійкий вираз: «unter etwas (Dativ) leiden» = «страждати через щось» (якість навчання не страждає)."
+        }
+      ]
+    },
+    {
+      "id": "sb-goethe-2",
+      "module": "goethe_c1",
+      "title": "Nachhaltiger Konsum: Zwischen Anspruch und Wirklichkeit",
+      "category": "Есе / Коментар (Goethe C1)",
+      "time_minutes": 10,
+      "intro_uk": "Дискусійний текст про екологічну свідомість. Фокус на точних прислівниках, порівняннях та конструкціях застереження.",
+      "text": "Kaum ein Thema wird in den Medien derzeit so intensiv diskutiert wie die Frage nach einem nachhaltigeren Lebensstil. Umfragen zufolge geben fast achtzig Prozent der Befragten an, beim Einkauf großen Wert auf Umweltfreundlichkeit zu [1]. Betrachtet man jedoch die tatsächlichen Verkaufszahlen, zeigt sich ein [2] anderes Bild.\n\nDiese Diskrepanz zwischen Einstellung und Verhalten wird in der Forschung häufig als «Attitude-Behavior-Gap» bezeichnet. Ein wesentlicher Grund dafür liegt in den höheren Preisen ökologisch produzierter Waren, [3] sich viele Haushalte angesichts steigender Lebenshaltungskosten nicht ohne Weiteres leisten können.\n\nZudem fehlt es vielen Verbraucherinnen und Verbrauchern an verlässlichen Informationen, [4] die Vielzahl unterschiedlicher Siegel oft eher für Verwirrung sorgt. Wer sich ernsthaft bemüht, nachhaltig zu konsumieren, sieht sich nicht selten mit widersprüchlichen Empfehlungen [5].\n\nDennoch wäre es verfehlt, die Verantwortung allein auf die Konsumentinnen und Konsumenten zu [6]. Vielmehr bedarf es klarer politischer Rahmenbedingungen, die umweltfreundliches Wirtschaften belohnen. Erst wenn nachhaltige Produkte zur erschwinglichen Normalität werden, dürfte sich die Kluft zwischen gutem Willen und konkretem Handeln dauerhaft [7], was letztlich sowohl der Umwelt als auch der Gesellschaft [8] kommt.",
+      "gaps": [
+        {
+          "num": 1,
+          "options": [
+            "stellen",
+            "legen",
+            "setzen",
+            "geben"
+          ],
+          "correct": 1,
+          "explanation_uk": "Nomen-Verb-Verbindung: «Wert auf etwas (Akk.) legen» = «надавати значення чомусь»."
+        },
+        {
+          "num": 2,
+          "options": [
+            "stark",
+            "schwer",
+            "deutlich",
+            "hoch"
+          ],
+          "correct": 2,
+          "explanation_uk": "Природна колокація C1: «ein deutlich anderes Bild» (помітно інша картина)."
+        },
+        {
+          "num": 3,
+          "options": [
+            "welches",
+            "was",
+            "denen",
+            "die"
+          ],
+          "correct": 3,
+          "explanation_uk": "Відносний займенник у множині (die Waren → Akkusativ «die»): «die sich viele Haushalte ... leisten können»."
+        },
+        {
+          "num": 4,
+          "options": [
+            "sofern",
+            "obgleich",
+            "zumal",
+            "falls"
+          ],
+          "correct": 2,
+          "explanation_uk": "«zumal» = «тим паче, що» — дуже цінний конектор рівня C1 для підсилення аргументу."
+        },
+        {
+          "num": 5,
+          "options": [
+            "versorgt",
+            "verbunden",
+            "konfrontiert",
+            "beladen"
+          ],
+          "correct": 2,
+          "explanation_uk": "Стійка конструкція: «mit etwas konfrontiert sein / sich konfrontiert sehen» (зіткнутися з чимось)."
+        },
+        {
+          "num": 6,
+          "options": [
+            "verlagern",
+            "schieben",
+            "werfen",
+            "drehen"
+          ],
+          "correct": 0,
+          "explanation_uk": "Точне C1-дієслово: «Verantwortung auf jemanden verlagern» (перекладати відповідальність на когось)."
+        },
+        {
+          "num": 7,
+          "options": [
+            "brechen",
+            "schließen",
+            "lösen",
+            "enden"
+          ],
+          "correct": 1,
+          "explanation_uk": "Колокація: «eine Kluft schließen» = «подолати розрив / прірву»."
+        },
+        {
+          "num": 8,
+          "options": [
+            "zugute",
+            "zurecht",
+            "zurück",
+            "zuteil"
+          ],
+          "correct": 0,
+          "explanation_uk": "Стійкий зворот: «jemandem / einer Sache zugutekommen» = «піти на користь комусь/чомусь»."
+        }
+      ]
+    }
+  ]
+}

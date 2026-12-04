@@ -152,18 +152,34 @@
     target.b2_audit = seed.b2_audit;
     target.reading_texts = seed.reading_texts;
     target.listening_tasks = seed.listening_tasks;
+    target.sprachbausteine = seed.sprachbausteine;
     if (
       target.srs &&
       Array.isArray(target.srs.cards) &&
       seed.srs &&
       Array.isArray(seed.srs.cards)
     ) {
+      const catAlias = {
+        "Konnektor C1": "Konnektoren",
+        "Konnektoren B2": "Konnektoren",
+        "Nomen-Verb": "Nomen-Verb-Verbindung",
+        "Grammatik C1": "Grammatik",
+        "Grammatik B2": "Grammatik",
+        "Rektion B2": "Grammatik",
+        "Wortschatz C1": "Wortschatz",
+        "Wortschatz B2": "Wortschatz",
+        "Beruf C1": "Beruf & E-Mail",
+        "Beruf B2": "Beruf & E-Mail",
+      };
       const seedHints = new Map(
         seed.srs.cards.map((c) => [c.id, c.hint_uk || ""])
       );
       for (const c of target.srs.cards) {
         if (!c.hint_uk && seedHints.has(c.id)) {
           c.hint_uk = seedHints.get(c.id);
+        }
+        if (c.category && catAlias[c.category]) {
+          c.category = catAlias[c.category];
         }
       }
     }
@@ -647,6 +663,19 @@
       }
       saveState(st);
       return { ...st, listening_result: { track_id: trackId, xp_earned: xpEarned } };
+    }
+
+    if (url === "/api/sprachbausteine/complete") {
+      const taskId = String(body.task_id || "");
+      st.profile.completed_sprachbausteine = st.profile.completed_sprachbausteine || [];
+      let xpEarned = 0;
+      if (!st.profile.completed_sprachbausteine.includes(taskId)) {
+        st.profile.completed_sprachbausteine.push(taskId);
+        xpEarned = (st.sprachbausteine && st.sprachbausteine.xp_reward) || 30;
+        applyGamification(st, xpEarned);
+      }
+      saveState(st);
+      return { ...st, sprachbausteine_xp_earned: xpEarned };
     }
 
     if (url === "/api/srs/update") {

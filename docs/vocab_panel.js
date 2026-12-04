@@ -167,7 +167,7 @@
         const answer = ansMatch ? ansMatch[1] : wordObj.word;
         state = await apiPost("/api/srs/add", {
           module: "shared",
-          category: wordObj.level === "C1" ? "Wortschatz C1" : "Wortschatz B2",
+          category: "Wortschatz",
           sentence_cloze: cloze,
           answer,
           hint_uk: wordObj.translation_uk || "",

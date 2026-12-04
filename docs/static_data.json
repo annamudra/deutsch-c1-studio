@@ -1615,7 +1615,7 @@
       {
         "id": "c1-021",
         "module": "shared",
-        "category": "Grammatik B2",
+        "category": "Grammatik",
         "sentence_cloze": "Die Mitarbeiterinnen, {{deren}} Vorschläge angenommen wurden, leiten das Projekt.",
         "answer": "deren",
         "translation_uk": "Працівниці, чиї пропозиції були прийняті, керують проєктом.",
@@ -1627,7 +1627,7 @@
       {
         "id": "c1-022",
         "module": "shared",
-        "category": "Grammatik B2",
+        "category": "Grammatik",
         "sentence_cloze": "Das Team hat die Frist eingehalten, {{was}} beim Kunden gut ankam.",
         "answer": "was",
         "translation_uk": "Команда дотрималася дедлайну, що сподобалося клієнту.",
@@ -1639,7 +1639,7 @@
       {
         "id": "c1-023",
         "module": "shared",
-        "category": "Rektion B2",
+        "category": "Grammatik",
         "sentence_cloze": "Der Erfolg hängt {{davon}} ab, wie gut wir im Team kommunizieren.",
         "answer": "davon",
         "translation_uk": "Успіх залежить від того, наскільки добре ми комунікуємо в команді.",
@@ -1651,7 +1651,7 @@
       {
         "id": "c1-024",
         "module": "shared",
-        "category": "Rektion B2",
+        "category": "Grammatik",
         "sentence_cloze": "Auf eine lange Pause müssen wir heute leider {{verzichten}}.",
         "answer": "verzichten",
         "translation_uk": "Від довгої перерви нам сьогодні, на жаль, доведеться відмовитися.",
@@ -1663,7 +1663,7 @@
       {
         "id": "c1-025",
         "module": "shared",
-        "category": "Konnektoren B2",
+        "category": "Konnektoren",
         "sentence_cloze": "{{Je}} früher wir mit der Vorbereitung beginnen, {{desto}} ruhiger wird die Prüfung.",
         "answer": "Je",
         "translation_uk": "Чим раніше ми почнемо підготовку, тим спокійнішим буде іспит.",
@@ -1675,7 +1675,7 @@
       {
         "id": "c1-026",
         "module": "shared",
-        "category": "Konnektoren B2",
+        "category": "Konnektoren",
         "sentence_cloze": "Das Projekt läuft planmäßig, {{sofern}} keine weiteren Lieferengpässe auftreten.",
         "answer": "sofern",
         "translation_uk": "Проєкт іде за планом, якщо не виникнуть нові перебої з постачанням.",
@@ -1687,7 +1687,7 @@
       {
         "id": "c1-027",
         "module": "shared",
-        "category": "Beruf B2",
+        "category": "Beruf & E-Mail",
         "sentence_cloze": "Unsere Abteilung legt großen {{Wert}} auf pünktliche Rückmeldungen.",
         "answer": "Wert",
         "translation_uk": "Наш відділ надає великого значення вчасним відповідям.",
@@ -1699,7 +1699,7 @@
       {
         "id": "c1-028",
         "module": "shared",
-        "category": "Beruf B2",
+        "category": "Beruf & E-Mail",
         "sentence_cloze": "Wer möchte die {{Verantwortung}} für die Koordination der Kunden übernehmen?",
         "answer": "Verantwortung",
         "translation_uk": "Хто хоче взяти на себе відповідальність за координацію клієнтів?",
@@ -1711,7 +1711,7 @@
       {
         "id": "c1-029",
         "module": "shared",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Wir brauchen eine langfristig {{tragfähig}}e Lösung.",
         "answer": "tragfähig",
         "translation_uk": "життєздатний, надійний, обґрунтований",
@@ -1723,7 +1723,7 @@
       {
         "id": "c1-030",
         "module": "shared",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Niemand möchte die Qualität unserer Arbeit in Frage stellen. ({{etwas in Frage stellen}})",
         "answer": "etwas in Frage stellen",
         "translation_uk": "ставити щось під сумнів",
@@ -1735,7 +1735,7 @@
       {
         "id": "c1-031",
         "module": "shared",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Eine klare Kommunikation ist für den Projekterfolg {{unerlässlich}}.",
         "answer": "unerlässlich",
         "translation_uk": "необхідний, невід'ємний",
@@ -1747,7 +1747,7 @@
       {
         "id": "c1-032",
         "module": "dtb_c1_beruf",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Führungskräfte weisen auf eine zunehmende {{Entfremdung}} im Team hin.",
         "answer": "Entfremdung",
         "translation_uk": "відчуження, втрата зв'язку",
@@ -1759,7 +1759,7 @@
       {
         "id": "c1-033",
         "module": "dtb_c1_beruf",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "{{In Anbetracht dieser Entwicklung}} setzen Unternehmen auf hybride Modelle.",
         "answer": "In Anbetracht dieser Entwicklung",
         "translation_uk": "з огляду на такий розвиток подій",
@@ -1771,7 +1771,7 @@
       {
         "id": "c1-034",
         "module": "dtb_c1_beruf",
-        "category": "Wortschatz B2",
+        "category": "Wortschatz",
         "sentence_cloze": "Vor Ort kann man Missverständnisse schneller {{ausräumen}}.",
         "answer": "ausräumen",
         "translation_uk": "усувати / залагоджувати непорозуміння",
@@ -1783,7 +1783,7 @@
       {
         "id": "c1-035",
         "module": "goethe_c1",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Kaum eine Technologie wird derzeit so {{kontrovers}} diskutiert.",
         "answer": "kontrovers",
         "translation_uk": "жваво / суперечливо обговорювати",
@@ -1795,7 +1795,7 @@
       {
         "id": "c1-036",
         "module": "goethe_c1",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Es {{lässt sich nicht von der Hand weisen}}, dass KI Routineaufgaben beschleunigt.",
         "answer": "lässt sich nicht von der Hand weisen",
         "translation_uk": "не можна заперечувати",
@@ -1807,7 +1807,7 @@
       {
         "id": "c1-037",
         "module": "goethe_c1",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Der Einsatz erweist sich oft als {{zweischneidiges Schwert}}.",
         "answer": "zweischneidiges Schwert",
         "translation_uk": "палиця з двома кінцями",
@@ -1819,7 +1819,7 @@
       {
         "id": "c1-038",
         "module": "goethe_c1",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Langfristig leidet die eigene {{Urteilskraft}}.",
         "answer": "Urteilskraft",
         "translation_uk": "здатність до критичної оцінки / судження",
@@ -1831,7 +1831,7 @@
       {
         "id": "c1-039",
         "module": "goethe_c1",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Experten {{plädieren}} dafür, digitale Kompetenzen zu fördern.",
         "answer": "plädieren",
         "translation_uk": "виступати за, обстоювати",
@@ -1843,7 +1843,7 @@
       {
         "id": "c1-040",
         "module": "goethe_c1",
-        "category": "Wortschatz B2",
+        "category": "Wortschatz",
         "sentence_cloze": "Mitarbeitende müssen lernen, Ergebnisse {{fundiert}} zu überprüfen.",
         "answer": "fundiert",
         "translation_uk": "ґрунтовний, обґрунтований",
@@ -1855,7 +1855,7 @@
       {
         "id": "c1-041",
         "module": "shared",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Angesichts der steigenden Kosten müssen wir eine endgültige Entscheidung {{treffen}}.",
         "answer": "treffen",
         "translation_uk": "прийняти рішення",
@@ -1867,7 +1867,7 @@
       {
         "id": "c1-042",
         "module": "shared",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Die Geschäftsführung hat den Vorschlag des Betriebsrats zur {{Kenntnis}} genommen.",
         "answer": "Kenntnis",
         "translation_uk": "взяти до відома",
@@ -1879,7 +1879,7 @@
       {
         "id": "c1-043",
         "module": "dtb_c1_beruf",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Bei Unklarheiten stehe ich Ihnen jederzeit für Rückfragen zur {{Verfügung}}.",
         "answer": "Verfügung",
         "translation_uk": "бути у розпорядженні",
@@ -1891,7 +1891,7 @@
       {
         "id": "c1-044",
         "module": "goethe_c1",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Die neue Studie stellt den bisherigen Konsens über Schlafmangel infrage — sie {{zieht}} ihn also in Zweifel.",
         "answer": "zieht",
         "translation_uk": "ставити під сумнів",
@@ -1903,7 +1903,7 @@
       {
         "id": "c1-045",
         "module": "shared",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Die Reform soll vor allem kleinen Betrieben zugute{{kommen}}.",
         "answer": "kommen",
         "translation_uk": "піти на користь комусь",
@@ -1915,7 +1915,7 @@
       {
         "id": "c1-046",
         "module": "dtb_c1_beruf",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Wir müssen bei der Planung alle möglichen Risiken in {{Betracht}} ziehen.",
         "answer": "Betracht",
         "translation_uk": "брати до уваги",
@@ -1927,7 +1927,7 @@
       {
         "id": "c1-047",
         "module": "goethe_c1",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Diese Entwicklung gibt Anlass zur {{Sorge}}, da die Fachkräfte fehlen.",
         "answer": "Sorge",
         "translation_uk": "давати привід для занепокоєння",
@@ -1939,7 +1939,7 @@
       {
         "id": "c1-048",
         "module": "shared",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "In der Diskussion wurden sehr unterschiedliche Standpunkte zum {{Ausdruck}} gebracht.",
         "answer": "Ausdruck",
         "translation_uk": "висловити, передати",
@@ -1951,7 +1951,7 @@
       {
         "id": "c1-049",
         "module": "dtb_c1_beruf",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Das neue Verfahren tritt am ersten Juli dieses Jahres in {{Kraft}}.",
         "answer": "Kraft",
         "translation_uk": "набути чинності",
@@ -1963,7 +1963,7 @@
       {
         "id": "c1-050",
         "module": "goethe_c1",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Viele Bürgerinnen und Bürger üben scharfe {{Kritik}} an der Verkehrspolitik.",
         "answer": "Kritik",
         "translation_uk": "піддавати гострій критиці",
@@ -1975,7 +1975,7 @@
       {
         "id": "c1-051",
         "module": "shared",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Der Referent ging ausführlich auf die wirtschaftlichen Folgen {{ein}}.",
         "answer": "ein",
         "translation_uk": "детально зупинитися на чомусь",
@@ -1987,7 +1987,7 @@
       {
         "id": "c1-052",
         "module": "dtb_c1_beruf",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Könnten Sie bitte mit der IT-Abteilung Kontakt {{aufnehmen}}?",
         "answer": "aufnehmen",
         "translation_uk": "встановити контакт",
@@ -1999,7 +1999,7 @@
       {
         "id": "c1-053",
         "module": "goethe_c1",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Die Forschungsergebnisse leisten einen wichtigen {{Beitrag}} zum Klimaschutz.",
         "answer": "Beitrag",
         "translation_uk": "зробити важливий внесок",
@@ -2011,7 +2011,7 @@
       {
         "id": "c1-054",
         "module": "shared",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Man sollte bei der Bewertung auch die langfristigen Folgen außer {{Acht}} lassen — nein, niemals!",
         "answer": "Acht",
         "translation_uk": "залишати поза увагою",
@@ -2023,7 +2023,7 @@
       {
         "id": "c1-055",
         "module": "dtb_c1_beruf",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Nach langen Verhandlungen konnten beide Seiten einen tragfähigen Kompromiss {{schließen}}.",
         "answer": "schließen",
         "translation_uk": "укласти компроміс",
@@ -2035,7 +2035,7 @@
       {
         "id": "c1-056",
         "module": "goethe_c1",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Die Künstlerin fand mit ihrer Rede große {{Anerkennung}} beim Publikum.",
         "answer": "Anerkennung",
         "translation_uk": "здобути визнання",
@@ -2047,7 +2047,7 @@
       {
         "id": "c1-057",
         "module": "shared",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Die Maßnahmen zeigen bereits erste Wirkung und tragen zur Entlastung {{bei}}.",
         "answer": "bei",
         "translation_uk": "сприяти чомусь",
@@ -2059,7 +2059,7 @@
       {
         "id": "c1-058",
         "module": "dtb_c1_beruf",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Das Projekt wurde aufgrund fehlender Mittel vorläufig auf {{Eis}} gelegt.",
         "answer": "Eis",
         "translation_uk": "відкласти / заморозити проєкт",
@@ -2071,7 +2071,7 @@
       {
         "id": "c1-059",
         "module": "goethe_c1",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Die Autorin nimmt in ihrem Essay eindeutig {{Stellung}} zu dieser Debatte.",
         "answer": "Stellung",
         "translation_uk": "висловити чітку позицію",
@@ -2083,7 +2083,7 @@
       {
         "id": "c1-060",
         "module": "shared",
-        "category": "Nomen-Verb",
+        "category": "Nomen-Verb-Verbindung",
         "sentence_cloze": "Es besteht kein {{Zweifel}} daran, dass Weiterbildung heute unverzichtbar ist.",
         "answer": "Zweifel",
         "translation_uk": "немає жодного сумніву",
@@ -2095,7 +2095,7 @@
       {
         "id": "c1-061",
         "module": "goethe_c1",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "{{Angesichts}} der demografischen Entwicklung gewinnt lebenslanges Lernen an Bedeutung.",
         "answer": "Angesichts",
         "translation_uk": "з огляду на (+ Gen.)",
@@ -2107,7 +2107,7 @@
       {
         "id": "c1-062",
         "module": "shared",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "{{Infolge}} des starken Unwetters kam es zu erheblichen Verspätungen im Bahnverkehr.",
         "answer": "Infolge",
         "translation_uk": "внаслідок (+ Gen.)",
@@ -2119,7 +2119,7 @@
       {
         "id": "c1-063",
         "module": "dtb_c1_beruf",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "{{Ungeachtet}} der anfänglichen Skepsis verlief die Umstellung reibungslos.",
         "answer": "Ungeachtet",
         "translation_uk": "незважаючи на (+ Gen.)",
@@ -2131,7 +2131,7 @@
       {
         "id": "c1-064",
         "module": "goethe_c1",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "{{Je}} flexibler die Arbeitsmodelle sind, desto höher ist oft die Zufriedenheit.",
         "answer": "Je",
         "translation_uk": "чим ... тим",
@@ -2143,7 +2143,7 @@
       {
         "id": "c1-065",
         "module": "shared",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "Viele Unternehmen investieren in KI, {{während}} andere noch abwarten.",
         "answer": "während",
         "translation_uk": "тоді як (протиставлення)",
@@ -2155,7 +2155,7 @@
       {
         "id": "c1-066",
         "module": "dtb_c1_beruf",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "{{Sofern}} keine weiteren Einwände vorliegen, verabschieden wir das Protokoll.",
         "answer": "Sofern",
         "translation_uk": "якщо / за умови що",
@@ -2167,7 +2167,7 @@
       {
         "id": "c1-067",
         "module": "goethe_c1",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "Die Stadt baut Radwege aus, {{damit}} mehr Menschen auf das Auto verzichten.",
         "answer": "damit",
         "translation_uk": "для того щоб (різні підмети)",
@@ -2179,7 +2179,7 @@
       {
         "id": "c1-068",
         "module": "shared",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "Er hat den Vertrag unterschrieben, {{ohne}} das Kleingedruckte gelesen zu haben.",
         "answer": "ohne",
         "translation_uk": "не прочитавши (без того щоб)",
@@ -2191,7 +2191,7 @@
       {
         "id": "c1-069",
         "module": "dtb_c1_beruf",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "{{Anlässlich}} unseres zehnjährigen Firmenjubiläums laden wir Sie herzlich ein.",
         "answer": "Anlässlich",
         "translation_uk": "з нагоди (+ Gen.)",
@@ -2203,7 +2203,7 @@
       {
         "id": "c1-070",
         "module": "goethe_c1",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "{{Zwar}} bietet Homeoffice viel Freiheit, jedoch leidet manchmal der Teamgeist.",
         "answer": "Zwar",
         "translation_uk": "хоча ... проте",
@@ -2215,7 +2215,7 @@
       {
         "id": "c1-071",
         "module": "shared",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "{{Sowohl}} die Geschäftsleitung als auch der Betriebsrat begrüßen die neue Regelung.",
         "answer": "Sowohl",
         "translation_uk": "як ..., так і",
@@ -2227,7 +2227,7 @@
       {
         "id": "c1-072",
         "module": "dtb_c1_beruf",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "{{Zwecks}} besserer Übersichtlichkeit haben wir die Tabelle neu strukturiert.",
         "answer": "Zwecks",
         "translation_uk": "з метою (+ Gen.)",
@@ -2239,7 +2239,7 @@
       {
         "id": "c1-073",
         "module": "goethe_c1",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "Die Energiepreise steigen, {{weshalb}} viele Haushalte ihren Verbrauch senken.",
         "answer": "weshalb",
         "translation_uk": "через що, тому (наслідок)",
@@ -2251,7 +2251,7 @@
       {
         "id": "c1-074",
         "module": "shared",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "Wir müssen jetzt handeln, {{anderenfalls}} drohen uns langfristige Nachteile.",
         "answer": "anderenfalls",
         "translation_uk": "в іншому разі",
@@ -2263,7 +2263,7 @@
       {
         "id": "c1-075",
         "module": "dtb_c1_beruf",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "{{Hinsichtlich}} der Lieferfristen möchten wir um eine verbindliche Zusage bitten.",
         "answer": "Hinsichtlich",
         "translation_uk": "щодо / стосовно (+ Gen.)",
@@ -2275,7 +2275,7 @@
       {
         "id": "c1-076",
         "module": "goethe_c1",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "{{Wenngleich}} die Methode vielversprechend ist, bedarf sie weiterer Überprüfung.",
         "answer": "Wenngleich",
         "translation_uk": "хоча б і / незважаючи на те що",
@@ -2287,7 +2287,7 @@
       {
         "id": "c1-077",
         "module": "shared",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "Die Konferenz wurde abgesagt, {{zumal}} mehrere Hauptredner erkrankt waren.",
         "answer": "zumal",
         "translation_uk": "тим більше що",
@@ -2299,7 +2299,7 @@
       {
         "id": "c1-078",
         "module": "dtb_c1_beruf",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "{{Mittels}} einer neuen Software lassen sich die Berichte automatisch erstellen.",
         "answer": "Mittels",
         "translation_uk": "за допомогою (+ Gen.)",
@@ -2311,7 +2311,7 @@
       {
         "id": "c1-079",
         "module": "goethe_c1",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "Die Lebenshaltungskosten steigen; {{demzufolge}} fordern viele höhere Löhne.",
         "answer": "demzufolge",
         "translation_uk": "відповідно, отже",
@@ -2323,7 +2323,7 @@
       {
         "id": "c1-080",
         "module": "shared",
-        "category": "Konnektor C1",
+        "category": "Konnektoren",
         "sentence_cloze": "Sie übernahm die Leitung, {{obgleich}} sie erst seit Kurzem im Team war.",
         "answer": "obgleich",
         "translation_uk": "хоча",
@@ -2335,7 +2335,7 @@
       {
         "id": "c1-081",
         "module": "goethe_c1",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Dieses komplexe Problem lässt sich nicht über Nacht {{lösen}}.",
         "answer": "lösen",
         "translation_uk": "неможливо вирішити (Passiversatz)",
@@ -2347,7 +2347,7 @@
       {
         "id": "c1-082",
         "module": "shared",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Die eingereichten Unterlagen sind bis Freitag vollständig {{auszufüllen}}.",
         "answer": "auszufüllen",
         "translation_uk": "необхідно заповнити (sein + zu)",
@@ -2359,7 +2359,7 @@
       {
         "id": "c1-083",
         "module": "dtb_c1_beruf",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Der von der Kundin {{beanstandete}} Artikel wird umgehend ersetzt.",
         "answer": "beanstandete",
         "translation_uk": "оскаржений / забракований",
@@ -2371,7 +2371,7 @@
       {
         "id": "c1-084",
         "module": "goethe_c1",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Die seit Monaten {{anhaltende}} Trockenheit gefährdet die Ernte.",
         "answer": "anhaltende",
         "translation_uk": "тривала (що триває)",
@@ -2383,7 +2383,7 @@
       {
         "id": "c1-085",
         "module": "shared",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Die Sprecherin betonte, die Lage {{sei}} inzwischen deutlich stabiler.",
         "answer": "sei",
         "translation_uk": "є (непряма мова Konjunktiv I)",
@@ -2395,7 +2395,7 @@
       {
         "id": "c1-086",
         "module": "dtb_c1_beruf",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Hätten wir früher reagiert, {{wäre}} der Engpass vermeidbar gewesen.",
         "answer": "wäre",
         "translation_uk": "був би (Konjunktiv II минулий час)",
@@ -2407,7 +2407,7 @@
       {
         "id": "c1-087",
         "module": "goethe_c1",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Ohne Ihre Unterstützung {{hätten}} wir das Ziel nicht rechtzeitig erreicht.",
         "answer": "hätten",
         "translation_uk": "ми б не досягли",
@@ -2419,7 +2419,7 @@
       {
         "id": "c1-088",
         "module": "shared",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Es handelt sich um ein kaum {{lösbares}} Dilemma.",
         "answer": "lösbares",
         "translation_uk": "майже нерозв'язне (-bar = Passiv)",
@@ -2431,7 +2431,7 @@
       {
         "id": "c1-089",
         "module": "dtb_c1_beruf",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Der Bericht muss bis morgen {{fertiggestellt}} worden sein.",
         "answer": "fertiggestellt",
         "translation_uk": "має бути завершений",
@@ -2443,7 +2443,7 @@
       {
         "id": "c1-090",
         "module": "goethe_c1",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Es wird allgemein {{angenommen}}, dass sich dieser Trend fortsetzt.",
         "answer": "angenommen",
         "translation_uk": "припускається / вважається",
@@ -2455,7 +2455,7 @@
       {
         "id": "c1-091",
         "module": "shared",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Je nachdem, wie die Wahl {{ausfällt}}, ändert sich die Förderpolitik.",
         "answer": "ausfällt",
         "translation_uk": "яким буде результат",
@@ -2467,7 +2467,7 @@
       {
         "id": "c1-092",
         "module": "dtb_c1_beruf",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Das Meeting findet statt, {{vorausgesetzt}}, dass alle Daten vorliegen.",
         "answer": "vorausgesetzt",
         "translation_uk": "за умови що",
@@ -2479,7 +2479,7 @@
       {
         "id": "c1-093",
         "module": "goethe_c1",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Die Zahl der Studierenden ist im Vergleich zum Vorjahr leicht {{gesunken}}.",
         "answer": "gesunken",
         "translation_uk": "знизилася",
@@ -2491,7 +2491,7 @@
       {
         "id": "c1-094",
         "module": "shared",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Man tut gut {{daran}}, verschiedene Perspektiven zu berücksichtigen.",
         "answer": "daran",
         "translation_uk": "варто / розумно зробити щось",
@@ -2503,7 +2503,7 @@
       {
         "id": "c1-095",
         "module": "dtb_c1_beruf",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Die Angelegenheit bedarf einer {{sorgfältigen}} Prüfung durch die Rechtsabteilung.",
         "answer": "sorgfältigen",
         "translation_uk": "ретельної (+ Gen.)",
@@ -2515,7 +2515,7 @@
       {
         "id": "c1-096",
         "module": "goethe_c1",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Es gilt {{als}} erwiesen, dass Bewegung Stress abbaut.",
         "answer": "als",
         "translation_uk": "вважається доведеним",
@@ -2527,7 +2527,7 @@
       {
         "id": "c1-097",
         "module": "shared",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Was die Finanzierung {{betrifft}}, warten wir noch auf grünes Licht.",
         "answer": "betrifft",
         "translation_uk": "що стосується фінансування",
@@ -2539,7 +2539,7 @@
       {
         "id": "c1-098",
         "module": "dtb_c1_beruf",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Der Vertrag gilt {{vorbehaltlich}} der Zustimmung des Vorstands.",
         "answer": "vorbehaltlich",
         "translation_uk": "за умови схвалення (+ Gen.)",
@@ -2551,7 +2551,7 @@
       {
         "id": "c1-099",
         "module": "goethe_c1",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Statt lange zu zögern, {{sollte}} man Pilotprojekte starten.",
         "answer": "sollte",
         "translation_uk": "варто було б",
@@ -2563,7 +2563,7 @@
       {
         "id": "c1-100",
         "module": "shared",
-        "category": "Grammatik C1",
+        "category": "Grammatik",
         "sentence_cloze": "Die Frage, {{inwiefern}} Digitalisierung Arbeitsplätze ersetzt, bleibt offen.",
         "answer": "inwiefern",
         "translation_uk": "наскільки / якою мірою",
@@ -2575,7 +2575,7 @@
       {
         "id": "c1-101",
         "module": "goethe_c1",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Eine {{nachhaltige}} Lösung berücksichtigt sowohl ökologische als auch soziale Aspekte.",
         "answer": "nachhaltige",
         "translation_uk": "стале, довготривале",
@@ -2587,7 +2587,7 @@
       {
         "id": "c1-102",
         "module": "dtb_c1_beruf",
-        "category": "Beruf C1",
+        "category": "Beruf & E-Mail",
         "sentence_cloze": "Wir streben eine {{einvernehmliche}} Lösung für alle Beteiligten an.",
         "answer": "einvernehmliche",
         "translation_uk": "взаємоприйнятна, за згодою сторін",
@@ -2599,7 +2599,7 @@
       {
         "id": "c1-103",
         "module": "shared",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Der Wandel vollzieht sich in einem {{beispiellosen}} Tempo.",
         "answer": "beispiellosen",
         "translation_uk": "безпрецедентним темпом",
@@ -2611,7 +2611,7 @@
       {
         "id": "c1-104",
         "module": "dtb_c1_beruf",
-        "category": "Beruf C1",
+        "category": "Beruf & E-Mail",
         "sentence_cloze": "Bitte leiten Sie diese E-Mail {{umgehend}} an die Buchhaltung weiter.",
         "answer": "umgehend",
         "translation_uk": "негайно",
@@ -2623,7 +2623,7 @@
       {
         "id": "c1-105",
         "module": "goethe_c1",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Der Artikel liefert eine {{differenzierte}} Analyse der aktuellen Lage.",
         "answer": "differenzierte",
         "translation_uk": "зважений, багатоаспектний",
@@ -2635,7 +2635,7 @@
       {
         "id": "c1-106",
         "module": "shared",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Viele Jugendliche stehen vor einer großen {{Herausforderung}} bei der Berufswahl.",
         "answer": "Herausforderung",
         "translation_uk": "виклик, складне завдання",
@@ -2647,7 +2647,7 @@
       {
         "id": "c1-107",
         "module": "dtb_c1_beruf",
-        "category": "Beruf C1",
+        "category": "Beruf & E-Mail",
         "sentence_cloze": "Die {{Auslastung}} unseres Teams liegt derzeit bei über hundert Prozent.",
         "answer": "Auslastung",
         "translation_uk": "завантаженість (потужностей/команди)",
@@ -2659,7 +2659,7 @@
       {
         "id": "c1-108",
         "module": "goethe_c1",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Solche pauschalen Urteile sind {{kontraproduktiv}} und führen zu nichts.",
         "answer": "kontraproduktiv",
         "translation_uk": "контрпродуктивний",
@@ -2671,7 +2671,7 @@
       {
         "id": "c1-109",
         "module": "shared",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Die Kosten stehen in keinem {{Verhältnis}} zum erwarteten Nutzen.",
         "answer": "Verhältnis",
         "translation_uk": "неспівмірні з очікуваною користю",
@@ -2683,7 +2683,7 @@
       {
         "id": "c1-110",
         "module": "dtb_c1_beruf",
-        "category": "Beruf C1",
+        "category": "Beruf & E-Mail",
         "sentence_cloze": "Wir bitten Sie um eine {{verbindliche}} Rückmeldung bis Donnerstag.",
         "answer": "verbindliche",
         "translation_uk": "зобов'язуюча / остаточна відповідь",
@@ -2695,7 +2695,7 @@
       {
         "id": "c1-111",
         "module": "goethe_c1",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Dieser Aspekt verdient besondere {{Beachtung}}, da er oft übersehen wird.",
         "answer": "Beachtung",
         "translation_uk": "заслуговує на особливу увагу",
@@ -2707,7 +2707,7 @@
       {
         "id": "c1-112",
         "module": "shared",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Die Maßnahmen greifen {{ineinander}} und verstärken sich gegenseitig.",
         "answer": "ineinander",
         "translation_uk": "взаємодіють, доповнюють одне одного",
@@ -2719,7 +2719,7 @@
       {
         "id": "c1-113",
         "module": "dtb_c1_beruf",
-        "category": "Beruf C1",
+        "category": "Beruf & E-Mail",
         "sentence_cloze": "Aufgrund eines technischen Defekts kam es zu einem {{vorübergehenden}} Ausfall.",
         "answer": "vorübergehenden",
         "translation_uk": "тимчасовий збій",
@@ -2731,7 +2731,7 @@
       {
         "id": "c1-114",
         "module": "goethe_c1",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Die Meinungen zu diesem Thema gehen weit {{auseinander}}.",
         "answer": "auseinander",
         "translation_uk": "суттєво розходяться",
@@ -2743,7 +2743,7 @@
       {
         "id": "c1-115",
         "module": "shared",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Eine {{ausgewogene}} Berichterstattung zeigt beide Seiten einer Medaille.",
         "answer": "ausgewogene",
         "translation_uk": "збалансоване висвітлення",
@@ -2755,7 +2755,7 @@
       {
         "id": "c1-116",
         "module": "dtb_c1_beruf",
-        "category": "Beruf C1",
+        "category": "Beruf & E-Mail",
         "sentence_cloze": "Die Einarbeitung neuer Kräfte erfordert eine klare {{Strukturierung}}.",
         "answer": "Strukturierung",
         "translation_uk": "чітке структурування",
@@ -2767,7 +2767,7 @@
       {
         "id": "c1-117",
         "module": "goethe_c1",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Es ist {{unbestritten}}, dass Sprachkompetenz Türen öffnet.",
         "answer": "unbestritten",
         "translation_uk": "беззаперечно",
@@ -2779,7 +2779,7 @@
       {
         "id": "c1-118",
         "module": "shared",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Die Chancen {{überwiegen}} aus meiner Sicht die möglichen Risiken deutlich.",
         "answer": "überwiegen",
         "translation_uk": "переважають",
@@ -2791,7 +2791,7 @@
       {
         "id": "c1-119",
         "module": "dtb_c1_beruf",
-        "category": "Beruf C1",
+        "category": "Beruf & E-Mail",
         "sentence_cloze": "Für die Verzögerung bitten wir vielmals um {{Entschuldigung}} — офіційніше: um Nachsicht.",
         "answer": "Entschuldigung",
         "translation_uk": "просити вибачення / поблажливості",
@@ -2803,7 +2803,7 @@
       {
         "id": "c1-120",
         "module": "goethe_c1",
-        "category": "Wortschatz C1",
+        "category": "Wortschatz",
         "sentence_cloze": "Ein {{konstruktiver}} Dialog setzt gegenseitiges Zuhören voraus.",
         "answer": "konstruktiver",
         "translation_uk": "конструктивний діалог",
@@ -5108,6 +5108,407 @@
             ],
             "correct_index": 1,
             "explanation_uk": "«...verlagert sich der Verkehr lediglich in die angrenzenden Wohnviertel.»"
+          }
+        ]
+      }
+    ]
+  },
+  "sprachbausteine": {
+    "xp_reward": 30,
+    "tasks": [
+      {
+        "id": "sb-dtb-1",
+        "module": "dtb_c1_beruf",
+        "title": "Beschwerde über verzögerte Software-Auslieferung",
+        "category": "Діловий лист (Reklamation)",
+        "time_minutes": 10,
+        "intro_uk": "Офіційний лист-претензія до постачальника ПЗ. Зверніть увагу на діловий регістр, прийменники з родовим відмінком (Genitiv) та конектори.",
+        "text": "Sehr geehrte Damen und Herren,\n\n[1] unseres Vertrags vom 12. September hatten Sie sich verpflichtet, die neue Buchhaltungssoftware bis spätestens Ende Oktober vollständig zu implementieren. Leider müssen wir feststellen, dass das System bis heute nicht einsatzbereit ist, [2] in unserer Finanzabteilung erhebliche Engpässe entstanden sind.\n\nTrotz mehrfacher telefonischer Rücksprache mit Ihrem Projektleiter wurden uns bislang weder ein verbindlicher neuer Termin noch eine Übergangslösung [3]. Dieser Zustand ist für unser Unternehmen nicht länger [4], da wir bereits ab kommendem Montag auf die automatische Rechnungsstellung angewiesen sind.\n\nWir fordern Sie daher nachdrücklich auf, die vereinbarten Leistungen innerhalb einer Frist von zehn Werktagen zu [5]. Sollte diese Frist ergebnislos [6], sehen wir uns gezwungen, vom Vertrag zurückzutreten und etwaige Schadensersatzansprüche geltend zu [7].\n\nÜber eine schriftliche Bestätigung des weiteren Vorgehens bis Freitag wären wir Ihnen [8].\n\nMit freundlichen Grüßen\nAnna Mudra",
+        "gaps": [
+          {
+            "num": 1,
+            "options": [
+              "Trotz",
+              "Wegen",
+              "Infolge",
+              "Gemäß"
+            ],
+            "correct": 3,
+            "explanation_uk": "«Gemäß + Genitiv» = «відповідно до (нашого договору)». Стандартна формула для офіційних листів і претензій."
+          },
+          {
+            "num": 2,
+            "options": [
+              "indem",
+              "damit",
+              "weshalb",
+              "obwohl"
+            ],
+            "correct": 2,
+            "explanation_uk": "«weshalb» = «внаслідок чого / через що» (наслідок попередньої частини речення)."
+          },
+          {
+            "num": 3,
+            "options": [
+              "gesagt",
+              "besprochen",
+              "erzählt",
+              "genannt"
+            ],
+            "correct": 3,
+            "explanation_uk": "Стійке ділове поєднання: «einen Termin / eine Lösung nennen» (у Passiv: «wurden ... genannt»)."
+          },
+          {
+            "num": 4,
+            "options": [
+              "machbar",
+              "sichtbar",
+              "tragbar",
+              "hörbar"
+            ],
+            "correct": 2,
+            "explanation_uk": "«nicht länger tragbar» = «більше неприйнятно / нестерпно» — класичний зворот рівня C1 для скарг."
+          },
+          {
+            "num": 5,
+            "options": [
+              "schaffen",
+              "geben",
+              "erreichen",
+              "erbringen"
+            ],
+            "correct": 3,
+            "explanation_uk": "Nomen-Verb-Verbindung: «eine Leistung erbringen» = «надати послугу / виконати зобов'язання»."
+          },
+          {
+            "num": 6,
+            "options": [
+              "vergehen",
+              "verlieren",
+              "ablaufen",
+              "verstreichen"
+            ],
+            "correct": 3,
+            "explanation_uk": "Офіційна колокація: «eine Frist verstreicht ergebnislos» (термін спливає безрезультатно)."
+          },
+          {
+            "num": 7,
+            "options": [
+              "nehmen",
+              "stellen",
+              "machen",
+              "bringen"
+            ],
+            "correct": 2,
+            "explanation_uk": "Стійкий юридично-діловий зворот: «Ansprüche geltend machen» = «висувати вимоги / претензії»."
+          },
+          {
+            "num": 8,
+            "options": [
+              "froh",
+              "glücklich",
+              "dankbar",
+              "zufrieden"
+            ],
+            "correct": 2,
+            "explanation_uk": "Ввічливе завершення листа у Konjunktiv II: «wären wir Ihnen dankbar» (були б вам вдячні)."
+          }
+        ]
+      },
+      {
+        "id": "sb-dtb-2",
+        "module": "dtb_c1_beruf",
+        "title": "Projektvorschlag: Einführung flexibler Arbeitszeiten",
+        "category": "Внутрішня пропозиція (Protokoll / Memo)",
+        "time_minutes": 10,
+        "intro_uk": "Службова записка керівництву щодо гібридного графіка. Тренує аргументаційні зв'язки та дієслівне керування.",
+        "text": "Liebe Kolleginnen und Kollegen, sehr geehrte Geschäftsleitung,\n\n[1] der steigenden Nachfrage nach moderneren Arbeitsmodellen möchte ich Ihnen heute ein Konzept für flexible Kernarbeitszeiten vorstellen. Zahlreiche Studien belegen, dass Mitarbeitende, die ihre Arbeitszeit eigenverantwortlich einteilen dürfen, [2] motivierter sind, sondern auch seltener krankheitsbedingt ausfallen.\n\n[3] eines Pilotprojekts in der Marketingabteilung ließe sich innerhalb von drei Monaten überprüfen, wie sich die neue Regelung auf die Produktivität auswirkt. Dabei sollte selbstverständlich [4] werden, dass die Erreichbarkeit für unsere Kundinnen und Kunden zwischen 9:00 und 15:00 Uhr uneingeschränkt gewährleistet bleibt.\n\nEin weiterer Vorteil besteht [5], dass wir als Arbeitgeber deutlich an Attraktivität für hochqualifizierte Fachkräfte gewinnen. Dies fällt insbesondere [6] des aktuellen Fachkräftemangels stark ins Gewicht.\n\nIch bin überzeugt, dass diese Maßnahme einen wichtigen Beitrag zur Mitarbeiterbindung [7] kann, und stehe für Rückfragen jederzeit zur [8].",
+        "gaps": [
+          {
+            "num": 1,
+            "options": [
+              "Angesichts",
+              "Ungeachtet",
+              "Während",
+              "Anstelle"
+            ],
+            "correct": 0,
+            "explanation_uk": "«Angesichts + Genitiv» = «з огляду на (зростаючий попит)»."
+          },
+          {
+            "num": 2,
+            "options": [
+              "sowohl",
+              "entweder",
+              "nicht nur",
+              "weder"
+            ],
+            "correct": 2,
+            "explanation_uk": "Парний сполучник: «nicht nur ..., sondern auch ...» (не лише ..., а й ...)."
+          },
+          {
+            "num": 3,
+            "options": [
+              "Aufgrund",
+              "Im Laufe",
+              "Infolge",
+              "Im Rahmen"
+            ],
+            "correct": 3,
+            "explanation_uk": "«Im Rahmen eines Pilotprojekts» = «у межах пілотного проєкту»."
+          },
+          {
+            "num": 4,
+            "options": [
+              "abgestellt",
+              "eingestellt",
+              "vorgestellt",
+              "sichergestellt"
+            ],
+            "correct": 3,
+            "explanation_uk": "«etwas sicherstellen» = «забезпечити / гарантувати щось» (у Passiv: «sollte sichergestellt werden»)."
+          },
+          {
+            "num": 5,
+            "options": [
+              "davon",
+              "darauf",
+              "darin",
+              "daran"
+            ],
+            "correct": 2,
+            "explanation_uk": "Керування дієслова: «bestehen in + Dativ» (полягати в чомусь) → «darin, dass...»."
+          },
+          {
+            "num": 6,
+            "options": [
+              "im Gegensatz",
+              "auf Kosten",
+              "am Rande",
+              "vor dem Hintergrund"
+            ],
+            "correct": 3,
+            "explanation_uk": "«vor dem Hintergrund + Genitiv» = «на тлі / в умовах (дефіциту кадрів)»."
+          },
+          {
+            "num": 7,
+            "options": [
+              "leisten",
+              "machen",
+              "geben",
+              "tun"
+            ],
+            "correct": 0,
+            "explanation_uk": "Nomen-Verb-Verbindung: «einen Beitrag zu + Dativ leisten» = «зробити внесок у щось»."
+          },
+          {
+            "num": 8,
+            "options": [
+              "Auswahl",
+              "Verfügung",
+              "Kenntnis",
+              "Entscheidung"
+            ],
+            "correct": 1,
+            "explanation_uk": "Стандартна фраза: «zur Verfügung stehen» = «бути в розпорядженні / готовим відповісти»."
+          }
+        ]
+      },
+      {
+        "id": "sb-goethe-1",
+        "module": "goethe_c1",
+        "title": "Digitalisierung der Hochschulen: Chancen und Grenzen",
+        "category": "Публіцистична стаття (Lesen / Sprachbausteine)",
+        "time_minutes": 10,
+        "intro_uk": "Академічний огляд про онлайн-навчання. Перевіряє номіналізацію, суб'єктивні/об'єктивні конектори та пасивні конструкції.",
+        "text": "Die zunehmende Digitalisierung hat den Hochschulalltag in den vergangenen Jahren grundlegend verändert. [1] digitale Lernplattformen vor einem Jahrzehnt noch als bloße Ergänzung galten, sind sie heute aus dem universitären Betrieb kaum noch wegzudenken.\n\nBefürworter heben vor allem die hohe Flexibilität hervor: Studierende können Vorlesungen zeit- und ortsunabhängig abrufen, [2] sich Berufstätigkeit und Studium besser miteinander vereinbaren lassen. Darüber hinaus ermöglicht der Einsatz interaktiver Tools eine gezieltere Anpassung an das individuelle Lerntempo.\n\nKritiker hingegen weisen darauf [3], dass die rein virtuelle Kommunikation den persönlichen Austausch auf dem Campus nicht vollständig [4] kann. Gerade für den wissenschaftlichen Diskurs sei die spontane Diskussion im Seminarraum von zentraler Bedeutung.\n\n[5] dieser Einwände deutet vieles darauf hin, dass sich langfristig sogenannte hybride Formate durchsetzen werden. Entscheidend wird dabei sein, inwieweit es den Universitäten gelingt, technische Innovationen sinnvoll in didaktische Konzepte zu [6], statt digitale Werkzeuge lediglich zum Selbstzweck zu nutzen. Nur [7] lässt sich sicherstellen, dass die Qualität der Lehre nicht unter der Technisierung [8].",
+        "gaps": [
+          {
+            "num": 1,
+            "options": [
+              "Obwohl",
+              "Nachdem",
+              "Weil",
+              "Während"
+            ],
+            "correct": 3,
+            "explanation_uk": "«Während» тут виражає контраст (тоді як десятиліття тому ... сьогодні вже ...)."
+          },
+          {
+            "num": 2,
+            "options": [
+              "worauf",
+              "wobei",
+              "wodurch",
+              "womit"
+            ],
+            "correct": 2,
+            "explanation_uk": "«wodurch» = «завдяки чому / через що» (вказує на спосіб або результат дії)."
+          },
+          {
+            "num": 3,
+            "options": [
+              "ab",
+              "an",
+              "auf",
+              "hin"
+            ],
+            "correct": 3,
+            "explanation_uk": "Дієслово з відокремлюваним префіксом: «darauf hinweisen, dass...» (вказувати на те, що...)."
+          },
+          {
+            "num": 4,
+            "options": [
+              "ersetzen",
+              "wechseln",
+              "tauschen",
+              "verändern"
+            ],
+            "correct": 0,
+            "explanation_uk": "«etwas ersetzen» = «замінити щось» (повноцінно замінити живе спілкування)."
+          },
+          {
+            "num": 5,
+            "options": [
+              "Ungeachtet",
+              "Zufolge",
+              "Dank",
+              "Wegen"
+            ],
+            "correct": 0,
+            "explanation_uk": "«Ungeachtet + Genitiv» = «попри / незважаючи на (ці заперечення)»."
+          },
+          {
+            "num": 6,
+            "options": [
+              "integrieren",
+              "schließen",
+              "sammeln",
+              "mischen"
+            ],
+            "correct": 0,
+            "explanation_uk": "Академічна лексика: «etwas in ein Konzept integrieren» (інтегрувати в концепцію)."
+          },
+          {
+            "num": 7,
+            "options": [
+              "denn",
+              "zwar",
+              "doch",
+              "so"
+            ],
+            "correct": 3,
+            "explanation_uk": "«Nur so lässt sich sicherstellen...» = «Тільки так можна забезпечити...» (зворотний порядок слів після «Nur so»)."
+          },
+          {
+            "num": 8,
+            "options": [
+              "fällt",
+              "bricht",
+              "leidet",
+              "sinkt"
+            ],
+            "correct": 2,
+            "explanation_uk": "Стійкий вираз: «unter etwas (Dativ) leiden» = «страждати через щось» (якість навчання не страждає)."
+          }
+        ]
+      },
+      {
+        "id": "sb-goethe-2",
+        "module": "goethe_c1",
+        "title": "Nachhaltiger Konsum: Zwischen Anspruch und Wirklichkeit",
+        "category": "Есе / Коментар (Goethe C1)",
+        "time_minutes": 10,
+        "intro_uk": "Дискусійний текст про екологічну свідомість. Фокус на точних прислівниках, порівняннях та конструкціях застереження.",
+        "text": "Kaum ein Thema wird in den Medien derzeit so intensiv diskutiert wie die Frage nach einem nachhaltigeren Lebensstil. Umfragen zufolge geben fast achtzig Prozent der Befragten an, beim Einkauf großen Wert auf Umweltfreundlichkeit zu [1]. Betrachtet man jedoch die tatsächlichen Verkaufszahlen, zeigt sich ein [2] anderes Bild.\n\nDiese Diskrepanz zwischen Einstellung und Verhalten wird in der Forschung häufig als «Attitude-Behavior-Gap» bezeichnet. Ein wesentlicher Grund dafür liegt in den höheren Preisen ökologisch produzierter Waren, [3] sich viele Haushalte angesichts steigender Lebenshaltungskosten nicht ohne Weiteres leisten können.\n\nZudem fehlt es vielen Verbraucherinnen und Verbrauchern an verlässlichen Informationen, [4] die Vielzahl unterschiedlicher Siegel oft eher für Verwirrung sorgt. Wer sich ernsthaft bemüht, nachhaltig zu konsumieren, sieht sich nicht selten mit widersprüchlichen Empfehlungen [5].\n\nDennoch wäre es verfehlt, die Verantwortung allein auf die Konsumentinnen und Konsumenten zu [6]. Vielmehr bedarf es klarer politischer Rahmenbedingungen, die umweltfreundliches Wirtschaften belohnen. Erst wenn nachhaltige Produkte zur erschwinglichen Normalität werden, dürfte sich die Kluft zwischen gutem Willen und konkretem Handeln dauerhaft [7], was letztlich sowohl der Umwelt als auch der Gesellschaft [8] kommt.",
+        "gaps": [
+          {
+            "num": 1,
+            "options": [
+              "stellen",
+              "legen",
+              "setzen",
+              "geben"
+            ],
+            "correct": 1,
+            "explanation_uk": "Nomen-Verb-Verbindung: «Wert auf etwas (Akk.) legen» = «надавати значення чомусь»."
+          },
+          {
+            "num": 2,
+            "options": [
+              "stark",
+              "schwer",
+              "deutlich",
+              "hoch"
+            ],
+            "correct": 2,
+            "explanation_uk": "Природна колокація C1: «ein deutlich anderes Bild» (помітно інша картина)."
+          },
+          {
+            "num": 3,
+            "options": [
+              "welches",
+              "was",
+              "denen",
+              "die"
+            ],
+            "correct": 3,
+            "explanation_uk": "Відносний займенник у множині (die Waren → Akkusativ «die»): «die sich viele Haushalte ... leisten können»."
+          },
+          {
+            "num": 4,
+            "options": [
+              "sofern",
+              "obgleich",
+              "zumal",
+              "falls"
+            ],
+            "correct": 2,
+            "explanation_uk": "«zumal» = «тим паче, що» — дуже цінний конектор рівня C1 для підсилення аргументу."
+          },
+          {
+            "num": 5,
+            "options": [
+              "versorgt",
+              "verbunden",
+              "konfrontiert",
+              "beladen"
+            ],
+            "correct": 2,
+            "explanation_uk": "Стійка конструкція: «mit etwas konfrontiert sein / sich konfrontiert sehen» (зіткнутися з чимось)."
+          },
+          {
+            "num": 6,
+            "options": [
+              "verlagern",
+              "schieben",
+              "werfen",
+              "drehen"
+            ],
+            "correct": 0,
+            "explanation_uk": "Точне C1-дієслово: «Verantwortung auf jemanden verlagern» (перекладати відповідальність на когось)."
+          },
+          {
+            "num": 7,
+            "options": [
+              "brechen",
+              "schließen",
+              "lösen",
+              "enden"
+            ],
+            "correct": 1,
+            "explanation_uk": "Колокація: «eine Kluft schließen» = «подолати розрив / прірву»."
+          },
+          {
+            "num": 8,
+            "options": [
+              "zugute",
+              "zurecht",
+              "zurück",
+              "zuteil"
+            ],
+            "correct": 0,
+            "explanation_uk": "Стійкий зворот: «jemandem / einer Sache zugutekommen» = «піти на користь комусь/чомусь»."
           }
         ]
       }

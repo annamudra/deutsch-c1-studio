@@ -446,6 +446,7 @@ function renderPillarQuickActions(pillarId) {
     return `
       <div class="pillar-quick-actions">
         <button type="button" class="btn blue sm" data-pillar-action="focus-srs">⚡ До тренажера</button>
+        <button type="button" class="btn secondary sm" data-pillar-action="sprachbausteine">🧩 Sprachbausteine</button>
       </div>
     `;
   }
@@ -471,6 +472,10 @@ function handlePillarQuickAction(action) {
   }
   if (action === "speaking" && typeof window.openSpeakingModal === "function") {
     window.openSpeakingModal();
+    return;
+  }
+  if (action === "sprachbausteine" && typeof window.openSprachbausteineModal === "function") {
+    window.openSprachbausteineModal();
     return;
   }
   if (action === "add-card" && typeof window.openCardAddModal === "function") {

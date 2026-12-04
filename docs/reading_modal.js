@@ -530,7 +530,7 @@
         );
         state = await apiPost("/api/srs/add", {
           module: activeText.module || "shared",
-          category: lvl === "C1" ? "Wortschatz C1" : "Wortschatz B2",
+          category: "Wortschatz",
           sentence_cloze: cloze,
           answer: selectedCustomWord.word,
           hint_uk: trans,
@@ -580,7 +580,7 @@
         const answer = m ? m[1] : selectedItem.word;
         state = await apiPost("/api/srs/add", {
           module: activeText.module || "shared",
-          category: selectedItem.level === "C1" ? "Wortschatz C1" : "Wortschatz B2",
+          category: "Wortschatz",
           sentence_cloze: cloze,
           answer,
           hint_uk: selectedItem.translation_uk || "",

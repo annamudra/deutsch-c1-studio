@@ -1,9 +1,11 @@
 /* ---------- SRS Focus Arena Module (Sprints, Filters, Intervals & Undo) ---------- */
 (function () {
   let srsSessionLimit = localStorage.getItem("c1_srs_limit") || "10";
+  let srsTypingMode = localStorage.getItem("c1_srs_typing") === "1";
   let srsCategoryFilter = "all";
   let srsSessionDone = 0;
   let srsLastSnapshot = null;
+  let srsTypedResult = null;
   let srsShuffleRanks = new Map();
 
   function getShuffleRank(id) {
@@ -105,6 +107,7 @@
               ? `<button type="button" id="srsUndoBtn" class="btn secondary sm" title="Повернути попередню картку (Z)">↩ Скасувати</button>`
               : ""
           }
+          <button type="button" id="srsTypingToggleBtn" class="btn secondary sm srs-mode-btn ${srsTypingMode ? "active" : ""}" title="Перемкнути введення відповіді з клавіатури">⌨️ Ввід: ${srsTypingMode ? "Увімк." : "Вимк."}</button>
           <button type="button" id="srsShuffleBtn" class="btn secondary sm" title="Перемішати картки у черзі">🔀 Перемішати</button>
         </div>
       </div>
@@ -142,8 +145,19 @@
       shuffleBtn.addEventListener("click", () => {
         reshuffleSrsQueue();
         revealAnswer = false;
+        srsTypedResult = null;
         renderSrs();
         showToast("🔀 Чергу карток перемішано!", "blue");
+      });
+    }
+
+    const typingBtn = document.getElementById("srsTypingToggleBtn");
+    if (typingBtn) {
+      typingBtn.addEventListener("click", () => {
+        srsTypingMode = !srsTypingMode;
+        localStorage.setItem("c1_srs_typing", srsTypingMode ? "1" : "0");
+        srsTypedResult = null;
+        renderSrs();
       });
     }
   }
@@ -158,6 +172,7 @@
       };
     }
     revealAnswer = false;
+    srsTypedResult = null;
     srsSessionDone += 1;
     state = await apiPost("/api/srs/review", { card_id: cardId, quality });
     renderAll();
@@ -168,10 +183,82 @@
     const snap = srsLastSnapshot;
     srsLastSnapshot = null;
     revealAnswer = false;
+    srsTypedResult = null;
     srsSessionDone = Math.max(0, srsSessionDone - 1);
     state = await apiPost("/api/srs/undo", snap);
     showToast("↩ Останню оцінку скасовано", "blue");
     renderAll();
+  }
+
+  function buildTypingCloze(sentence, hintUk) {
+    const rawSentence = String(sentence || "");
+    const answers = Array.from(rawSentence.matchAll(/\{\{(.*?)\}\}/g)).map(
+      (m) => m[1]
+    );
+    const safe = escapeHtml(rawSentence);
+    const rawHint = String(hintUk || "").trim();
+    const hintParts = rawHint
+      ? rawHint
+          .split("|")
+          .map((p) => p.trim())
+          .filter(Boolean)
+      : [];
+    let idx = 0;
+    const html = safe.replace(/\{\{(.*?)\}\}/g, () => {
+      const currentIdx = idx++;
+      const rawAnswer = answers[currentIdx] || "";
+      const part =
+        hintParts.length > 1
+          ? hintParts[currentIdx] || hintParts[hintParts.length - 1]
+          : rawHint;
+      const placeholder = part ? escapeHtml(part) : "впиши слово...";
+      const widthCh = Math.max(
+        12,
+        Math.min(34, Math.max(rawAnswer.length, placeholder.length) + 3)
+      );
+      return `<input type="text" class="srs-cloze-input" data-cloze-idx="${currentIdx}" placeholder="${placeholder}" style="width:${widthCh}ch" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />`;
+    });
+    return { html, answers };
+  }
+
+  function normalizeSrsInput(val) {
+    return String(val || "")
+      .trim()
+      .replace(/\s+/g, " ");
+  }
+
+  function checkTypedInputs(box, expectedAnswers) {
+    const inputs = Array.from(box.querySelectorAll("input.srs-cloze-input"));
+    const items = expectedAnswers.map((expected, idx) => {
+      const actual = normalizeSrsInput(inputs[idx] ? inputs[idx].value : "");
+      const normExp = normalizeSrsInput(expected);
+      const exact = actual === normExp;
+      const caseOnly = !exact && actual.toLowerCase() === normExp.toLowerCase();
+      return { expected: normExp, actual, exact, caseOnly };
+    });
+    const allExact = items.length > 0 && items.every((i) => i.exact);
+    const anyCaseOnly = !allExact && items.every((i) => i.exact || i.caseOnly);
+    srsTypedResult = { allExact, anyCaseOnly, items };
+    revealAnswer = true;
+    renderSrs();
+  }
+
+  function renderTypedFeedbackHtml() {
+    if (!revealAnswer || !srsTypedResult) return "";
+    if (srsTypedResult.allExact) {
+      return `<div class="srs-typed-feedback ok">✅ Точно в ціль! Орфографія та регістр бездоганні.</div>`;
+    }
+    const details = srsTypedResult.items
+      .filter((i) => !i.exact)
+      .map((i) => {
+        const got = i.actual ? `«${escapeHtml(i.actual)}»` : "<em>порожньо</em>";
+        return `${got} → <strong>«${escapeHtml(i.expected)}»</strong>`;
+      })
+      .join(" · ");
+    if (srsTypedResult.anyCaseOnly) {
+      return `<div class="srs-typed-feedback warn">⚠️ Майже! Зверни увагу на велику/малу літеру: ${details}</div>`;
+    }
+    return `<div class="srs-typed-feedback err">❌ Є розбіжності: ${details}</div>`;
   }
 
   function renderSrs() {
@@ -256,6 +343,14 @@
       ? Math.min(100, Math.round((srsSessionDone / sprintTarget) * 100))
       : 0;
 
+    const typingCloze =
+      srsTypingMode && !revealAnswer
+        ? buildTypingCloze(card.sentence_cloze, card.hint_uk)
+        : null;
+    const sentenceHtml = typingCloze
+      ? typingCloze.html
+      : formatCloze(card.sentence_cloze, revealAnswer, card.hint_uk);
+
     box.innerHTML = `
       ${toolbarHtml}
 
@@ -277,7 +372,9 @@
         </div>
       </div>
 
-      <div class="srs-sentence-card">${formatCloze(card.sentence_cloze, revealAnswer, card.hint_uk)}</div>
+      <div class="srs-sentence-card">${sentenceHtml}</div>
+
+      ${renderTypedFeedbackHtml()}
 
       ${
         revealAnswer
@@ -290,10 +387,12 @@
           : ""
       }
 
-      <div class="srs-actions ${revealAnswer ? "" : "single"}">
+      <div class="srs-actions ${revealAnswer ? "" : srsTypingMode ? "" : "single"}">
         ${
           !revealAnswer
-            ? `<button type="button" id="showAnswerBtn" class="btn blue">Показати відповідь</button>`
+            ? srsTypingMode
+              ? `<button type="button" id="checkTypedBtn" class="btn blue">✓ Перевірити (Enter)</button><button type="button" id="showAnswerBtn" class="btn secondary sm">👁 Показати</button>`
+              : `<button type="button" id="showAnswerBtn" class="btn blue">Показати відповідь</button>`
             : `
               <button type="button" class="btn red sm" data-q="again">1 · Ще раз (${fmtDays(intervals.again)})</button>
               <button type="button" class="btn gold sm" data-q="hard">2 · Важко (${fmtDays(intervals.hard)})</button>
@@ -306,9 +405,35 @@
 
     bindToolbarEvents(box);
 
+    if (typingCloze) {
+      const inputs = Array.from(box.querySelectorAll("input.srs-cloze-input"));
+      if (inputs.length > 0 && window.innerWidth > 768) {
+        inputs[0].focus();
+      }
+      inputs.forEach((inp, idx) => {
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            if (idx < inputs.length - 1) {
+              inputs[idx + 1].focus();
+            } else {
+              checkTypedInputs(box, typingCloze.answers);
+            }
+          }
+        });
+      });
+      const checkBtn = document.getElementById("checkTypedBtn");
+      if (checkBtn) {
+        checkBtn.addEventListener("click", () => {
+          checkTypedInputs(box, typingCloze.answers);
+        });
+      }
+    }
+
     const showBtn = document.getElementById("showAnswerBtn");
     if (showBtn) {
       showBtn.addEventListener("click", () => {
+        srsTypedResult = null;
         revealAnswer = true;
         renderSrs();
       });

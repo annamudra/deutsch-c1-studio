@@ -422,6 +422,28 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertEqual(res2["reading_xp_earned"], 0)
         self.assertEqual(res2["profile"]["xp"], res["profile"]["xp"])
 
+    def test_sprachbausteine_complete_awards_xp_once(self) -> None:
+        state = self._get("/api/state")
+        tasks = state.get("sprachbausteine", {}).get("tasks", [])
+        self.assertGreaterEqual(len(tasks), 4)
+        first_id = tasks[0]["id"]
+        start_xp = state["profile"]["xp"]
+
+        status, res = self._post(
+            "/api/sprachbausteine/complete", {"task_id": first_id}
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(res["sprachbausteine_xp_earned"], 30)
+        self.assertGreaterEqual(res["profile"]["xp"], start_xp + 30)
+        self.assertIn(first_id, res["profile"]["completed_sprachbausteine"])
+
+        status2, res2 = self._post(
+            "/api/sprachbausteine/complete", {"task_id": first_id}
+        )
+        self.assertEqual(status2, 200)
+        self.assertEqual(res2["sprachbausteine_xp_earned"], 0)
+        self.assertEqual(res2["profile"]["xp"], res["profile"]["xp"])
+
     def test_srs_update_and_delete(self) -> None:
         state = self._get("/api/state")
         initial_count = len(state["srs"]["cards"])

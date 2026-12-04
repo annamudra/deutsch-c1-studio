@@ -213,7 +213,7 @@
       `  "cards": [`,
       `    {`,
       `      "module": "${modId}",`,
-      `      "category": "Nomen-Verb / Konnektor / Wortschatz C1",`,
+      `      "category": "Konnektoren | Nomen-Verb-Verbindung | Grammatik | Argumentation | Beruf & E-Mail | Wortschatz",`,
       `      "sentence_cloze": "Повне речення C1 (виправлене або покращене з есею) з одним пропуском у {{подвійних фігурних дужках}}.",`,
       `      "answer": "точна фраза всередині {{...}}",`,
       `      "hint_uk": "коротка підказка українською, що саме треба вставити в пропуск",`,
