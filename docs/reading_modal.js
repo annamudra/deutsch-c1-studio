@@ -533,6 +533,7 @@
           category: lvl === "C1" ? "Wortschatz C1" : "Wortschatz B2",
           sentence_cloze: cloze,
           answer: selectedCustomWord.word,
+          hint_uk: trans,
           translation_uk: trans,
           note: `З тексту: ${activeText.title}`,
         });
@@ -582,6 +583,7 @@
           category: selectedItem.level === "C1" ? "Wortschatz C1" : "Wortschatz B2",
           sentence_cloze: cloze,
           answer,
+          hint_uk: selectedItem.translation_uk || "",
           translation_uk: selectedItem.translation_uk,
           note: selectedItem.note || `З тексту: ${activeText.title}`,
         });

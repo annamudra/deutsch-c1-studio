@@ -486,6 +486,7 @@ def normalize_card_item(
         "category": category_val,
         "sentence_cloze": sentence,
         "answer": answer,
+        "hint_uk": str(raw.get("hint_uk") or "").strip(),
         "translation_uk": str(raw.get("translation_uk") or "").strip(),
         "note": str(raw.get("note") or "").strip(),
     }
@@ -697,6 +698,7 @@ class StudioHandler(SimpleHTTPRequestHandler):
                 or "Wortschatz",
                 "sentence_cloze": sentence,
                 "answer": answer,
+                "hint_uk": str(body.get("hint_uk", "")).strip(),
                 "translation_uk": str(body.get("translation_uk", "")).strip(),
                 "note": str(body.get("note", "")).strip(),
                 "interval_days": 1,
@@ -728,6 +730,7 @@ class StudioHandler(SimpleHTTPRequestHandler):
                     card["category"] = str(body.get("category", card.get("category", "Wortschatz"))).strip() or "Wortschatz"
                     card["sentence_cloze"] = sentence
                     card["answer"] = answer
+                    card["hint_uk"] = str(body.get("hint_uk", "")).strip()
                     card["translation_uk"] = str(body.get("translation_uk", "")).strip()
                     card["note"] = str(body.get("note", "")).strip()
                     found = True

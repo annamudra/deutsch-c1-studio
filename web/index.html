@@ -595,8 +595,19 @@
 
           <div class="form-row-2">
             <div class="form-group">
+              <label class="field-label" for="newHintUk">Підказка в пропуску (укр.)</label>
+              <input id="newHintUk" type="text" placeholder="Напр.: з огляду на" />
+            </div>
+            <div class="form-group">
               <label class="field-label" for="newTranslation">Переклад українською</label>
               <input id="newTranslation" type="text" placeholder="З огляду на ситуацію ми маємо діяти." />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="newNote">Коротка примітка (граматика / регістр)</label>
+              <input id="newNote" type="text" placeholder="Напр.: Genitiv, офіційний / академічний стиль" />
             </div>
             <div class="form-group">
               <label class="field-label" for="newCardModule">Модуль</label>
@@ -606,11 +617,6 @@
                 <option value="dtb_c1_beruf">DTB C1 Beruf</option>
               </select>
             </div>
-          </div>
-
-          <div class="form-group">
-            <label class="field-label" for="newNote">Коротка примітка (граматика / регістр)</label>
-            <input id="newNote" type="text" placeholder="Напр.: Genitiv, офіційний / академічний стиль" />
           </div>
 
           <div class="live-cloze-preview" id="liveClozePreview" hidden></div>
@@ -652,6 +658,7 @@
   {
     "sentence_cloze": "Wir müssen diese Frage {{in Betracht ziehen}}.",
     "answer": "in Betracht ziehen",
+    "hint_uk": "взяти до уваги",
     "category": "Nomen-Verb-Verbindung",
     "translation_uk": "Ми маємо взяти це питання до уваги.",
     "note": "Офіційний стиль C1"
@@ -712,8 +719,19 @@
 
           <div class="form-row-2">
             <div class="form-group">
+              <label class="field-label" for="editHintUk">Підказка в пропуску (укр.)</label>
+              <input id="editHintUk" type="text" placeholder="Напр.: з огляду на" />
+            </div>
+            <div class="form-group">
               <label class="field-label" for="editTranslation">Переклад українською</label>
               <input id="editTranslation" type="text" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="editNote">Коротка примітка (граматика / регістр)</label>
+              <input id="editNote" type="text" />
             </div>
             <div class="form-group">
               <label class="field-label" for="editCardModule">Модуль</label>
@@ -723,11 +741,6 @@
                 <option value="dtb_c1_beruf">DTB C1 Beruf</option>
               </select>
             </div>
-          </div>
-
-          <div class="form-group">
-            <label class="field-label" for="editNote">Коротка примітка (граматика / регістр)</label>
-            <input id="editNote" type="text" />
           </div>
 
           <div class="lesson-footer">

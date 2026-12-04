@@ -110,13 +110,28 @@ function moduleShortLabel(modId) {
   return "Спільна база";
 }
 
-function formatCloze(sentence, show) {
+function formatCloze(sentence, show, hintUk = "") {
   const safe = escapeHtml(sentence);
-  return safe.replace(/\{\{(.*?)\}\}/g, (_, word) =>
-    show
-      ? `<span class="blank revealed">${word}</span>`
-      : `<span class="blank">_____</span>`
-  );
+  const rawHint = String(hintUk || "").trim();
+  const hintParts = rawHint
+    ? rawHint
+        .split("|")
+        .map((p) => p.trim())
+        .filter(Boolean)
+    : [];
+  let idx = 0;
+  return safe.replace(/\{\{(.*?)\}\}/g, (_, word) => {
+    const currentIdx = idx++;
+    if (show) {
+      return `<span class="blank revealed">${word}</span>`;
+    }
+    const part =
+      hintParts.length > 1
+        ? hintParts[currentIdx] || hintParts[hintParts.length - 1]
+        : rawHint;
+    const label = part ? escapeHtml(part) : "_____";
+    return `<span class="blank">${label}</span>`;
+  });
 }
 
 function formatVaultSentence(sentence) {
@@ -877,6 +892,7 @@ function normalizeClientCard(raw, defaultModule) {
     category: String(raw.category || "Wortschatz").trim() || "Wortschatz",
     sentence_cloze: sentence,
     answer,
+    hint_uk: String(raw.hint_uk || "").trim(),
     translation_uk: String(raw.translation_uk || "").trim(),
     note: String(raw.note || "").trim(),
   };
@@ -1143,6 +1159,7 @@ function openCardEditModal(cardId) {
     }
     catSel.value = val;
   }
+  document.getElementById("editHintUk").value = card.hint_uk || "";
   document.getElementById("editTranslation").value = card.translation_uk || "";
   document.getElementById("editCardModule").value = card.module || "shared";
   document.getElementById("editNote").value = card.note || "";
@@ -1163,6 +1180,8 @@ function closeCardEditModal() {
 
 function updateLiveClozePreview() {
   const input = document.getElementById("newSentence").value.trim();
+  const hintUkEl = document.getElementById("newHintUk");
+  const hintUk = hintUkEl ? hintUkEl.value.trim() : "";
   const box = document.getElementById("liveClozePreview");
   if (!input) {
     box.hidden = true;
@@ -1171,7 +1190,8 @@ function updateLiveClozePreview() {
   box.hidden = false;
   box.innerHTML = `<div class="muted" style="margin-bottom:4px;">Так виглядатиме картка в тренажері:</div><div>${formatCloze(
     input,
-    false
+    false,
+    hintUk
   )}</div>`;
 }
 
@@ -1441,6 +1461,10 @@ async function init() {
   document
     .getElementById("newSentence")
     .addEventListener("input", updateLiveClozePreview);
+  const newHintUkEl = document.getElementById("newHintUk");
+  if (newHintUkEl) {
+    newHintUkEl.addEventListener("input", updateLiveClozePreview);
+  }
 
   document
     .getElementById("addCardForm")
@@ -1451,6 +1475,9 @@ async function init() {
         category: document.getElementById("newCategory").value,
         sentence_cloze: document.getElementById("newSentence").value,
         answer: document.getElementById("newAnswer").value,
+        hint_uk: document.getElementById("newHintUk")
+          ? document.getElementById("newHintUk").value
+          : "",
         translation_uk: document.getElementById("newTranslation").value,
         note: document.getElementById("newNote").value,
       });
@@ -1471,6 +1498,9 @@ async function init() {
         category: document.getElementById("editCategory").value,
         sentence_cloze: document.getElementById("editSentence").value,
         answer: document.getElementById("editAnswer").value,
+        hint_uk: document.getElementById("editHintUk")
+          ? document.getElementById("editHintUk").value
+          : "",
         translation_uk: document.getElementById("editTranslation").value,
         note: document.getElementById("editNote").value,
       });

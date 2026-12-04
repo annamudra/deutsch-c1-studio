@@ -1381,7 +1381,8 @@
         "translation_uk": "З огляду на зростання витрат на енергію підприємства мають розробляти нові стратегії.",
         "note": "Керування родовим відмінком (Genitiv). Синонім рівня C1 до 'wegen'.",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "з огляду на"
       },
       {
         "id": "c1-002",
@@ -1392,7 +1393,8 @@
         "translation_uk": "Нам варто порушити це питання завтра в команді.",
         "note": "Діловий стиль: 'щось обговорити / винести на обговорення'.",
         "interval_days": 2,
-        "next_review": "2026-12-05"
+        "next_review": "2026-12-05",
+        "hint_uk": "порушити на обговоренні"
       },
       {
         "id": "c1-003",
@@ -1403,7 +1405,8 @@
         "translation_uk": "Не можна заперечувати, що цифровізація змінює ринок праці.",
         "note": "Сильна конструкція для вступу чи аргументації у Forumbeitrag.",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "заперечувати"
       },
       {
         "id": "c1-004",
@@ -1414,7 +1417,8 @@
         "translation_uk": "Цей захід викликав критику; попри це керівництво продовжило дотримуватися плану.",
         "note": "Високий стиль (C1) замість 'trotzdem'. Ставиться на позицію 1 (інверсія дієслова).",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "попри це"
       },
       {
         "id": "c1-005",
@@ -1425,7 +1429,8 @@
         "translation_uk": "Ланцюг постачання був перерваний на тижні; унаслідок цього виникли значні затримки.",
         "note": "Консекутивний конектор C1 замість 'deshalb'. Позиція 1 перед дієсловом.",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "унаслідок цього"
       },
       {
         "id": "c1-006",
@@ -1436,7 +1441,8 @@
         "translation_uk": "Хоча проєкт є витратним, у довгостроковій перспективі він обіцяє значну економію.",
         "note": "Концесивний сполучник C1 замість 'obwohl' (дієслово йде в кінець підрядного речення).",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "хоча"
       },
       {
         "id": "c1-007",
@@ -1447,7 +1453,8 @@
         "translation_uk": "Даних ще недостатньо; тим не менш ми маємо ухвалити рішення сьогодні.",
         "note": "Виразний C1-маркер протиставлення для дебатів та есеїв.",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "тим не менш"
       },
       {
         "id": "c1-008",
@@ -1458,7 +1465,8 @@
         "translation_uk": "Під час планування нових моделей роботи нам варто взяти до уваги всі перспективи.",
         "note": "Рівень C1 замість 'überlegen / bedenken'. Керує знахідним відмінком (Akkusativ).",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "взяти до уваги"
       },
       {
         "id": "c1-009",
@@ -1469,7 +1477,8 @@
         "translation_uk": "Заради більшої гнучкості багато працівників миряться з довшою дорогою на роботу.",
         "note": "etwas (Akk.) in Kauf nehmen = свідомо приймати неминучий недолік заради вигоди.",
         "interval_days": 2,
-        "next_review": "2026-12-05"
+        "next_review": "2026-12-05",
+        "hint_uk": "миритися з"
       },
       {
         "id": "c1-010",
@@ -1480,7 +1489,8 @@
         "translation_uk": "У цьому дописі я хочу висловити свою позицію щодо актуальної дискусії про ШІ.",
         "note": "zu + Dativ Stellung beziehen — ідеальна формула для вступу у Forumbeitrag та Stellungnahme.",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "висловити позицію"
       },
       {
         "id": "c1-011",
@@ -1491,7 +1501,8 @@
         "translation_uk": "Нове правило має більшою мірою враховувати потреби молодих сімей.",
         "note": "einer Sache (Dativ!) Rechnung tragen = належно враховувати щось (офіційний стиль C1).",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "враховувати"
       },
       {
         "id": "c1-012",
@@ -1502,7 +1513,8 @@
         "translation_uk": "Щоб усунути затримки у клієнтському сервісі, ми маємо негайно вирішити проблему.",
         "note": "Сильна ділова конструкція: 'усунути недолік / виправити ситуацію'.",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "усунути проблему / зарадити"
       },
       {
         "id": "c1-013",
@@ -1513,7 +1525,8 @@
         "translation_uk": "Цілеспрямоване підвищення кваліфікації може зробити суттєвий внесок в утримання працівників.",
         "note": "einen Beitrag leisten zu + Dativ — базова C1-колокація для аргументації.",
         "interval_days": 2,
-        "next_review": "2026-12-05"
+        "next_review": "2026-12-05",
+        "hint_uk": "суттєвий внесок"
       },
       {
         "id": "c1-014",
@@ -1524,7 +1537,8 @@
         "translation_uk": "Очевидно, що суто теоретичних знань у повсякденній роботі недостатньо.",
         "note": "Рівень C1 замість 'es ist klar / offensichtlich'. Чудово звучить у Sprechen і Schreiben.",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "очевидно"
       },
       {
         "id": "c1-015",
@@ -1535,7 +1549,8 @@
         "translation_uk": "Постійна доступність під час віддаленої роботи часто виявляється палицею з двома кінцями.",
         "note": "Ідіоматичний C1-зворот для збалансованої оцінки «за і проти».",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "палиця з двома кінцями"
       },
       {
         "id": "c1-016",
@@ -1546,7 +1561,8 @@
         "translation_uk": "Поряд з економічними аспектами ми не повинні залишати поза увагою екологічні наслідки.",
         "note": "etwas (Akk.) außer Acht lassen = ігнорувати / не брати до уваги.",
         "interval_days": 2,
-        "next_review": "2026-12-05"
+        "next_review": "2026-12-05",
+        "hint_uk": "залишати поза увагою"
       },
       {
         "id": "c1-017",
@@ -1557,7 +1573,8 @@
         "translation_uk": "Перш ніж надіслати клієнту пропозицію, мені ще потрібно проконсультуватися з юридичним відділом.",
         "note": "mit jemandem Rücksprache halten = узгодити / порадитися (типова фраза DTB C1 Beruf).",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "проконсультуватися"
       },
       {
         "id": "c1-018",
@@ -1568,7 +1585,8 @@
         "translation_uk": "Наша пропозиція щодо гнучкого графіка знайшла широке схвалення серед колективу.",
         "note": "auf Zustimmung / Kritik / Verständnis stoßen = викликати схвалення / критику / розуміння.",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "знайшла широке схвалення"
       },
       {
         "id": "c1-019",
@@ -1579,7 +1597,8 @@
         "translation_uk": "Щоб дотриматися графіка, ми вже вжили конкретних заходів.",
         "note": "Maßnahmen ergreifen — стандартна ділова колокація C1 (не 'Maßnahmen machen'!).",
         "interval_days": 2,
-        "next_review": "2026-12-05"
+        "next_review": "2026-12-05",
+        "hint_uk": "вжили заходів"
       },
       {
         "id": "c1-020",
@@ -1590,7 +1609,8 @@
         "translation_uk": "З огляду на ці аргументи я доходжу висновку, що пілотний проєкт є найдоцільнішим.",
         "note": "zu dem Schluss kommen, dass ... — елегантне завершення Forumbeitrag або презентації.",
         "interval_days": 3,
-        "next_review": "2026-12-06"
+        "next_review": "2026-12-06",
+        "hint_uk": "до висновку"
       },
       {
         "id": "c1-021",
@@ -1601,7 +1621,8 @@
         "translation_uk": "Працівниці, чиї пропозиції були прийняті, керують проєктом.",
         "note": "Для жіночого роду та множини у родовому відмінку завжди «deren».",
         "interval_days": 3,
-        "next_review": "2026-12-06"
+        "next_review": "2026-12-06",
+        "hint_uk": "чиї"
       },
       {
         "id": "c1-022",
@@ -1612,7 +1633,8 @@
         "translation_uk": "Команда дотрималася дедлайну, що сподобалося клієнту.",
         "note": "Віднесення до всього попереднього речення — завжди через «was».",
         "interval_days": 2,
-        "next_review": "2026-12-05"
+        "next_review": "2026-12-05",
+        "hint_uk": "що (стосується всього речення)"
       },
       {
         "id": "c1-023",
@@ -1623,7 +1645,8 @@
         "translation_uk": "Успіх залежить від того, наскільки добре ми комунікуємо в команді.",
         "note": "abhängen von + перед підрядним реченням вимагає «davon».",
         "interval_days": 3,
-        "next_review": "2026-12-06"
+        "next_review": "2026-12-06",
+        "hint_uk": "від того"
       },
       {
         "id": "c1-024",
@@ -1634,7 +1657,8 @@
         "translation_uk": "Від довгої перерви нам сьогодні, на жаль, доведеться відмовитися.",
         "note": "auf + Akkusativ verzichten = відмовлятися / обходитися без чогось.",
         "interval_days": 3,
-        "next_review": "2026-12-06"
+        "next_review": "2026-12-06",
+        "hint_uk": "відмовитися"
       },
       {
         "id": "c1-025",
@@ -1645,7 +1669,8 @@
         "translation_uk": "Чим раніше ми почнемо підготовку, тим спокійнішим буде іспит.",
         "note": "У частині з «je» дієслово йде в кінець, у частині з «desto» — одразу після прикметника.",
         "interval_days": 3,
-        "next_review": "2026-12-06"
+        "next_review": "2026-12-06",
+        "hint_uk": "чим | тим"
       },
       {
         "id": "c1-026",
@@ -1656,7 +1681,8 @@
         "translation_uk": "Проєкт іде за планом, якщо не виникнуть нові перебої з постачанням.",
         "note": "Умовний сполучник B2/C1: «за умови, що / якщо».",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "якщо / за умови що"
       },
       {
         "id": "c1-027",
@@ -1667,7 +1693,8 @@
         "translation_uk": "Наш відділ надає великого значення вчасним відповідям.",
         "note": "auf etwas (Akk.) Wert legen = цінувати / вважати важливим.",
         "interval_days": 3,
-        "next_review": "2026-12-06"
+        "next_review": "2026-12-06",
+        "hint_uk": "значення"
       },
       {
         "id": "c1-028",
@@ -1678,7 +1705,8 @@
         "translation_uk": "Хто хоче взяти на себе відповідальність за координацію клієнтів?",
         "note": "die Verantwortung für + Akk. übernehmen.",
         "interval_days": 3,
-        "next_review": "2026-12-06"
+        "next_review": "2026-12-06",
+        "hint_uk": "відповідальність"
       },
       {
         "id": "c1-029",
@@ -1689,7 +1717,8 @@
         "translation_uk": "життєздатний, надійний, обґрунтований",
         "note": "сильний прикметник для Forumbeitrag і Stellungnahme",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "життєздатне, надійне"
       },
       {
         "id": "c1-030",
@@ -1700,7 +1729,8 @@
         "translation_uk": "ставити щось під сумнів",
         "note": "Nomen-Verb-Verbindung C1",
         "interval_days": 3,
-        "next_review": "2026-12-06"
+        "next_review": "2026-12-06",
+        "hint_uk": "ставити щось під сумнів"
       },
       {
         "id": "c1-031",
@@ -1711,7 +1741,8 @@
         "translation_uk": "необхідний, невід'ємний",
         "note": "C1-синонім до 'sehr wichtig / notwendig'",
         "interval_days": 3,
-        "next_review": "2026-12-06"
+        "next_review": "2026-12-06",
+        "hint_uk": "необхідний, невід'ємний"
       },
       {
         "id": "c1-032",
@@ -1722,7 +1753,8 @@
         "translation_uk": "відчуження, втрата зв'язку",
         "note": "від дієслова sich entfremden",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "відчуження, втрата зв'язку"
       },
       {
         "id": "c1-033",
@@ -1733,7 +1765,8 @@
         "translation_uk": "з огляду на такий розвиток подій",
         "note": "конектор C1 замість 'wegen'",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "з огляду на такий розвиток подій"
       },
       {
         "id": "c1-034",
@@ -1744,7 +1777,8 @@
         "translation_uk": "усувати / залагоджувати непорозуміння",
         "note": "корисна ділова колокація",
         "interval_days": 2,
-        "next_review": "2026-12-05"
+        "next_review": "2026-12-05",
+        "hint_uk": "усувати / залагоджувати"
       },
       {
         "id": "c1-035",
@@ -1755,7 +1789,8 @@
         "translation_uk": "жваво / суперечливо обговорювати",
         "note": "ідеально для вступу у Forumbeitrag",
         "interval_days": 2,
-        "next_review": "2026-12-05"
+        "next_review": "2026-12-05",
+        "hint_uk": "суперечливо, жваво"
       },
       {
         "id": "c1-036",
@@ -1766,7 +1801,8 @@
         "translation_uk": "не можна заперечувати",
         "note": "ключовий зворот аргументації C1",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "не можна заперечувати"
       },
       {
         "id": "c1-037",
@@ -1777,7 +1813,8 @@
         "translation_uk": "палиця з двома кінцями",
         "note": "для збалансованої оцінки 'за і проти'",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "палиця з двома кінцями"
       },
       {
         "id": "c1-038",
@@ -1788,7 +1825,8 @@
         "translation_uk": "здатність до критичної оцінки / судження",
         "note": "іменник жіночого роду (die Kraft)",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "здатність до критичної оцінки"
       },
       {
         "id": "c1-039",
@@ -1799,7 +1837,8 @@
         "translation_uk": "виступати за, обстоювати",
         "note": "високий стиль замість 'sind dafür'",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "виступають за, обстоюють"
       },
       {
         "id": "c1-040",
@@ -1810,7 +1849,8 @@
         "translation_uk": "ґрунтовний, обґрунтований",
         "note": "часто: fundiertes Wissen, fundierte Kritik",
         "interval_days": 2,
-        "next_review": "2026-12-05"
+        "next_review": "2026-12-05",
+        "hint_uk": "ґрунтовно, обґрунтовано"
       },
       {
         "id": "c1-041",
@@ -1821,7 +1861,8 @@
         "translation_uk": "прийняти рішення",
         "note": "eine Entscheidung treffen (не machen!)",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "прийняти (рішення)"
       },
       {
         "id": "c1-042",
@@ -1832,7 +1873,8 @@
         "translation_uk": "взяти до відома",
         "note": "etwas zur Kenntnis nehmen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "до відома"
       },
       {
         "id": "c1-043",
@@ -1843,7 +1885,8 @@
         "translation_uk": "бути у розпорядженні",
         "note": "jemandem zur Verfügung stehen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "у розпорядженні"
       },
       {
         "id": "c1-044",
@@ -1854,7 +1897,8 @@
         "translation_uk": "ставити під сумнів",
         "note": "etwas in Zweifel ziehen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "ставить (під сумнів)"
       },
       {
         "id": "c1-045",
@@ -1865,7 +1909,8 @@
         "translation_uk": "піти на користь комусь",
         "note": "jemandem zugutekommen (Dat.)",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "піти на користь"
       },
       {
         "id": "c1-046",
@@ -1876,7 +1921,8 @@
         "translation_uk": "брати до уваги",
         "note": "etwas in Betracht ziehen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "до уваги"
       },
       {
         "id": "c1-047",
@@ -1887,7 +1933,8 @@
         "translation_uk": "давати привід для занепокоєння",
         "note": "Anlass zur Sorge geben",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "занепокоєння"
       },
       {
         "id": "c1-048",
@@ -1898,7 +1945,8 @@
         "translation_uk": "висловити, передати",
         "note": "etwas zum Ausdruck bringen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "висловлення (zum ... gebracht)"
       },
       {
         "id": "c1-049",
@@ -1909,7 +1957,8 @@
         "translation_uk": "набути чинності",
         "note": "in Kraft treten (або außer Kraft setzen)",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "чинності (in ... treten)"
       },
       {
         "id": "c1-050",
@@ -1920,7 +1969,8 @@
         "translation_uk": "піддавати гострій критиці",
         "note": "Kritik an + Dat. üben",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "критику"
       },
       {
         "id": "c1-051",
@@ -1931,7 +1981,8 @@
         "translation_uk": "детально зупинитися на чомусь",
         "note": "auf + Akk. eingehen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "відокремлюваний префікс (eingehen auf)"
       },
       {
         "id": "c1-052",
@@ -1942,7 +1993,8 @@
         "translation_uk": "встановити контакт",
         "note": "Kontakt mit + Dat. aufnehmen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "встановити (контакт)"
       },
       {
         "id": "c1-053",
@@ -1953,7 +2005,8 @@
         "translation_uk": "зробити важливий внесок",
         "note": "einen Beitrag zu + Dat. leisten",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "внесок"
       },
       {
         "id": "c1-054",
@@ -1964,7 +2017,8 @@
         "translation_uk": "залишати поза увагою",
         "note": "etwas außer Acht lassen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "поза увагою (außer ... lassen)"
       },
       {
         "id": "c1-055",
@@ -1975,7 +2029,8 @@
         "translation_uk": "укласти компроміс",
         "note": "einen Kompromiss schließen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "укласти (компроміс)"
       },
       {
         "id": "c1-056",
@@ -1986,7 +2041,8 @@
         "translation_uk": "здобути визнання",
         "note": "Anerkennung finden",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "визнання"
       },
       {
         "id": "c1-057",
@@ -1997,7 +2053,8 @@
         "translation_uk": "сприяти чомусь",
         "note": "zu + Dat. beitragen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "відокремлюваний префікс (beitragen zu)"
       },
       {
         "id": "c1-058",
@@ -2008,7 +2065,8 @@
         "translation_uk": "відкласти / заморозити проєкт",
         "note": "etwas auf Eis legen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "на паузу / заморозити (auf ... legen)"
       },
       {
         "id": "c1-059",
@@ -2019,7 +2077,8 @@
         "translation_uk": "висловити чітку позицію",
         "note": "Stellung zu + Dat. nehmen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "позицію"
       },
       {
         "id": "c1-060",
@@ -2030,7 +2089,8 @@
         "translation_uk": "немає жодного сумніву",
         "note": "Es besteht kein Zweifel daran, dass...",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "сумніву"
       },
       {
         "id": "c1-061",
@@ -2041,7 +2101,8 @@
         "translation_uk": "з огляду на (+ Gen.)",
         "note": "сильний замінник 'wegen' на початку речення",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "з огляду на (+ Gen.)"
       },
       {
         "id": "c1-062",
@@ -2052,7 +2113,8 @@
         "translation_uk": "внаслідок (+ Gen.)",
         "note": "вказівка на причину й наслідок",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "внаслідок (+ Gen.)"
       },
       {
         "id": "c1-063",
@@ -2063,7 +2125,8 @@
         "translation_uk": "незважаючи на (+ Gen.)",
         "note": "синонім до 'trotz', рівень C1",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "незважаючи на (+ Gen.)"
       },
       {
         "id": "c1-064",
@@ -2074,7 +2137,8 @@
         "translation_uk": "чим ... тим",
         "note": "je + Komparativ ..., desto/umso + Komparativ",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "чим (у парі з desto)"
       },
       {
         "id": "c1-065",
@@ -2085,7 +2149,8 @@
         "translation_uk": "тоді як (протиставлення)",
         "note": "контрастний підрядний сполучник",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "тоді як (протиставлення)"
       },
       {
         "id": "c1-066",
@@ -2096,7 +2161,8 @@
         "translation_uk": "якщо / за умови що",
         "note": "офіційна заміна 'wenn'",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "якщо / за умови що"
       },
       {
         "id": "c1-067",
@@ -2107,7 +2173,8 @@
         "translation_uk": "для того щоб (різні підмети)",
         "note": "цільове підрядне речення",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "для того щоб (різні підмети)"
       },
       {
         "id": "c1-068",
@@ -2118,7 +2185,8 @@
         "translation_uk": "не прочитавши (без того щоб)",
         "note": "ohne ... zu + Infinitiv",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "без того щоб (не прочитавши)"
       },
       {
         "id": "c1-069",
@@ -2129,7 +2197,8 @@
         "translation_uk": "з нагоди (+ Gen.)",
         "note": "ділові запрошення та листи",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "з нагоди (+ Gen.)"
       },
       {
         "id": "c1-070",
@@ -2140,7 +2209,8 @@
         "translation_uk": "хоча ... проте",
         "note": "zwar ..., aber / jedoch",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "хоча (у парі з jedoch)"
       },
       {
         "id": "c1-071",
@@ -2151,7 +2221,8 @@
         "translation_uk": "як ..., так і",
         "note": "парний сполучник",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "як (у парі з als auch)"
       },
       {
         "id": "c1-072",
@@ -2162,7 +2233,8 @@
         "translation_uk": "з метою (+ Gen.)",
         "note": "канцелярський/діловий стиль C1",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "з метою (+ Gen.)"
       },
       {
         "id": "c1-073",
@@ -2173,7 +2245,8 @@
         "translation_uk": "через що, тому (наслідок)",
         "note": "відносний прислівник наслідку",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "через що, тому"
       },
       {
         "id": "c1-074",
@@ -2184,7 +2257,8 @@
         "translation_uk": "в іншому разі",
         "note": "синонім до 'sonst' на рівні C1",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "в іншому разі"
       },
       {
         "id": "c1-075",
@@ -2195,7 +2269,8 @@
         "translation_uk": "щодо / стосовно (+ Gen.)",
         "note": "ділове листування C1",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "щодо / стосовно (+ Gen.)"
       },
       {
         "id": "c1-076",
@@ -2206,7 +2281,8 @@
         "translation_uk": "хоча б і / незважаючи на те що",
         "note": "книжний синонім 'obwohl'",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "хоча б і / незважаючи на те що"
       },
       {
         "id": "c1-077",
@@ -2217,7 +2293,8 @@
         "translation_uk": "тим більше що",
         "note": "підсилена причина C1",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "тим більше що"
       },
       {
         "id": "c1-078",
@@ -2228,7 +2305,8 @@
         "translation_uk": "за допомогою (+ Gen.)",
         "note": "технічний/діловий стиль",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "за допомогою (+ Gen.)"
       },
       {
         "id": "c1-079",
@@ -2239,7 +2317,8 @@
         "translation_uk": "відповідно, отже",
         "note": "сполучниковий прислівник (інверсія!)",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "відповідно, отже"
       },
       {
         "id": "c1-080",
@@ -2250,7 +2329,8 @@
         "translation_uk": "хоча",
         "note": "синонім 'obwohl'",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "хоча"
       },
       {
         "id": "c1-081",
@@ -2261,7 +2341,8 @@
         "translation_uk": "неможливо вирішити (Passiversatz)",
         "note": "sich lassen + Infinitiv = können + Passiv",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "вирішити (Passiversatz)"
       },
       {
         "id": "c1-082",
@@ -2272,7 +2353,8 @@
         "translation_uk": "необхідно заповнити (sein + zu)",
         "note": "sein + zu + Infinitiv = müssen + Passiv",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "заповнити (sind + zu + Inf.)"
       },
       {
         "id": "c1-083",
@@ -2283,7 +2365,8 @@
         "translation_uk": "оскаржений / забракований",
         "note": "розширене означення (Partizip II)",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "оскаржений / забракований"
       },
       {
         "id": "c1-084",
@@ -2294,7 +2377,8 @@
         "translation_uk": "тривала (що триває)",
         "note": "Partizip I як означення",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "тривала (що триває)"
       },
       {
         "id": "c1-085",
@@ -2305,7 +2389,8 @@
         "translation_uk": "є (непряма мова Konjunktiv I)",
         "note": "Konjunktiv I у звітах і новинах",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "є (непряма мова Konjunktiv I)"
       },
       {
         "id": "c1-086",
@@ -2316,7 +2401,8 @@
         "translation_uk": "був би (Konjunktiv II минулий час)",
         "note": "нереальна умова в минулому",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "був би (Konjunktiv II минулий)"
       },
       {
         "id": "c1-087",
@@ -2327,7 +2413,8 @@
         "translation_uk": "ми б не досягли",
         "note": "умовне речення без 'wenn'",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "ми б (досягли)"
       },
       {
         "id": "c1-088",
@@ -2338,7 +2425,8 @@
         "translation_uk": "майже нерозв'язне (-bar = Passiv)",
         "note": "прикметник на -bar замість 'kann gelöst werden'",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "розв'язуване (-bar = Passiv)"
       },
       {
         "id": "c1-089",
@@ -2349,7 +2437,8 @@
         "translation_uk": "має бути завершений",
         "note": "Infinitiv Passiv Perfekt",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "завершений (Partizip II)"
       },
       {
         "id": "c1-090",
@@ -2360,7 +2449,8 @@
         "translation_uk": "припускається / вважається",
         "note": "безособовий пасив для аргументації",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "припускається / вважається"
       },
       {
         "id": "c1-091",
@@ -2371,7 +2461,8 @@
         "translation_uk": "яким буде результат",
         "note": "je nachdem, wie/ob/wann...",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "виявиться / складеться (результат)"
       },
       {
         "id": "c1-092",
@@ -2382,7 +2473,8 @@
         "translation_uk": "за умови що",
         "note": "дієприкметниковий зворот умови",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "за умови що"
       },
       {
         "id": "c1-093",
@@ -2393,7 +2485,8 @@
         "translation_uk": "знизилася",
         "note": "дієслово зміни стану (mit sein)",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "знизилася"
       },
       {
         "id": "c1-094",
@@ -2404,7 +2497,8 @@
         "translation_uk": "варто / розумно зробити щось",
         "note": "gut daran tun + zu + Infinitiv",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "в цьому (man tut gut ...)"
       },
       {
         "id": "c1-095",
@@ -2415,7 +2509,8 @@
         "translation_uk": "ретельної (+ Gen.)",
         "note": "bedürfen + Genitiv (C1!)",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "ретельної (+ Gen.)"
       },
       {
         "id": "c1-096",
@@ -2426,7 +2521,8 @@
         "translation_uk": "вважається доведеним",
         "note": "gelten als + Adjektiv/Nomen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "як (вважається доведеним)"
       },
       {
         "id": "c1-097",
@@ -2437,7 +2533,8 @@
         "translation_uk": "що стосується фінансування",
         "note": "was + Akk. + betrifft (вступ до думки)",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "стосується"
       },
       {
         "id": "c1-098",
@@ -2448,7 +2545,8 @@
         "translation_uk": "за умови схвалення (+ Gen.)",
         "note": "юридично-діловий стиль",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "за умови схвалення (+ Gen.)"
       },
       {
         "id": "c1-099",
@@ -2459,7 +2557,8 @@
         "translation_uk": "варто було б",
         "note": "м'яка рекомендація C1",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "варто було б"
       },
       {
         "id": "c1-100",
@@ -2470,7 +2569,8 @@
         "translation_uk": "наскільки / якою мірою",
         "note": "точне питання для аналізу",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "наскільки / якою мірою"
       },
       {
         "id": "c1-101",
@@ -2481,7 +2581,8 @@
         "translation_uk": "стале, довготривале",
         "note": "ключове слово C1",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "стала, довготривала"
       },
       {
         "id": "c1-102",
@@ -2492,7 +2593,8 @@
         "translation_uk": "взаємоприйнятна, за згодою сторін",
         "note": "ділові переговори",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "взаємоприйнятна"
       },
       {
         "id": "c1-103",
@@ -2503,7 +2605,8 @@
         "translation_uk": "безпрецедентним темпом",
         "note": "сильний прикметник C1",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "безпрецедентним"
       },
       {
         "id": "c1-104",
@@ -2514,7 +2617,8 @@
         "translation_uk": "негайно",
         "note": "діловий синонім до 'sofort'",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "негайно"
       },
       {
         "id": "c1-105",
@@ -2525,7 +2629,8 @@
         "translation_uk": "зважений, багатоаспектний",
         "note": "позитивна оцінка аргументації",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "зважений, багатоаспектний"
       },
       {
         "id": "c1-106",
@@ -2536,7 +2641,8 @@
         "translation_uk": "виклик, складне завдання",
         "note": "замість 'schweres Problem'",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "виклик, складне завдання"
       },
       {
         "id": "c1-107",
@@ -2547,7 +2653,8 @@
         "translation_uk": "завантаженість (потужностей/команди)",
         "note": "менеджмент і планування",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "завантаженість"
       },
       {
         "id": "c1-108",
@@ -2558,7 +2665,8 @@
         "translation_uk": "контрпродуктивний",
         "note": "для контраргументації",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "контрпродуктивний"
       },
       {
         "id": "c1-109",
@@ -2569,7 +2677,8 @@
         "translation_uk": "неспівмірні з очікуваною користю",
         "note": "in keinem Verhältnis zu + Dat. stehen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "співвідношення (in keinem ...)"
       },
       {
         "id": "c1-110",
@@ -2580,7 +2689,8 @@
         "translation_uk": "зобов'язуюча / остаточна відповідь",
         "note": "протилежне до 'unverbindlich'",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "зобов'язуюча / остаточна"
       },
       {
         "id": "c1-111",
@@ -2591,7 +2701,8 @@
         "translation_uk": "заслуговує на особливу увагу",
         "note": "Beachtung verdienen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "увага"
       },
       {
         "id": "c1-112",
@@ -2602,7 +2713,8 @@
         "translation_uk": "взаємодіють, доповнюють одне одного",
         "note": "ineinandergreifen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "одне в одного (взаємодіють)"
       },
       {
         "id": "c1-113",
@@ -2613,7 +2725,8 @@
         "translation_uk": "тимчасовий збій",
         "note": "ввічливе пояснення збою",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "тимчасовий"
       },
       {
         "id": "c1-114",
@@ -2624,7 +2737,8 @@
         "translation_uk": "суттєво розходяться",
         "note": "auseinandergehen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "нарізно (розходяться)"
       },
       {
         "id": "c1-115",
@@ -2635,7 +2749,8 @@
         "translation_uk": "збалансоване висвітлення",
         "note": "медіа та дискусії",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "збалансоване"
       },
       {
         "id": "c1-116",
@@ -2646,7 +2761,8 @@
         "translation_uk": "чітке структурування",
         "note": "номіналізація C1",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "структурування"
       },
       {
         "id": "c1-117",
@@ -2657,7 +2773,8 @@
         "translation_uk": "беззаперечно",
         "note": "впевнене твердження C1",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "беззаперечно"
       },
       {
         "id": "c1-118",
@@ -2668,7 +2785,8 @@
         "translation_uk": "переважають",
         "note": "для висновків у Pro/Contra",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "переважають"
       },
       {
         "id": "c1-119",
@@ -2679,7 +2797,8 @@
         "translation_uk": "просити вибачення / поблажливості",
         "note": "um Nachsicht bitten — вищий регістр",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "вибачення"
       },
       {
         "id": "c1-120",
@@ -2690,7 +2809,8 @@
         "translation_uk": "конструктивний діалог",
         "note": "etwas voraussetzen",
         "interval_days": 1,
-        "next_review": "2026-12-04"
+        "next_review": "2026-12-04",
+        "hint_uk": "конструктивний"
       }
     ]
   },

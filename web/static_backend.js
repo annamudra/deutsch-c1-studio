@@ -152,6 +152,21 @@
     target.b2_audit = seed.b2_audit;
     target.reading_texts = seed.reading_texts;
     target.listening_tasks = seed.listening_tasks;
+    if (
+      target.srs &&
+      Array.isArray(target.srs.cards) &&
+      seed.srs &&
+      Array.isArray(seed.srs.cards)
+    ) {
+      const seedHints = new Map(
+        seed.srs.cards.map((c) => [c.id, c.hint_uk || ""])
+      );
+      for (const c of target.srs.cards) {
+        if (!c.hint_uk && seedHints.has(c.id)) {
+          c.hint_uk = seedHints.get(c.id);
+        }
+      }
+    }
     target.level_info = computeLevel(
       (target.profile && target.profile.xp) || 0,
       (seed.gamification && seed.gamification.levels) || []
@@ -347,6 +362,7 @@
         category: body.category || "Wortschatz",
         sentence_cloze: body.sentence_cloze,
         answer: body.answer,
+        hint_uk: body.hint_uk || "",
         translation_uk: body.translation_uk || "",
         note: body.note || "",
         interval_days: 1,
@@ -372,6 +388,7 @@
           category: item.category || "Wortschatz",
           sentence_cloze: item.sentence_cloze,
           answer: item.answer,
+          hint_uk: item.hint_uk || "",
           translation_uk: item.translation_uk || "",
           note: item.note || "",
           interval_days: 1,
@@ -627,6 +644,7 @@
         card.category = String(body.category || card.category || "Wortschatz").trim() || "Wortschatz";
         card.sentence_cloze = String(body.sentence_cloze || card.sentence_cloze).trim();
         card.answer = String(body.answer || card.answer).trim();
+        card.hint_uk = String(body.hint_uk || "").trim();
         card.translation_uk = String(body.translation_uk || "").trim();
         card.note = String(body.note || "").trim();
       }

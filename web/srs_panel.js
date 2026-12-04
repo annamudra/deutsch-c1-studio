@@ -247,7 +247,7 @@
         </div>
       </div>
 
-      <div class="srs-sentence-card">${formatCloze(card.sentence_cloze, revealAnswer)}</div>
+      <div class="srs-sentence-card">${formatCloze(card.sentence_cloze, revealAnswer, card.hint_uk)}</div>
 
       ${
         revealAnswer

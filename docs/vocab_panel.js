@@ -170,6 +170,7 @@
           category: wordObj.level === "C1" ? "Wortschatz C1" : "Wortschatz B2",
           sentence_cloze: cloze,
           answer,
+          hint_uk: wordObj.translation_uk || "",
           translation_uk: wordObj.translation_uk,
           note: wordObj.note || `Зі словничка (${wordObj.level})`,
         });
