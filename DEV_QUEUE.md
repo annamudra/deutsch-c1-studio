@@ -33,6 +33,10 @@
 ## Завершені завдання
 
 ### UX-полірування та модуляризація
+- [x] **[TASK-031] Режим «Робота над помилками» в SRS** (2026-12-04):
+  - Оновлено `/api/srs/review` у `server.py` та `web/static_backend.js`: оцінки `again` та `hard` автоматично додають картку до `progress.mistake_log`, а `good` / `easy` — прибирають її після закріплення.
+  - Додано кнопку-фільтр `🩹 Помилки (N)` у `web/srs_panel.js` (та кнопку в порожньому стані після завершення карток на сьогодні) і `window.focusSrsMistakes()` для прицільного опрацювання складних карток.
+  - Додано автотест `test_srs_mistake_log_tracks_and_clears` у `tests/test_studio.py` (`23/23` Python + `5/5` JS OK) та перезібрано `docs/`.
 - [x] **[TASK-030] Автозарахування «4 блоків дня» після завершення вправ** (2026-12-04):
   - Додано спільний хелпер `window.autoCompletePillar(pillarId)` у `web/app.js`, який автоматично зараховує блок дня (один раз на день) із повідомленням про нараховані XP.
   - Підключено до всіх 4 блоків: `input` (`web/reading_modal.js`, `web/listening_modal.js`, `web/exam_reading_modal.js`), `capture` (`web/app.js`, `web/vocab_panel.js`, `web/reading_modal.js`, `web/listening_modal.js`), `srs` (`web/srs_panel.js` після спринту/черги та `web/sprachbausteine_modal.js`), `output` (`web/essays_panel.js` та `web/speaking_modal.js`).

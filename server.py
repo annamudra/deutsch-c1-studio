@@ -667,6 +667,17 @@ class StudioHandler(SimpleHTTPRequestHandler):
                     ).isoformat()
                     break
             write_json(CORE_DIR / "srs_cards.json", srs_data)
+            if card_id:
+                progress = read_json(CORE_DIR / "progress.json")
+                mistakes = list(progress.get("mistake_log") or [])
+                if quality in ("again", "hard"):
+                    if card_id not in mistakes:
+                        mistakes.append(card_id)
+                        progress["mistake_log"] = mistakes
+                        write_json(CORE_DIR / "progress.json", progress)
+                elif quality in ("good", "easy") and card_id in mistakes:
+                    progress["mistake_log"] = [m for m in mistakes if m != card_id]
+                    write_json(CORE_DIR / "progress.json", progress)
             gamification = read_json(CORE_DIR / "gamification.json")
             apply_gamification(
                 int(gamification["xp_rewards"].get("srs_review", 5)),

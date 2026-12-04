@@ -589,6 +589,22 @@ class ApiIntegrationTests(unittest.TestCase):
             initial["progress"].get("srs_reviews_total", 0),
         )
 
+    def test_srs_mistake_log_tracks_and_clears(self) -> None:
+        initial = self._get("/api/state")
+        card_id = initial["srs"]["cards"][0]["id"]
+
+        status1, after_again = self._post(
+            "/api/srs/review", {"card_id": card_id, "quality": "again"}
+        )
+        self.assertEqual(status1, 200)
+        self.assertIn(card_id, after_again["progress"].get("mistake_log", []))
+
+        status2, after_good = self._post(
+            "/api/srs/review", {"card_id": card_id, "quality": "good"}
+        )
+        self.assertEqual(status2, 200)
+        self.assertNotIn(card_id, after_good["progress"].get("mistake_log", []))
+
 
 class SyncTests(unittest.TestCase):
     """Run Node unit tests for Supabase cloud sync & merge logic."""

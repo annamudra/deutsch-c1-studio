@@ -348,6 +348,16 @@
         const d = new Date(`${today}T00:00:00Z`);
         d.setUTCDate(d.getUTCDate() + nextInt);
         card.next_review = d.toISOString().slice(0, 10);
+        const mistakes = Array.isArray(st.progress.mistake_log)
+          ? st.progress.mistake_log.slice()
+          : [];
+        if (q === "again" || q === "hard") {
+          if (!mistakes.includes(card.id)) mistakes.push(card.id);
+        } else if (q === "good" || q === "easy") {
+          const idx = mistakes.indexOf(card.id);
+          if (idx !== -1) mistakes.splice(idx, 1);
+        }
+        st.progress.mistake_log = mistakes;
       }
       applyGamification(st, (st.gamification.xp_rewards || {}).srs_review || 5, { srsReviewInc: 1 });
       return saveState(st);

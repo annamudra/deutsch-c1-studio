@@ -8,6 +8,7 @@
   let srsTypedResult = null;
   let srsShuffleRanks = new Map();
   let srsSettingsOpen = false;
+  let srsMistakeMode = false;
 
   function getShuffleRank(id) {
     if (!srsShuffleRanks.has(id)) {
@@ -34,7 +35,15 @@
     });
   }
 
+  function getMistakeCards() {
+    if (!state || !state.srs || !state.progress) return [];
+    const mistakeIds = new Set(state.progress.mistake_log || []);
+    if (mistakeIds.size === 0) return [];
+    return (state.srs.cards || []).filter((c) => mistakeIds.has(c.id));
+  }
+
   function getFilteredDueCards() {
+    if (srsMistakeMode) return getMistakeCards();
     const allDue = getDueCards();
     if (srsCategoryFilter === "all") return allDue;
     return allDue.filter((c) => (c.category || "C1") === srsCategoryFilter);
@@ -61,6 +70,7 @@
     if (srsCategoryFilter !== "all" && !cats.includes(srsCategoryFilter)) {
       srsCategoryFilter = "all";
     }
+    const mistakeCount = getMistakeCards().length;
 
     const limitOptions = [
       { id: "10", label: "10 карток" },
@@ -72,7 +82,7 @@
       <div class="srs-toolbar">
         <div class="srs-toolbar-left">
           ${
-            cats.length > 1
+            !srsMistakeMode && cats.length > 1
               ? `
             <select id="srsCategorySelect" class="srs-cat-select" aria-label="Фільтр за категорією">
               <option value="all">Усі теми (${allDue.length})</option>
@@ -88,7 +98,14 @@
                 .join("")}
             </select>
           `
-              : `<span class="muted">Усього карток: <strong>${allDue.length}</strong></span>`
+              : !srsMistakeMode
+              ? `<span class="muted">Усього карток: <strong>${allDue.length}</strong></span>`
+              : ""
+          }
+          ${
+            mistakeCount > 0 || srsMistakeMode
+              ? `<button type="button" id="srsMistakeToggleBtn" class="filter-pill ${srsMistakeMode ? "active" : ""}" title="Повторити лише картки, де були помилки">🩹 Помилки (${mistakeCount})</button>`
+              : ""
           }
         </div>
         <div class="srs-toolbar-right">
@@ -145,6 +162,17 @@
         srsCategoryFilter = catSelect.value;
         srsSessionDone = 0;
         revealAnswer = false;
+        renderSrs();
+      });
+    }
+
+    const mistakeBtn = document.getElementById("srsMistakeToggleBtn");
+    if (mistakeBtn) {
+      mistakeBtn.addEventListener("click", () => {
+        srsMistakeMode = !srsMistakeMode;
+        srsSessionDone = 0;
+        revealAnswer = false;
+        srsTypedResult = null;
         renderSrs();
       });
     }
@@ -292,6 +320,13 @@
 
   function renderSrs() {
     const allDue = getDueCards();
+    const mistakeCards = getMistakeCards();
+    if (srsMistakeMode && mistakeCards.length === 0) {
+      srsMistakeMode = false;
+      srsSessionDone = 0;
+      showToast("🎉 Усі помилки опрацьовано!", "green");
+    }
+
     const counter = document.getElementById("dueCounter");
     counter.textContent =
       allDue.length > 0 ? `${allDue.length} на повторення` : "Усе повторено ✓";
@@ -301,21 +336,42 @@
     const hint = document.getElementById("srsShortcutsHint");
     if (!box) return;
 
-    if (allDue.length === 0) {
+    if (allDue.length === 0 && !srsMistakeMode) {
       hint.hidden = true;
       box.innerHTML = `
         ${srsLastSnapshot ? `<div class="srs-toolbar"><div class="srs-toolbar-right"><button type="button" id="srsUndoBtn" class="btn secondary sm">↩ Скасувати останню</button></div></div>` : ""}
         <div class="srs-empty">
           <div class="srs-empty-icon">🌟</div>
           <h3>Усі картки на сьогодні повторено!</h3>
-          <p class="muted">Твоя пам'ять C1 працює як годинник. Додай нову колокацію або потренуй Schreiben із ШІ-тренером.</p>
+          <p class="muted">Твоя пам'ять C1 працює як годинник. Додай нову фразу або опрацюй помилки.</p>
           <div class="srs-empty-actions">
+            ${mistakeCards.length > 0 ? `<button type="button" class="btn gold sm" id="goMistakesBtn">🩹 Повторити помилки (${mistakeCards.length})</button>` : ""}
             <button type="button" class="btn green sm" id="goAddCardBtn">➕ Додати картку (+15 XP)</button>
-            <button type="button" class="btn blue sm" id="goExamBtn">🤖 До ШІ-тренера</button>
+            <button type="button" class="btn blue sm" id="goExamBtn">✍️ До екзамену і письма</button>
           </div>
         </div>
       `;
-      const settingsBtn = document.getElementById("srsSettingsToggleBtn");
+      const goMistakesBtn = document.getElementById("goMistakesBtn");
+      if (goMistakesBtn) {
+        goMistakesBtn.addEventListener("click", () => {
+          srsMistakeMode = true;
+          srsSessionDone = 0;
+          revealAnswer = false;
+          renderSrs();
+        });
+      }
+      const mistakeBtn = document.getElementById("srsMistakeToggleBtn");
+    if (mistakeBtn) {
+      mistakeBtn.addEventListener("click", () => {
+        srsMistakeMode = !srsMistakeMode;
+        srsSessionDone = 0;
+        revealAnswer = false;
+        srsTypedResult = null;
+        renderSrs();
+      });
+    }
+
+    const settingsBtn = document.getElementById("srsSettingsToggleBtn");
     if (settingsBtn) {
       settingsBtn.addEventListener("click", () => {
         srsSettingsOpen = !srsSettingsOpen;
@@ -520,7 +576,22 @@
   window.submitSrsReview = submitSrsReview;
   window.initSrsPanel = initSrsPanel;
   window.focusSrsCategory = function (cat) {
+    srsMistakeMode = false;
     srsCategoryFilter = cat || "all";
+    srsSessionDone = 0;
+    revealAnswer = false;
+    srsTypedResult = null;
+    if (typeof setActiveTab === "function") {
+      setActiveTab("today");
+    }
+    renderSrs();
+    const box = document.getElementById("srsBox");
+    if (box) {
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+  window.focusSrsMistakes = function () {
+    srsMistakeMode = true;
     srsSessionDone = 0;
     revealAnswer = false;
     srsTypedResult = null;
