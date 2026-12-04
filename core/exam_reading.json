@@ -1,0 +1,229 @@
+{
+  "xp_reward": 30,
+  "tasks": [
+    {
+      "id": "er-goethe-1",
+      "module": "goethe_c1",
+      "title": "Schlafmangel und kognitive Leistungsfähigkeit",
+      "format_label": "Richtig / Falsch / Nicht im Text",
+      "time_minutes": 12,
+      "intro_uk": "Науково-популярна стаття формату Goethe C1. Уважно розрізняйте те, що прямо суперечить тексту (Falsch), і те, про що в тексті взагалі не згадується (Nicht im Text).",
+      "text": "Dass chronischer Schlafmangel die Konzentrationsfähigkeit beeinträchtigt, gilt in der Schlafforschung seit Langem als unbestritten. Neuere Langzeitstudien aus Zürich zeigen jedoch, dass die subjektive Selbsteinschätzung der Betroffenen häufig stark von den objektiven Messwerten abweicht. Probanden, die über zwei Wochen hinweg lediglich sechs Stunden pro Nacht schliefen, schnitten in Aufmerksamkeitstests am Ende des Versuchs ähnlich schlecht ab wie Personen nach einer völlig durchwachten Nacht. Dennoch gaben die meisten Teilnehmenden an, sich lediglich «leicht müde», aber durchaus leistungsfähig zu fühlen.\n\nBemerkenswert ist zudem, dass ein einzelner langer Schlaf am Wochenende das angesammelte Defizit nur teilweise ausgleicht. Zwar normalisieren sich kurzfristig bestimmte Stresshormone, die Reaktionsgeschwindigkeit sowie das Arbeitsgedächtnis bleiben jedoch auch Tage später noch messbar eingeschränkt. Schlafforscher raten daher von sogenannten «Schlafmarathons» am Sonntag ab und empfehlen stattdessen einen möglichst konstanten Schlafrhythmus, auch an arbeitsfreien Tagen.\n\nWährend frühere Untersuchungen vor allem junge Erwachsene in den Blick nahmen, deuten aktuelle Daten darauf hin, dass ältere Arbeitnehmende etwas geringere Leistungseinbußen bei leicht verkürzter Schlafdauer zeigen. Ob dies auf biologische Anpassungsprozesse oder schlicht auf jahrelange Routine zurückzuführen ist, lässt sich derzeit allerdings noch nicht abschließend klären.",
+      "questions": [
+        {
+          "id": "q1",
+          "statement": "Wer zwei Wochen lang nur sechs Stunden schläft, merkt selbst genau, wie stark seine Leistung nachlässt.",
+          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "correct": 1,
+          "explanation_uk": "Falsch: У тексті зазначено, що самооцінка суттєво розходиться з об'єктивними тестами — учасники вважали себе цілком працездатними, хоча результати були поганими."
+        },
+        {
+          "id": "q2",
+          "statement": "Ausschlafen am Wochenende stellt die volle Gedächtnisleistung innerhalb eines Tages wieder her.",
+          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "correct": 1,
+          "explanation_uk": "Falsch: Довгий сон на вихідних компенсує дефіцит лише частково; робоча пам'ять і швидкість реакції залишаються зниженими ще кілька днів."
+        },
+        {
+          "id": "q3",
+          "statement": "Die Züricher Studie wurde ausschließlich mit Schichtarbeiterinnen und Schichtarbeitern durchgeführt.",
+          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "correct": 2,
+          "explanation_uk": "Nicht im Text: Про змінних працівників у тексті взагалі не згадується (це класична пастка екзамену C1)."
+        },
+        {
+          "id": "q4",
+          "statement": "Fachleute empfehlen, auch am Wochenende zu ähnlichen Zeiten aufzustehen wie unter der Woche.",
+          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "correct": 0,
+          "explanation_uk": "Richtig: Дослідники радять підтримувати максимально стабільний режим сну навіть у неробочі дні («auch an arbeitsfreien Tagen»)."
+        },
+        {
+          "id": "q5",
+          "statement": "Die Ursache für die geringere Schlafempfindlichkeit älterer Berufstätiger ist bereits eindeutig bewiesen.",
+          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "correct": 1,
+          "explanation_uk": "Falsch: У останньому реченні сказано, що поки що неможливо остаточно з'ясувати («noch nicht abschließend klären»), чи це біологія, чи звичка."
+        }
+      ]
+    },
+    {
+      "id": "er-goethe-2",
+      "module": "goethe_c1",
+      "title": "Stadtplanung ohne Autos: Das Beispiel Superblocks",
+      "format_label": "Richtig / Falsch / Nicht im Text",
+      "time_minutes": 12,
+      "intro_uk": "Урбаністичний коментар формату Goethe C1. Звертайте увагу на слова-обмежувачі («nur», «ausschließlich», «noch nicht», «teilweise»).",
+      "text": "Mit dem Konzept der sogenannten «Superblocks» versucht die Stadtverwaltung in Barcelona seit einigen Jahren, den Durchgangsverkehr aus dicht besiedelten Wohnvierteln zu verbannen. Jeweils neun Häuserblocks werden zu einer verkehrsberuhigten Zone zusammengefasst, in der ausschließlich Anwohnerinnen und Anwohner sowie Lieferfahrzeuge im Schritttempo fahren dürfen. Die frei gewordenen Straßenflächen werden begrünt und als Spiel- oder Begegnungsräume genutzt.\n\nUntersuchungen des städtischen Umweltinstituts belegen, dass die Stickoxidbelastung innerhalb der umgestalteten Viertel um rund ein Viertel gesunken ist. Gleichzeitig berichten lokale Einzelhändler entgegen anfänglichen Befürchtungen von stabilen oder sogar leicht steigenden Umsätzen, da Passantinnen und Passanten häufiger verweilen. Kritische Stimmen bemängeln allerdings, dass sich der Verkehr auf die angrenzenden Hauptverkehrsachsen verlagert habe und dort zu längeren Staus führe.\n\nMehrere mitteleuropäische Großstädte prüfen derzeit, ob sich das Modell übertragen lässt. Stadtsoziologen betonen jedoch, dass eine bloße Kopie architektonischer Maßnahmen nicht ausreiche: Ohne einen parallel ausgebauten öffentlichen Nahverkehr stoße die Verkehrsberuhigung rasch auf Widerstand in der Bevölkerung.",
+      "questions": [
+        {
+          "id": "q1",
+          "statement": "In einem Superblock dürfen überhaupt keine Kraftfahrzeuge mehr fahren.",
+          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "correct": 1,
+          "explanation_uk": "Falsch: Мешканці та транспорт доставки можуть заїжджати туди на мінімальній швидкості («im Schritttempo»)."
+        },
+        {
+          "id": "q2",
+          "statement": "Die Luftqualität hat sich in den betroffenen Wohngebieten messbar verbessert.",
+          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "correct": 0,
+          "explanation_uk": "Richtig: Викиди оксидів азоту (Stickoxidbelastung) знизилися приблизно на чверть."
+        },
+        {
+          "id": "q3",
+          "statement": "Viele Geschäfte in den Superblocks mussten wegen fehlender Parkplätze schließen.",
+          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "correct": 1,
+          "explanation_uk": "Falsch: Навпаки, місцеві крамниці повідомляють про стабільні або навіть вищі продажі."
+        },
+        {
+          "id": "q4",
+          "statement": "In Wien und München wurden bereits zwölf Superblocks nach spanischem Vorbild eröffnet.",
+          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "correct": 2,
+          "explanation_uk": "Nicht im Text: Конкретні міста Відень та Мюнхен у тексті не згадані — йдеться лише загалом про великі міста Центральної Європи."
+        },
+        {
+          "id": "q5",
+          "statement": "Ohne bessere Bus- und Bahnverbindungen könnte das Konzept bei Bürgerinnen und Bürgern auf Ablehnung stoßen.",
+          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "correct": 0,
+          "explanation_uk": "Richtig: Соціологи підкреслюють, що без паралельного розвитку громадського транспорту ідея швидко зустріне опір населення."
+        }
+      ]
+    },
+    {
+      "id": "er-dtb-1",
+      "module": "dtb_c1_beruf",
+      "title": "Neue Richtlinie zur mobilen Arbeit und Datensicherheit",
+      "format_label": "Діловий регламент (DTB C1 Beruf)",
+      "time_minutes": 10,
+      "intro_uk": "Внутрішня інструкція компанії щодо віддаленої роботи. Перевіряє точне розуміння умов, винятків і обов'язків співробітників.",
+      "text": "Ab dem 1. Mai tritt für alle Beschäftigten mit einem unbefristeten Arbeitsvertrag unsere überarbeitete Betriebsvereinbarung zum mobilen Arbeiten in Kraft. Grundsätzlich können Mitarbeiterinnen und Mitarbeiter bis zu 40 Prozent ihrer monatlichen Arbeitszeit ortsunabhängig leisten, sofern die betrieblichen Abläufe in der jeweiligen Abteilung nicht beeinträchtigt werden. Ausgenommen von dieser Regelung sind Teams im direkten Empfangs- und Produktionsbereich.\n\nFür die Arbeit außerhalb der Büroräume dürfen ausschließlich die vom Unternehmen bereitgestellten Laptops samt verschlüsselter VPN-Verbindung verwendet werden. Das Bearbeiten oder Speichern vertraulicher Kundendaten auf privaten Endgeräten ist aus datenschutzrechtlichen Gründen strengstens untersagt. Zudem ist bei Tätigkeiten in öffentlichen Verkehrsmitteln oder Cafés verpflichtend eine Blickschutzfolie zu nutzen.\n\nSollte während des mobilen Arbeitens eine technische Störung auftreten, die länger als 30 Minuten andauert und eine Weiterarbeit verhindert, muss umgehend die IT-Abteilung kontaktiert werden. Ist eine Behebung am selben Tag nicht möglich, kann die Teamleitung eine vorübergehende Rückkehr an den Büroarbeitsplatz anordnen, ohne dass hierfür Urlaubstage angerechnet werden.",
+      "questions": [
+        {
+          "id": "q1",
+          "statement": "Wer darf laut der neuen Richtlinie mobil arbeiten?",
+          "options": [
+            "Alle unbefristet Beschäftigten außer Empfangs- und Produktionsteams, wenn der Ablauf es zulässt",
+            "Ausnahmslos alle Angestellten inklusive Auszubildenden und Praktikanten",
+            "Nur Führungskräfte der Marketing- und IT-Abteilung"
+          ],
+          "correct": 0,
+          "explanation_uk": "Право мають працівники з безстроковим контрактом (за умови збереження робочих процесів), крім відділів рецепції та виробництва."
+        },
+        {
+          "id": "q2",
+          "statement": "Was gilt für die Nutzung privater Geräte im Homeoffice?",
+          "options": [
+            "Sie ist erlaubt, solange ein aktueller Virenschutz installiert ist",
+            "Sie ist für das Speichern und Bearbeiten vertraulicher Kundendaten verboten",
+            "Sie muss lediglich einmal jährlich beim Betriebsrat gemeldet werden"
+          ],
+          "correct": 1,
+          "explanation_uk": "Приватні пристрої суворо заборонені для обробки чи збереження конфіденційних даних клієнтів; дозволені лише корпоративні ноутбуки з VPN."
+        },
+        {
+          "id": "q3",
+          "statement": "Welche Pflicht besteht beim Arbeiten im Zug oder im Café?",
+          "options": [
+            "Man muss mindestens zweimal täglich ein Video-Meeting durchführen",
+            "Man muss eine Blickschutzfolie auf dem Bildschirm verwenden",
+            "Man darf dort maximal zwei Stunden pro Woche arbeiten"
+          ],
+          "correct": 1,
+          "explanation_uk": "У громадському транспорті та кафе обов'язково використовувати захисну плівку від підглядання («Blickschutzfolie»)."
+        },
+        {
+          "id": "q4",
+          "statement": "Wann muss die IT-Abteilung bei einer technischen Störung informiert werden?",
+          "options": [
+            "Erst am Ende der Arbeitswoche im Monatsbericht",
+            "Sofort, wenn die Störung länger als 30 Minuten dauert und die Arbeit blockiert",
+            "Gar nicht, da man sofort frei hat"
+          ],
+          "correct": 1,
+          "explanation_uk": "Якщо збій триває понад 30 хвилин і перешкоджає роботі, потрібно негайно звернутися до IT-відділу."
+        },
+        {
+          "id": "q5",
+          "statement": "Was passiert, wenn ein technisches Problem am selben Tag nicht gelöst werden kann?",
+          "options": [
+            "Der Tag wird automatisch als unbezahlter Urlaub verbucht",
+            "Die Teamleitung kann eine Rückkehr ins Büro anordnen, ohne Urlaubstage abzuziehen",
+            "Das Gehalt für diesen Tag wird um die Hälfte gekürzt"
+          ],
+          "correct": 1,
+          "explanation_uk": "Керівництво команди може розпорядитися повернутися в офіс без списання днів відпустки."
+        }
+      ]
+    },
+    {
+      "id": "er-dtb-2",
+      "module": "dtb_c1_beruf",
+      "title": "Weiterbildungsbudget und Mentoring-Programm 2027",
+      "format_label": "Корпоративне оголошення (DTB C1 Beruf)",
+      "time_minutes": 10,
+      "intro_uk": "Офіційне повідомлення HR-відділу про фінансування навчання та менторство. Зверніть увагу на дедлайни, суми та вимоги до заявок.",
+      "text": "Um die fachliche Entwicklung unserer Belegschaft gezielt zu fördern, stellt die Geschäftsführung im kommenden Kalenderjahr ein jährliches Weiterbildungsbudget von 1.800 Euro pro Vollzeitkraft zur Verfügung. Bei Teilzeitbeschäftigten wird der Betrag nicht gekürzt, sofern die gewählte Maßnahme unmittelbar mit dem aktuellen Tätigkeitsfeld zusammenhängt. Nicht genutzte Mittel verfallen am 31. Dezember und können nicht ins Folgejahr übertragen werden.\n\nAnträge auf Kostenübernahme sind mindestens vier Wochen vor Seminarbeginn über das interne Personalportal einzureichen und bedürfen der Zustimmung durch die direkte Vorgesetzte bzw. den direkten Vorgesetzten. Bei mehrtägigen Konferenzen im Ausland übernimmt das Unternehmen zusätzlich die Fahrtkosten der zweiten Klasse sowie eine Übernachtungspauschale.\n\nParallel dazu startet im März ein abteilungsübergreifendes Mentoring-Programm, bei dem erfahrene Projektleiterinnen und -leiter neue Fachkräfte während der ersten sechs Monate begleiten. Die Teilnahme am Mentoring ist freiwillig, setzt jedoch eine schriftliche Bewerbung bis spätestens 15. Februar voraus.",
+      "questions": [
+        {
+          "id": "q1",
+          "statement": "Wie viel Weiterbildungsbudget erhalten Teilzeitkräfte bei berufsbezogenen Kursen?",
+          "options": [
+            "Nur die Hälfte des Betrags, also 900 Euro",
+            "Den vollen Betrag von 1.800 Euro ohne Kürzung",
+            "Gar kein Budget, da es nur für Vollzeitkräfte gilt"
+          ],
+          "correct": 1,
+          "explanation_uk": "У тексті прямо вказано: для працівників із неповним робочим днем сума не скорочується («wird der Betrag nicht gekürzt»), якщо курс пов'язаний із поточною роботою."
+        },
+        {
+          "id": "q2",
+          "statement": "Was geschieht mit nicht genutztem Budget am Jahresende?",
+          "options": [
+            "Es wird automatisch auf das nächste Jahr gutgeschrieben",
+            "Es verfällt am 31. Dezember",
+            "Es wird als Weihnachtsbonus ausgezahlt"
+          ],
+          "correct": 1,
+          "explanation_uk": "Невикористані кошти згорають («verfallen») 31 грудня і не переносяться на наступний рік."
+        },
+        {
+          "id": "q3",
+          "statement": "Wann muss ein Antrag auf Kostenübernahme spätestens gestellt werden?",
+          "options": [
+            "Mindestens vier Wochen vor Beginn des Seminars",
+            "Bis zum 15. Februar des laufenden Jahres",
+            "Unmittelbar nach Abschluss des Kurses"
+          ],
+          "correct": 0,
+          "explanation_uk": "Заявка подається через внутрішній портал щонайменше за 4 тижні до початку семінару (15 лютого — це дедлайн для менторства, не змішуйте!)."
+        },
+        {
+          "id": "q4",
+          "statement": "Welche Kosten übernimmt das Unternehmen bei Auslandskonferenzen zusätzlich?",
+          "options": [
+            "Flüge in der Business-Class",
+            "Bahnfahrten der zweiten Klasse und eine Übernachtungspauschale",
+            "Nur die Teilnahmegebühr ohne Reisekosten"
+          ],
+          "correct": 1,
+          "explanation_uk": "Компанія додатково оплачує проїзд 2-м класом та фіксовану ставку на проживання («Übernachtungspauschale»)."
+        },
+        {
+          "id": "q5",
+          "statement": "Was ist für das neue Mentoring-Programm erforderlich?",
+          "options": [
+            "Eine verpflichtende Teilnahme aller neuen Angestellten ohne Bewerbung",
+            "Eine schriftliche Bewerbung bis spätestens 15. Februar",
+            "Mindestens fünf Jahre Berufserfahrung im selben Team"
+          ],
+          "correct": 1,
+          "explanation_uk": "Участь добровільна, але вимагає письмової заявки до 15 лютого."
+        }
+      ]
+    }
+  ]
+}

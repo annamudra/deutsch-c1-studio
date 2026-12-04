@@ -153,6 +153,7 @@
     target.reading_texts = seed.reading_texts;
     target.listening_tasks = seed.listening_tasks;
     target.sprachbausteine = seed.sprachbausteine;
+    target.exam_reading = seed.exam_reading;
     if (
       target.srs &&
       Array.isArray(target.srs.cards) &&
@@ -676,6 +677,19 @@
       }
       saveState(st);
       return { ...st, sprachbausteine_xp_earned: xpEarned };
+    }
+
+    if (url === "/api/exam-reading/complete") {
+      const taskId = String(body.task_id || "");
+      st.profile.completed_exam_readings = st.profile.completed_exam_readings || [];
+      let xpEarned = 0;
+      if (!st.profile.completed_exam_readings.includes(taskId)) {
+        st.profile.completed_exam_readings.push(taskId);
+        xpEarned = (st.exam_reading && st.exam_reading.xp_reward) || 30;
+        applyGamification(st, xpEarned);
+      }
+      saveState(st);
+      return { ...st, exam_reading_xp_earned: xpEarned };
     }
 
     if (url === "/api/srs/update") {

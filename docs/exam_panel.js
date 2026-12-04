@@ -342,6 +342,15 @@
       });
     }
 
+    const erBtn = document.getElementById("openExamReadingBtn");
+    if (erBtn) {
+      erBtn.addEventListener("click", () => {
+        if (typeof window.openExamReadingModal === "function") {
+          window.openExamReadingModal();
+        }
+      });
+    }
+
     setExamSubtab(examSubtab);
     renderExamSections();
     renderTaskBank();

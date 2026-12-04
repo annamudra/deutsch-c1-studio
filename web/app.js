@@ -431,6 +431,7 @@ function renderPillarQuickActions(pillarId) {
       <div class="pillar-quick-actions">
         <button type="button" class="btn blue sm" data-pillar-action="reading">📖 Короткі тексти</button>
         <button type="button" class="btn purple sm" data-pillar-action="listening">🎧 Hören</button>
+        <button type="button" class="btn secondary sm" data-pillar-action="exam-reading">📰 Leseverstehen</button>
       </div>
     `;
   }
@@ -476,6 +477,10 @@ function handlePillarQuickAction(action) {
   }
   if (action === "sprachbausteine" && typeof window.openSprachbausteineModal === "function") {
     window.openSprachbausteineModal();
+    return;
+  }
+  if (action === "exam-reading" && typeof window.openExamReadingModal === "function") {
+    window.openExamReadingModal();
     return;
   }
   if (action === "add-card" && typeof window.openCardAddModal === "function") {
@@ -920,6 +925,11 @@ function renderAnalytics() {
       label: "🧩 Sprachbausteine",
       done: (p.completed_sprachbausteine || []).length,
       total: ((state.sprachbausteine && state.sprachbausteine.tasks) || []).length,
+    },
+    {
+      label: "📰 Leseverstehen C1",
+      done: (p.completed_exam_readings || []).length,
+      total: ((state.exam_reading && state.exam_reading.tasks) || []).length,
     },
     {
       label: "🌳 Дерево скілів",

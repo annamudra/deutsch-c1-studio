@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261204160251" />
+  <link rel="stylesheet" href="styles.css?v=20261204161123" />
 </head>
 <body>
   <div id="toastRoot" class="toast-root" aria-live="polite"></div>
@@ -289,9 +289,10 @@
         <button type="button" class="mode-pill" data-exam-subtab="ai">
           ✍️ Есеї і ШІ-місток
         </button>
-        <button type="button" class="btn blue sm" id="openSprachbausteineBtn" style="margin-left:auto;">
-          🧩 Sprachbausteine
-        </button>
+        <div class="exam-quick-tools" style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn secondary sm" id="openExamReadingBtn">📰 Leseverstehen</button>
+          <button type="button" class="btn blue sm" id="openSprachbausteineBtn">🧩 Sprachbausteine</button>
+        </div>
       </div>
 
       <div id="examSimLayout" class="exam-subtab-layout">
@@ -892,20 +893,21 @@
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase_sync.js?v=20261204160251"></script>
-  <script src="speech.js?v=20261204160251"></script>
-  <script src="skill_modal.js?v=20261204160251"></script>
-  <script src="level_test_modal.js?v=20261204160251"></script>
-  <script src="b2_audit_modal.js?v=20261204160251"></script>
-  <script src="vocab_panel.js?v=20261204160251"></script>
-  <script src="essays_panel.js?v=20261204160251"></script>
-  <script src="reading_modal.js?v=20261204160251"></script>
-  <script src="listening_modal.js?v=20261204160251"></script>
-  <script src="speaking_modal.js?v=20261204160251"></script>
-  <script src="sprachbausteine_modal.js?v=20261204160251"></script>
-  <script src="srs_panel.js?v=20261204160251"></script>
-  <script src="exam_panel.js?v=20261204160251"></script>
-  <script src="static_backend.js?v=20261204160251"></script>
-  <script src="app.js?v=20261204160251"></script>
+  <script src="supabase_sync.js?v=20261204161123"></script>
+  <script src="speech.js?v=20261204161123"></script>
+  <script src="skill_modal.js?v=20261204161123"></script>
+  <script src="level_test_modal.js?v=20261204161123"></script>
+  <script src="b2_audit_modal.js?v=20261204161123"></script>
+  <script src="vocab_panel.js?v=20261204161123"></script>
+  <script src="essays_panel.js?v=20261204161123"></script>
+  <script src="reading_modal.js?v=20261204161123"></script>
+  <script src="listening_modal.js?v=20261204161123"></script>
+  <script src="speaking_modal.js?v=20261204161123"></script>
+  <script src="sprachbausteine_modal.js?v=20261204161123"></script>
+  <script src="exam_reading_modal.js?v=20261204161123"></script>
+  <script src="srs_panel.js?v=20261204161123"></script>
+  <script src="exam_panel.js?v=20261204161123"></script>
+  <script src="static_backend.js?v=20261204161123"></script>
+  <script src="app.js?v=20261204161123"></script>
 </body>
 </html>

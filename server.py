@@ -269,6 +269,10 @@ def build_state_payload() -> dict[str, Any]:
     sprachbausteine = (
         read_json(sb_path) if sb_path.exists() else {"tasks": []}
     )
+    er_path = CORE_DIR / "exam_reading.json"
+    exam_reading = (
+        read_json(er_path) if er_path.exists() else {"tasks": []}
+    )
     essays_path = CORE_DIR / "essays.json"
     essays = read_json(essays_path) if essays_path.exists() else {"entries": []}
     return {
@@ -285,6 +289,7 @@ def build_state_payload() -> dict[str, Any]:
         "reading_texts": reading_texts,
         "listening_tasks": listening_tasks,
         "sprachbausteine": sprachbausteine,
+        "exam_reading": exam_reading,
         "essays": essays,
         "modules": load_modules(),
         "today": dt.date.today().isoformat(),
@@ -1181,6 +1186,34 @@ class StudioHandler(SimpleHTTPRequestHandler):
 
             payload = build_state_payload()
             payload["sprachbausteine_xp_earned"] = xp_earned
+            self._send_json(HTTPStatus.OK, payload)
+            return
+
+        if self.path == "/api/exam-reading/complete":
+            task_id = str(body.get("task_id", "")).strip()
+            er_path = CORE_DIR / "exam_reading.json"
+            if not er_path.exists():
+                self._send_json(
+                    HTTPStatus.NOT_FOUND, {"error": "Exam reading not found"}
+                )
+                return
+            er_data = read_json(er_path)
+            valid_ids = {t.get("id") for t in er_data.get("tasks", [])}
+            if task_id not in valid_ids:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Unknown task_id"})
+                return
+
+            profile = read_json(CORE_DIR / "profile.json")
+            completed = profile.setdefault("completed_exam_readings", [])
+            xp_earned = 0
+            if task_id not in completed:
+                completed.append(task_id)
+                write_json(CORE_DIR / "profile.json", profile)
+                xp_earned = int(er_data.get("xp_reward", 30))
+                apply_gamification(xp_earned)
+
+            payload = build_state_payload()
+            payload["exam_reading_xp_earned"] = xp_earned
             self._send_json(HTTPStatus.OK, payload)
             return
 
