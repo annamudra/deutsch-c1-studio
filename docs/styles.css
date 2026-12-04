@@ -3107,6 +3107,62 @@ input[type="time"] {
     padding-bottom: 84px;
   }
 
+  .topbar {
+    position: static;
+  }
+
+  .topbar-inner {
+    padding: 6px 12px;
+    gap: 6px;
+  }
+
+  .brand-hero-btn {
+    padding: 2px 4px 2px 0;
+    gap: 8px;
+  }
+
+  .mini-avatar-ring {
+    width: 32px;
+    height: 32px;
+    border-width: 2px;
+  }
+
+  .mini-avatar-ring svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-name {
+    font-size: 0.95rem;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .topbar-stats {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+
+  .module-select {
+    padding: 4px 8px;
+    font-size: 0.76rem;
+    border-bottom-width: 2px;
+    max-width: 140px;
+    flex-shrink: 0;
+  }
+
+  .stat-pill {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
   .tabbar {
     display: none;
   }
