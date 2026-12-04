@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Deutsch C1 Studio — Ігрова підготовка B2 → C1</title>
-  <link rel="stylesheet" href="styles.css?v=20261204161611" />
+  <link rel="stylesheet" href="styles.css?v=20261204162418" />
 </head>
 <body>
   <div id="toastRoot" class="toast-root" aria-live="polite"></div>
@@ -96,14 +96,13 @@
         <article class="card srs-arena">
           <div class="card-header">
             <div>
-              <h2>⚡ Тренажер карток (пропуски)</h2>
-              <p class="muted">Активне пригадування C1-колокацій у живому контексті</p>
+              <h2>Тренажер карток</h2>
             </div>
             <span class="pill blue" id="dueCounter">0 на повторення</span>
           </div>
           <div id="srsBox" class="srs-box"></div>
           <div class="srs-shortcuts muted" id="srsShortcutsHint">
-            Клавіші: <kbd>Пробіл</kbd> — показати відповідь · <kbd>1</kbd>–<kbd>4</kbd> — оцінити · <kbd>Z</kbd> — скасувати
+            Клавіші: <kbd>Пробіл</kbd> — відповідь · <kbd>1</kbd>–<kbd>4</kbd> — оцінити · <kbd>Z</kbd> — скасувати
           </div>
         </article>
 
@@ -111,15 +110,10 @@
         <article class="card pillars-panel">
           <div class="card-header">
             <div>
-              <h2>🧩 4 блоки дня (B2 → C1)</h2>
-              <p class="muted" id="moduleNoteShort">Закрий хоча б 1–2 блоки, щоб тримати серію</p>
+              <h2>4 блоки дня</h2>
+              <p class="muted" id="moduleNoteShort">Обери будь-який блок, щоб тримати темп</p>
             </div>
-            <div class="prompt-action-row">
-              <button type="button" id="openReadingBtn" class="btn blue sm pillars-header-btn">📖 Короткі тексти</button>
-              <button type="button" id="openListeningBtn" class="btn purple sm pillars-header-btn">🎧 Аудіювання (Hören)</button>
-              <button type="button" id="openSpeakingBtn" class="btn gold sm pillars-header-btn">🎙️ Sprechen</button>
-              <span class="pill green" id="pillarsDonePill">0 / 4</span>
-            </div>
+            <span class="pill green" id="pillarsDonePill">0 / 4</span>
           </div>
           <div id="pillarsGrid" class="pillars-list"></div>
         </article>
@@ -193,8 +187,8 @@
       <article class="card">
         <div class="card-header">
           <div>
-            <h2>🌳 Дерево скілів B2 → C1</h2>
-            <p class="muted">Спільний стовбур + спеціалізація під обраний екзамен та боси міні-прюфунгу</p>
+            <h2>Дерево скілів</h2>
+            <p class="muted">Теорія та міні-квізи для переходу B2 → C1</p>
           </div>
           <span class="pill purple" id="skillsCounterPill">0 / 13</span>
         </div>
@@ -205,7 +199,7 @@
         <article class="card">
           <div class="card-header">
             <div>
-              <h2>📅 Календар звички (16 тижнів)</h2>
+              <h2>Календар активності</h2>
               <p class="muted" id="habitStatusText"></p>
             </div>
             <div class="heatmap-legend">
@@ -245,8 +239,8 @@
         <article class="card" id="analyticsCard">
           <div class="card-header">
             <div>
-              <h2>🎯 Мої слабкі місця та баланс C1</h2>
-              <p class="muted">Де зараз втрачаються бали і яку тему варто підтягнути першою</p>
+              <h2>Слабкі місця та баланс</h2>
+              <p class="muted">На що звернути увагу в першу чергу</p>
             </div>
             <span class="pill purple" id="analyticsSummaryBadge">Аналітика</span>
           </div>
@@ -256,8 +250,8 @@
         <article class="card">
           <div class="card-header">
             <div>
-              <h2>🏆 Досягнення</h2>
-              <p class="muted">Бонусний XP та нові речі для аватара</p>
+              <h2>Досягнення</h2>
+              <p class="muted">Нагороди за регулярність і прогрес</p>
             </div>
             <span class="pill gold" id="achievementsCounter">0 / 8</span>
           </div>
@@ -297,8 +291,8 @@
         <article class="card timer-card">
           <div class="card-header">
             <div>
-              <h2>⏱️ Тренажер таймінгу</h2>
-              <p class="muted">Обери секцію нижче, щоб тренуватись у реальному темпі іспиту</p>
+              <h2>Таймер іспиту</h2>
+              <p class="muted">Обери секцію нижче для тренування темпу</p>
             </div>
           </div>
 
@@ -324,8 +318,8 @@
         <article class="card task-bank-card">
           <div class="card-header">
             <div>
-              <h2>🎯 Банк екзаменаційних тем (<span id="taskBankModuleName">Goethe C1</span>)</h2>
-              <p class="muted">Обери реальну тему для тренування — вона за один клік підставиться в ШІ-тренер і таймер</p>
+              <h2>Банк тем (<span id="taskBankModuleName">Goethe C1</span>)</h2>
+              <p class="muted">Обери тему — вона підставиться у ШІ-тренер і таймер</p>
             </div>
             <div class="filter-pills" id="taskBankFilters">
               <button type="button" class="filter-pill active" data-task-filter="all">Усі</button>
@@ -343,8 +337,8 @@
         <article class="card prompt-card">
           <div class="card-header">
             <div>
-              <h2>🤖 ШІ-місток для Gemini Pro</h2>
-              <p class="muted">Без платного API: обери задачу, встав чернетку і скопіюй готовий промпт</p>
+              <h2>ШІ-місток (Gemini)</h2>
+              <p class="muted">Обери задачу, встав текст і скопіюй готовий промпт</p>
             </div>
           </div>
 
@@ -374,8 +368,8 @@
         <article class="card essay-journal-card" id="essayJournalSection">
           <div class="card-header">
             <div>
-              <h2>✍️ Журнал есеїв Schreiben (4 критерії C1)</h2>
-              <p class="muted">Зберігай власні тексти та оцінки після перевірки, щоб бачити прогрес стилю</p>
+              <h2>Журнал есеїв Schreiben</h2>
+              <p class="muted">Зберігай тексти та оцінки за 4 критеріями C1</p>
             </div>
             <span class="pill neutral" id="essayStatsBadge">0 есеїв</span>
           </div>
@@ -463,12 +457,12 @@
         <article class="card vault-list-panel">
           <div class="card-header">
             <div>
-              <h2>📚 Усі картки картотеки</h2>
-              <p class="muted" id="vaultCountSubtitle">Знайди потрібну конструкцію або перевір графік повторень</p>
+              <h2>Усі картки</h2>
+              <p class="muted" id="vaultCountSubtitle">Пошук конструкцій та графік повторень</p>
             </div>
             <div class="prompt-action-row">
-              <button type="button" id="openCardAddBtn" class="btn green sm">➕ Додати картку (+15 XP)</button>
-              <button type="button" id="openCardImportBtn" class="btn blue sm">⚡ Імпорт із Gemini</button>
+              <button type="button" id="openCardAddBtn" class="btn green sm">+ Додати картку</button>
+              <button type="button" id="openCardImportBtn" class="btn blue sm">Імпорт із Gemini</button>
             </div>
           </div>
 
@@ -890,21 +884,21 @@
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase_sync.js?v=20261204161611"></script>
-  <script src="speech.js?v=20261204161611"></script>
-  <script src="skill_modal.js?v=20261204161611"></script>
-  <script src="level_test_modal.js?v=20261204161611"></script>
-  <script src="b2_audit_modal.js?v=20261204161611"></script>
-  <script src="vocab_panel.js?v=20261204161611"></script>
-  <script src="essays_panel.js?v=20261204161611"></script>
-  <script src="reading_modal.js?v=20261204161611"></script>
-  <script src="listening_modal.js?v=20261204161611"></script>
-  <script src="speaking_modal.js?v=20261204161611"></script>
-  <script src="sprachbausteine_modal.js?v=20261204161611"></script>
-  <script src="exam_reading_modal.js?v=20261204161611"></script>
-  <script src="srs_panel.js?v=20261204161611"></script>
-  <script src="exam_panel.js?v=20261204161611"></script>
-  <script src="static_backend.js?v=20261204161611"></script>
-  <script src="app.js?v=20261204161611"></script>
+  <script src="supabase_sync.js?v=20261204162418"></script>
+  <script src="speech.js?v=20261204162418"></script>
+  <script src="skill_modal.js?v=20261204162418"></script>
+  <script src="level_test_modal.js?v=20261204162418"></script>
+  <script src="b2_audit_modal.js?v=20261204162418"></script>
+  <script src="vocab_panel.js?v=20261204162418"></script>
+  <script src="essays_panel.js?v=20261204162418"></script>
+  <script src="reading_modal.js?v=20261204162418"></script>
+  <script src="listening_modal.js?v=20261204162418"></script>
+  <script src="speaking_modal.js?v=20261204162418"></script>
+  <script src="sprachbausteine_modal.js?v=20261204162418"></script>
+  <script src="exam_reading_modal.js?v=20261204162418"></script>
+  <script src="srs_panel.js?v=20261204162418"></script>
+  <script src="exam_panel.js?v=20261204162418"></script>
+  <script src="static_backend.js?v=20261204162418"></script>
+  <script src="app.js?v=20261204162418"></script>
 </body>
 </html>
