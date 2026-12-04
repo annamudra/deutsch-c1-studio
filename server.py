@@ -559,6 +559,11 @@ def prepare_cards_import(
 class StudioHandler(SimpleHTTPRequestHandler):
     """Serve static frontend assets and local JSON API endpoints."""
 
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        ".woff2": "font/woff2",
+    }
+
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, directory=str(WEB_DIR), **kwargs)
 
