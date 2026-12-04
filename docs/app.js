@@ -1912,6 +1912,10 @@ function initAuthUi() {
         t.classList.toggle("active", t === tab)
       );
       nameWrap.hidden = authMode !== "signup";
+      const pwdInput = document.getElementById("authPasswordInput");
+      if (pwdInput) {
+        pwdInput.autocomplete = authMode === "signup" ? "new-password" : "current-password";
+      }
       submitBtn.textContent = authMode === "signup" ? "Створити акаунт" : "Увійти";
       errEl.hidden = true;
     });
