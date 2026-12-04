@@ -288,13 +288,17 @@
     });
   }
 
+  function openListeningModal() {
+    ensureModal();
+    renderBody();
+    document.getElementById("listeningModalOverlay").hidden = false;
+  }
+
+  window.openListeningModal = openListeningModal;
+
   document.addEventListener("DOMContentLoaded", () => {
     const openBtn = document.getElementById("openListeningBtn");
     if (!openBtn) return;
-    openBtn.addEventListener("click", () => {
-      ensureModal();
-      renderBody();
-      document.getElementById("listeningModalOverlay").hidden = false;
-    });
+    openBtn.addEventListener("click", openListeningModal);
   });
 })();

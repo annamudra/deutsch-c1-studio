@@ -324,6 +324,8 @@
     document.getElementById("speakingModalOverlay").hidden = false;
   }
 
+  window.openSpeakingModal = openSpeakingModal;
+
   document.addEventListener("DOMContentLoaded", () => {
     ["openSpeakingBtn", "openSpeakingExamsBtn"].forEach((id) => {
       const btn = document.getElementById(id);
