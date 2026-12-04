@@ -3216,24 +3216,28 @@ input[type="time"] {
   }
 
   .daily-banner {
-    padding: 10px 12px;
+    padding: 8px 12px;
   }
 
-  .daily-banner .eyebrow {
-    font-size: 0.7rem;
+  .daily-banner-main {
+    gap: 6px;
   }
 
-  .daily-banner .banner-title {
-    font-size: 1.08rem;
-    margin: 2px 0 4px;
-  }
-
-  .daily-banner .banner-sub {
+  .daily-banner .eyebrow,
+  .daily-banner .banner-title,
+  .daily-banner .banner-sub,
+  .daily-kpis {
     display: none;
   }
 
   .daily-progress-card {
-    padding: 7px 10px;
+    padding: 6px 10px;
+    border-width: 1.5px;
+  }
+
+  .daily-progress-head {
+    font-size: 0.82rem;
+    margin-bottom: 4px;
   }
 
   .srs-arena {
