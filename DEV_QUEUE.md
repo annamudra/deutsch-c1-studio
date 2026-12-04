@@ -33,6 +33,11 @@
 ## Завершені завдання
 
 ### UX-полірування та модуляризація
+- [x] **[TASK-032] Розширення бази екзаменаційних завдань C1** (2026-12-04):
+  - Додано 2 нові аудіо-треки в `core/listening_tasks.json` (`ht-07` для DTB C1 Beruf і `ht-08` для Goethe C1; разом **8 треків**).
+  - Додано 2 нові тексти *Sprachbausteine* у `core/sprachbausteine.json` (`sb-dtb-3`, `sb-goethe-3`; разом **6 текстів** по 8 пропусків).
+  - Додано 2 нові тести *Leseverstehen C1* у `core/exam_reading.json` (`er-goethe-3`, `er-dtb-3`; разом **6 тестів** формату *Richtig / Falsch / Nicht im Text*).
+  - Перезібрано `docs/` (`build_pages.py`), усі автотести (`23/23` Python + `5/5` JS) пройдено.
 - [x] **[TASK-031] Режим «Робота над помилками» в SRS** (2026-12-04):
   - Оновлено `/api/srs/review` у `server.py` та `web/static_backend.js`: оцінки `again` та `hard` автоматично додають картку до `progress.mistake_log`, а `good` / `easy` — прибирають її після закріплення.
   - Додано кнопку-фільтр `🩹 Помилки (N)` у `web/srs_panel.js` (та кнопку в порожньому стані після завершення карток на сьогодні) і `window.focusSrsMistakes()` для прицільного опрацювання складних карток.

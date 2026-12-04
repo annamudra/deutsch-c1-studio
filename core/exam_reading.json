@@ -13,35 +13,55 @@
         {
           "id": "q1",
           "statement": "Wer zwei Wochen lang nur sechs Stunden schläft, merkt selbst genau, wie stark seine Leistung nachlässt.",
-          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
           "correct": 1,
           "explanation_uk": "Falsch: У тексті зазначено, що самооцінка суттєво розходиться з об'єктивними тестами — учасники вважали себе цілком працездатними, хоча результати були поганими."
         },
         {
           "id": "q2",
           "statement": "Ausschlafen am Wochenende stellt die volle Gedächtnisleistung innerhalb eines Tages wieder her.",
-          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
           "correct": 1,
           "explanation_uk": "Falsch: Довгий сон на вихідних компенсує дефіцит лише частково; робоча пам'ять і швидкість реакції залишаються зниженими ще кілька днів."
         },
         {
           "id": "q3",
           "statement": "Die Züricher Studie wurde ausschließlich mit Schichtarbeiterinnen und Schichtarbeitern durchgeführt.",
-          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
           "correct": 2,
           "explanation_uk": "Nicht im Text: Про змінних працівників у тексті взагалі не згадується (це класична пастка екзамену C1)."
         },
         {
           "id": "q4",
           "statement": "Fachleute empfehlen, auch am Wochenende zu ähnlichen Zeiten aufzustehen wie unter der Woche.",
-          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
           "correct": 0,
           "explanation_uk": "Richtig: Дослідники радять підтримувати максимально стабільний режим сну навіть у неробочі дні («auch an arbeitsfreien Tagen»)."
         },
         {
           "id": "q5",
           "statement": "Die Ursache für die geringere Schlafempfindlichkeit älterer Berufstätiger ist bereits eindeutig bewiesen.",
-          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
           "correct": 1,
           "explanation_uk": "Falsch: У останньому реченні сказано, що поки що неможливо остаточно з'ясувати («noch nicht abschließend klären»), чи це біологія, чи звичка."
         }
@@ -59,35 +79,55 @@
         {
           "id": "q1",
           "statement": "In einem Superblock dürfen überhaupt keine Kraftfahrzeuge mehr fahren.",
-          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
           "correct": 1,
           "explanation_uk": "Falsch: Мешканці та транспорт доставки можуть заїжджати туди на мінімальній швидкості («im Schritttempo»)."
         },
         {
           "id": "q2",
           "statement": "Die Luftqualität hat sich in den betroffenen Wohngebieten messbar verbessert.",
-          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
           "correct": 0,
           "explanation_uk": "Richtig: Викиди оксидів азоту (Stickoxidbelastung) знизилися приблизно на чверть."
         },
         {
           "id": "q3",
           "statement": "Viele Geschäfte in den Superblocks mussten wegen fehlender Parkplätze schließen.",
-          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
           "correct": 1,
           "explanation_uk": "Falsch: Навпаки, місцеві крамниці повідомляють про стабільні або навіть вищі продажі."
         },
         {
           "id": "q4",
           "statement": "In Wien und München wurden bereits zwölf Superblocks nach spanischem Vorbild eröffnet.",
-          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
           "correct": 2,
           "explanation_uk": "Nicht im Text: Конкретні міста Відень та Мюнхен у тексті не згадані — йдеться лише загалом про великі міста Центральної Європи."
         },
         {
           "id": "q5",
           "statement": "Ohne bessere Bus- und Bahnverbindungen könnte das Konzept bei Bürgerinnen und Bürgern auf Ablehnung stoßen.",
-          "options": ["Richtig", "Falsch", "Nicht im Text"],
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
           "correct": 0,
           "explanation_uk": "Richtig: Соціологи підкреслюють, що без паралельного розвитку громадського транспорту ідея швидко зустріне опір населення."
         }
@@ -222,6 +262,138 @@
           ],
           "correct": 1,
           "explanation_uk": "Участь добровільна, але вимагає письмової заявки до 15 лютого."
+        }
+      ]
+    },
+    {
+      "id": "er-goethe-3",
+      "module": "goethe_c1",
+      "title": "Ehrenamt im Wandel: Projektarbeit statt Vereinstreue",
+      "format_label": "Richtig / Falsch / Nicht im Text",
+      "time_minutes": 12,
+      "intro_uk": "Суспільний огляд формату Goethe C1. Слідкуйте за протиставленням «раніше — тепер» і прихованими деталями, яких немає в тексті.",
+      "text": "Entgegen der weit verbreiteten Annahme, die Bereitschaft zum ehrenamtlichen Engagement nehme in Deutschland stetig ab, belegt der aktuelle Freiwilligensurvey ein stabiles Niveau. Verändert hat sich jedoch die Form der Beteiligung: Während früher eine jahrzehntelange Mitgliedschaft in einem festen Verein die Regel war, bevorzugen heute vor allem jüngere Erwachsene zeitlich begrenzte Projekte. Sie möchten sich gezielt für ein konkretes Anliegen einsetzen — etwa für Nachbarschaftshilfe oder Umweltaktionen —, ohne sich dauerhaft an Vereinsstrukturen zu binden.\n\nFür traditionelle Organisationen stellt dieser Trend eine erhebliche Herausforderung dar. Zwar lassen sich für einzelne Aktionstage problemlos Helferinnen und Helfer gewinnen, doch für langfristige Vorstandsämter oder die Kassenführung fehlt es häufig an Nachwuchs. Sozialwissenschaftler empfehlen Verbänden daher, Aufgaben stärker in überschaubare Module aufzuteilen und digitale Kommunikationswege zu nutzen, um neue Zielgruppen anzusprechen.\n\nEin weiterer Befund der Untersuchung betrifft die Motivation: Neben dem Wunsch, anderen zu helfen, spielt für viele Engagierte zunehmend auch die Möglichkeit eine Rolle, eigene Kompetenzen zu erweitern und berufliche Kontakte zu knüpfen.",
+      "questions": [
+        {
+          "id": "q1",
+          "statement": "Laut dem aktuellen Freiwilligensurvey engagieren sich heute deutlich weniger Menschen ehrenamtlich als früher.",
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
+          "correct": 1,
+          "explanation_uk": "Falsch: У першому реченні сказано, що всупереч поширеній думці рівень волонтерства залишається стабільним («ein stabiles Niveau»)."
+        },
+        {
+          "id": "q2",
+          "statement": "Jüngere Erwachsene wählen heute häufiger zeitlich überschaubare Projekte statt einer lebenslangen Vereinsbindung.",
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
+          "correct": 0,
+          "explanation_uk": "Richtig: Молодші дорослі надають перевагу проєктам, обмеженим у часі, без постійної прив’язки до структур клубу/товариства."
+        },
+        {
+          "id": "q3",
+          "statement": "Traditionelle Vereine haben vor allem Schwierigkeiten, Personen für dauerhafte Leitungs- oder Verwaltungsaufgaben zu finden.",
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
+          "correct": 0,
+          "explanation_uk": "Richtig: Для окремих акцій охочих вистачає, але бракує кадрів на довгострокові посади в правлінні чи ведення каси."
+        },
+        {
+          "id": "q4",
+          "statement": "Der Staat plant, ehrenamtliche Vorstandsarbeit ab nächstem Jahr finanziell zu vergüten.",
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
+          "correct": 2,
+          "explanation_uk": "Nicht im Text: Про державні плани фінансової винагороди в тексті нічого не згадується."
+        },
+        {
+          "id": "q5",
+          "statement": "Für manche Freiwillige ist neben der Hilfe für andere auch die eigene berufliche Weiterentwicklung ein Motiv.",
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
+          "correct": 0,
+          "explanation_uk": "Richtig: Останній абзац підтверджує, що роль відіграє також бажання розширити власні компетенції та налагодити професійні контакти."
+        }
+      ]
+    },
+    {
+      "id": "er-dtb-3",
+      "module": "dtb_c1_beruf",
+      "title": "Interne Richtlinie zur Nutzung von KI-Werkzeugen im Unternehmen",
+      "format_label": "Richtig / Falsch / Nicht im Text",
+      "time_minutes": 12,
+      "intro_uk": "Корпоративна інструкція формату DTB C1 Beruf. Уважно перевіряйте умови дозволу, заборони та винятки.",
+      "text": "Um Arbeitsprozesse effizienter zu gestalten, stellt das Unternehmen allen Abteilungen ab sofort geprüfte KI-Assistenzsysteme für Textentwürfe, Übersetzungen und Datenauswertungen zur Verfügung. Die Nutzung frei zugänglicher, nicht lizenzierter Web-Dienste auf Firmenrechnern bleibt hingegen aus Gründen des Datenschutzes ausdrücklich untersagt.\n\nBesonders wichtig ist der Umgang mit sensiblen Informationen: Personenbezogene Kundendaten, vertrauliche Vertragsbedingungen sowie interne Finanzkennzahlen dürfen grundsätzlich nicht in Eingabefelder externer Sprachmodelle kopiert werden — auch nicht in anonymisierter Form, sofern eine Rückverfolgung nicht technisch ausgeschlossen ist. Bei Verstößen gegen diese Vorgabe behält sich die Geschäftsleitung arbeitsrechtliche Schritte vor.\n\nZudem gilt die Regel, dass maschinell erstellte Texte oder Analysen vor dem Versand an Kundinnen und Kunden stets fachlich geprüft und freigegeben werden müssen. Die Verantwortung für die inhaltliche Richtigkeit trägt weiterhin die jeweilige Sachbearbeitung, nicht das Software-System.",
+      "questions": [
+        {
+          "id": "q1",
+          "statement": "Mitarbeitende dürfen für betriebliche Aufgaben beliebige kostenlose KI-Webseiten auf dem Firmenlaptop verwenden.",
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
+          "correct": 1,
+          "explanation_uk": "Falsch: Використання вільних неліцензованих веб-сервісів на робочих комп’ютерах прямо заборонено («ausdrücklich untersagt»)."
+        },
+        {
+          "id": "q2",
+          "statement": "Vertrauliche Vertragsdaten dürfen erst nach einer einfachen manuellen Anonymisierung in externe Sprachmodelle eingegeben werden.",
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
+          "correct": 1,
+          "explanation_uk": "Falsch: Навіть в анонімізованій формі це заборонено, якщо технічно не виключено зворотне відстеження."
+        },
+        {
+          "id": "q3",
+          "statement": "Die Abteilung für IT-Sicherheit bietet jeden Dienstag eine Pflichtschulung zur neuen KI-Richtlinie an.",
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
+          "correct": 2,
+          "explanation_uk": "Nicht im Text: Про щовівторкові обов’язкові навчання в інструкції нічого не сказано."
+        },
+        {
+          "id": "q4",
+          "statement": "Texte, die mit Hilfe von KI entstanden sind, müssen vor dem Versand an Kunden kontrolliert werden.",
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
+          "correct": 0,
+          "explanation_uk": "Richtig: Машинно створені тексти чи аналізи перед відправкою клієнтам мають бути перевірені та схвалені."
+        },
+        {
+          "id": "q5",
+          "statement": "Bei inhaltlichen Fehlern in einem KI-generierten Schreiben haftet die zuständige Mitarbeiterin bzw. der zuständige Mitarbeiter.",
+          "options": [
+            "Richtig",
+            "Falsch",
+            "Nicht im Text"
+          ],
+          "correct": 0,
+          "explanation_uk": "Richtig: В останньому реченні вказано, що відповідальність за зміст несе відповідний співробітник («die jeweilige Sachbearbeitung»)."
         }
       ]
     }

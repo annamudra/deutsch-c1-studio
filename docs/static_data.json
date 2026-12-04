@@ -5110,6 +5110,122 @@
             "explanation_uk": "«...verlagert sich der Verkehr lediglich in die angrenzenden Wohnviertel.»"
           }
         ]
+      },
+      {
+        "id": "ht-07",
+        "module": "dtb_c1_beruf",
+        "level": "C1",
+        "format_label": "DTB C1 · Teambesprechung",
+        "title": "Einarbeitung neuer Fachkräfte strukturieren",
+        "speaker_hint": "Виступ HR-менеджера на нараді керівників відділів",
+        "script": "Guten Morgen zusammen. In den letzten sechs Monaten haben wir zwölf neue Kolleginnen und Kollegen eingestellt, doch unsere interne Befragung zeigt ein klares Defizit: Fast die Hälfte fühlte sich in den ersten vier Wochen überfordert, weil Zuständigkeiten nicht eindeutig geregelt waren. Deshalb führen wir ab dem kommenden Quartal ein verbindliches Patensystem ein. Jede neue Fachkraft bekommt eine erfahrene Ansprechperson aus dem Team zur Seite gestellt, die für fachliche Rückfragen und die Orientierung im Arbeitsalltag zuständig ist. Gleichzeitig entlasten wir die Patinnen und Paten für diese Zeit um rund zwanzig Prozent ihrer regulären Projektstunden, damit das Mentoring nicht nebenbei erledigt werden muss.",
+        "key_phrases": [
+          {
+            "word": "eindeutig geregelt sein",
+            "translation_uk": "бути чітко врегульованим / визначеним",
+            "note": "діловий зворот для процесів і відповідальності"
+          },
+          {
+            "word": "jemanden zur Seite stellen",
+            "translation_uk": "призначити когось у допомогу / наставником",
+            "note": "стала конструкція (Dat. + zur Seite stellen)"
+          },
+          {
+            "word": "etwas nicht nebenbei erledigen",
+            "translation_uk": "не робити щось побіжно / між іншим",
+            "note": "розмовний, але точний бізнес-зворот"
+          }
+        ],
+        "questions": [
+          {
+            "question": "Welches Problem ergab die interne Mitarbeiterbefragung?",
+            "options": [
+              "Es wurden in den letzten Monaten zu wenige Fachkräfte eingestellt.",
+              "Vielen neuen Beschäftigten war anfangs unklar, wer wofür verantwortlich ist.",
+              "Die neuen Kolleginnen lehnten ein Patensystem grundsätzlich ab."
+            ],
+            "correct_index": 1,
+            "explanation_uk": "У тексті сказано: «Fast die Hälfte fühlte sich ... überfordert, weil Zuständigkeiten nicht eindeutig geregelt waren»."
+          },
+          {
+            "question": "Wie wird die Arbeit der Patinnen und Paten unterstützt?",
+            "options": [
+              "Sie erhalten einen finanziellen Bonus am Jahresende.",
+              "Sie dürfen zwanzig Prozent weniger Projektarbeit übernehmen.",
+              "Sie werden für zwei Monate komplett von anderen Aufgaben freigestellt."
+            ],
+            "correct_index": 1,
+            "explanation_uk": "Спікер зазначає: «entlasten wir die Patinnen und Paten ... um rund zwanzig Prozent ihrer regulären Projektstunden»."
+          },
+          {
+            "question": "Ab wann gilt die neue Regelung?",
+            "options": [
+              "Ab sofort.",
+              "Ab dem nächsten Monat.",
+              "Ab dem kommenden Quartal."
+            ],
+            "correct_index": 2,
+            "explanation_uk": "Пряма фраза: «ab dem kommenden Quartal»."
+          }
+        ]
+      },
+      {
+        "id": "ht-08",
+        "module": "goethe_c1",
+        "level": "C1",
+        "format_label": "Goethe C1 · Radiobeitrag",
+        "title": "Künstliche Intelligenz im Lokaljournalismus",
+        "speaker_hint": "Радіокоментар медіаекспертки",
+        "script": "Immer mehr Regionalzeitungen setzen inzwischen automatisierte Textprogramme ein, um Sportergebnisse der Kreisliga oder aktuelle Wetterwarnungen sekundenschnell zu veröffentlichen. Befürworter argumentieren, dass Redaktionen dadurch von Routineaufgaben entlastet werden und mehr Zeit für tiefgehende Recherchen gewinnen. Kritikerinnen hingegen geben zu bedenken, dass Leserinnen und Leser Vertrauen verlieren könnten, wenn nicht transparent gekennzeichnet wird, welche Inhalte maschinell erstellt wurden. Entscheidend bleibt aus medienethischer Sicht, dass die redaktionelle Endkontrolle weiterhin beim Menschen liegt, denn Algorithmen erkennen weder Ironie noch komplexe lokale Zusammenhänge zuverlässig.",
+        "key_phrases": [
+          {
+            "word": "zu bedenken geben",
+            "translation_uk": "висловити застереження / звернути увагу на ризик",
+            "note": "обов’язковий C1-зворот для аргументації (pro/contra)"
+          },
+          {
+            "word": "von Routineaufgaben entlastet werden",
+            "translation_uk": "бути звільненим від рутинних завдань",
+            "note": "характерний пасивний зворот C1"
+          },
+          {
+            "word": "lokale Zusammenhänge erkennen",
+            "translation_uk": "розпізнавати місцеві взаємозв’язки / контекст",
+            "note": "академічна та журналістська лексика"
+          }
+        ],
+        "questions": [
+          {
+            "question": "Wofür werden automatisierte Programme laut Beitrag bereits genutzt?",
+            "options": [
+              "Für investigative Langzeitrecherchen.",
+              "Für kurze Meldungen wie lokale Sportresultate und Wetterhinweise.",
+              "Für die Auswahl der Chefredaktion."
+            ],
+            "correct_index": 1,
+            "explanation_uk": "У тексті згадано «Sportergebnisse der Kreisliga oder aktuelle Wetterwarnungen»."
+          },
+          {
+            "question": "Was befürchten Kritikerinnen dieser Entwicklung?",
+            "options": [
+              "Einen Vertrauensverlust bei fehlender Kennzeichnung maschineller Texte.",
+              "Dass Zeitungen dadurch deutlich teurer werden.",
+              "Dass Sportvereine keine Ergebnisse mehr melden."
+            ],
+            "correct_index": 0,
+            "explanation_uk": "Сказано: «dass Leserinnen und Leser Vertrauen verlieren könnten, wenn nicht transparent gekennzeichnet wird...»."
+          },
+          {
+            "question": "Warum bleibt menschliche Kontrolle laut Expertin unverzichtbar?",
+            "options": [
+              "Weil Programme keine Zahlen verarbeiten können.",
+              "Weil Algorithmen Ironie und komplexe lokale Hintergründe nicht sicher erfassen.",
+              "Weil Redaktionen gesetzlich keine Software nutzen dürfen."
+            ],
+            "correct_index": 1,
+            "explanation_uk": "В останньому реченні: «denn Algorithmen erkennen weder Ironie noch komplexe lokale Zusammenhänge zuverlässig»."
+          }
+        ]
       }
     ]
   },
@@ -5511,6 +5627,204 @@
             "explanation_uk": "Стійкий зворот: «jemandem / einer Sache zugutekommen» = «піти на користь комусь/чомусь»."
           }
         ]
+      },
+      {
+        "id": "sb-dtb-3",
+        "module": "dtb_c1_beruf",
+        "title": "Stellungnahme zur geplanten Umstrukturierung",
+        "category": "Внутрішній меморандум",
+        "time_minutes": 10,
+        "intro_uk": "Офіційна службова записка про реорганізацію відділу. Тренує сполучники, керування дієслів та сталі ділові звороти (Nomen-Verb-Verbindungen).",
+        "text": "Sehr geehrte Geschäftsleitung,\n\nin Bezug [1] den Entwurf zur Neuorganisation unseres Kundenservice möchten wir Ihnen als Teamleitung unsere Einschätzung mitteilen. Grundsätzlich begrüßen wir das Ziel, Bearbeitungszeiten zu verkürzen, [2] die Kundenzufriedenheit nachhaltig zu steigern.\n\nAllerdings geben wir zu [3], dass die geplante Zusammenlegung zweier Schichten ohne zusätzliches Personal zu Engpässen führen könnte. [4] der steigenden Zahl komplexer Reklamationen benötigen die Mitarbeitenden ausreichend Zeit für eine sorgfältige Prüfung. Sollte dieser Aspekt unberücksichtigt [5], droht eine höhere Fehlerquote.\n\nWir schlagen daher vor, zunächst eine dreimonatige Pilotphase [6] und deren Ergebnisse anschließend gemeinsam auszuwerten. Auf diese Weise ließen sich Risiken frühzeitig erkennen und entsprechende Maßnahmen [7].\n\nFür ein klärendes Gespräch stehen wir Ihnen jederzeit zur [8].\n\nMit freundlichen Grüßen\nDie Teamleitung Kundenservice",
+        "gaps": [
+          {
+            "num": 1,
+            "options": [
+              "auf",
+              "über",
+              "für",
+              "nach"
+            ],
+            "correct": 0,
+            "explanation_uk": "Стійка конструкція: «in Bezug auf + Akk.» = «стосовно / щодо»."
+          },
+          {
+            "num": 2,
+            "options": [
+              "damit",
+              "um",
+              "sodass",
+              "weil"
+            ],
+            "correct": 1,
+            "explanation_uk": "Інфінітивний зворот мети «um ... zu + Infinitiv» («щоб підвищити»)."
+          },
+          {
+            "num": 3,
+            "options": [
+              "denken",
+              "bedenken",
+              "überlegen",
+              "warnen"
+            ],
+            "correct": 1,
+            "explanation_uk": "Стійкий зворот C1: «zu bedenken geben» = «висловлювати застереження / просити врахувати»."
+          },
+          {
+            "num": 4,
+            "options": [
+              "Trotz",
+              "Während",
+              "Angesichts",
+              "Statt"
+            ],
+            "correct": 2,
+            "explanation_uk": "«Angesichts + Genitiv» = «зважаючи на / з огляду на (зростання кількості скарг)»."
+          },
+          {
+            "num": 5,
+            "options": [
+              "bleiben",
+              "werden",
+              "lassen",
+              "halten"
+            ],
+            "correct": 0,
+            "explanation_uk": "«unberücksichtigt bleiben» = «залишитися неврахованим»."
+          },
+          {
+            "num": 6,
+            "options": [
+              "einzuführen",
+              "anzuführen",
+              "auszuführen",
+              "vorzuführen"
+            ],
+            "correct": 0,
+            "explanation_uk": "«eine Pilotphase einführen» = «запровадити пілотну фазу»."
+          },
+          {
+            "num": 7,
+            "options": [
+              "ergreifen",
+              "fassen",
+              "nehmen",
+              "stellen"
+            ],
+            "correct": 0,
+            "explanation_uk": "Nomen-Verb-Verbindung: «Maßnahmen ergreifen» = «вжити заходів»."
+          },
+          {
+            "num": 8,
+            "options": [
+              "Verfügung",
+              "Auswahl",
+              "Entscheidung",
+              "Antwort"
+            ],
+            "correct": 0,
+            "explanation_uk": "Офіційна формула завершення листа: «zur Verfügung stehen» = «бути в розпорядженні / готовим до розмови»."
+          }
+        ]
+      },
+      {
+        "id": "sb-goethe-3",
+        "module": "goethe_c1",
+        "title": "Lebenslanges Lernen im digitalen Wandel",
+        "category": "Академічне есе",
+        "time_minutes": 10,
+        "intro_uk": "Науково-публіцистичний текст формату Goethe C1. Зверніть увагу на логічні конектори, пасивні конструкції та абстрактну лексику.",
+        "text": "Kaum ein gesellschaftlicher Bereich verändert sich derzeit so rasant wie die Arbeitswelt. Während früher eine einmal abgeschlossene Ausbildung oft für das gesamte Berufsleben ausreichte, [1] sich heute Qualifikationen innerhalb weniger Jahre überholen. Wer beruflich Schritt halten möchte, ist daher zunehmend auf kontinuierliche Weiterbildung [2].\n\nBildungsforscher betonen jedoch, dass lebenslanges Lernen nicht allein in der Verantwortung der einzelnen Beschäftigten [3] darf. Vielmehr sind auch Unternehmen gefordert, Lernzeiten fest in den Arbeitsalltag zu [4]. [5] mangelt es vielen Betrieben bislang an klaren Konzepten, wie ältere Mitarbeitende gezielt an neue Technologien herangeführt werden können.\n\nEin weiterer entscheidender Faktor ist die digitale Infrastruktur: Nur wenn Weiterbildungsangebote flexibel und ortsunabhängig zugänglich [6], nutzen sie auch Menschen mit familiären Verpflichtungen. Langfristig profitieren davon alle Beteiligten, [7] qualifizierte Fachkräfte Innovationskraft und Wettbewerbsfähigkeit sichern. Es gilt daher, Lernkultur nicht als Kostenfaktor, sondern als Zukunftsinvestition zu [8].",
+        "gaps": [
+          {
+            "num": 1,
+            "options": [
+              "können",
+              "dürfen",
+              "müssen",
+              "sollen"
+            ],
+            "correct": 0,
+            "explanation_uk": "«können sich überholen» = «можуть застаріти» (виражає реальну можливість/тенденцію)."
+          },
+          {
+            "num": 2,
+            "options": [
+              "angewiesen",
+              "verpflichtet",
+              "bereit",
+              "gewöhnt"
+            ],
+            "correct": 0,
+            "explanation_uk": "«auf etwas angewiesen sein» = «залежати від чогось / конче потребувати чогось»."
+          },
+          {
+            "num": 3,
+            "options": [
+              "liegen",
+              "stehen",
+              "bleiben",
+              "halten"
+            ],
+            "correct": 0,
+            "explanation_uk": "Стійка колокація: «in jemandes Verantwortung liegen» = «лежати в зоні чиєїсь відповідальності»."
+          },
+          {
+            "num": 4,
+            "options": [
+              "integrieren",
+              "installieren",
+              "informieren",
+              "investieren"
+            ],
+            "correct": 0,
+            "explanation_uk": "«in den Arbeitsalltag integrieren» = «інтегрувати у щоденну роботу»."
+          },
+          {
+            "num": 5,
+            "options": [
+              "Deshalb",
+              "Dennoch",
+              "Allerdings",
+              "Folglich"
+            ],
+            "correct": 2,
+            "explanation_uk": "«Allerdings» вводить обмеження/контраст («Однак / Проте багатьом підприємствам бракує...»)."
+          },
+          {
+            "num": 6,
+            "options": [
+              "sind",
+              "werden",
+              "haben",
+              "bleiben"
+            ],
+            "correct": 0,
+            "explanation_uk": "«zugänglich sein» = «бути доступним» (стан, а не дія)."
+          },
+          {
+            "num": 7,
+            "options": [
+              "obwohl",
+              "da",
+              "damit",
+              "falls"
+            ],
+            "correct": 1,
+            "explanation_uk": "«da» = «оскільки» (причиновий сполучник, дуже типовий для письмової мови C1)."
+          },
+          {
+            "num": 8,
+            "options": [
+              "begreifen",
+              "erklären",
+              "beweisen",
+              "nennen"
+            ],
+            "correct": 0,
+            "explanation_uk": "«etwas als ... begreifen» = «сприймати / розуміти щось як (інвестицію в майбутнє)» — високий стиль C1."
+          }
+        ]
       }
     ]
   },
@@ -5778,6 +6092,138 @@
             ],
             "correct": 1,
             "explanation_uk": "Участь добровільна, але вимагає письмової заявки до 15 лютого."
+          }
+        ]
+      },
+      {
+        "id": "er-goethe-3",
+        "module": "goethe_c1",
+        "title": "Ehrenamt im Wandel: Projektarbeit statt Vereinstreue",
+        "format_label": "Richtig / Falsch / Nicht im Text",
+        "time_minutes": 12,
+        "intro_uk": "Суспільний огляд формату Goethe C1. Слідкуйте за протиставленням «раніше — тепер» і прихованими деталями, яких немає в тексті.",
+        "text": "Entgegen der weit verbreiteten Annahme, die Bereitschaft zum ehrenamtlichen Engagement nehme in Deutschland stetig ab, belegt der aktuelle Freiwilligensurvey ein stabiles Niveau. Verändert hat sich jedoch die Form der Beteiligung: Während früher eine jahrzehntelange Mitgliedschaft in einem festen Verein die Regel war, bevorzugen heute vor allem jüngere Erwachsene zeitlich begrenzte Projekte. Sie möchten sich gezielt für ein konkretes Anliegen einsetzen — etwa für Nachbarschaftshilfe oder Umweltaktionen —, ohne sich dauerhaft an Vereinsstrukturen zu binden.\n\nFür traditionelle Organisationen stellt dieser Trend eine erhebliche Herausforderung dar. Zwar lassen sich für einzelne Aktionstage problemlos Helferinnen und Helfer gewinnen, doch für langfristige Vorstandsämter oder die Kassenführung fehlt es häufig an Nachwuchs. Sozialwissenschaftler empfehlen Verbänden daher, Aufgaben stärker in überschaubare Module aufzuteilen und digitale Kommunikationswege zu nutzen, um neue Zielgruppen anzusprechen.\n\nEin weiterer Befund der Untersuchung betrifft die Motivation: Neben dem Wunsch, anderen zu helfen, spielt für viele Engagierte zunehmend auch die Möglichkeit eine Rolle, eigene Kompetenzen zu erweitern und berufliche Kontakte zu knüpfen.",
+        "questions": [
+          {
+            "id": "q1",
+            "statement": "Laut dem aktuellen Freiwilligensurvey engagieren sich heute deutlich weniger Menschen ehrenamtlich als früher.",
+            "options": [
+              "Richtig",
+              "Falsch",
+              "Nicht im Text"
+            ],
+            "correct": 1,
+            "explanation_uk": "Falsch: У першому реченні сказано, що всупереч поширеній думці рівень волонтерства залишається стабільним («ein stabiles Niveau»)."
+          },
+          {
+            "id": "q2",
+            "statement": "Jüngere Erwachsene wählen heute häufiger zeitlich überschaubare Projekte statt einer lebenslangen Vereinsbindung.",
+            "options": [
+              "Richtig",
+              "Falsch",
+              "Nicht im Text"
+            ],
+            "correct": 0,
+            "explanation_uk": "Richtig: Молодші дорослі надають перевагу проєктам, обмеженим у часі, без постійної прив’язки до структур клубу/товариства."
+          },
+          {
+            "id": "q3",
+            "statement": "Traditionelle Vereine haben vor allem Schwierigkeiten, Personen für dauerhafte Leitungs- oder Verwaltungsaufgaben zu finden.",
+            "options": [
+              "Richtig",
+              "Falsch",
+              "Nicht im Text"
+            ],
+            "correct": 0,
+            "explanation_uk": "Richtig: Для окремих акцій охочих вистачає, але бракує кадрів на довгострокові посади в правлінні чи ведення каси."
+          },
+          {
+            "id": "q4",
+            "statement": "Der Staat plant, ehrenamtliche Vorstandsarbeit ab nächstem Jahr finanziell zu vergüten.",
+            "options": [
+              "Richtig",
+              "Falsch",
+              "Nicht im Text"
+            ],
+            "correct": 2,
+            "explanation_uk": "Nicht im Text: Про державні плани фінансової винагороди в тексті нічого не згадується."
+          },
+          {
+            "id": "q5",
+            "statement": "Für manche Freiwillige ist neben der Hilfe für andere auch die eigene berufliche Weiterentwicklung ein Motiv.",
+            "options": [
+              "Richtig",
+              "Falsch",
+              "Nicht im Text"
+            ],
+            "correct": 0,
+            "explanation_uk": "Richtig: Останній абзац підтверджує, що роль відіграє також бажання розширити власні компетенції та налагодити професійні контакти."
+          }
+        ]
+      },
+      {
+        "id": "er-dtb-3",
+        "module": "dtb_c1_beruf",
+        "title": "Interne Richtlinie zur Nutzung von KI-Werkzeugen im Unternehmen",
+        "format_label": "Richtig / Falsch / Nicht im Text",
+        "time_minutes": 12,
+        "intro_uk": "Корпоративна інструкція формату DTB C1 Beruf. Уважно перевіряйте умови дозволу, заборони та винятки.",
+        "text": "Um Arbeitsprozesse effizienter zu gestalten, stellt das Unternehmen allen Abteilungen ab sofort geprüfte KI-Assistenzsysteme für Textentwürfe, Übersetzungen und Datenauswertungen zur Verfügung. Die Nutzung frei zugänglicher, nicht lizenzierter Web-Dienste auf Firmenrechnern bleibt hingegen aus Gründen des Datenschutzes ausdrücklich untersagt.\n\nBesonders wichtig ist der Umgang mit sensiblen Informationen: Personenbezogene Kundendaten, vertrauliche Vertragsbedingungen sowie interne Finanzkennzahlen dürfen grundsätzlich nicht in Eingabefelder externer Sprachmodelle kopiert werden — auch nicht in anonymisierter Form, sofern eine Rückverfolgung nicht technisch ausgeschlossen ist. Bei Verstößen gegen diese Vorgabe behält sich die Geschäftsleitung arbeitsrechtliche Schritte vor.\n\nZudem gilt die Regel, dass maschinell erstellte Texte oder Analysen vor dem Versand an Kundinnen und Kunden stets fachlich geprüft und freigegeben werden müssen. Die Verantwortung für die inhaltliche Richtigkeit trägt weiterhin die jeweilige Sachbearbeitung, nicht das Software-System.",
+        "questions": [
+          {
+            "id": "q1",
+            "statement": "Mitarbeitende dürfen für betriebliche Aufgaben beliebige kostenlose KI-Webseiten auf dem Firmenlaptop verwenden.",
+            "options": [
+              "Richtig",
+              "Falsch",
+              "Nicht im Text"
+            ],
+            "correct": 1,
+            "explanation_uk": "Falsch: Використання вільних неліцензованих веб-сервісів на робочих комп’ютерах прямо заборонено («ausdrücklich untersagt»)."
+          },
+          {
+            "id": "q2",
+            "statement": "Vertrauliche Vertragsdaten dürfen erst nach einer einfachen manuellen Anonymisierung in externe Sprachmodelle eingegeben werden.",
+            "options": [
+              "Richtig",
+              "Falsch",
+              "Nicht im Text"
+            ],
+            "correct": 1,
+            "explanation_uk": "Falsch: Навіть в анонімізованій формі це заборонено, якщо технічно не виключено зворотне відстеження."
+          },
+          {
+            "id": "q3",
+            "statement": "Die Abteilung für IT-Sicherheit bietet jeden Dienstag eine Pflichtschulung zur neuen KI-Richtlinie an.",
+            "options": [
+              "Richtig",
+              "Falsch",
+              "Nicht im Text"
+            ],
+            "correct": 2,
+            "explanation_uk": "Nicht im Text: Про щовівторкові обов’язкові навчання в інструкції нічого не сказано."
+          },
+          {
+            "id": "q4",
+            "statement": "Texte, die mit Hilfe von KI entstanden sind, müssen vor dem Versand an Kunden kontrolliert werden.",
+            "options": [
+              "Richtig",
+              "Falsch",
+              "Nicht im Text"
+            ],
+            "correct": 0,
+            "explanation_uk": "Richtig: Машинно створені тексти чи аналізи перед відправкою клієнтам мають бути перевірені та схвалені."
+          },
+          {
+            "id": "q5",
+            "statement": "Bei inhaltlichen Fehlern in einem KI-generierten Schreiben haftet die zuständige Mitarbeiterin bzw. der zuständige Mitarbeiter.",
+            "options": [
+              "Richtig",
+              "Falsch",
+              "Nicht im Text"
+            ],
+            "correct": 0,
+            "explanation_uk": "Richtig: В останньому реченні вказано, що відповідальність за зміст несе відповідний співробітник («die jeweilige Sachbearbeitung»)."
           }
         ]
       }

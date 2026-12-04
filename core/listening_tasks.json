@@ -349,6 +349,122 @@
           "explanation_uk": "«...verlagert sich der Verkehr lediglich in die angrenzenden Wohnviertel.»"
         }
       ]
+    },
+    {
+      "id": "ht-07",
+      "module": "dtb_c1_beruf",
+      "level": "C1",
+      "format_label": "DTB C1 · Teambesprechung",
+      "title": "Einarbeitung neuer Fachkräfte strukturieren",
+      "speaker_hint": "Виступ HR-менеджера на нараді керівників відділів",
+      "script": "Guten Morgen zusammen. In den letzten sechs Monaten haben wir zwölf neue Kolleginnen und Kollegen eingestellt, doch unsere interne Befragung zeigt ein klares Defizit: Fast die Hälfte fühlte sich in den ersten vier Wochen überfordert, weil Zuständigkeiten nicht eindeutig geregelt waren. Deshalb führen wir ab dem kommenden Quartal ein verbindliches Patensystem ein. Jede neue Fachkraft bekommt eine erfahrene Ansprechperson aus dem Team zur Seite gestellt, die für fachliche Rückfragen und die Orientierung im Arbeitsalltag zuständig ist. Gleichzeitig entlasten wir die Patinnen und Paten für diese Zeit um rund zwanzig Prozent ihrer regulären Projektstunden, damit das Mentoring nicht nebenbei erledigt werden muss.",
+      "key_phrases": [
+        {
+          "word": "eindeutig geregelt sein",
+          "translation_uk": "бути чітко врегульованим / визначеним",
+          "note": "діловий зворот для процесів і відповідальності"
+        },
+        {
+          "word": "jemanden zur Seite stellen",
+          "translation_uk": "призначити когось у допомогу / наставником",
+          "note": "стала конструкція (Dat. + zur Seite stellen)"
+        },
+        {
+          "word": "etwas nicht nebenbei erledigen",
+          "translation_uk": "не робити щось побіжно / між іншим",
+          "note": "розмовний, але точний бізнес-зворот"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Welches Problem ergab die interne Mitarbeiterbefragung?",
+          "options": [
+            "Es wurden in den letzten Monaten zu wenige Fachkräfte eingestellt.",
+            "Vielen neuen Beschäftigten war anfangs unklar, wer wofür verantwortlich ist.",
+            "Die neuen Kolleginnen lehnten ein Patensystem grundsätzlich ab."
+          ],
+          "correct_index": 1,
+          "explanation_uk": "У тексті сказано: «Fast die Hälfte fühlte sich ... überfordert, weil Zuständigkeiten nicht eindeutig geregelt waren»."
+        },
+        {
+          "question": "Wie wird die Arbeit der Patinnen und Paten unterstützt?",
+          "options": [
+            "Sie erhalten einen finanziellen Bonus am Jahresende.",
+            "Sie dürfen zwanzig Prozent weniger Projektarbeit übernehmen.",
+            "Sie werden für zwei Monate komplett von anderen Aufgaben freigestellt."
+          ],
+          "correct_index": 1,
+          "explanation_uk": "Спікер зазначає: «entlasten wir die Patinnen und Paten ... um rund zwanzig Prozent ihrer regulären Projektstunden»."
+        },
+        {
+          "question": "Ab wann gilt die neue Regelung?",
+          "options": [
+            "Ab sofort.",
+            "Ab dem nächsten Monat.",
+            "Ab dem kommenden Quartal."
+          ],
+          "correct_index": 2,
+          "explanation_uk": "Пряма фраза: «ab dem kommenden Quartal»."
+        }
+      ]
+    },
+    {
+      "id": "ht-08",
+      "module": "goethe_c1",
+      "level": "C1",
+      "format_label": "Goethe C1 · Radiobeitrag",
+      "title": "Künstliche Intelligenz im Lokaljournalismus",
+      "speaker_hint": "Радіокоментар медіаекспертки",
+      "script": "Immer mehr Regionalzeitungen setzen inzwischen automatisierte Textprogramme ein, um Sportergebnisse der Kreisliga oder aktuelle Wetterwarnungen sekundenschnell zu veröffentlichen. Befürworter argumentieren, dass Redaktionen dadurch von Routineaufgaben entlastet werden und mehr Zeit für tiefgehende Recherchen gewinnen. Kritikerinnen hingegen geben zu bedenken, dass Leserinnen und Leser Vertrauen verlieren könnten, wenn nicht transparent gekennzeichnet wird, welche Inhalte maschinell erstellt wurden. Entscheidend bleibt aus medienethischer Sicht, dass die redaktionelle Endkontrolle weiterhin beim Menschen liegt, denn Algorithmen erkennen weder Ironie noch komplexe lokale Zusammenhänge zuverlässig.",
+      "key_phrases": [
+        {
+          "word": "zu bedenken geben",
+          "translation_uk": "висловити застереження / звернути увагу на ризик",
+          "note": "обов’язковий C1-зворот для аргументації (pro/contra)"
+        },
+        {
+          "word": "von Routineaufgaben entlastet werden",
+          "translation_uk": "бути звільненим від рутинних завдань",
+          "note": "характерний пасивний зворот C1"
+        },
+        {
+          "word": "lokale Zusammenhänge erkennen",
+          "translation_uk": "розпізнавати місцеві взаємозв’язки / контекст",
+          "note": "академічна та журналістська лексика"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Wofür werden automatisierte Programme laut Beitrag bereits genutzt?",
+          "options": [
+            "Für investigative Langzeitrecherchen.",
+            "Für kurze Meldungen wie lokale Sportresultate und Wetterhinweise.",
+            "Für die Auswahl der Chefredaktion."
+          ],
+          "correct_index": 1,
+          "explanation_uk": "У тексті згадано «Sportergebnisse der Kreisliga oder aktuelle Wetterwarnungen»."
+        },
+        {
+          "question": "Was befürchten Kritikerinnen dieser Entwicklung?",
+          "options": [
+            "Einen Vertrauensverlust bei fehlender Kennzeichnung maschineller Texte.",
+            "Dass Zeitungen dadurch deutlich teurer werden.",
+            "Dass Sportvereine keine Ergebnisse mehr melden."
+          ],
+          "correct_index": 0,
+          "explanation_uk": "Сказано: «dass Leserinnen und Leser Vertrauen verlieren könnten, wenn nicht transparent gekennzeichnet wird...»."
+        },
+        {
+          "question": "Warum bleibt menschliche Kontrolle laut Expertin unverzichtbar?",
+          "options": [
+            "Weil Programme keine Zahlen verarbeiten können.",
+            "Weil Algorithmen Ironie und komplexe lokale Hintergründe nicht sicher erfassen.",
+            "Weil Redaktionen gesetzlich keine Software nutzen dürfen."
+          ],
+          "correct_index": 1,
+          "explanation_uk": "В останньому реченні: «denn Algorithmen erkennen weder Ironie noch komplexe lokale Zusammenhänge zuverlässig»."
+        }
+      ]
     }
   ]
 }

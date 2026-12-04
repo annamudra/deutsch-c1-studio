@@ -396,6 +396,204 @@
           "explanation_uk": "Стійкий зворот: «jemandem / einer Sache zugutekommen» = «піти на користь комусь/чомусь»."
         }
       ]
+    },
+    {
+      "id": "sb-dtb-3",
+      "module": "dtb_c1_beruf",
+      "title": "Stellungnahme zur geplanten Umstrukturierung",
+      "category": "Внутрішній меморандум",
+      "time_minutes": 10,
+      "intro_uk": "Офіційна службова записка про реорганізацію відділу. Тренує сполучники, керування дієслів та сталі ділові звороти (Nomen-Verb-Verbindungen).",
+      "text": "Sehr geehrte Geschäftsleitung,\n\nin Bezug [1] den Entwurf zur Neuorganisation unseres Kundenservice möchten wir Ihnen als Teamleitung unsere Einschätzung mitteilen. Grundsätzlich begrüßen wir das Ziel, Bearbeitungszeiten zu verkürzen, [2] die Kundenzufriedenheit nachhaltig zu steigern.\n\nAllerdings geben wir zu [3], dass die geplante Zusammenlegung zweier Schichten ohne zusätzliches Personal zu Engpässen führen könnte. [4] der steigenden Zahl komplexer Reklamationen benötigen die Mitarbeitenden ausreichend Zeit für eine sorgfältige Prüfung. Sollte dieser Aspekt unberücksichtigt [5], droht eine höhere Fehlerquote.\n\nWir schlagen daher vor, zunächst eine dreimonatige Pilotphase [6] und deren Ergebnisse anschließend gemeinsam auszuwerten. Auf diese Weise ließen sich Risiken frühzeitig erkennen und entsprechende Maßnahmen [7].\n\nFür ein klärendes Gespräch stehen wir Ihnen jederzeit zur [8].\n\nMit freundlichen Grüßen\nDie Teamleitung Kundenservice",
+      "gaps": [
+        {
+          "num": 1,
+          "options": [
+            "auf",
+            "über",
+            "für",
+            "nach"
+          ],
+          "correct": 0,
+          "explanation_uk": "Стійка конструкція: «in Bezug auf + Akk.» = «стосовно / щодо»."
+        },
+        {
+          "num": 2,
+          "options": [
+            "damit",
+            "um",
+            "sodass",
+            "weil"
+          ],
+          "correct": 1,
+          "explanation_uk": "Інфінітивний зворот мети «um ... zu + Infinitiv» («щоб підвищити»)."
+        },
+        {
+          "num": 3,
+          "options": [
+            "denken",
+            "bedenken",
+            "überlegen",
+            "warnen"
+          ],
+          "correct": 1,
+          "explanation_uk": "Стійкий зворот C1: «zu bedenken geben» = «висловлювати застереження / просити врахувати»."
+        },
+        {
+          "num": 4,
+          "options": [
+            "Trotz",
+            "Während",
+            "Angesichts",
+            "Statt"
+          ],
+          "correct": 2,
+          "explanation_uk": "«Angesichts + Genitiv» = «зважаючи на / з огляду на (зростання кількості скарг)»."
+        },
+        {
+          "num": 5,
+          "options": [
+            "bleiben",
+            "werden",
+            "lassen",
+            "halten"
+          ],
+          "correct": 0,
+          "explanation_uk": "«unberücksichtigt bleiben» = «залишитися неврахованим»."
+        },
+        {
+          "num": 6,
+          "options": [
+            "einzuführen",
+            "anzuführen",
+            "auszuführen",
+            "vorzuführen"
+          ],
+          "correct": 0,
+          "explanation_uk": "«eine Pilotphase einführen» = «запровадити пілотну фазу»."
+        },
+        {
+          "num": 7,
+          "options": [
+            "ergreifen",
+            "fassen",
+            "nehmen",
+            "stellen"
+          ],
+          "correct": 0,
+          "explanation_uk": "Nomen-Verb-Verbindung: «Maßnahmen ergreifen» = «вжити заходів»."
+        },
+        {
+          "num": 8,
+          "options": [
+            "Verfügung",
+            "Auswahl",
+            "Entscheidung",
+            "Antwort"
+          ],
+          "correct": 0,
+          "explanation_uk": "Офіційна формула завершення листа: «zur Verfügung stehen» = «бути в розпорядженні / готовим до розмови»."
+        }
+      ]
+    },
+    {
+      "id": "sb-goethe-3",
+      "module": "goethe_c1",
+      "title": "Lebenslanges Lernen im digitalen Wandel",
+      "category": "Академічне есе",
+      "time_minutes": 10,
+      "intro_uk": "Науково-публіцистичний текст формату Goethe C1. Зверніть увагу на логічні конектори, пасивні конструкції та абстрактну лексику.",
+      "text": "Kaum ein gesellschaftlicher Bereich verändert sich derzeit so rasant wie die Arbeitswelt. Während früher eine einmal abgeschlossene Ausbildung oft für das gesamte Berufsleben ausreichte, [1] sich heute Qualifikationen innerhalb weniger Jahre überholen. Wer beruflich Schritt halten möchte, ist daher zunehmend auf kontinuierliche Weiterbildung [2].\n\nBildungsforscher betonen jedoch, dass lebenslanges Lernen nicht allein in der Verantwortung der einzelnen Beschäftigten [3] darf. Vielmehr sind auch Unternehmen gefordert, Lernzeiten fest in den Arbeitsalltag zu [4]. [5] mangelt es vielen Betrieben bislang an klaren Konzepten, wie ältere Mitarbeitende gezielt an neue Technologien herangeführt werden können.\n\nEin weiterer entscheidender Faktor ist die digitale Infrastruktur: Nur wenn Weiterbildungsangebote flexibel und ortsunabhängig zugänglich [6], nutzen sie auch Menschen mit familiären Verpflichtungen. Langfristig profitieren davon alle Beteiligten, [7] qualifizierte Fachkräfte Innovationskraft und Wettbewerbsfähigkeit sichern. Es gilt daher, Lernkultur nicht als Kostenfaktor, sondern als Zukunftsinvestition zu [8].",
+      "gaps": [
+        {
+          "num": 1,
+          "options": [
+            "können",
+            "dürfen",
+            "müssen",
+            "sollen"
+          ],
+          "correct": 0,
+          "explanation_uk": "«können sich überholen» = «можуть застаріти» (виражає реальну можливість/тенденцію)."
+        },
+        {
+          "num": 2,
+          "options": [
+            "angewiesen",
+            "verpflichtet",
+            "bereit",
+            "gewöhnt"
+          ],
+          "correct": 0,
+          "explanation_uk": "«auf etwas angewiesen sein» = «залежати від чогось / конче потребувати чогось»."
+        },
+        {
+          "num": 3,
+          "options": [
+            "liegen",
+            "stehen",
+            "bleiben",
+            "halten"
+          ],
+          "correct": 0,
+          "explanation_uk": "Стійка колокація: «in jemandes Verantwortung liegen» = «лежати в зоні чиєїсь відповідальності»."
+        },
+        {
+          "num": 4,
+          "options": [
+            "integrieren",
+            "installieren",
+            "informieren",
+            "investieren"
+          ],
+          "correct": 0,
+          "explanation_uk": "«in den Arbeitsalltag integrieren» = «інтегрувати у щоденну роботу»."
+        },
+        {
+          "num": 5,
+          "options": [
+            "Deshalb",
+            "Dennoch",
+            "Allerdings",
+            "Folglich"
+          ],
+          "correct": 2,
+          "explanation_uk": "«Allerdings» вводить обмеження/контраст («Однак / Проте багатьом підприємствам бракує...»)."
+        },
+        {
+          "num": 6,
+          "options": [
+            "sind",
+            "werden",
+            "haben",
+            "bleiben"
+          ],
+          "correct": 0,
+          "explanation_uk": "«zugänglich sein» = «бути доступним» (стан, а не дія)."
+        },
+        {
+          "num": 7,
+          "options": [
+            "obwohl",
+            "da",
+            "damit",
+            "falls"
+          ],
+          "correct": 1,
+          "explanation_uk": "«da» = «оскільки» (причиновий сполучник, дуже типовий для письмової мови C1)."
+        },
+        {
+          "num": 8,
+          "options": [
+            "begreifen",
+            "erklären",
+            "beweisen",
+            "nennen"
+          ],
+          "correct": 0,
+          "explanation_uk": "«etwas als ... begreifen» = «сприймати / розуміти щось як (інвестицію в майбутнє)» — високий стиль C1."
+        }
+      ]
     }
   ]
 }
