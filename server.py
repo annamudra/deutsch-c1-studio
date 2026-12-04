@@ -1095,6 +1095,7 @@ class StudioHandler(SimpleHTTPRequestHandler):
                 "translation_uk": translation_uk,
                 "example": str(body.get("example", "")).strip(),
                 "note": str(body.get("note", "")).strip(),
+                "source": str(body.get("source", "")).strip(),
                 "status": "learning",
                 "added_at": dt.date.today().isoformat(),
             }
@@ -1117,6 +1118,53 @@ class StudioHandler(SimpleHTTPRequestHandler):
                     item["status"] = (
                         "mastered" if item.get("status") != "mastered" else "learning"
                     )
+                    found = True
+                    break
+            if not found:
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "Word not found"})
+                return
+            write_json(vocab_path, vocab_data)
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
+        if self.path == "/api/vocab/update":
+            word_id = str(body.get("id", "")).strip()
+            word = str(body.get("word", "")).strip()
+            translation_uk = str(body.get("translation_uk", "")).strip()
+            level_raw = str(body.get("level", "C1")).strip().upper()
+            level_val = level_raw if level_raw in {"B2", "C1"} else "C1"
+            if not word_id or not word or not translation_uk:
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {"error": "Потрібно вказати слово та переклад українською."},
+                )
+                return
+            vocab_path = CORE_DIR / "vocab.json"
+            if not vocab_path.exists():
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "Vocab not found"})
+                return
+            vocab_data = read_json(vocab_path)
+            words = vocab_data.get("words", [])
+            norm_key = re.sub(r"\s+", " ", word.lower())
+            if any(
+                w.get("id") != word_id
+                and re.sub(r"\s+", " ", str(w.get("word", "")).lower()) == norm_key
+                and str(w.get("level", "")).upper() == level_val
+                for w in words
+            ):
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {"error": f"Слово «{word}» ({level_val}) вже є у словничку."},
+                )
+                return
+            found = False
+            for item in words:
+                if item.get("id") == word_id:
+                    item["word"] = word
+                    item["level"] = level_val
+                    item["translation_uk"] = translation_uk
+                    item["example"] = str(body.get("example", "")).strip()
+                    item["note"] = str(body.get("note", "")).strip()
                     found = True
                     break
             if not found:

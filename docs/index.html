@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Deutsch C1 Studio — Ігрова підготовка B2 → C1</title>
-  <link rel="stylesheet" href="styles.css?v=20261204174159" />
+  <link rel="stylesheet" href="styles.css?v=20261204185741" />
 </head>
 <body>
   <div id="toastRoot" class="toast-root" aria-live="polite"></div>
@@ -370,8 +370,9 @@
           <div class="card-header">
             <div>
               <h2>ШІ-місток (Gemini)</h2>
-              <p class="muted">Обери задачу, встав текст і скопіюй готовий промпт</p>
+              <p class="muted">Обери задачу, встав текст і скопіюй готовий промпт — або відкрий живий чат</p>
             </div>
+            <button type="button" id="openAiChatFromExamBtn" class="btn purple sm">🤖 Живий ШІ-чат</button>
           </div>
 
           <div class="prompt-mode-pills" id="promptModePills">
@@ -521,9 +522,25 @@
               <p class="muted" id="vocabCountSubtitle">Окремі списки для закриття прогалин B2 і росту до C1</p>
             </div>
             <div class="vocab-header-right">
-              <div class="vocab-level-counters">
-                <span class="pill blue" id="vocabB2Counter">B2: 0</span>
-                <span class="pill purple" id="vocabC1Counter">C1: 0</span>
+              <div class="vocab-progress-group">
+                <div class="vocab-progress-item">
+                  <div class="vocab-progress-head">
+                    <span class="pill blue">B2</span>
+                    <span id="vocabB2Counter" class="vocab-progress-text">0 / 0</span>
+                  </div>
+                  <div class="vocab-progress-track">
+                    <div id="vocabB2ProgressBar" class="vocab-progress-fill blue" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div class="vocab-progress-item">
+                  <div class="vocab-progress-head">
+                    <span class="pill purple">C1</span>
+                    <span id="vocabC1Counter" class="vocab-progress-text">0 / 0</span>
+                  </div>
+                  <div class="vocab-progress-track">
+                    <div id="vocabC1ProgressBar" class="vocab-progress-fill purple" style="width: 0%"></div>
+                  </div>
+                </div>
               </div>
               <button type="button" id="openVocabAddBtn" class="btn green sm">➕ Додати слово (+10 XP)</button>
             </div>
@@ -531,12 +548,33 @@
 
           <div class="vault-toolbar">
             <input type="search" id="vocabSearchInput" class="vault-search" placeholder="🔍 Пошук слова, перекладу чи прикладу..." />
-            <div class="filter-pills" id="vocabFilterPills">
-              <button type="button" class="filter-pill active" data-vocab-filter="all">Усі</button>
-              <button type="button" class="filter-pill" data-vocab-filter="B2">Рівень B2</button>
-              <button type="button" class="filter-pill" data-vocab-filter="C1">Рівень C1</button>
-              <button type="button" class="filter-pill" data-vocab-filter="learning">📖 Вчу</button>
-              <button type="button" class="filter-pill" data-vocab-filter="mastered">✓ Вже знаю</button>
+            <div class="vocab-filters-stack">
+              <div class="filter-pills" id="vocabLevelFilters" aria-label="Фільтр за рівнем">
+                <button type="button" class="filter-pill active" data-vocab-level="all">Усі рівні</button>
+                <button type="button" class="filter-pill" data-vocab-level="B2">B2</button>
+                <button type="button" class="filter-pill" data-vocab-level="C1">C1</button>
+              </div>
+              <div class="filter-pills" id="vocabStatusFilters" aria-label="Фільтр за статусом">
+                <button type="button" class="filter-pill active" data-vocab-status="all">Усі статуси</button>
+                <button type="button" class="filter-pill" data-vocab-status="learning">📖 Вчу</button>
+                <button type="button" class="filter-pill" data-vocab-status="mastered">✓ Вже знаю</button>
+              </div>
+            </div>
+            <div class="vocab-view-controls">
+              <select id="vocabSortSelect" class="vocab-sort-select" aria-label="Сортування словничка">
+                <option value="newest">🕒 Спочатку нові</option>
+                <option value="learning_first">📖 Спочатку «Вчу»</option>
+                <option value="alpha">🔤 За абеткою</option>
+              </select>
+              <select id="vocabSourceSelect" class="vocab-sort-select" aria-label="Джерело слів">
+                <option value="all">Усі джерела</option>
+                <option value="Lesen">📚 Lesen</option>
+                <option value="Hören">🎧 Hören</option>
+                <option value="Вручну">✍️ Вручну</option>
+              </select>
+              <button type="button" id="vocabHideTranslationsBtn" class="btn secondary xs">🙈 Сховати переклад</button>
+              <button type="button" id="vocabViewModeBtn" class="btn secondary xs">📋 Компактно</button>
+              <button type="button" id="vocabBulkSrsBtn" class="btn green xs" hidden>⚡ У картки</button>
             </div>
           </div>
 
@@ -797,7 +835,7 @@
       <div class="modal-header">
         <div class="modal-title-wrap">
           <h2 id="vocabAddModalTitle">📖 Додати невідоме слово</h2>
-          <span class="pill green">+10 XP</span>
+          <span class="pill green" id="vocabModalXpBadge">+10 XP</span>
         </div>
         <button type="button" id="vocabAddCloseBtn" class="modal-close-btn" aria-label="Закрити">✕</button>
       </div>
@@ -834,7 +872,7 @@
 
           <div class="lesson-footer">
             <button type="button" class="btn secondary" id="vocabAddCancelBtn">Скасувати</button>
-            <button type="submit" class="btn green">Зберегти в словничок (+10 XP)</button>
+            <button type="submit" class="btn green" id="vocabModalSubmitBtn">Зберегти в словничок (+10 XP)</button>
           </div>
         </form>
       </div>
@@ -915,22 +953,91 @@
     </button>
   </nav>
 
+  <button type="button" class="ai-chat-fab" id="aiChatFab" title="Відкрити живий ШІ-тренер C1">
+    <span class="ai-fab-icon">🤖</span>
+    <span class="ai-fab-label">ШІ-тренер</span>
+  </button>
+
+  <aside class="ai-chat-drawer" id="aiChatDrawer" role="dialog" aria-label="Живий ШІ-тренер C1" hidden>
+    <div class="ai-chat-header">
+      <div class="ai-chat-title-wrap">
+        <span class="ai-chat-logo">🤖</span>
+        <div>
+          <div class="ai-chat-title">ШІ-тренер C1</div>
+          <span class="ai-key-pill warn" id="aiKeyStatusBadge">⚙️ Потрібен ключ</span>
+        </div>
+      </div>
+      <div class="ai-chat-head-actions">
+        <button type="button" class="ai-icon-btn" id="aiSettingsToggleBtn" title="Налаштування ключа Gemini">⚙️</button>
+        <button type="button" class="ai-icon-btn" id="aiChatClearBtn" title="Очистити діалог">🗑️</button>
+        <button type="button" class="ai-icon-btn" id="aiChatExpandBtn" title="Розгорнути на весь екран">⛶</button>
+        <button type="button" class="ai-icon-btn" id="aiChatCloseBtn" title="Закрити (Esc)">✕</button>
+      </div>
+    </div>
+
+    <div class="ai-chat-modes" role="group" aria-label="Режим ШІ-тренера">
+      <button type="button" class="ai-mode-pill active" data-ai-mode="dialog">💬 Розмова</button>
+      <button type="button" class="ai-mode-pill" data-ai-mode="sprechen">🎙️ Sprechen</button>
+      <button type="button" class="ai-mode-pill" data-ai-mode="explain">📚 Пояснення</button>
+      <button type="button" class="ai-mode-pill" data-ai-mode="schreiben">✍️ Текст</button>
+    </div>
+
+    <div class="ai-settings-panel" id="aiSettingsPanel" hidden>
+      <div class="ai-settings-title">🔑 Підключення безкоштовного Gemini API</div>
+      <ol class="ai-settings-steps">
+        <li>Відкрий <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> та увійди через Google.</li>
+        <li>Натисни <strong>Create API key</strong> і скопіюй ключ.</li>
+        <li>Встав його нижче — ключ зберігається <strong>лише у твоєму браузері</strong>.</li>
+      </ol>
+      <div class="ai-settings-row">
+        <input type="password" id="aiApiKeyInput" placeholder="AIza..." autocomplete="off" />
+        <button type="button" class="btn green sm" id="aiSaveKeyBtn">Зберегти</button>
+        <button type="button" class="btn secondary sm" id="aiClearKeyBtn" title="Видалити ключ">✕</button>
+      </div>
+      <label class="ai-model-row">
+        <span>Модель:</span>
+        <select id="aiModelSelect">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (рекомендовано)</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="ai-setup-banner" id="aiSetupBanner" hidden>
+      <span>Щоб почати діалог, додай свій безкоштовний ключ Gemini.</span>
+      <button type="button" class="btn blue sm" id="aiOpenSettingsBannerBtn">Вставити ключ</button>
+    </div>
+
+    <div class="ai-chat-messages" id="aiChatMessages"></div>
+
+    <form class="ai-chat-form" id="aiChatForm">
+      <textarea
+        id="aiChatInput"
+        rows="1"
+        placeholder="Напиши щось німецькою..."
+      ></textarea>
+      <button type="submit" class="btn purple sm ai-send-btn" id="aiChatSendBtn" title="Надіслати (Enter)">➤</button>
+    </form>
+  </aside>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase_sync.js?v=20261204174159"></script>
-  <script src="speech.js?v=20261204174159"></script>
-  <script src="skill_modal.js?v=20261204174159"></script>
-  <script src="level_test_modal.js?v=20261204174159"></script>
-  <script src="b2_audit_modal.js?v=20261204174159"></script>
-  <script src="vocab_panel.js?v=20261204174159"></script>
-  <script src="essays_panel.js?v=20261204174159"></script>
-  <script src="reading_modal.js?v=20261204174159"></script>
-  <script src="listening_modal.js?v=20261204174159"></script>
-  <script src="speaking_modal.js?v=20261204174159"></script>
-  <script src="sprachbausteine_modal.js?v=20261204174159"></script>
-  <script src="exam_reading_modal.js?v=20261204174159"></script>
-  <script src="srs_panel.js?v=20261204174159"></script>
-  <script src="exam_panel.js?v=20261204174159"></script>
-  <script src="static_backend.js?v=20261204174159"></script>
-  <script src="app.js?v=20261204174159"></script>
+  <script src="supabase_sync.js?v=20261204185741"></script>
+  <script src="speech.js?v=20261204185741"></script>
+  <script src="ai_chat.js?v=20261204185741"></script>
+  <script src="skill_modal.js?v=20261204185741"></script>
+  <script src="level_test_modal.js?v=20261204185741"></script>
+  <script src="b2_audit_modal.js?v=20261204185741"></script>
+  <script src="vocab_panel.js?v=20261204185741"></script>
+  <script src="essays_panel.js?v=20261204185741"></script>
+  <script src="reading_modal.js?v=20261204185741"></script>
+  <script src="listening_modal.js?v=20261204185741"></script>
+  <script src="speaking_modal.js?v=20261204185741"></script>
+  <script src="sprachbausteine_modal.js?v=20261204185741"></script>
+  <script src="exam_reading_modal.js?v=20261204185741"></script>
+  <script src="srs_panel.js?v=20261204185741"></script>
+  <script src="exam_panel.js?v=20261204185741"></script>
+  <script src="static_backend.js?v=20261204185741"></script>
+  <script src="app.js?v=20261204185741"></script>
 </body>
 </html>

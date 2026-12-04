@@ -646,6 +646,7 @@
         translation_uk: String(body.translation_uk || "").trim(),
         example: String(body.example || "").trim(),
         note: String(body.note || "").trim(),
+        source: String(body.source || "").trim(),
         status: "learning",
         added_at: today,
       });
@@ -656,6 +657,36 @@
     if (url === "/api/vocab/toggle") {
       const item = ((st.vocab && st.vocab.words) || []).find((w) => w.id === body.id);
       if (item) item.status = item.status === "mastered" ? "learning" : "mastered";
+      return saveState(st);
+    }
+
+    if (url === "/api/vocab/update") {
+      const words = (st.vocab && st.vocab.words) || [];
+      const word = String(body.word || "").trim();
+      const translation_uk = String(body.translation_uk || "").trim();
+      const level = String(body.level || "C1").toUpperCase() === "B2" ? "B2" : "C1";
+      if (!word || !translation_uk) {
+        return { error: "Потрібно вказати слово та переклад українською." };
+      }
+      const normKey = word.toLowerCase().replace(/\s+/g, " ");
+      if (
+        words.some(
+          (w) =>
+            w.id !== body.id &&
+            String(w.word || "").toLowerCase().replace(/\s+/g, " ") === normKey &&
+            String(w.level || "").toUpperCase() === level
+        )
+      ) {
+        return { error: `Слово «${word}» (${level}) вже є у словничку.` };
+      }
+      const item = words.find((w) => w.id === body.id);
+      if (item) {
+        item.word = word;
+        item.level = level;
+        item.translation_uk = translation_uk;
+        item.example = String(body.example || "").trim();
+        item.note = String(body.note || "").trim();
+      }
       return saveState(st);
     }
 

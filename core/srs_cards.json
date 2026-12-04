@@ -20,8 +20,8 @@
       "answer": "zur Sprache bringen",
       "translation_uk": "Нам варто порушити це питання завтра в команді.",
       "note": "Діловий стиль: 'щось обговорити / винести на обговорення'.",
-      "interval_days": 2,
-      "next_review": "2026-12-05",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "порушити на обговоренні"
     },
     {
@@ -104,8 +104,8 @@
       "answer": "in Kauf",
       "translation_uk": "Заради більшої гнучкості багато працівників миряться з довшою дорогою на роботу.",
       "note": "etwas (Akk.) in Kauf nehmen = свідомо приймати неминучий недолік заради вигоди.",
-      "interval_days": 2,
-      "next_review": "2026-12-05",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "миритися з"
     },
     {
@@ -152,8 +152,8 @@
       "answer": "einen wesentlichen Beitrag",
       "translation_uk": "Цілеспрямоване підвищення кваліфікації може зробити суттєвий внесок в утримання працівників.",
       "note": "einen Beitrag leisten zu + Dativ — базова C1-колокація для аргументації.",
-      "interval_days": 2,
-      "next_review": "2026-12-05",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "суттєвий внесок"
     },
     {
@@ -188,8 +188,8 @@
       "answer": "außer Acht lassen",
       "translation_uk": "Поряд з економічними аспектами ми не повинні залишати поза увагою екологічні наслідки.",
       "note": "etwas (Akk.) außer Acht lassen = ігнорувати / не брати до уваги.",
-      "interval_days": 2,
-      "next_review": "2026-12-05",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "залишати поза увагою"
     },
     {
@@ -224,8 +224,8 @@
       "answer": "Maßnahmen ergriffen",
       "translation_uk": "Щоб дотриматися графіка, ми вже вжили конкретних заходів.",
       "note": "Maßnahmen ergreifen — стандартна ділова колокація C1 (не 'Maßnahmen machen'!).",
-      "interval_days": 2,
-      "next_review": "2026-12-05",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "вжили заходів"
     },
     {
@@ -236,8 +236,8 @@
       "answer": "zu dem Schluss",
       "translation_uk": "З огляду на ці аргументи я доходжу висновку, що пілотний проєкт є найдоцільнішим.",
       "note": "zu dem Schluss kommen, dass ... — елегантне завершення Forumbeitrag або презентації.",
-      "interval_days": 3,
-      "next_review": "2026-12-06",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "до висновку"
     },
     {
@@ -248,8 +248,8 @@
       "answer": "deren",
       "translation_uk": "Працівниці, чиї пропозиції були прийняті, керують проєктом.",
       "note": "Для жіночого роду та множини у родовому відмінку завжди «deren».",
-      "interval_days": 3,
-      "next_review": "2026-12-06",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "чиї"
     },
     {
@@ -260,8 +260,8 @@
       "answer": "was",
       "translation_uk": "Команда дотрималася дедлайну, що сподобалося клієнту.",
       "note": "Віднесення до всього попереднього речення — завжди через «was».",
-      "interval_days": 2,
-      "next_review": "2026-12-05",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "що (стосується всього речення)"
     },
     {
@@ -272,8 +272,8 @@
       "answer": "davon",
       "translation_uk": "Успіх залежить від того, наскільки добре ми комунікуємо в команді.",
       "note": "abhängen von + перед підрядним реченням вимагає «davon».",
-      "interval_days": 3,
-      "next_review": "2026-12-06",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "від того"
     },
     {
@@ -284,8 +284,8 @@
       "answer": "verzichten",
       "translation_uk": "Від довгої перерви нам сьогодні, на жаль, доведеться відмовитися.",
       "note": "auf + Akkusativ verzichten = відмовлятися / обходитися без чогось.",
-      "interval_days": 3,
-      "next_review": "2026-12-06",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "відмовитися"
     },
     {
@@ -296,8 +296,8 @@
       "answer": "Je",
       "translation_uk": "Чим раніше ми почнемо підготовку, тим спокійнішим буде іспит.",
       "note": "У частині з «je» дієслово йде в кінець, у частині з «desto» — одразу після прикметника.",
-      "interval_days": 3,
-      "next_review": "2026-12-06",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "чим | тим"
     },
     {
@@ -320,8 +320,8 @@
       "answer": "Wert",
       "translation_uk": "Наш відділ надає великого значення вчасним відповідям.",
       "note": "auf etwas (Akk.) Wert legen = цінувати / вважати важливим.",
-      "interval_days": 3,
-      "next_review": "2026-12-06",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "значення"
     },
     {
@@ -332,8 +332,8 @@
       "answer": "Verantwortung",
       "translation_uk": "Хто хоче взяти на себе відповідальність за координацію клієнтів?",
       "note": "die Verantwortung für + Akk. übernehmen.",
-      "interval_days": 3,
-      "next_review": "2026-12-06",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "відповідальність"
     },
     {
@@ -356,8 +356,8 @@
       "answer": "etwas in Frage stellen",
       "translation_uk": "ставити щось під сумнів",
       "note": "Nomen-Verb-Verbindung C1",
-      "interval_days": 3,
-      "next_review": "2026-12-06",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "ставити щось під сумнів"
     },
     {
@@ -368,8 +368,8 @@
       "answer": "unerlässlich",
       "translation_uk": "необхідний, невід'ємний",
       "note": "C1-синонім до 'sehr wichtig / notwendig'",
-      "interval_days": 3,
-      "next_review": "2026-12-06",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "необхідний, невід'ємний"
     },
     {
@@ -404,8 +404,8 @@
       "answer": "ausräumen",
       "translation_uk": "усувати / залагоджувати непорозуміння",
       "note": "корисна ділова колокація",
-      "interval_days": 2,
-      "next_review": "2026-12-05",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "усувати / залагоджувати"
     },
     {
@@ -416,8 +416,8 @@
       "answer": "kontrovers",
       "translation_uk": "жваво / суперечливо обговорювати",
       "note": "ідеально для вступу у Forumbeitrag",
-      "interval_days": 2,
-      "next_review": "2026-12-05",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "суперечливо, жваво"
     },
     {
@@ -476,8 +476,8 @@
       "answer": "fundiert",
       "translation_uk": "ґрунтовний, обґрунтований",
       "note": "часто: fundiertes Wissen, fundierte Kritik",
-      "interval_days": 2,
-      "next_review": "2026-12-05",
+      "interval_days": 1,
+      "next_review": "2026-12-04",
       "hint_uk": "ґрунтовно, обґрунтовано"
     },
     {

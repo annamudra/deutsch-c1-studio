@@ -1,0 +1,530 @@
+/* Live Gemini AI C1 Tutor Chat (client-side via user's free Google AI Studio key) */
+
+(function () {
+  const STORAGE_KEY = "c1_gemini_api_key";
+  const MODEL_STORAGE_KEY = "c1_gemini_model";
+  const HISTORY_STORAGE_KEY = "c1_ai_chat_history";
+  const MODE_STORAGE_KEY = "c1_ai_chat_mode";
+  const MAX_HISTORY = 30;
+  const DEFAULT_MODEL = "gemini-2.5-flash";
+
+  const MODE_CONFIG = {
+    dialog: {
+      label: "💬 Розмова",
+      placeholder: "Напиши щось німецькою (або привітайся: Hallo!)...",
+      welcome:
+        "Привіт! Я твій C1-тренер. Пиши мені німецькою на будь-яку тему — я відповім природною німецькою рівня C1 і м'яко підкажу, як зробити твої фрази ще вишуканішими (B2 → C1).",
+    },
+    sprechen: {
+      label: "🎙️ Sprechen",
+      placeholder: "Введи тему або скажи «Почнемо» для тренування усного іспиту...",
+      welcome:
+        "Готуємось до усного екзамену! Напиши «Почнемо» або обери тему — я буду твоїм екзаменатором, ставитиму уточнювальні запитання й допоможу відшліфувати аргументацію на C1.",
+    },
+    explain: {
+      label: "📚 Пояснення",
+      placeholder: "Запитай про слово, граматику чи різницю між виразами...",
+      welcome:
+        "Запитай про будь-яке німецьке слово, конструкцію (наприклад, Nomen-Verb-Verbindungen або Konjunktiv II) чи різницю між синонімами — поясню просто українською з прикладами C1.",
+    },
+    schreiben: {
+      label: "✍️ Перевірка тексту",
+      placeholder: "Встав сюди свій німецький текст або абзац для перевірки...",
+      welcome:
+        "Встав свій текст або есей (Forumbeitrag / Stellungnahme). Я оціню його за 4 критеріями C1, виправлю помилки та покажу конкретні покращення B2 → C1.",
+    },
+  };
+
+  let chatHistory = loadHistory();
+  let currentMode = localStorage.getItem(MODE_STORAGE_KEY) || "dialog";
+  if (!MODE_CONFIG[currentMode]) currentMode = "dialog";
+  let isSending = false;
+  let isExpanded = false;
+  let initialized = false;
+
+  function getApiKey() {
+    return (localStorage.getItem(STORAGE_KEY) || "").trim();
+  }
+
+  function saveApiKey(key) {
+    const clean = String(key || "").trim();
+    if (clean) {
+      localStorage.setItem(STORAGE_KEY, clean);
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+  }
+
+  function getModel() {
+    return localStorage.getItem(MODEL_STORAGE_KEY) || DEFAULT_MODEL;
+  }
+
+  function saveModel(model) {
+    localStorage.setItem(MODEL_STORAGE_KEY, model || DEFAULT_MODEL);
+  }
+
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.slice(-MAX_HISTORY) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveHistory() {
+    try {
+      localStorage.setItem(
+        HISTORY_STORAGE_KEY,
+        JSON.stringify(chatHistory.slice(-MAX_HISTORY))
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function getModuleTitle() {
+    try {
+      const mod = typeof activeModule === "function" ? activeModule() : null;
+      return (mod && mod.title) || "Goethe C1 / DTB C1 Beruf";
+    } catch {
+      return "Goethe C1";
+    }
+  }
+
+  function buildSystemPrompt(mode) {
+    const examName = getModuleTitle();
+    const base =
+      `Ти — персональний тренер із німецької мови рівня C1 (допомагаєш українській студентці перейти з B2 Beruf на ${examName}). ` +
+      `Відповідай структуровано, доброзичливо й по суті. Надавай перевагу живим колокаціям, Nomen-Verb-Verbindungen та конекторам рівня C1.`;
+
+    if (mode === "dialog") {
+      return (
+        `${base} Режим: вільний діалог німецькою. ` +
+        `Відповідай природною німецькою рівня C1 (2–4 речення + одне зустрічне запитання для підтримки розмови). ` +
+        `Якщо в репліці користувачки є помилки або формулювання рівня B1/B2, наприкінці додай короткий блок українською «💡 B2 → C1:» з 1–2 кращими варіантами.`
+      );
+    }
+    if (mode === "sprechen") {
+      return (
+        `${base} Режим: екзаменатор усної частини Sprechen (${examName}). ` +
+        `Спілкуйся німецькою як доброзичливий екзаменатор: якщо користувачка тільки починає, запропонуй актуальну тему іспиту й попроси висловити позицію. ` +
+        `Після її відповіді дай коротку реакцію німецькою + наступне уточнююче запитання (Rückfrage), а в кінці коротко підкажи 1–2 C1-Redemittel.`
+      );
+    }
+    if (mode === "explain") {
+      return (
+        `${base} Режим: пояснення граматики, лексики та нюансів уживання. ` +
+        `Пояснюй простою українською мовою без зайвого академічного жаргону. Завжди наводь 2–3 живі приклади речень німецькою рівня C1 із коротким перекладом.`
+      );
+    }
+    return (
+      `${base} Режим: перевірка письмового тексту (Schreiben ${examName}). ` +
+      `Оціни текст українською за 4 критеріями C1 (1–5 балів за кожен): 1) Виконання завдання, 2) Зв'язність тексту, 3) Словниковий запас і регістр, 4) Граматична точність. ` +
+      `Потім перелічи головні виправлення та запропонуй 2–3 готові C1-покращення у форматі «Було (B2) → Краще (C1)».`
+    );
+  }
+
+  function formatAiText(raw) {
+    let html = escapeHtml(raw || "");
+    html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+    html = html.replace(/\n/g, "<br />");
+    return html;
+  }
+
+  function cleanTextForSpeech(raw) {
+    return String(raw || "")
+      .replace(/[*_`#>]/g, "")
+      .replace(/💡\s*B2\s*→\s*C1:[\s\S]*$/i, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  async function callGeminiApi(history, mode) {
+    const apiKey = getApiKey();
+    if (!apiKey) {
+      throw new Error("NO_KEY");
+    }
+
+    const model = getModel();
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      model
+    )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    const contents = history.slice(-16).map((msg) => ({
+      role: msg.role === "assistant" ? "model" : "user",
+      parts: [{ text: msg.text }],
+    }));
+
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: buildSystemPrompt(mode) }],
+        },
+        contents,
+        generationConfig: {
+          temperature: mode === "schreiben" ? 0.4 : 0.7,
+          maxOutputTokens: 1200,
+        },
+      }),
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg = (data && data.error && data.error.message) || `HTTP ${res.status}`;
+      if (res.status === 400 || res.status === 401 || res.status === 403) {
+        throw new Error(`AUTH_ERROR:${msg}`);
+      }
+      if (res.status === 429) {
+        throw new Error("RATE_LIMIT");
+      }
+      throw new Error(msg);
+    }
+
+    const candidate = data && data.candidates && data.candidates[0];
+    const parts = candidate && candidate.content && candidate.content.parts;
+    const text = Array.isArray(parts)
+      ? parts.map((p) => p.text || "").join("").trim()
+      : "";
+
+    if (!text) {
+      throw new Error("Модель повернула порожню відповідь. Спробуй переформулювати запит.");
+    }
+    return text;
+  }
+
+  function updateKeyStatusUI() {
+    const hasKey = Boolean(getApiKey());
+    const statusBadge = document.getElementById("aiKeyStatusBadge");
+    const setupBanner = document.getElementById("aiSetupBanner");
+    const settingsBox = document.getElementById("aiSettingsPanel");
+    const keyInput = document.getElementById("aiApiKeyInput");
+    const modelSelect = document.getElementById("aiModelSelect");
+
+    if (statusBadge) {
+      statusBadge.textContent = hasKey ? "🔑 Ключ активний" : "⚙️ Потрібен ключ";
+      statusBadge.className = `ai-key-pill ${hasKey ? "ok" : "warn"}`;
+    }
+    if (setupBanner) {
+      setupBanner.hidden = hasKey;
+    }
+    if (keyInput && document.activeElement !== keyInput) {
+      keyInput.value = getApiKey();
+    }
+    if (modelSelect) {
+      modelSelect.value = getModel();
+    }
+    if (settingsBox && !hasKey && settingsBox.dataset.userToggled !== "1") {
+      settingsBox.hidden = false;
+    }
+  }
+
+  function renderModePills() {
+    document.querySelectorAll("[data-ai-mode]").forEach((btn) => {
+      const active = btn.dataset.aiMode === currentMode;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    const input = document.getElementById("aiChatInput");
+    if (input) {
+      input.placeholder = MODE_CONFIG[currentMode].placeholder;
+    }
+  }
+
+  function renderMessages() {
+    const box = document.getElementById("aiChatMessages");
+    if (!box) return;
+
+    const welcomeHtml = `
+      <div class="ai-msg assistant welcome">
+        <div class="ai-msg-avatar">🤖</div>
+        <div class="ai-msg-body">
+          <div class="ai-msg-text">${formatAiText(MODE_CONFIG[currentMode].welcome)}</div>
+        </div>
+      </div>
+    `;
+
+    const msgsHtml = chatHistory
+      .map((msg, idx) => {
+        if (msg.role === "user") {
+          return `
+            <div class="ai-msg user">
+              <div class="ai-msg-body">
+                <div class="ai-msg-text">${formatAiText(msg.text)}</div>
+              </div>
+            </div>
+          `;
+        }
+        const speechText = escapeHtml(cleanTextForSpeech(msg.text));
+        return `
+          <div class="ai-msg assistant" data-msg-idx="${idx}">
+            <div class="ai-msg-avatar">🤖</div>
+            <div class="ai-msg-body">
+              <div class="ai-msg-text">${formatAiText(msg.text)}</div>
+              <div class="ai-msg-actions">
+                <button type="button" class="ai-mini-btn" data-speak="${speechText}" title="Прослухати німецькою">🔊 Озвучити</button>
+                <button type="button" class="ai-mini-btn" data-ai-copy="${idx}" title="Скопіювати відповідь">📋 Копіювати</button>
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    const typingHtml = isSending
+      ? `
+        <div class="ai-msg assistant typing">
+          <div class="ai-msg-avatar">🤖</div>
+          <div class="ai-msg-body">
+            <div class="ai-typing-dots"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      `
+      : "";
+
+    box.innerHTML = welcomeHtml + msgsHtml + typingHtml;
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function handleSend() {
+    if (isSending) return;
+    const input = document.getElementById("aiChatInput");
+    const sendBtn = document.getElementById("aiChatSendBtn");
+    if (!input) return;
+
+    const text = input.value.trim();
+    if (!text) return;
+
+    if (!getApiKey()) {
+      const settingsBox = document.getElementById("aiSettingsPanel");
+      if (settingsBox) settingsBox.hidden = false;
+      showToast("Спочатку встав безкоштовний ключ Gemini у налаштуваннях ⚙️", "gold");
+      return;
+    }
+
+    chatHistory.push({ role: "user", text });
+    saveHistory();
+    input.value = "";
+    input.style.height = "auto";
+
+    isSending = true;
+    if (sendBtn) sendBtn.disabled = true;
+    renderMessages();
+
+    try {
+      const reply = await callGeminiApi(chatHistory, currentMode);
+      chatHistory.push({ role: "assistant", text: reply });
+      saveHistory();
+    } catch (err) {
+      const msg = String((err && err.message) || err || "");
+      let friendly = `Помилка з'єднання з Gemini: ${msg}`;
+      if (msg === "NO_KEY") {
+        friendly = "Не вказано API-ключ. Відкрий ⚙️ налаштування вгорі та встав ключ Google AI Studio.";
+      } else if (msg.startsWith("AUTH_ERROR:")) {
+        friendly =
+          "Ключ Gemini не підійшов або заблокований. Перевір, чи правильно скопійований ключ у налаштуваннях ⚙️.";
+      } else if (msg === "RATE_LIMIT") {
+        friendly =
+          "Перевищено ліміт безкоштовних запитів на хвилину. Зачекай 15–20 секунд і спробуй ще раз.";
+      } else if (msg.includes("Failed to fetch")) {
+        friendly = "Немає інтернет-з'єднання або браузер заблокував запит.";
+      }
+      chatHistory.push({ role: "assistant", text: `⚠️ ${friendly}` });
+      saveHistory();
+    } finally {
+      isSending = false;
+      if (sendBtn) sendBtn.disabled = false;
+      renderMessages();
+      input.focus();
+    }
+  }
+
+  function openAiChat(mode) {
+    const drawer = document.getElementById("aiChatDrawer");
+    if (!drawer) return;
+    if (mode && MODE_CONFIG[mode]) {
+      currentMode = mode;
+      localStorage.setItem(MODE_STORAGE_KEY, currentMode);
+      renderModePills();
+    }
+    drawer.hidden = false;
+    updateKeyStatusUI();
+    renderMessages();
+    const input = document.getElementById("aiChatInput");
+    if (input) setTimeout(() => input.focus(), 60);
+  }
+
+  function closeAiChat() {
+    const drawer = document.getElementById("aiChatDrawer");
+    if (drawer) drawer.hidden = true;
+  }
+
+  function initAiChat() {
+    if (initialized) return;
+    initialized = true;
+
+    const fab = document.getElementById("aiChatFab");
+    const drawer = document.getElementById("aiChatDrawer");
+    const closeBtn = document.getElementById("aiChatCloseBtn");
+    const expandBtn = document.getElementById("aiChatExpandBtn");
+    const clearBtn = document.getElementById("aiChatClearBtn");
+    const settingsToggleBtn = document.getElementById("aiSettingsToggleBtn");
+    const settingsPanel = document.getElementById("aiSettingsPanel");
+    const saveKeyBtn = document.getElementById("aiSaveKeyBtn");
+    const clearKeyBtn = document.getElementById("aiClearKeyBtn");
+    const modelSelect = document.getElementById("aiModelSelect");
+    const form = document.getElementById("aiChatForm");
+    const input = document.getElementById("aiChatInput");
+    const openFromExamBtn = document.getElementById("openAiChatFromExamBtn");
+    const openSettingsFromBannerBtn = document.getElementById("aiOpenSettingsBannerBtn");
+
+    if (fab) {
+      fab.addEventListener("click", () => {
+        if (drawer && !drawer.hidden) {
+          closeAiChat();
+        } else {
+          openAiChat();
+        }
+      });
+    }
+
+    if (openFromExamBtn) {
+      openFromExamBtn.addEventListener("click", () => openAiChat("schreiben"));
+    }
+
+    if (closeBtn) closeBtn.addEventListener("click", closeAiChat);
+
+    if (expandBtn && drawer) {
+      expandBtn.addEventListener("click", () => {
+        isExpanded = !isExpanded;
+        drawer.classList.toggle("expanded", isExpanded);
+        expandBtn.textContent = isExpanded ? "🗗" : "⛶";
+        expandBtn.title = isExpanded ? "Зменшити вікно" : "Розгорнути на весь екран";
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        chatHistory = [];
+        saveHistory();
+        renderMessages();
+        showToast("Діалог очищено", "blue");
+      });
+    }
+
+    const toggleSettings = () => {
+      if (!settingsPanel) return;
+      settingsPanel.dataset.userToggled = "1";
+      settingsPanel.hidden = !settingsPanel.hidden;
+    };
+
+    if (settingsToggleBtn) settingsToggleBtn.addEventListener("click", toggleSettings);
+    if (openSettingsFromBannerBtn) {
+      openSettingsFromBannerBtn.addEventListener("click", () => {
+        if (settingsPanel) {
+          settingsPanel.dataset.userToggled = "1";
+          settingsPanel.hidden = false;
+        }
+      });
+    }
+
+    if (saveKeyBtn) {
+      saveKeyBtn.addEventListener("click", () => {
+        const keyInput = document.getElementById("aiApiKeyInput");
+        const val = keyInput ? keyInput.value.trim() : "";
+        if (!val) {
+          showToast("Встав ключ перед збереженням", "gold");
+          return;
+        }
+        saveApiKey(val);
+        if (settingsPanel) settingsPanel.hidden = true;
+        updateKeyStatusUI();
+        showToast("Ключ Gemini збережено в браузері!", "green");
+      });
+    }
+
+    if (clearKeyBtn) {
+      clearKeyBtn.addEventListener("click", () => {
+        saveApiKey("");
+        const keyInput = document.getElementById("aiApiKeyInput");
+        if (keyInput) keyInput.value = "";
+        updateKeyStatusUI();
+        showToast("Ключ видалено", "blue");
+      });
+    }
+
+    if (modelSelect) {
+      modelSelect.addEventListener("change", () => {
+        saveModel(modelSelect.value);
+        showToast(`Обрано модель: ${modelSelect.value}`, "blue");
+      });
+    }
+
+    document.querySelectorAll("[data-ai-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentMode = btn.dataset.aiMode;
+        localStorage.setItem(MODE_STORAGE_KEY, currentMode);
+        renderModePills();
+        renderMessages();
+      });
+    });
+
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        handleSend();
+      });
+    }
+
+    if (input) {
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          handleSend();
+        }
+      });
+      input.addEventListener("input", () => {
+        input.style.height = "auto";
+        input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
+      });
+    }
+
+    document.addEventListener("click", async (e) => {
+      const copyBtn = e.target.closest("[data-ai-copy]");
+      if (!copyBtn) return;
+      const idx = Number(copyBtn.dataset.aiCopy);
+      const item = chatHistory[idx];
+      if (!item) return;
+      try {
+        await navigator.clipboard.writeText(item.text);
+        showToast("Відповідь скопійовано!", "green");
+      } catch {
+        showToast("Не вдалося скопіювати автоматично", "gold");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer && !drawer.hidden) {
+        closeAiChat();
+      }
+    });
+
+    renderModePills();
+    updateKeyStatusUI();
+    renderMessages();
+  }
+
+  window.openAiChat = openAiChat;
+  window.initAiChat = initAiChat;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAiChat);
+  } else {
+    initAiChat();
+  }
+})();

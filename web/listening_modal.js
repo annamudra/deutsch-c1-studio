@@ -282,6 +282,7 @@
           translation_uk: p.translation_uk || "",
           example: "",
           note: p.note || "",
+          source: "Hören",
         });
         btn.disabled = true;
         btn.textContent = "✓ У словничку";

@@ -500,6 +500,7 @@
           translation_uk: trans,
           example: selectedCustomWord.example,
           note: `З тексту: ${activeText.title}`,
+          source: "Lesen",
         });
         if (res.error) {
           showToast(res.error, "gold");
@@ -562,6 +563,7 @@
           translation_uk: selectedItem.translation_uk,
           example: selectedItem.example,
           note: selectedItem.note || "",
+          source: "Lesen",
         });
         if (res.error) {
           showToast(res.error, "gold");

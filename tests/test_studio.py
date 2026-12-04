@@ -408,6 +408,24 @@ class ApiIntegrationTests(unittest.TestCase):
         toggled = next(w for w in res_t["vocab"]["words"] if w["id"] == added["id"])
         self.assertEqual(toggled["status"], "mastered")
 
+        # Update word
+        status_u, res_u = self._post(
+            "/api/vocab/update",
+            {
+                "id": added["id"],
+                "word": "die Zumutung",
+                "level": "B2",
+                "translation_uk": "надмірна вимога",
+                "example": "Das ist eine Zumutung.",
+                "note": "оновлено",
+            },
+        )
+        self.assertEqual(status_u, 200)
+        updated = next(w for w in res_u["vocab"]["words"] if w["id"] == added["id"])
+        self.assertEqual(updated["level"], "B2")
+        self.assertEqual(updated["translation_uk"], "надмірна вимога")
+        self.assertEqual(updated["note"], "оновлено")
+
         # Delete word
         status_d, res_d = self._post("/api/vocab/delete", {"id": added["id"]})
         self.assertEqual(status_d, 200)
