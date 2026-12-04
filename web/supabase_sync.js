@@ -125,7 +125,20 @@
       days[date] = !other || (entry && (entry.xp || 0) >= (other.xp || 0)) ? entry : other;
     }
     merged.daily_activity = days;
-    merged.level_history = unionByJson(l.level_history, r.level_history);
+    const lReset = String(l.tests_reset_at || "");
+    const rReset = String(r.tests_reset_at || "");
+    if (lReset !== rReset) {
+      const winner = lReset > rReset ? l : r;
+      merged.tests_reset_at = winner.tests_reset_at;
+      merged.last_level_check = winner.last_level_check ?? null;
+      merged.level_history = Array.isArray(winner.level_history) ? [...winner.level_history] : [];
+      merged.b2_audit = winner.b2_audit ?? null;
+      if (winner.current_level_cefr) {
+        merged.current_level_cefr = winner.current_level_cefr;
+      }
+    } else {
+      merged.level_history = unionByJson(l.level_history, r.level_history);
+    }
     return merged;
   }
 

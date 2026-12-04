@@ -614,6 +614,16 @@ function renderJourneyHero() {
     }
   }
 
+  const resetTestsBtn = document.getElementById("resetTestsBtn");
+  if (resetTestsBtn) {
+    const hasTests = Boolean(
+      p.last_level_check ||
+        p.b2_audit ||
+        (Array.isArray(p.level_history) && p.level_history.length > 0)
+    );
+    resetTestsBtn.hidden = !hasTests;
+  }
+
   document.getElementById("roadmapNodes").innerHTML = levels
     .map((lvl) => {
       const cls =
@@ -1273,6 +1283,22 @@ async function init() {
       if (typeof window.openB2AuditModal === "function") {
         window.openB2AuditModal();
       }
+    });
+  }
+
+  const resetTestsBtn = document.getElementById("resetTestsBtn");
+  if (resetTestsBtn) {
+    resetTestsBtn.addEventListener("click", async () => {
+      if (
+        !window.confirm(
+          "Видалити результати тесту на рівень та аудиту B2? (XP, картки та інші досягнення залишаться)"
+        )
+      ) {
+        return;
+      }
+      state = await apiPost("/api/reset-tests", {});
+      renderAll();
+      showToast("🗑️ Результати тестів видалено", "blue");
     });
   }
 

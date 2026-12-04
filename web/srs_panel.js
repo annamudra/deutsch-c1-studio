@@ -4,12 +4,31 @@
   let srsCategoryFilter = "all";
   let srsSessionDone = 0;
   let srsLastSnapshot = null;
+  let srsShuffleRanks = new Map();
+
+  function getShuffleRank(id) {
+    if (!srsShuffleRanks.has(id)) {
+      srsShuffleRanks.set(id, Math.random());
+    }
+    return srsShuffleRanks.get(id);
+  }
+
+  function reshuffleSrsQueue() {
+    srsShuffleRanks = new Map();
+  }
 
   function getDueCards() {
     if (!state || !state.srs) return [];
-    return (state.srs.cards || []).filter(
+    const due = (state.srs.cards || []).filter(
       (c) => (c.next_review || "") <= state.today
     );
+    // Prioritize less-familiar cards first (smaller interval_days) with randomized order inside each tier
+    return due.slice().sort((a, b) => {
+      const ia = Number(a.interval_days || 1);
+      const ib = Number(b.interval_days || 1);
+      if (ia !== ib) return ia - ib;
+      return getShuffleRank(a.id) - getShuffleRank(b.id);
+    });
   }
 
   function getFilteredDueCards() {
@@ -86,6 +105,7 @@
               ? `<button type="button" id="srsUndoBtn" class="btn secondary sm" title="Повернути попередню картку (Z)">↩ Скасувати</button>`
               : ""
           }
+          <button type="button" id="srsShuffleBtn" class="btn secondary sm" title="Перемішати картки у черзі">🔀 Перемішати</button>
         </div>
       </div>
     `;
@@ -115,6 +135,16 @@
     const undoBtn = document.getElementById("srsUndoBtn");
     if (undoBtn) {
       undoBtn.addEventListener("click", undoLastSrsReview);
+    }
+
+    const shuffleBtn = document.getElementById("srsShuffleBtn");
+    if (shuffleBtn) {
+      shuffleBtn.addEventListener("click", () => {
+        reshuffleSrsQueue();
+        revealAnswer = false;
+        renderSrs();
+        showToast("🔀 Чергу карток перемішано!", "blue");
+      });
     }
   }
 

@@ -1,6 +1,9 @@
 /* B2 Level Audit & Gap-Closing Study Modal */
 
 (function () {
+  const SEEN_KEY = "c1_b2_seen_ids";
+  const QUESTIONS_PER_TOPIC = 3;
+
   let stepMode = "overview"; // "overview" | "quiz" | "study_gap"
   let activeTopicIds = null; // null = all topics, or array of topic IDs
   let flatQuestions = [];
@@ -8,6 +11,33 @@
   let answers = {};
   let selectedOpt = null;
   let studyTopicId = null;
+
+  function shuffleArr(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function loadSeenSet() {
+    try {
+      const raw = localStorage.getItem(SEEN_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(parsed) ? parsed : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveSeenSet(set) {
+    try {
+      localStorage.setItem(SEEN_KEY, JSON.stringify([...set]));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }
 
   function modalEl() {
     return document.getElementById("b2AuditModalOverlay");
@@ -28,17 +58,33 @@
     const topics = getTopics();
     activeTopicIds = topicIdsOrNull;
     const allowed = topicIdsOrNull ? new Set(topicIdsOrNull) : null;
+    const seen = loadSeenSet();
     flatQuestions = [];
     for (const t of topics) {
       if (allowed && !allowed.has(t.id)) continue;
-      for (const q of t.questions || []) {
+      const pool = t.questions || [];
+      let picked = shuffleArr(pool.filter((q) => !seen.has(q.id)));
+      if (picked.length < QUESTIONS_PER_TOPIC) {
+        for (const q of pool) seen.delete(q.id);
+        const rest = shuffleArr(
+          pool.filter((q) => !picked.some((p) => p.id === q.id))
+        );
+        picked = picked.concat(rest);
+      }
+      const chosen = picked.slice(0, QUESTIONS_PER_TOPIC);
+      for (const q of chosen) {
+        seen.add(q.id);
         flatQuestions.push({
           ...q,
           topic_id: t.id,
           topic_title: t.title,
+          shuffledOptions: shuffleArr(
+            (q.options || []).map((text, origIdx) => ({ text, origIdx }))
+          ),
         });
       }
     }
+    saveSeenSet(seen);
     if (flatQuestions.length === 0) return;
     stepMode = "quiz";
     qIndex = 0;
@@ -106,7 +152,10 @@
         .map((t) => {
           const r = resultMap.get(t.id);
           const statusBadge = !r
-            ? `<span class="pill neutral">${(t.questions || []).length} пит.</span>`
+            ? `<span class="pill neutral">${Math.min(
+                QUESTIONS_PER_TOPIC,
+                (t.questions || []).length
+              )} із ${(t.questions || []).length} пит.</span>`
             : r.has_gap
             ? `<span class="pill gold">Пробіл · ${r.correct}/${r.total} (${r.pct}%)</span>`
             : `<span class="pill green">✓ ${r.correct}/${r.total} (100%)</span>`;
@@ -177,7 +226,9 @@
                 ? `<button type="button" class="btn gold" id="b2RetestGapsBtn">🔁 Перевірити прогалини (${gaps.length})</button>`
                 : ""
             }
-            <button type="button" class="btn blue" id="b2StartAllBtn">▶ Пройти весь аудит B2 (${totalQ} пит.)</button>
+            <button type="button" class="btn blue" id="b2StartAllBtn">▶ Пройти весь аудит B2 (${
+              topics.length * QUESTIONS_PER_TOPIC
+            } із ${totalQ} пит.)</button>
           </div>
         </div>
       `;
@@ -279,19 +330,23 @@
     badge.textContent = `Питання ${qIndex + 1} / ${flatQuestions.length}`;
     badge.className = "pill blue";
 
-    const optionsHtml = (q.options || [])
-      .map((opt, idx) => {
+    const opts =
+      q.shuffledOptions ||
+      (q.options || []).map((text, origIdx) => ({ text, origIdx }));
+
+    const optionsHtml = opts
+      .map((optObj, displayIdx) => {
         let cls = "quiz-option";
         if (answered) {
-          if (idx === q.correct_index) cls += " correct";
-          else if (idx === selectedOpt) cls += " wrong";
+          if (optObj.origIdx === q.correct_index) cls += " correct";
+          else if (optObj.origIdx === selectedOpt) cls += " wrong";
         }
         return `
-          <button type="button" class="${cls}" data-b2-opt="${idx}" ${
+          <button type="button" class="${cls}" data-b2-opt="${optObj.origIdx}" ${
           answered ? "disabled" : ""
         }>
-            <span class="quiz-opt-num">${idx + 1}</span>
-            <span>${escapeHtml(opt)}</span>
+            <span class="quiz-opt-num">${displayIdx + 1}</span>
+            <span>${escapeHtml(optObj.text)}</span>
           </button>
         `;
       })
@@ -363,6 +418,7 @@
           const res = await apiPost("/api/b2-audit/submit", {
             answers,
             topic_ids: activeTopicIds,
+            question_ids: flatQuestions.map((item) => item.id),
           });
           state = res;
           stepMode = "overview";

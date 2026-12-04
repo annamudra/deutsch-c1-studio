@@ -287,11 +287,15 @@ def build_state_payload() -> dict[str, Any]:
 
 
 def evaluate_b2_audit(
-    answers: dict[str, int], b2_data: dict[str, Any], topic_ids: list[str] | None = None
+    answers: dict[str, int],
+    b2_data: dict[str, Any],
+    topic_ids: list[str] | None = None,
+    question_ids: list[str] | None = None,
 ) -> dict[str, Any]:
     """Evaluate B2 topic mastery and identify specific grammar/lexical gaps."""
     topics = b2_data.get("topics", [])
     selected_set = set(topic_ids) if topic_ids else None
+    q_filter = set(question_ids) if question_ids else None
     topic_results: list[dict[str, Any]] = []
     gaps: list[str] = []
     total_q = 0
@@ -302,6 +306,8 @@ def evaluate_b2_audit(
         if selected_set is not None and tid not in selected_set:
             continue
         questions = topic.get("questions", [])
+        if q_filter is not None:
+            questions = [q for q in questions if str(q.get("id", "")) in q_filter]
         correct = 0
         for q in questions:
             qid = str(q.get("id", ""))
@@ -338,10 +344,15 @@ def evaluate_b2_audit(
 
 
 def evaluate_level_test(
-    answers: dict[str, int], level_test_data: dict[str, Any]
+    answers: dict[str, int],
+    level_test_data: dict[str, Any],
+    question_ids: list[str] | None = None,
 ) -> dict[str, Any]:
     """Score a diagnostic placement test and determine estimated CEFR level."""
     questions = level_test_data.get("questions", [])
+    if question_ids is not None:
+        q_filter = set(question_ids)
+        questions = [q for q in questions if str(q.get("id", "")) in q_filter]
     total_count = len(questions)
     correct_count = 0
     earned_weight = 0
@@ -874,7 +885,13 @@ class StudioHandler(SimpleHTTPRequestHandler):
                 except (TypeError, ValueError):
                     continue
 
-            result = evaluate_level_test(parsed_answers, level_test_data)
+            q_ids_raw = body.get("question_ids")
+            selected_q_ids = (
+                [str(qid) for qid in q_ids_raw] if isinstance(q_ids_raw, list) else None
+            )
+            result = evaluate_level_test(
+                parsed_answers, level_test_data, question_ids=selected_q_ids
+            )
             profile = read_json(CORE_DIR / "profile.json")
             prev_check = profile.get("last_level_check") or {}
             today_iso = dt.date.today().isoformat()
@@ -927,7 +944,16 @@ class StudioHandler(SimpleHTTPRequestHandler):
             selected_topics = (
                 [str(t) for t in topic_ids] if isinstance(topic_ids, list) else None
             )
-            result = evaluate_b2_audit(parsed_answers, b2_data, topic_ids=selected_topics)
+            q_ids_raw = body.get("question_ids")
+            selected_q_ids = (
+                [str(qid) for qid in q_ids_raw] if isinstance(q_ids_raw, list) else None
+            )
+            result = evaluate_b2_audit(
+                parsed_answers,
+                b2_data,
+                topic_ids=selected_topics,
+                question_ids=selected_q_ids,
+            )
             profile = read_json(CORE_DIR / "profile.json")
             prev_audit = profile.get("b2_audit") or {}
             today_iso = dt.date.today().isoformat()
@@ -965,6 +991,17 @@ class StudioHandler(SimpleHTTPRequestHandler):
             payload = build_state_payload()
             payload["b2_audit_result"] = {**result, "xp_earned": xp_earned}
             self._send_json(HTTPStatus.OK, payload)
+            return
+
+        if self.path == "/api/reset-tests":
+            profile = read_json(CORE_DIR / "profile.json")
+            profile["last_level_check"] = None
+            profile["level_history"] = []
+            profile["b2_audit"] = None
+            profile["current_level_cefr"] = "B2 Beruf"
+            profile["tests_reset_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+            write_json(CORE_DIR / "profile.json", profile)
+            self._send_json(HTTPStatus.OK, build_state_payload())
             return
 
         if self.path == "/api/vocab/add":

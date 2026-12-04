@@ -436,7 +436,8 @@
 
     if (url === "/api/level-test/submit") {
       const bank = st.level_test || {};
-      const questions = bank.questions || [];
+      const qFilter = Array.isArray(body.question_ids) ? new Set(body.question_ids) : null;
+      const questions = (bank.questions || []).filter((q) => !qFilter || qFilter.has(q.id));
       const answers = body.answers || {};
       let correct = 0;
       let earnedWeight = 0;
@@ -534,13 +535,14 @@
       const topics = bank.topics || [];
       const answers = body.answers || {};
       const selected = Array.isArray(body.topic_ids) ? new Set(body.topic_ids) : null;
+      const qFilter = Array.isArray(body.question_ids) ? new Set(body.question_ids) : null;
       const prevAudit = st.profile.b2_audit || {};
       const alreadyToday = prevAudit.date === today;
 
       const evaluated = topics
         .filter((t) => !selected || selected.has(t.id))
         .map((t) => {
-          const qs = t.questions || [];
+          const qs = (t.questions || []).filter((q) => !qFilter || qFilter.has(q.id));
           let c = 0;
           const details = qs.map((q) => {
             const ch = answers[q.id];
@@ -579,6 +581,16 @@
       if (xpEarned > 0) applyGamification(st, xpEarned);
       saveState(st);
       return { ...st, b2_audit_result: { ...result, xp_earned: xpEarned } };
+    }
+
+    if (url === "/api/reset-tests") {
+      st.profile.last_level_check = null;
+      st.profile.level_history = [];
+      st.profile.b2_audit = null;
+      st.profile.current_level_cefr = "B2 Beruf";
+      st.profile.tests_reset_at = new Date().toISOString();
+      saveState(st);
+      return st;
     }
 
     if (url === "/api/vocab/add") {

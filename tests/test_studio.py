@@ -292,7 +292,7 @@ class ApiIntegrationTests(unittest.TestCase):
     def test_level_test_submit_and_xp_cap(self) -> None:
         state = self._get("/api/state")
         questions = state["level_test"]["questions"]
-        self.assertEqual(len(questions), 14)
+        self.assertGreaterEqual(len(questions), 14)
 
         all_correct = {q["id"]: q["correct_index"] for q in questions}
         status, res = self._post("/api/level-test/submit", {"answers": all_correct})
@@ -341,6 +341,26 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertEqual(audit2["gaps"], [])
         self.assertEqual(audit2["overall_pct"], 100)
         self.assertEqual(audit2["xp_earned"], 0)
+
+    def test_subset_question_ids_and_reset_tests(self) -> None:
+        state = self._get("/api/state")
+        lt_subset = state["level_test"]["questions"][:14]
+        lt_answers = {q["id"]: q["correct_index"] for q in lt_subset}
+        status, res = self._post(
+            "/api/level-test/submit",
+            {"answers": lt_answers, "question_ids": [q["id"] for q in lt_subset]},
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(res["level_test_result"]["total"], 14)
+        self.assertEqual(res["level_test_result"]["score_pct"], 100)
+
+        xp_before_reset = res["profile"]["xp"]
+        status_r, res_r = self._post("/api/reset-tests", {})
+        self.assertEqual(status_r, 200)
+        self.assertIsNone(res_r["profile"]["last_level_check"])
+        self.assertEqual(res_r["profile"]["level_history"], [])
+        self.assertIsNone(res_r["profile"]["b2_audit"])
+        self.assertEqual(res_r["profile"]["xp"], xp_before_reset)
 
     def test_vocab_add_toggle_and_delete(self) -> None:
         state = self._get("/api/state")

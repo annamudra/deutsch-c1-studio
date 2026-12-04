@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -50,6 +51,19 @@ def build_docs() -> None:
 
     # Disable Jekyll processing on GitHub Pages
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
+
+    # Bust browser/CDN cache for local CSS/JS assets on every build
+    build_ver = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M%S")
+    docs_index = DOCS_DIR / "index.html"
+    if docs_index.exists():
+        html = docs_index.read_text(encoding="utf-8")
+        html = re.sub(
+            r'((?:href|src)=")(?!https?:)([^"?]+\.(?:css|js))(")',
+            rf"\1\2?v={build_ver}\3",
+            html,
+        )
+        docs_index.write_text(html, encoding="utf-8")
+
     print(f"Built static GitHub Pages bundle in {DOCS_DIR}")
 
 

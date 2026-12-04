@@ -1,11 +1,104 @@
 /* Diagnostic Placement Level Test Modal (B1 -> B2 -> C1) */
 
 (function () {
+  const SEEN_KEY = "c1_lt_seen_ids";
+  const TIER_QUOTAS = { B1: 3, B2: 3, "B2+": 2, C1: 6 };
+  const SESSION_SIZE = 14;
+
   let stepMode = "intro"; // "intro" | "question" | "result"
+  let sessionQuestions = [];
   let qIndex = 0;
   let answers = {};
   let selectedOpt = null;
   let lastResult = null;
+
+  function shuffleArr(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function loadSeenSet() {
+    try {
+      const raw = localStorage.getItem(SEEN_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(parsed) ? parsed : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveSeenSet(set) {
+    try {
+      localStorage.setItem(SEEN_KEY, JSON.stringify([...set]));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }
+
+  function prepareSessionQuestions(allQuestions) {
+    const bank = allQuestions || [];
+    if (bank.length <= SESSION_SIZE) {
+      return shuffleArr(bank).map((q) => ({
+        ...q,
+        shuffledOptions: shuffleArr(
+          (q.options || []).map((text, origIdx) => ({ text, origIdx }))
+        ),
+      }));
+    }
+
+    const seen = loadSeenSet();
+    const chosen = [];
+    const chosenIds = new Set();
+
+    const byTier = { B1: [], B2: [], "B2+": [], C1: [] };
+    for (const q of bank) {
+      const tier = byTier[q.cefr] ? q.cefr : "B2";
+      byTier[tier].push(q);
+    }
+
+    for (const [tier, quota] of Object.entries(TIER_QUOTAS)) {
+      const pool = byTier[tier] || [];
+      let unseen = shuffleArr(pool.filter((q) => !seen.has(q.id)));
+      if (unseen.length < quota) {
+        // Clear seen flags for this tier when exhausted and top up with remaining
+        for (const q of pool) seen.delete(q.id);
+        const rest = shuffleArr(
+          pool.filter((q) => !unseen.some((u) => u.id === q.id))
+        );
+        unseen = unseen.concat(rest);
+      }
+      for (const q of unseen.slice(0, quota)) {
+        chosen.push(q);
+        chosenIds.add(q.id);
+      }
+    }
+
+    // Fill up to SESSION_SIZE if any tier had fewer questions than quota
+    if (chosen.length < SESSION_SIZE) {
+      const remaining = shuffleArr(bank.filter((q) => !chosenIds.has(q.id)));
+      for (const q of remaining.slice(0, SESSION_SIZE - chosen.length)) {
+        chosen.push(q);
+      }
+    }
+
+    // Keep natural progression B1 -> B2 -> B2+ -> C1
+    const tierOrder = { B1: 0, B2: 1, "B2+": 2, C1: 3 };
+    chosen.sort((a, b) => (tierOrder[a.cefr] ?? 1) - (tierOrder[b.cefr] ?? 1));
+
+    for (const q of chosen) seen.add(q.id);
+    saveSeenSet(seen);
+
+    return chosen.map((q) => ({
+      ...q,
+      shuffledOptions: shuffleArr(
+        (q.options || []).map((text, origIdx) => ({ text, origIdx }))
+      ),
+    }));
+  }
 
   function modalEl() {
     return document.getElementById("levelTestModalOverlay");
@@ -34,7 +127,11 @@
     if (!body || !state) return;
 
     const testData = state.level_test || {};
-    const questions = testData.questions || [];
+    const bankQuestions = testData.questions || [];
+    const questions =
+      sessionQuestions.length > 0
+        ? sessionQuestions
+        : bankQuestions.slice(0, SESSION_SIZE);
     const xpReward = testData.xp_reward || 30;
     const prevCheck = state.profile && state.profile.last_level_check;
 
@@ -45,6 +142,7 @@
     badge.className = `pill ${stepMode === "result" ? "green" : "purple"}`;
 
     if (stepMode === "intro") {
+      const perRunCount = Math.min(SESSION_SIZE, bankQuestions.length);
       body.innerHTML = `
         <p class="lesson-summary">${escapeHtml(
           testData.description ||
@@ -52,8 +150,8 @@
         )}</p>
         <div class="level-test-stats-grid">
           <div class="lt-stat-box">
-            <strong>${questions.length}</strong>
-            <span class="muted">запитань (B1 → C1)</span>
+            <strong>${perRunCount}</strong>
+            <span class="muted">нових питань (із ${bankQuestions.length})</span>
           </div>
           <div class="lt-stat-box">
             <strong>~4 хв</strong>
@@ -77,7 +175,7 @@
         <div class="lesson-footer">
           <button type="button" class="btn secondary" id="ltCancelBtn">Пізніше</button>
           <button type="button" class="btn purple" id="ltStartBtn" ${
-            questions.length === 0 ? "disabled" : ""
+            bankQuestions.length === 0 ? "disabled" : ""
           }>Почати тест →</button>
         </div>
       `;
@@ -88,6 +186,7 @@
       const startBtn = document.getElementById("ltStartBtn");
       if (startBtn) {
         startBtn.addEventListener("click", () => {
+          sessionQuestions = prepareSessionQuestions(bankQuestions);
           stepMode = "question";
           qIndex = 0;
           answers = {};
@@ -103,20 +202,23 @@
       const pct = Math.round(((qIndex + (selectedOpt !== null ? 1 : 0)) / questions.length) * 100);
       const answered = selectedOpt !== null;
       const isCorrect = selectedOpt === q.correct_index;
+      const opts =
+        q.shuffledOptions ||
+        (q.options || []).map((text, origIdx) => ({ text, origIdx }));
 
-      const optionsHtml = (q.options || [])
-        .map((opt, idx) => {
+      const optionsHtml = opts
+        .map((optObj, displayIdx) => {
           let cls = "quiz-option";
           if (answered) {
-            if (idx === q.correct_index) cls += " correct";
-            else if (idx === selectedOpt) cls += " wrong";
+            if (optObj.origIdx === q.correct_index) cls += " correct";
+            else if (optObj.origIdx === selectedOpt) cls += " wrong";
           }
           return `
-            <button type="button" class="${cls}" data-lt-opt="${idx}" ${
+            <button type="button" class="${cls}" data-lt-opt="${optObj.origIdx}" ${
             answered ? "disabled" : ""
           }>
-              <span class="quiz-opt-num">${idx + 1}</span>
-              <span>${escapeHtml(opt)}</span>
+              <span class="quiz-opt-num">${displayIdx + 1}</span>
+              <span>${escapeHtml(optObj.text)}</span>
             </button>
           `;
         })
@@ -186,7 +288,10 @@
           } else {
             nextBtn.disabled = true;
             nextBtn.textContent = "Рахую результат...";
-            const res = await apiPost("/api/level-test/submit", { answers });
+            const res = await apiPost("/api/level-test/submit", {
+              answers,
+              question_ids: questions.map((item) => item.id),
+            });
             state = res;
             lastResult = res.level_test_result || res.profile.last_level_check;
             stepMode = "result";
@@ -260,6 +365,7 @@
     `;
 
     document.getElementById("ltRetakeBtn").addEventListener("click", () => {
+      sessionQuestions = prepareSessionQuestions(bankQuestions);
       stepMode = "question";
       qIndex = 0;
       answers = {};
