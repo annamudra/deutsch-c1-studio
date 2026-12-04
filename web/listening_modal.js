@@ -157,7 +157,10 @@
     }
 
     body.innerHTML = `
-      <div class="listening-track-strip">${trackPills}</div>
+      <div class="listening-track-strip">
+        ${trackPills}
+        <button type="button" class="listening-track-pill ai-gen-tab-btn" id="listeningAiGenBtn">✨ Нове аудіо з ШІ</button>
+      </div>
 
       <div class="listening-player-card">
         <div class="srs-tags" style="margin-bottom:8px;">
@@ -211,6 +214,29 @@
     body.querySelectorAll("[data-track-id]").forEach((btn) => {
       btn.addEventListener("click", () => selectTrack(btn.dataset.trackId));
     });
+
+    const aiGenBtn = body.querySelector("#listeningAiGenBtn");
+    if (aiGenBtn) {
+      aiGenBtn.addEventListener("click", async () => {
+        if (typeof window.generateAiListeningTrack !== "function") return;
+        aiGenBtn.disabled = true;
+        aiGenBtn.textContent = "⏳ Генерую...";
+        try {
+          const item = await window.generateAiListeningTrack();
+          if (item) {
+            selectTrack(item.id);
+            showToast("✨ Нове аудіо-завдання готове!", "green");
+          }
+        } catch (err) {
+          const msg =
+            typeof window.friendlyGeminiError === "function"
+              ? window.friendlyGeminiError(err)
+              : String((err && err.message) || err);
+          showToast(msg, "gold");
+          renderBody();
+        }
+      });
+    }
 
     body.querySelectorAll("[data-speed]").forEach((btn) => {
       btn.addEventListener("click", () => {

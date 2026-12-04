@@ -234,7 +234,10 @@
     );
 
     body.innerHTML = `
-      <div class="listening-track-strip">${taskPills}</div>
+      <div class="listening-track-strip">
+        ${taskPills}
+        <button type="button" class="listening-track-pill ai-gen-tab-btn" id="speakingAiGenBtn">✨ Нова тема з ШІ</button>
+      </div>
 
       <div class="speaking-topic-card">
         <div class="srs-tags" style="margin-bottom:6px;">
@@ -297,6 +300,32 @@
     body.querySelectorAll("[data-sp-task]").forEach((btn) => {
       btn.addEventListener("click", () => selectTask(btn.dataset.spTask));
     });
+
+    const spAiGenBtn = body.querySelector("#speakingAiGenBtn");
+    if (spAiGenBtn) {
+      spAiGenBtn.addEventListener("click", async () => {
+        if (typeof window.generateAiSpeakingTask !== "function") return;
+        spAiGenBtn.disabled = true;
+        spAiGenBtn.textContent = "⏳ Генерую...";
+        try {
+          const item = await window.generateAiSpeakingTask();
+          if (item) {
+            if (typeof window.renderExamPanel === "function") {
+              window.renderExamPanel();
+            }
+            selectTask(item.id);
+            showToast("✨ Нову тему Sprechen згенеровано!", "green");
+          }
+        } catch (err) {
+          const msg =
+            typeof window.friendlyGeminiError === "function"
+              ? window.friendlyGeminiError(err)
+              : String((err && err.message) || err);
+          showToast(msg, "gold");
+          renderBody();
+        }
+      });
+    }
     body.querySelector("#speakingPrepBtn").addEventListener("click", () => startPhase("prep", 180));
     body.querySelector("#speakingGoBtn").addEventListener("click", () => startPhase("speak", speakMinutes * 60));
     body.querySelector("#speakingResetTimerBtn").addEventListener("click", () => {

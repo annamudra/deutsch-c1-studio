@@ -5,6 +5,8 @@
     reading: "c1_ai_gen_reading",
     examReading: "c1_ai_gen_exam_reading",
     sprachbausteine: "c1_ai_gen_sprachbausteine",
+    listening: "c1_ai_gen_listening",
+    speaking: "c1_ai_gen_speaking",
   };
 
   function loadStoredList(storageKey) {
@@ -51,6 +53,18 @@
     }
     if (state.sprachbausteine && Array.isArray(state.sprachbausteine.tasks)) {
       mergeUnique(state.sprachbausteine.tasks, loadStoredList(KEYS.sprachbausteine));
+    }
+    if (state.listening_tasks && Array.isArray(state.listening_tasks.tracks)) {
+      mergeUnique(state.listening_tasks.tracks, loadStoredList(KEYS.listening));
+    }
+    if (Array.isArray(state.modules)) {
+      const spList = loadStoredList(KEYS.speaking);
+      for (const item of spList) {
+        const mod = state.modules.find((m) => m.id === item.target_module) || state.modules[0];
+        if (mod && Array.isArray(mod.sample_tasks)) {
+          mergeUnique(mod.sample_tasks, [item]);
+        }
+      }
     }
   }
 
@@ -325,10 +339,118 @@
     });
   }
 
+  async function generateAiListeningTrack(topic) {
+    if (!requireGeminiReady()) return null;
+    const modId = getActiveModuleId();
+    const isDtb = modId === "dtb_c1_beruf";
+    const cleanTopic =
+      String(topic || "").trim() ||
+      (isDtb ? "Teammeeting / Projekt-Update im Unternehmen" : "Wissenschaftlicher Podcast / Gesellschaft");
+
+    const prompt = `Створи одне аудіо-завдання (Hören C1, ${isDtb ? "DTB C1 Beruf" : "Goethe C1"}) на тему: "${cleanTopic}".
+Поверни JSON-об'єкт такого точного формату:
+{
+  "module": "${isDtb ? "dtb_c1_beruf" : "goethe_c1"}",
+  "level": "C1",
+  "format_label": "${isDtb ? "DTB C1 · Sprachnachricht / Vortrag" : "Goethe C1 · Radiobeitrag"}",
+  "title": "Коротка назва німецькою",
+  "speaker_hint": "Короткий опис мовця українською (напр. Подкаст про інновації)",
+  "script": "Живий природний усний текст/повідомлення німецькою рівня C1 (130-180 слів, без сценічних ремарок).",
+  "key_phrases": [
+    {
+      "word": "корисна фраза або колокація з тексту",
+      "translation_uk": "переклад українською",
+      "note": "коротка підказка"
+    }
+  ],
+  "questions": [
+    {
+      "question": "Питання німецькою на розуміння почутого?",
+      "options": ["Варіант А", "Варіант Б", "Варіант В"],
+      "correct_index": 0,
+      "explanation_uk": "Коротке пояснення українською."
+    }
+  ]
+}
+Створи 3 key_phrases та 3 questions.`;
+
+    const raw = await window.askGeminiJson(prompt, { temperature: 0.7, maxOutputTokens: 2600 });
+    if (!raw || !raw.title || !raw.script || !Array.isArray(raw.questions)) {
+      throw new Error("Не вдалося згенерувати аудіо-трек. Спробуй ще раз.");
+    }
+    const item = {
+      id: `ht-ai-${Date.now()}`,
+      module: raw.module || (isDtb ? "dtb_c1_beruf" : "goethe_c1"),
+      level: raw.level || "C1",
+      format_label: raw.format_label || "Hören C1",
+      title: `✨ ${raw.title}`,
+      speaker_hint: raw.speaker_hint || "Згенероване ШІ аудіо-завдання",
+      script: String(raw.script),
+      key_phrases: Array.isArray(raw.key_phrases) ? raw.key_phrases : [],
+      questions: raw.questions,
+      ai_generated: true,
+    };
+    saveStoredItem(KEYS.listening, item);
+    mergeAiGeneratedContent();
+    return item;
+  }
+
+  async function generateAiSpeakingTask(topic) {
+    if (!requireGeminiReady()) return null;
+    const modId = getActiveModuleId();
+    const isDtb = modId === "dtb_c1_beruf";
+    const targetMod = isDtb ? "dtb_c1_beruf" : "goethe_c1";
+    const cleanTopic =
+      String(topic || "").trim() ||
+      (isDtb ? "Mitarbeitergespräch / Prozessoptimierung" : "Gesellschaftliche Debatte (C1)");
+
+    const prompt = `Створи нову екзаменаційну тему для усної частини Sprechen C1 (${isDtb ? "DTB C1 Beruf" : "Goethe C1"}) на тему: "${cleanTopic}".
+Поверни JSON-об'єкт такого точного формату:
+{
+  "part_label": "${isDtb ? "Sprechen · Präsentation & Gespräch" : "Sprechen Teil 1 · Vortrag"}",
+  "duration_min": 4,
+  "title": "Тема німецькою",
+  "situation": "Детальний опис ситуації/завдання німецькою (2-3 речення).",
+  "points": [
+    "Перший пункт плану (Leitpunkt) німецькою",
+    "Другий пункт плану німецькою",
+    "Третій пункт плану німецькою",
+    "Четвертий пункт плану німецькою"
+  ],
+  "redemittel": [
+    "Готовий вираз C1 для вступу або аргументації...",
+    "Другий вираз C1...",
+    "Третій вираз C1..."
+  ]
+}`;
+
+    const raw = await window.askGeminiJson(prompt, { temperature: 0.7, maxOutputTokens: 2000 });
+    if (!raw || !raw.title || !raw.situation) {
+      throw new Error("Не вдалося згенерувати тему Sprechen. Спробуй ще раз.");
+    }
+    const item = {
+      id: `sp-ai-${Date.now()}`,
+      target_module: targetMod,
+      prompt_mode: "sprechen",
+      part_label: raw.part_label || "Sprechen C1",
+      duration_min: Number(raw.duration_min) || 4,
+      title: `✨ ${raw.title}`,
+      situation: String(raw.situation),
+      points: Array.isArray(raw.points) ? raw.points : [],
+      redemittel: Array.isArray(raw.redemittel) ? raw.redemittel : [],
+      ai_generated: true,
+    };
+    saveStoredItem(KEYS.speaking, item);
+    mergeAiGeneratedContent();
+    return item;
+  }
+
   window.mergeAiGeneratedContent = mergeAiGeneratedContent;
   window.generateAiReadingText = generateAiReadingText;
   window.generateAiExamReading = generateAiExamReading;
   window.generateAiSprachbausteine = generateAiSprachbausteine;
+  window.generateAiListeningTrack = generateAiListeningTrack;
+  window.generateAiSpeakingTask = generateAiSpeakingTask;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initVaultAiCardGenerator);

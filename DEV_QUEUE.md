@@ -33,6 +33,10 @@
 ## Завершені завдання
 
 ### UX-полірування та модуляризація
+- [x] **[TASK-039] ШІ-генерація для Hören C1 та Sprechen C1** (2026-12-04):
+  - Додано `generateAiListeningTrack` і `generateAiSpeakingTask` у `web/ai_generators.js` зі збереженням у `localStorage` та підмішуванням у `state` через `mergeAiGeneratedContent()`.
+  - Додано кнопки `✨ Нове аудіо з ШІ` у `web/listening_modal.js` та `✨ Нова тема з ШІ` у `web/speaking_modal.js`.
+  - Пройдено автотести (`24/24` Python + `6/6` JS), перезібрано `docs/` (`build_pages.py`).
 - [x] **[TASK-038] ШІ-генератори навчального контенту (SRS-картки, Читання i+1, Leseverstehen C1, Sprachbausteine C1)** (2026-12-04):
   - Додано спільний JSON-генератор `window.askGeminiJson` та `window.friendlyGeminiError` у `web/ai_chat.js`.
   - Створено `web/ai_generators.js` із генератором карток за темою для Картотеки (через `/api/srs/import`) та генераторами нових вправ для Читання `i+1`, `Leseverstehen C1` і `Sprachbausteine C1` зі збереженням у `localStorage`.
