@@ -562,4 +562,22 @@
       });
     }
   });
+
+  window.openVocabQuickAdd = function (prefill = {}) {
+    openVocabModal(null);
+    const wordEl = document.getElementById("vocabWordInput");
+    const levelEl = document.getElementById("vocabLevelSelect");
+    const trEl = document.getElementById("vocabTranslationInput");
+    const exEl = document.getElementById("vocabExampleInput");
+    const noteEl = document.getElementById("vocabNoteInput");
+    if (wordEl && prefill.word) wordEl.value = prefill.word;
+    if (levelEl && prefill.level) levelEl.value = prefill.level;
+    if (exEl && prefill.example) exEl.value = prefill.example;
+    if (noteEl && prefill.note) noteEl.value = prefill.note;
+    if (prefill.word && trEl) {
+      trEl.focus();
+    } else if (wordEl) {
+      wordEl.focus();
+    }
+  };
 })();

@@ -319,6 +319,7 @@
               <div class="ai-msg-actions">
                 <button type="button" class="ai-mini-btn" data-speak="${speechText}" title="Прослухати німецькою">🔊 Озвучити</button>
                 <button type="button" class="ai-mini-btn" data-ai-copy="${idx}" title="Скопіювати відповідь">📋 Копіювати</button>
+                <button type="button" class="ai-mini-btn" data-ai-save-vocab="${idx}" title="Зберегти слово (можна попередньо виділити мишкою)">➕ У словничок</button>
               </div>
             </div>
           </div>
@@ -533,15 +534,32 @@
 
     document.addEventListener("click", async (e) => {
       const copyBtn = e.target.closest("[data-ai-copy]");
-      if (!copyBtn) return;
-      const idx = Number(copyBtn.dataset.aiCopy);
-      const item = chatHistory[idx];
-      if (!item) return;
-      try {
-        await navigator.clipboard.writeText(item.text);
-        showToast("Відповідь скопійовано!", "green");
-      } catch {
-        showToast("Не вдалося скопіювати автоматично", "gold");
+      if (copyBtn) {
+        const idx = Number(copyBtn.dataset.aiCopy);
+        const item = chatHistory[idx];
+        if (!item) return;
+        try {
+          await navigator.clipboard.writeText(item.text);
+          showToast("Відповідь скопійовано!", "green");
+        } catch {
+          showToast("Не вдалося скопіювати автоматично", "gold");
+        }
+        return;
+      }
+
+      const vocabBtn = e.target.closest("[data-ai-save-vocab]");
+      if (vocabBtn) {
+        const idx = Number(vocabBtn.dataset.aiSaveVocab);
+        const item = chatHistory[idx];
+        if (!item || typeof window.openVocabQuickAdd !== "function") return;
+        const selected = (window.getSelection ? window.getSelection().toString() : "").trim();
+        const firstSentence = cleanTextForSpeech(item.text).split(/[.!?]/)[0] || "";
+        window.openVocabQuickAdd({
+          word: selected && selected.length <= 80 ? selected : "",
+          level: "C1",
+          example: firstSentence.slice(0, 220),
+          note: "З діалогу з ШІ-тренером",
+        });
       }
     });
 

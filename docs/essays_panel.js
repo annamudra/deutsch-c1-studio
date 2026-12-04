@@ -301,6 +301,123 @@
       });
     }
 
+    const autoBtn = document.getElementById("essayAutoAiCheckBtn");
+
+    async function applyEvaluationData(parsed, triggerBtn) {
+      const helper = window.GeminiJsonHelper;
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        if (statusEl) statusEl.textContent = "⚠️ Очікується JSON-об'єкт з полями scores, feedback, cards.";
+        return false;
+      }
+
+      const scores = parsed.scores || {};
+      let appliedScores = 0;
+      for (const c of CRITERIA) {
+        if (scores[c.key] !== undefined) {
+          const el = document.getElementById(`essayScore_${c.key}`);
+          if (el) {
+            el.value = String(clampCriterion(scores[c.key]));
+            appliedScores += 1;
+          }
+        }
+      }
+      updateTotalPreview();
+
+      const fbEl = document.getElementById("essayFeedbackInput");
+      if (fbEl && parsed.feedback) {
+        fbEl.value = String(parsed.feedback).trim();
+      }
+
+      const modId = getModuleId();
+      const rawCards = Array.isArray(parsed.cards) ? parsed.cards : [];
+      const normalized = helper
+        ? rawCards.map((c) => helper.normalizeClientCard(c, modId)).filter(Boolean)
+        : rawCards;
+
+      let addedCards = 0;
+      if (normalized.length > 0) {
+        if (triggerBtn) triggerBtn.disabled = true;
+        try {
+          const res = await apiPost("/api/srs/import", {
+            cards: normalized,
+            default_module: modId,
+          });
+          addedCards =
+            (res.import_summary && (res.import_summary.added_count ?? res.import_summary.added)) || 0;
+          state = res;
+          renderAll();
+        } finally {
+          if (triggerBtn) triggerBtn.disabled = false;
+        }
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `✅ Застосовано бали (${appliedScores}/4), коментар та імпортовано карток у SRS: ${addedCards}. Тепер натисни «Зберегти есей у журнал».`;
+      }
+      showToast(
+        addedCards > 0
+          ? `Оцінку застосовано й додано ${addedCards} карток у SRS!`
+          : "Оцінку та коментар застосовано!",
+        "green"
+      );
+      return true;
+    }
+
+    if (autoBtn) {
+      autoBtn.addEventListener("click", async () => {
+        if (typeof window.askGeminiJson !== "function") return;
+        if (typeof window.hasGeminiKey === "function" && !window.hasGeminiKey()) {
+          showToast("Спочатку встав безкоштовний ключ Gemini у «🤖 ШІ-тренер» → ⚙️", "gold");
+          if (typeof window.openAiChat === "function") window.openAiChat();
+          return;
+        }
+
+        const topicEl = document.getElementById("essayTopicInput");
+        let text = textInput ? textInput.value.trim() : "";
+        if (!text) {
+          const draft = document.getElementById("userDraftInput");
+          if (draft && draft.value.trim() && textInput) {
+            text = draft.value.trim();
+            textInput.value = text;
+            updateWordCount();
+          }
+        }
+        if (!text) {
+          showToast("Спочатку встав німецький текст есею.", "gold");
+          return;
+        }
+
+        const prompt = buildEssayEvaluationPrompt(
+          topicEl ? topicEl.value.trim() : "",
+          text,
+          getModuleId()
+        );
+        autoBtn.disabled = true;
+        const prevLabel = autoBtn.textContent;
+        autoBtn.textContent = "⏳ Оцінюю...";
+        box.hidden = false;
+        if (statusEl) statusEl.textContent = "ШІ перевіряє твій есей за 4 критеріями C1...";
+
+        try {
+          const parsed = await window.askGeminiJson(prompt, {
+            temperature: 0.4,
+            maxOutputTokens: 2400,
+          });
+          await applyEvaluationData(parsed, autoBtn);
+        } catch (err) {
+          const msg =
+            typeof window.friendlyGeminiError === "function"
+              ? window.friendlyGeminiError(err)
+              : String((err && err.message) || err);
+          if (statusEl) statusEl.textContent = `⚠️ ${msg}`;
+          showToast(msg, "gold");
+        } finally {
+          autoBtn.disabled = false;
+          autoBtn.textContent = prevLabel;
+        }
+      });
+    }
+
     applyBtn.addEventListener("click", async () => {
       const raw = jsonInput.value.trim();
       if (!raw) {
@@ -320,64 +437,10 @@
         return;
       }
 
-      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-        if (statusEl) statusEl.textContent = "⚠️ Очікується JSON-об'єкт з полями scores, feedback, cards.";
-        return;
+      const ok = await applyEvaluationData(parsed, applyBtn);
+      if (ok) {
+        jsonInput.value = "";
       }
-
-      // 1. Apply 4 C1 criteria sliders
-      const scores = parsed.scores || {};
-      let appliedScores = 0;
-      for (const c of CRITERIA) {
-        if (scores[c.key] !== undefined) {
-          const el = document.getElementById(`essayScore_${c.key}`);
-          if (el) {
-            el.value = String(clampCriterion(scores[c.key]));
-            appliedScores += 1;
-          }
-        }
-      }
-      updateTotalPreview();
-
-      // 2. Apply feedback
-      const fbEl = document.getElementById("essayFeedbackInput");
-      if (fbEl && parsed.feedback) {
-        fbEl.value = String(parsed.feedback).trim();
-      }
-
-      // 3. Import B2 -> C1 cards into SRS
-      const modId = getModuleId();
-      const rawCards = Array.isArray(parsed.cards) ? parsed.cards : [];
-      const normalized = rawCards
-        .map((c) => helper.normalizeClientCard(c, modId))
-        .filter(Boolean);
-
-      let addedCards = 0;
-      if (normalized.length > 0) {
-        applyBtn.disabled = true;
-        try {
-          const res = await apiPost("/api/srs/import", {
-            cards: normalized,
-            default_module: modId,
-          });
-          addedCards = (res.import_summary && res.import_summary.added_count) || 0;
-          state = res;
-          renderAll();
-        } finally {
-          applyBtn.disabled = false;
-        }
-      }
-
-      if (statusEl) {
-        statusEl.textContent = `✅ Застосовано бали (${appliedScores}/4), коментар та імпортовано карток у SRS: ${addedCards}. Тепер натисни «Зберегти есей у журнал».`;
-      }
-      showToast(
-        addedCards > 0
-          ? `Оцінку застосовано й додано ${addedCards} карток у SRS!`
-          : "Оцінку та коментар застосовано!",
-        "green"
-      );
-      jsonInput.value = "";
     });
   }
 })();
