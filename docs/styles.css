@@ -3348,8 +3348,9 @@ input[type="time"] {
 @media (max-width: 760px) {
   html,
   body {
+    width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -3402,21 +3403,26 @@ input[type="time"] {
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    flex-wrap: wrap;
     gap: 6px;
     padding-bottom: 2px;
+  }
+
+  .module-select-wrap {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 140px;
   }
 
   .module-select {
     padding: 5px 8px;
     font-size: 0.78rem;
     border-bottom-width: 2px;
-    max-width: 185px;
+    width: 100%;
+    max-width: 100%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    flex-shrink: 0;
   }
 
   .stat-pill {
@@ -3434,6 +3440,7 @@ input[type="time"] {
     gap: 6px;
   }
 
+  .daily-banner-main > div:first-child,
   .daily-banner .eyebrow,
   .daily-banner .banner-title,
   .daily-banner .banner-sub,
@@ -3442,6 +3449,9 @@ input[type="time"] {
   }
 
   .daily-progress-card {
+    min-width: 0;
+    flex: 1 1 100%;
+    width: 100%;
     padding: 6px 10px;
     border-width: 1.5px;
   }
