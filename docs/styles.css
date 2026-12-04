@@ -4589,3 +4589,41 @@ mark.vocab-ex-highlight {
 .ai-gen-tab-btn:hover {
   background: #ede9fe !important;
 }
+
+/* ================= AI CHAT VOICE MODE ================= */
+.ai-icon-btn.active {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+}
+
+.ai-mic-btn {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.ai-mic-btn:hover {
+  background: #f1f5f9;
+  border-color: var(--purple, #7c3aed);
+}
+
+.ai-mic-btn.recording {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #b91c1c;
+  animation: ai-mic-pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes ai-mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.38); }
+  50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+}

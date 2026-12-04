@@ -5,6 +5,7 @@
   const MODEL_STORAGE_KEY = "c1_gemini_model";
   const HISTORY_STORAGE_KEY = "c1_ai_chat_history";
   const MODE_STORAGE_KEY = "c1_ai_chat_mode";
+  const AUTO_SPEAK_KEY = "c1_ai_auto_speak";
   const MAX_HISTORY = 30;
   const DEFAULT_MODEL = "gemini-2.5-flash";
 
@@ -41,6 +42,9 @@
   let isSending = false;
   let isExpanded = false;
   let initialized = false;
+  let autoSpeak = localStorage.getItem(AUTO_SPEAK_KEY) === "1";
+  let recognition = null;
+  let isRecordingVoice = false;
 
   function getApiKey() {
     return (localStorage.getItem(STORAGE_KEY) || "").trim();
@@ -371,6 +375,14 @@
       const reply = await callGeminiApi(chatHistory, currentMode);
       chatHistory.push({ role: "assistant", text: reply });
       saveHistory();
+      if (
+        autoSpeak &&
+        (currentMode === "dialog" || currentMode === "sprechen") &&
+        typeof window.speakGerman === "function"
+      ) {
+        const spoken = cleanTextForSpeech(reply);
+        if (spoken) window.speakGerman(spoken);
+      }
     } catch (err) {
       chatHistory.push({ role: "assistant", text: `⚠️ ${friendlyGeminiError(err)}` });
       saveHistory();
@@ -397,7 +409,106 @@
     if (input) setTimeout(() => input.focus(), 60);
   }
 
+  function updateAutoSpeakUI() {
+    const btn = document.getElementById("aiAutoSpeakBtn");
+    if (!btn) return;
+    btn.textContent = autoSpeak ? "🔊" : "🔇";
+    btn.classList.toggle("active", autoSpeak);
+    btn.title = autoSpeak
+      ? "Автоозвучка увімкнена (натисни, щоб вимкнути)"
+      : "Автоозвучка вимкнена (натисни, щоб увімкнути для діалогу та Sprechen)";
+  }
+
+  function stopVoiceInput() {
+    if (recognition && isRecordingVoice) {
+      try {
+        recognition.stop();
+      } catch {
+        // ignore
+      }
+    }
+    isRecordingVoice = false;
+    const voiceBtn = document.getElementById("aiVoiceBtn");
+    if (voiceBtn) {
+      voiceBtn.classList.remove("recording");
+      voiceBtn.textContent = "🎤";
+    }
+  }
+
+  function toggleVoiceInput() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      showToast(
+        "Твій браузер не підтримує розпізнавання голосу. Спробуй Chrome або Safari.",
+        "gold"
+      );
+      return;
+    }
+
+    if (isRecordingVoice) {
+      stopVoiceInput();
+      return;
+    }
+
+    if (typeof window.stopGermanSpeech === "function") {
+      window.stopGermanSpeech();
+    }
+
+    const input = document.getElementById("aiChatInput");
+    const voiceBtn = document.getElementById("aiVoiceBtn");
+    const baseText = input ? input.value.trim() : "";
+
+    recognition = new SpeechRec();
+    recognition.lang = "de-DE";
+    recognition.interimResults = true;
+    recognition.continuous = false;
+
+    recognition.onstart = () => {
+      isRecordingVoice = true;
+      if (voiceBtn) {
+        voiceBtn.classList.add("recording");
+        voiceBtn.textContent = "⏹️";
+      }
+    };
+
+    recognition.onresult = (event) => {
+      let transcript = "";
+      for (let i = 0; i < event.results.length; i += 1) {
+        transcript += event.results[i][0].transcript;
+      }
+      if (input) {
+        input.value = baseText ? `${baseText} ${transcript.trim()}` : transcript.trim();
+        input.style.height = "auto";
+        input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
+      }
+    };
+
+    recognition.onerror = (event) => {
+      stopVoiceInput();
+      if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+        showToast("Доступ до мікрофона заборонено. Дозволь його в налаштуваннях браузера.", "gold");
+      } else if (event.error !== "aborted" && event.error !== "no-speech") {
+        showToast("Не вдалося розпізнати мовлення. Спробуй ще раз.", "gold");
+      }
+    };
+
+    recognition.onend = () => {
+      stopVoiceInput();
+      if (input) input.focus();
+    };
+
+    try {
+      recognition.start();
+    } catch {
+      stopVoiceInput();
+    }
+  }
+
   function closeAiChat() {
+    stopVoiceInput();
+    if (typeof window.stopGermanSpeech === "function") {
+      window.stopGermanSpeech();
+    }
     const drawer = document.getElementById("aiChatDrawer");
     if (drawer) drawer.hidden = true;
   }
@@ -411,6 +522,8 @@
     const closeBtn = document.getElementById("aiChatCloseBtn");
     const expandBtn = document.getElementById("aiChatExpandBtn");
     const clearBtn = document.getElementById("aiChatClearBtn");
+    const autoSpeakBtn = document.getElementById("aiAutoSpeakBtn");
+    const voiceBtn = document.getElementById("aiVoiceBtn");
     const settingsToggleBtn = document.getElementById("aiSettingsToggleBtn");
     const settingsPanel = document.getElementById("aiSettingsPanel");
     const saveKeyBtn = document.getElementById("aiSaveKeyBtn");
@@ -453,6 +566,26 @@
         renderMessages();
         showToast("Діалог очищено", "blue");
       });
+    }
+
+    if (autoSpeakBtn) {
+      updateAutoSpeakUI();
+      autoSpeakBtn.addEventListener("click", () => {
+        autoSpeak = !autoSpeak;
+        localStorage.setItem(AUTO_SPEAK_KEY, autoSpeak ? "1" : "0");
+        updateAutoSpeakUI();
+        if (!autoSpeak && typeof window.stopGermanSpeech === "function") {
+          window.stopGermanSpeech();
+        }
+        showToast(
+          autoSpeak ? "🔊 Автоозвучка відповідей увімкнена" : "🔇 Автоозвучка вимкнена",
+          "blue"
+        );
+      });
+    }
+
+    if (voiceBtn) {
+      voiceBtn.addEventListener("click", toggleVoiceInput);
     }
 
     const toggleSettings = () => {
