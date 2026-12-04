@@ -20,7 +20,7 @@
 4. **GitHub та вебверсія**:
    - Репозиторій (публічний): https://github.com/annamudra/deutsch-c1-studio (гілка `main`).
    - Сайт: https://annamudra.github.io/deutsch-c1-studio/ — GitHub Pages із папки `docs/`.
-   - Оновлення сайту: `python3 build_pages.py` → `git add -A && git commit && git push`.
+   - Оновлення сайту: автоматично через `.github/workflows/publish_docs.yml` (при `push` у `main` запускає тести, перезбирає `docs/` через `build_pages.py` і комітить зміни; вручну також працює `python3 build_pages.py`).
    - Без сервера `web/app.js` автоматично перемикається на `web/static_backend.js` + `web/supabase_sync.js` (вхід в акаунт і синхронізація між пристроями через таблицю `user_progress` у Supabase).
 
 ## Як продовжити в новому чаті
