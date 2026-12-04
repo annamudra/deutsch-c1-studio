@@ -33,6 +33,8 @@
 ## Завершені завдання
 
 ### UX-полірування та модуляризація
+- [x] **[TASK-026] Блок «Мої слабкі місця та баланс C1»** (2026-12-04):
+  - На вкладці **«🗺️ Маршрут»** (`web/index.html`, `web/styles.css`, `web/app.js`) додано трипанельну аналітику: прогрес по 6 категоріях SRS із кнопкою **«⚡ Потренувати»** (`window.focusSrsCategory` у `web/srs_panel.js`), середній бал по 4 критеріях *Schreiben* і баланс тренажерів C1 (*Читання*, *Hören*, *Sprachbausteine*, *Дерево скілів*).
 - [x] **[TASK-025] Тренажер *Sprachbausteine C1* (екзаменаційний Lückentext)** (2026-12-04):
   - Створено `core/sprachbausteine.json` (4 автентичні тексти для **DTB C1 Beruf** та **Goethe C1** по 8 пропусків із 4 варіантами й українськими поясненнями).
   - Додано `POST /api/sprachbausteine/complete` (`+30 XP` без повторного нарахування) у `server.py` і `web/static_backend.js`.

@@ -812,6 +812,185 @@ function renderAchievements() {
     .join("");
 }
 
+function renderAnalytics() {
+  const container = document.getElementById("analyticsContainer");
+  const badge = document.getElementById("analyticsSummaryBadge");
+  if (!container) return;
+
+  const cards = (state.srs && state.srs.cards) || [];
+  const catMap = new Map();
+  for (const c of cards) {
+    const cat = c.category || "Wortschatz";
+    if (!catMap.has(cat)) {
+      catMap.set(cat, { cat, total: 0, mastered: 0, due: 0 });
+    }
+    const item = catMap.get(cat);
+    item.total += 1;
+    if (Number(c.interval_days || 1) >= 3) item.mastered += 1;
+    if ((c.next_review || "") <= state.today) item.due += 1;
+  }
+
+  const catStats = Array.from(catMap.values())
+    .map((item) => ({
+      ...item,
+      pct: item.total ? Math.round((item.mastered / item.total) * 100) : 0,
+    }))
+    .sort((a, b) => a.pct - b.pct || b.due - a.due);
+
+  const weakestCat = catStats.find((c) => c.due > 0) || catStats[0] || null;
+  const totalMastered = catStats.reduce((s, c) => s + c.mastered, 0);
+  const overallPct = cards.length ? Math.round((totalMastered / cards.length) * 100) : 0;
+  if (badge) {
+    badge.textContent = `Освоєно ${overallPct}% SRS`;
+    badge.className = `pill ${overallPct >= 60 ? "green" : "purple"}`;
+  }
+
+  const srsRowsHtml = catStats
+    .map(
+      (c) => `
+      <div class="analytics-row">
+        <div class="analytics-row-head">
+          <span>${escapeHtml(c.cat)}</span>
+          <span class="muted">${c.mastered}/${c.total} (${c.pct}%) · на черзі: ${c.due}</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill ${c.pct >= 60 ? "green" : c.pct >= 30 ? "blue" : "gold"}" style="width: ${c.pct}%"></div>
+        </div>
+      </div>
+    `
+    )
+    .join("");
+
+  const entries = (state.essays && state.essays.entries) || [];
+  let writingHtml = "";
+  if (entries.length === 0) {
+    writingHtml = `
+      <p class="muted" style="margin:0;">Ще немає збережених есеїв. Додай перший текст із розбором Gemini, щоб бачити профіль по 4 критеріях C1.</p>
+      <button type="button" class="btn blue sm" id="analyticsGoEssaysBtn">✍️ Перейти до журналу есеїв</button>
+    `;
+  } else {
+    const criteria = [
+      { key: "task_fulfillment", label: "Виконання завдання" },
+      { key: "coherence", label: "Зв’язність тексту" },
+      { key: "lexis_register", label: "Лексика і регістр C1" },
+      { key: "grammar_accuracy", label: "Граматична точність" },
+    ];
+    const critStats = criteria.map((cr) => {
+      const sum = entries.reduce(
+        (acc, e) => acc + Number((e.scores && e.scores[cr.key]) || 0),
+        0
+      );
+      const avg = sum / entries.length;
+      const pct = Math.round((avg / 5) * 100);
+      return { ...cr, avg, pct };
+    });
+    const weakestCrit = critStats.slice().sort((a, b) => a.avg - b.avg)[0];
+    writingHtml =
+      critStats
+        .map(
+          (cr) => `
+        <div class="analytics-row">
+          <div class="analytics-row-head">
+            <span>${escapeHtml(cr.label)}</span>
+            <span class="muted">${cr.avg.toFixed(1)} / 5.0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill ${cr.avg >= 4 ? "green" : cr.avg >= 3 ? "blue" : "red"}" style="width: ${cr.pct}%"></div>
+          </div>
+        </div>
+      `
+        )
+        .join("") +
+      `<div class="analytics-weak-callout"><span>💡 Найбільший резерв росту: <strong>${escapeHtml(weakestCrit.label)}</strong> (${weakestCrit.avg.toFixed(1)}/5)</span></div>`;
+  }
+
+  const p = state.profile || {};
+  const modulesProgress = [
+    {
+      label: "📖 Читання i+1",
+      done: (p.completed_readings || []).length,
+      total: ((state.reading_texts && state.reading_texts.texts) || []).length,
+    },
+    {
+      label: "🎧 Аудіювання Hören",
+      done: (p.completed_listenings || []).length,
+      total: ((state.listening_tasks && state.listening_tasks.tracks) || []).length,
+    },
+    {
+      label: "🧩 Sprachbausteine",
+      done: (p.completed_sprachbausteine || []).length,
+      total: ((state.sprachbausteine && state.sprachbausteine.tasks) || []).length,
+    },
+    {
+      label: "🌳 Дерево скілів",
+      done: (p.completed_skills || []).length,
+      total: ((state.skill_tree && state.skill_tree.nodes) || []).length,
+    },
+  ];
+
+  const modulesHtml = modulesProgress
+    .map((m) => {
+      const pct = m.total ? Math.round((m.done / m.total) * 100) : 0;
+      return `
+        <div class="analytics-row">
+          <div class="analytics-row-head">
+            <span>${escapeHtml(m.label)}</span>
+            <span class="muted">${m.done} / ${m.total}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill ${pct >= 75 ? "green" : "purple"}" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  container.innerHTML = `
+    <div class="analytics-panel">
+      <h3>🧠 Категорії SRS</h3>
+      ${srsRowsHtml}
+      ${
+        weakestCat
+          ? `
+        <div class="analytics-weak-callout">
+          <span>Фокус: <strong>${escapeHtml(weakestCat.cat)}</strong> (${weakestCat.pct}%)</span>
+          <button type="button" class="btn gold sm" id="analyticsTrainWeakBtn" data-cat="${escapeHtml(weakestCat.cat)}">⚡ Потренувати</button>
+        </div>
+      `
+          : ""
+      }
+    </div>
+
+    <div class="analytics-panel">
+      <h3>✍️ Профіль Schreiben</h3>
+      ${writingHtml}
+    </div>
+
+    <div class="analytics-panel">
+      <h3>📚 Баланс тренажерів C1</h3>
+      ${modulesHtml}
+    </div>
+  `;
+
+  const trainWeakBtn = document.getElementById("analyticsTrainWeakBtn");
+  if (trainWeakBtn) {
+    trainWeakBtn.addEventListener("click", () => {
+      if (typeof window.focusSrsCategory === "function") {
+        window.focusSrsCategory(trainWeakBtn.dataset.cat);
+      }
+    });
+  }
+
+  const goEssaysBtn = document.getElementById("analyticsGoEssaysBtn");
+  if (goEssaysBtn) {
+    goEssaysBtn.addEventListener("click", () => {
+      setActiveTab("exam");
+      const aiTabBtn = document.querySelector('[data-exam-subtab="ai"]');
+      if (aiTabBtn) aiTabBtn.click();
+    });
+  }
+}
+
 /* ---------- Render: Tab 3 (Exam & AI -> delegated to exam_panel.js) ---------- */
 
 /* ---------- Prompt-Bridge v2: Gemini JSON Import ---------- */
@@ -1242,6 +1421,7 @@ function renderAll() {
   renderJourneyHero();
   renderSkillTree();
   renderHeatmap();
+  renderAnalytics();
   renderAchievements();
   if (typeof window.renderExamPanel === "function") {
     window.renderExamPanel();

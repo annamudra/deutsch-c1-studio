@@ -477,4 +477,18 @@
   window.renderSrs = renderSrs;
   window.submitSrsReview = submitSrsReview;
   window.initSrsPanel = initSrsPanel;
+  window.focusSrsCategory = function (cat) {
+    srsCategoryFilter = cat || "all";
+    srsSessionDone = 0;
+    revealAnswer = false;
+    srsTypedResult = null;
+    if (typeof setActiveTab === "function") {
+      setActiveTab("today");
+    }
+    renderSrs();
+    const box = document.getElementById("srsBox");
+    if (box) {
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 })();
