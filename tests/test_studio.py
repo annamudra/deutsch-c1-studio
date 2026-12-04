@@ -362,6 +362,18 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertIsNone(res_r["profile"]["b2_audit"])
         self.assertEqual(res_r["profile"]["xp"], xp_before_reset)
 
+    def test_reset_progress_restores_defaults(self) -> None:
+        self._post("/api/session/complete", {"pillar": "reading", "xp_bonus": 40})
+        self._post("/api/essays/add", {"topic": "Test", "text": "Hallo Welt"})
+        status, res = self._post("/api/reset-progress", {})
+        self.assertEqual(status, 200)
+        self.assertEqual(res["profile"]["xp"], 0)
+        self.assertEqual(res["profile"]["level"], 1)
+        self.assertEqual(res["profile"]["completed_skills"], [])
+        self.assertEqual(res["progress"]["completed_sessions"], [])
+        self.assertEqual(res["essays"]["entries"], [])
+        self.assertIn("full_reset_at", res["profile"])
+
     def test_vocab_add_toggle_and_delete(self) -> None:
         state = self._get("/api/state")
         initial_count = len(state["vocab"]["words"])

@@ -1582,6 +1582,22 @@ async function init() {
     });
   }
 
+  const resetProgressBtn = document.getElementById("resetProgressBtn");
+  if (resetProgressBtn) {
+    resetProgressBtn.addEventListener("click", async () => {
+      if (
+        !window.confirm(
+          "Точно скинути ВЕСЬ прогрес? Це обнулить XP, рівень, серії, результати тестів, пройдені навички, читання, аудіювання та збережені есе. Цю дію неможливо скасувати."
+        )
+      ) {
+        return;
+      }
+      state = await apiPost("/api/reset-progress", {});
+      renderAll();
+      showToast("🔄 Весь прогрес скинуто до початкового стану", "blue");
+    });
+  }
+
   const openReadingBtn = document.getElementById("openReadingBtn");
   if (openReadingBtn) {
     openReadingBtn.addEventListener("click", () => {

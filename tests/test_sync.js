@@ -197,6 +197,23 @@ test("essays are included in cloud state", async () => {
   assert.strictEqual(table.get("u1").state_json.essays.entries.length, 1);
 });
 
+test("mergeStates respects full_reset_at over stale cloud progress", () => {
+  const table = new Map();
+  const dev = makeDevice(table);
+  const remote = baseState();
+  remote.profile.xp = 500;
+  remote.essays.entries.push({ id: "e1", text: "Old" });
+
+  const local = baseState();
+  local.profile.xp = 0;
+  local.profile.full_reset_at = "2026-12-04T18:00:00.000Z";
+
+  const merged = dev.mergeStates(local, remote);
+  assert.strictEqual(merged.profile.xp, 0);
+  assert.strictEqual(merged.essays.entries.length, 0);
+  assert.strictEqual(merged.profile.full_reset_at, "2026-12-04T18:00:00.000Z");
+});
+
 (async () => {
   let failed = 0;
   for (const { name, fn } of tests) {

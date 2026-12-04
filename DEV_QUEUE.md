@@ -33,6 +33,11 @@
 ## Завершені завдання
 
 ### UX-полірування та модуляризація
+- [x] **[TASK-033] Кнопка повного скидання прогресу** (2026-12-04):
+  - Додано кнопку `🔄 Скинути весь прогрес` у `web/index.html` та обробник із вікном підтвердження у `web/app.js`.
+  - Реалізовано `POST /api/reset-progress` у `server.py` (відновлення `profile.json`, `progress.json`, `essays.json` з `core/defaults/` із збереженням імені та обнулення прогресу повторень `core/srs_cards.json`) і в `web/static_backend.js`.
+  - Додано підтримку `full_reset_at` у `web/supabase_sync.js`, щоб старий хмарний прогрес не перезаписував скинутий стан.
+  - Покрито тестами `test_reset_progress_restores_defaults` (`tests/test_studio.py`) і `mergeStates respects full_reset_at over stale cloud progress` (`tests/test_sync.js`); усі тести (`24/24` Python + `6/6` JS) пройдено, `docs/` перезібрано.
 - [x] **[TASK-032] Розширення бази екзаменаційних завдань C1** (2026-12-04):
   - Додано 2 нові аудіо-треки в `core/listening_tasks.json` (`ht-07` для DTB C1 Beruf і `ht-08` для Goethe C1; разом **8 треків**).
   - Додано 2 нові тексти *Sprachbausteine* у `core/sprachbausteine.json` (`sb-dtb-3`, `sb-goethe-3`; разом **6 текстів** по 8 пропусків).

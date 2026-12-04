@@ -147,6 +147,19 @@
     const local = extractUserState(localFull || {});
     const remote = extractUserState(remoteFull || {});
 
+    const lFullReset = String(local.profile.full_reset_at || "");
+    const rFullReset = String(remote.profile.full_reset_at || "");
+    if (lFullReset !== rFullReset) {
+      const winner = lFullReset > rFullReset ? local : remote;
+      return {
+        profile: { ...winner.profile },
+        progress: { ...winner.progress },
+        srs: { ...winner.srs },
+        vocab: { ...winner.vocab },
+        essays: { ...winner.essays },
+      };
+    }
+
     const deletedCards = unionSorted(local.srs.deleted_ids, remote.srs.deleted_ids);
     const deletedWords = unionSorted(local.vocab.deleted_ids, remote.vocab.deleted_ids);
     const deletedEssays = unionSorted(local.essays.deleted_ids, remote.essays.deleted_ids);

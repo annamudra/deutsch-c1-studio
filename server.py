@@ -1030,6 +1030,29 @@ class StudioHandler(SimpleHTTPRequestHandler):
             self._send_json(HTTPStatus.OK, build_state_payload())
             return
 
+        if self.path == "/api/reset-progress":
+            defaults_dir = CORE_DIR / "defaults"
+            old_profile = read_json(CORE_DIR / "profile.json")
+            profile = read_json(defaults_dir / "profile.json")
+            if old_profile.get("name"):
+                profile["name"] = old_profile["name"]
+            profile["full_reset_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+            write_json(CORE_DIR / "profile.json", profile)
+            write_json(CORE_DIR / "progress.json", read_json(defaults_dir / "progress.json"))
+            write_json(CORE_DIR / "essays.json", read_json(defaults_dir / "essays.json"))
+
+            srs_path = CORE_DIR / "srs_cards.json"
+            if srs_path.exists():
+                srs_data = read_json(srs_path)
+                today_str = dt.date.today().isoformat()
+                for card in srs_data.get("cards", []):
+                    card["interval_days"] = 1
+                    card["next_review"] = today_str
+                write_json(srs_path, srs_data)
+
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
         if self.path == "/api/vocab/add":
             word = str(body.get("word", "")).strip()
             translation_uk = str(body.get("translation_uk", "")).strip()

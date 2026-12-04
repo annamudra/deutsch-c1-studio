@@ -620,6 +620,23 @@
       return st;
     }
 
+    if (url === "/api/reset-progress") {
+      const seed = await loadSeed();
+      const prevName = st.profile && st.profile.name;
+      const fresh = clone(seed);
+      if (prevName) fresh.profile.name = prevName;
+      fresh.profile.full_reset_at = new Date().toISOString();
+      if (fresh.srs && Array.isArray(fresh.srs.cards)) {
+        for (const card of fresh.srs.cards) {
+          card.interval_days = 1;
+          card.next_review = today;
+        }
+      }
+      mergeSeedBanks(fresh, seed);
+      saveState(fresh);
+      return fresh;
+    }
+
     if (url === "/api/vocab/add") {
       const words = (st.vocab = st.vocab || { words: [] }).words;
       words.push({
