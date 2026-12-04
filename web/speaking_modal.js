@@ -45,13 +45,13 @@
     overlay.className = "modal-overlay";
     overlay.hidden = true;
     overlay.innerHTML = `
-      <div class="modal-dialog modal-lg speaking-modal" role="dialog" aria-modal="true" aria-labelledby="speakingModalTitle">
+      <div class="modal-card modal-card-wide speaking-modal" role="dialog" aria-modal="true" aria-labelledby="speakingModalTitle">
         <div class="modal-header">
-          <div>
+          <div class="modal-title-wrap">
             <h2 id="speakingModalTitle">🎙️ Тренажер Sprechen C1</h2>
             <p class="muted">Підготовка за таймером, чекліст пунктів, Redemittel та запис власної відповіді</p>
           </div>
-          <button type="button" class="btn secondary sm" id="speakingCloseBtn">✕</button>
+          <button type="button" class="modal-close-btn" id="speakingCloseBtn" aria-label="Закрити">✕</button>
         </div>
         <div id="speakingModalBody" class="speaking-modal-body"></div>
       </div>

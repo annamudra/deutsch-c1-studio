@@ -17,13 +17,13 @@
     overlay.className = "modal-overlay";
     overlay.hidden = true;
     overlay.innerHTML = `
-      <div class="modal-dialog modal-lg listening-modal" role="dialog" aria-modal="true" aria-labelledby="listeningModalTitle">
+      <div class="modal-card modal-card-wide listening-modal" role="dialog" aria-modal="true" aria-labelledby="listeningModalTitle">
         <div class="modal-header">
-          <div>
+          <div class="modal-title-wrap">
             <h2 id="listeningModalTitle">🎧 Аудіювання (Hören C1)</h2>
             <p class="muted" id="listeningModalSubtitle">Слухай у темпі екзамену, відповідай на питання та зберігай C1-звороти</p>
           </div>
-          <button type="button" class="btn secondary sm" id="listeningCloseBtn">✕</button>
+          <button type="button" class="modal-close-btn" id="listeningCloseBtn" aria-label="Закрити">✕</button>
         </div>
         <div id="listeningModalBody" class="listening-modal-body"></div>
       </div>

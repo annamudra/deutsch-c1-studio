@@ -4,6 +4,7 @@ let vaultMode = "single";
 let revealAnswer = false;
 let vaultFilter = "all";
 let vaultQuery = "";
+let vaultVisibleLimit = 20;
 let parsedImportBatch = [];
 
 function escapeHtml(str) {
@@ -1033,9 +1034,12 @@ function renderVault() {
     return hay.includes(q);
   });
 
+  const ordered = filtered.slice().reverse();
+  const visible = ordered.slice(0, vaultVisibleLimit);
+
   document.getElementById(
     "vaultCountSubtitle"
-  ).textContent = `Показано ${filtered.length} із ${cards.length} карток у твоїй базі`;
+  ).textContent = `Показано ${visible.length} із ${filtered.length} знайдених (усього ${cards.length})`;
 
   const list = document.getElementById("vaultCardsList");
   if (filtered.length === 0) {
@@ -1043,9 +1047,7 @@ function renderVault() {
     return;
   }
 
-  list.innerHTML = filtered
-    .slice()
-    .reverse()
+  const cardsHtml = visible
     .map((c) => {
       const isDue = (c.next_review || "") <= state.today;
       return `
@@ -1079,6 +1081,34 @@ function renderVault() {
       `;
     })
     .join("");
+
+  const remaining = ordered.length - visible.length;
+  const moreHtml =
+    remaining > 0
+      ? `
+      <div class="vault-load-more">
+        <button type="button" id="vaultLoadMoreBtn" class="btn blue sm">Показати ще ${Math.min(20, remaining)} (залишилось ${remaining})</button>
+        <button type="button" id="vaultShowAllBtn" class="btn secondary sm">Усі (${ordered.length})</button>
+      </div>
+    `
+      : "";
+
+  list.innerHTML = cardsHtml + moreHtml;
+
+  const moreBtn = document.getElementById("vaultLoadMoreBtn");
+  if (moreBtn) {
+    moreBtn.addEventListener("click", () => {
+      vaultVisibleLimit += 20;
+      renderVault();
+    });
+  }
+  const allBtn = document.getElementById("vaultShowAllBtn");
+  if (allBtn) {
+    allBtn.addEventListener("click", () => {
+      vaultVisibleLimit = ordered.length;
+      renderVault();
+    });
+  }
 
   list.querySelectorAll("button[data-card-edit]").forEach((btn) => {
     btn.addEventListener("click", () => openCardEditModal(btn.dataset.cardEdit));

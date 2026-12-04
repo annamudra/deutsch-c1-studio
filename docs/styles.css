@@ -401,6 +401,10 @@ kbd {
 }
 
 /* ---------- Pills & Badges ---------- */
+[hidden] {
+  display: none !important;
+}
+
 .pill {
   display: inline-flex;
   align-items: center;
@@ -409,7 +413,9 @@ kbd {
   font-weight: 900;
   padding: 5px 12px;
   border-radius: 999px;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.25;
 }
 
 .pill.green { background: var(--green-soft); color: var(--green-ink); border: 2px solid #bbf7d0; }
@@ -1099,6 +1105,8 @@ kbd {
   display: flex;
   gap: 8px;
   align-items: flex-start;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .heatmap-weekdays {
@@ -1112,6 +1120,8 @@ kbd {
 }
 
 .heatmap-wrap {
+  flex: 1;
+  min-width: 0;
   overflow-x: auto;
   padding-bottom: 6px;
 }
@@ -3102,6 +3112,27 @@ input[type="time"] {
   display: none;
 }
 
+.card,
+.exam-task-card,
+.skill-node,
+.tab-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.exam-task-card,
+.skill-cheat-card {
+  overflow-wrap: anywhere;
+}
+
+.vault-load-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 12px 0 4px;
+}
+
 @media (max-width: 760px) {
   body {
     padding-bottom: 84px;
@@ -3149,10 +3180,13 @@ input[type="time"] {
   }
 
   .module-select {
-    padding: 4px 8px;
-    font-size: 0.76rem;
+    padding: 5px 8px;
+    font-size: 0.78rem;
     border-bottom-width: 2px;
-    max-width: 140px;
+    max-width: 185px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     flex-shrink: 0;
   }
 
@@ -3161,6 +3195,88 @@ input[type="time"] {
     font-size: 0.75rem;
     white-space: nowrap;
     flex-shrink: 0;
+  }
+
+  .daily-banner {
+    padding: 12px 14px;
+  }
+
+  .daily-banner .banner-title {
+    font-size: 1.15rem;
+    margin: 2px 0 4px;
+  }
+
+  .daily-banner .banner-sub {
+    display: none;
+  }
+
+  .daily-progress-card {
+    padding: 8px 10px;
+  }
+
+  .srs-shortcuts,
+  .pillars-header-btn {
+    display: none;
+  }
+
+  .pillar-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pillar-footer .btn {
+    white-space: nowrap;
+    padding: 7px 11px;
+    font-size: 0.8rem;
+  }
+
+  .level-test-stats-grid {
+    gap: 6px;
+  }
+
+  .lt-stat-box {
+    padding: 8px 4px;
+    font-size: 0.76rem;
+    word-break: break-word;
+  }
+
+  .vault-item {
+    padding: 10px 12px;
+  }
+
+  .vault-item-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .modal-overlay {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .modal-card,
+  .modal-card-wide,
+  .modal-dialog {
+    max-width: 100%;
+    width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+    padding: 0 16px 28px;
+    overflow-y: auto;
+  }
+
+  .modal-header {
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    z-index: 10;
+    padding: 14px 0 12px;
+    margin-bottom: 14px;
   }
 
   .tabbar {
