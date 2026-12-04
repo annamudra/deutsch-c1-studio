@@ -1468,6 +1468,9 @@ function checkHabitReminderTick() {
 
 /* ---------- Master Render & Init ---------- */
 function renderAll() {
+  if (typeof window.mergeAiGeneratedContent === "function") {
+    window.mergeAiGeneratedContent();
+  }
   renderHeader();
   updateAuthPill();
   renderTodayBanner();

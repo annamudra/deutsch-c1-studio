@@ -33,6 +33,11 @@
 ## Завершені завдання
 
 ### UX-полірування та модуляризація
+- [x] **[TASK-038] ШІ-генератори навчального контенту (SRS-картки, Читання i+1, Leseverstehen C1, Sprachbausteine C1)** (2026-12-04):
+  - Додано спільний JSON-генератор `window.askGeminiJson` та `window.friendlyGeminiError` у `web/ai_chat.js`.
+  - Створено `web/ai_generators.js` із генератором карток за темою для Картотеки (через `/api/srs/import`) та генераторами нових вправ для Читання `i+1`, `Leseverstehen C1` і `Sprachbausteine C1` зі збереженням у `localStorage`.
+  - Додано кнопки `✨ Згенерувати з ШІ` у `web/index.html`, `web/reading_modal.js`, `web/exam_reading_modal.js`, `web/sprachbausteine_modal.js` і стилі в `web/styles.css`.
+  - Пройдено автотести (`24/24` Python + `6/6` JS), перезібрано `docs/` (`build_pages.py`).
 - [x] **[TASK-037] Словничок — Хвиля 3 (джерело слів і масове перенесення в картки)** (2026-12-04):
   - Додано фіксацію поля `source` (`Lesen`, `Hören`, `Вручну`) у `server.py`, `web/static_backend.js`, `web/reading_modal.js`, `web/listening_modal.js` і `web/vocab_panel.js`.
   - Додано відображення бейджа джерела на картці слова, фільтр за джерелом (`#vocabSourceSelect`) і кнопку `⚡ Усі «Вчу» в картки (N)` у `web/index.html`, `web/vocab_panel.js`, `web/styles.css`.

@@ -4533,3 +4533,59 @@ mark.vocab-ex-highlight {
     border: none;
   }
 }
+
+/* ================= AI INLINE GENERATORS ================= */
+.ai-inline-gen-box {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid #ddd6fe;
+  background: linear-gradient(135deg, #f5f3ff, #eff6ff);
+}
+
+.ai-inline-gen-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: #4c1d95;
+}
+
+.ai-inline-gen-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ai-inline-gen-row input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 8px 11px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  background: #ffffff;
+}
+
+.ai-inline-gen-row select {
+  padding: 8px 10px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  background: #ffffff;
+}
+
+.ai-gen-tab-btn {
+  border-style: dashed !important;
+  border-color: var(--purple, #7c3aed) !important;
+  color: #5b21b6 !important;
+  background: #f5f3ff !important;
+  font-weight: 800 !important;
+}
+
+.ai-gen-tab-btn:hover {
+  background: #ede9fe !important;
+}

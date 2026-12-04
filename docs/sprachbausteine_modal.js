@@ -207,7 +207,10 @@
     ).length;
 
     body.innerHTML = `
-      <div class="sb-task-tabs">${tabsHtml}</div>
+      <div class="sb-task-tabs">
+        ${tabsHtml}
+        <button type="button" class="sb-task-tab ai-gen-tab-btn" id="sbAiGenBtn">✨ Згенерувати з ШІ</button>
+      </div>
 
       <div class="sb-toolbar">
         <div class="sb-toolbar-meta">
@@ -257,6 +260,29 @@
         }
       });
     });
+
+    const sbAiGenBtn = document.getElementById("sbAiGenBtn");
+    if (sbAiGenBtn) {
+      sbAiGenBtn.addEventListener("click", async () => {
+        if (typeof window.generateAiSprachbausteine !== "function") return;
+        sbAiGenBtn.disabled = true;
+        sbAiGenBtn.textContent = "⏳ Генерую...";
+        try {
+          const item = await window.generateAiSprachbausteine();
+          if (item) {
+            selectTask(item);
+            showToast("✨ Новий Sprachbausteine C1 згенеровано!", "green");
+          }
+        } catch (err) {
+          const msg =
+            typeof window.friendlyGeminiError === "function"
+              ? window.friendlyGeminiError(err)
+              : String((err && err.message) || err);
+          showToast(msg, "gold");
+          renderModal();
+        }
+      });
+    }
 
     const timerBtn = document.getElementById("sbTimerToggleBtn");
     if (timerBtn) {

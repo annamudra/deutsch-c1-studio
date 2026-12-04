@@ -161,7 +161,10 @@
     ).length;
 
     body.innerHTML = `
-      <div class="sb-task-tabs">${tabsHtml}</div>
+      <div class="sb-task-tabs">
+        ${tabsHtml}
+        <button type="button" class="sb-task-tab ai-gen-tab-btn" id="erAiGenBtn">✨ Згенерувати з ШІ</button>
+      </div>
 
       <div class="sb-toolbar">
         <div class="sb-toolbar-meta">
@@ -217,6 +220,29 @@
         if (next) selectTask(next);
       });
     });
+
+    const erAiGenBtn = document.getElementById("erAiGenBtn");
+    if (erAiGenBtn) {
+      erAiGenBtn.addEventListener("click", async () => {
+        if (typeof window.generateAiExamReading !== "function") return;
+        erAiGenBtn.disabled = true;
+        erAiGenBtn.textContent = "⏳ Генерую...";
+        try {
+          const item = await window.generateAiExamReading();
+          if (item) {
+            selectTask(item);
+            showToast("✨ Новий Leseverstehen C1 згенеровано!", "green");
+          }
+        } catch (err) {
+          const msg =
+            typeof window.friendlyGeminiError === "function"
+              ? window.friendlyGeminiError(err)
+              : String((err && err.message) || err);
+          showToast(msg, "gold");
+          renderModal();
+        }
+      });
+    }
 
     body.querySelectorAll("button[data-er-q]").forEach((btn) => {
       btn.addEventListener("click", () => {

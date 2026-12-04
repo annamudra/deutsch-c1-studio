@@ -220,6 +220,7 @@
           <button type="button" class="filter-pill ${
             listFilter === "unread" ? "active" : ""
           }" data-r-filter="unread">Непрочитані</button>
+          <button type="button" class="btn purple sm" id="readingAiGenBtn">✨ Новий текст із ШІ</button>
         </div>
 
         <div class="reading-list-grid">
@@ -235,6 +236,37 @@
       document
         .getElementById("readingCloseBtnList")
         .addEventListener("click", closeModal);
+
+      const aiGenBtn = document.getElementById("readingAiGenBtn");
+      if (aiGenBtn) {
+        aiGenBtn.addEventListener("click", async () => {
+          if (typeof window.generateAiReadingText !== "function") return;
+          aiGenBtn.disabled = true;
+          const prev = aiGenBtn.textContent;
+          aiGenBtn.textContent = "⏳ Генерую...";
+          try {
+            const item = await window.generateAiReadingText();
+            if (!item) return;
+            activeText = item;
+            selectedVocabIdx = 0;
+            selectedCustomWord = null;
+            quizAnswers = {};
+            stepMode = "read";
+            renderModal();
+            resetModalScroll();
+            showToast("✨ Новий текст рівня C1 готовий!", "green");
+          } catch (err) {
+            const msg =
+              typeof window.friendlyGeminiError === "function"
+                ? window.friendlyGeminiError(err)
+                : String((err && err.message) || err);
+            showToast(msg, "gold");
+          } finally {
+            aiGenBtn.disabled = false;
+            aiGenBtn.textContent = prev;
+          }
+        });
+      }
 
       body.querySelectorAll("button[data-r-filter]").forEach((btn) => {
         btn.addEventListener("click", () => {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Deutsch C1 Studio — Ігрова підготовка B2 → C1</title>
-  <link rel="stylesheet" href="styles.css?v=20261204185759" />
+  <link rel="stylesheet" href="styles.css?v=20261204190941" />
 </head>
 <body>
   <div id="toastRoot" class="toast-root" aria-live="polite"></div>
@@ -494,9 +494,28 @@
               <p class="muted" id="vaultCountSubtitle">Пошук конструкцій та графік повторень</p>
             </div>
             <div class="prompt-action-row">
+              <button type="button" id="openAiCardsGenBtn" class="btn purple sm">✨ Згенерувати з ШІ</button>
               <button type="button" id="openCardAddBtn" class="btn green sm">+ Додати картку</button>
               <button type="button" id="openCardImportBtn" class="btn blue sm">Імпорт із Gemini</button>
             </div>
+          </div>
+
+          <div id="aiCardsGenBox" class="ai-inline-gen-box" hidden>
+            <div class="ai-inline-gen-head">
+              <strong>✨ Генератор C1-карток за темою</strong>
+              <button type="button" class="ai-icon-btn" id="closeAiCardsGenBtn" title="Згорнути">✕</button>
+            </div>
+            <div class="ai-inline-gen-row">
+              <input type="text" id="aiCardsTopicInput" placeholder="Наприклад: Homeoffice, Konfliktgespräch, Nachhaltigkeit..." />
+              <select id="aiCardsCountSelect" aria-label="Кількість карток">
+                <option value="5" selected>5 карток</option>
+                <option value="8">8 карток</option>
+              </select>
+              <button type="button" id="runAiCardsGenBtn" class="btn purple sm">✨ Згенерувати</button>
+            </div>
+            <p class="muted" id="aiCardsGenStatus" style="margin: 6px 0 0; font-size: 0.8rem;">
+              ШІ створить речення рівня C1 з пропусками, українськими підказками та одразу додасть їх у картотеку.
+            </p>
           </div>
 
           <div class="vault-toolbar">
@@ -1022,22 +1041,23 @@
   </aside>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase_sync.js?v=20261204185759"></script>
-  <script src="speech.js?v=20261204185759"></script>
-  <script src="ai_chat.js?v=20261204185759"></script>
-  <script src="skill_modal.js?v=20261204185759"></script>
-  <script src="level_test_modal.js?v=20261204185759"></script>
-  <script src="b2_audit_modal.js?v=20261204185759"></script>
-  <script src="vocab_panel.js?v=20261204185759"></script>
-  <script src="essays_panel.js?v=20261204185759"></script>
-  <script src="reading_modal.js?v=20261204185759"></script>
-  <script src="listening_modal.js?v=20261204185759"></script>
-  <script src="speaking_modal.js?v=20261204185759"></script>
-  <script src="sprachbausteine_modal.js?v=20261204185759"></script>
-  <script src="exam_reading_modal.js?v=20261204185759"></script>
-  <script src="srs_panel.js?v=20261204185759"></script>
-  <script src="exam_panel.js?v=20261204185759"></script>
-  <script src="static_backend.js?v=20261204185759"></script>
-  <script src="app.js?v=20261204185759"></script>
+  <script src="supabase_sync.js?v=20261204190941"></script>
+  <script src="speech.js?v=20261204190941"></script>
+  <script src="ai_chat.js?v=20261204190941"></script>
+  <script src="ai_generators.js?v=20261204190941"></script>
+  <script src="skill_modal.js?v=20261204190941"></script>
+  <script src="level_test_modal.js?v=20261204190941"></script>
+  <script src="b2_audit_modal.js?v=20261204190941"></script>
+  <script src="vocab_panel.js?v=20261204190941"></script>
+  <script src="essays_panel.js?v=20261204190941"></script>
+  <script src="reading_modal.js?v=20261204190941"></script>
+  <script src="listening_modal.js?v=20261204190941"></script>
+  <script src="speaking_modal.js?v=20261204190941"></script>
+  <script src="sprachbausteine_modal.js?v=20261204190941"></script>
+  <script src="exam_reading_modal.js?v=20261204190941"></script>
+  <script src="srs_panel.js?v=20261204190941"></script>
+  <script src="exam_panel.js?v=20261204190941"></script>
+  <script src="static_backend.js?v=20261204190941"></script>
+  <script src="app.js?v=20261204190941"></script>
 </body>
 </html>

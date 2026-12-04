@@ -142,7 +142,7 @@
       .trim();
   }
 
-  async function callGeminiApi(history, mode) {
+  async function requestGemini(payload) {
     const apiKey = getApiKey();
     if (!apiKey) {
       throw new Error("NO_KEY");
@@ -153,24 +153,10 @@
       model
     )}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-    const contents = history.slice(-16).map((msg) => ({
-      role: msg.role === "assistant" ? "model" : "user",
-      parts: [{ text: msg.text }],
-    }));
-
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: buildSystemPrompt(mode) }],
-        },
-        contents,
-        generationConfig: {
-          temperature: mode === "schreiben" ? 0.4 : 0.7,
-          maxOutputTokens: 1200,
-        },
-      }),
+      body: JSON.stringify(payload),
     });
 
     const data = await res.json().catch(() => ({}));
@@ -192,9 +178,73 @@
       : "";
 
     if (!text) {
-      throw new Error("Модель повернула порожню відповідь. Спробуй переформулювати запит.");
+      throw new Error("Модель повернула порожню відповідь. Спробуй ще раз.");
     }
     return text;
+  }
+
+  function friendlyGeminiError(err) {
+    const msg = String((err && err.message) || err || "");
+    if (msg === "NO_KEY") {
+      return "Не вказано API-ключ Gemini. Натисни «🤖 ШІ-тренер» → ⚙️ та встав свій безкоштовний ключ.";
+    }
+    if (msg.startsWith("AUTH_ERROR:")) {
+      return "Ключ Gemini не підійшов або заблокований. Перевір ключ у налаштуваннях ⚙️ ШІ-тренера.";
+    }
+    if (msg === "RATE_LIMIT") {
+      return "Перевищено ліміт безкоштовних запитів. Зачекай 15–20 секунд і спробуй ще раз.";
+    }
+    if (msg.includes("Failed to fetch")) {
+      return "Немає інтернет-з'єднання або браузер заблокував запит.";
+    }
+    return `Помилка Gemini: ${msg}`;
+  }
+
+  async function callGeminiApi(history, mode) {
+    const contents = history.slice(-16).map((msg) => ({
+      role: msg.role === "assistant" ? "model" : "user",
+      parts: [{ text: msg.text }],
+    }));
+
+    return requestGemini({
+      systemInstruction: {
+        parts: [{ text: buildSystemPrompt(mode) }],
+      },
+      contents,
+      generationConfig: {
+        temperature: mode === "schreiben" ? 0.4 : 0.7,
+        maxOutputTokens: 1200,
+      },
+    });
+  }
+
+  async function askGeminiJson(prompt, options = {}) {
+    const payload = {
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: options.temperature ?? 0.65,
+        maxOutputTokens: options.maxOutputTokens ?? 2400,
+        responseMimeType: "application/json",
+      },
+    };
+    if (options.systemInstruction) {
+      payload.systemInstruction = { parts: [{ text: options.systemInstruction }] };
+    }
+
+    const raw = await requestGemini(payload);
+    const cleaned = raw
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/i, "")
+      .trim();
+    try {
+      return JSON.parse(cleaned);
+    } catch {
+      const match = cleaned.match(/(\{[\s\S]*\}|\[[\s\S]*\])/);
+      if (match) {
+        return JSON.parse(match[1]);
+      }
+      throw new Error("ШІ повернув некоректний JSON. Спробуй згенерувати ще раз.");
+    }
   }
 
   function updateKeyStatusUI() {
@@ -321,20 +371,7 @@
       chatHistory.push({ role: "assistant", text: reply });
       saveHistory();
     } catch (err) {
-      const msg = String((err && err.message) || err || "");
-      let friendly = `Помилка з'єднання з Gemini: ${msg}`;
-      if (msg === "NO_KEY") {
-        friendly = "Не вказано API-ключ. Відкрий ⚙️ налаштування вгорі та встав ключ Google AI Studio.";
-      } else if (msg.startsWith("AUTH_ERROR:")) {
-        friendly =
-          "Ключ Gemini не підійшов або заблокований. Перевір, чи правильно скопійований ключ у налаштуваннях ⚙️.";
-      } else if (msg === "RATE_LIMIT") {
-        friendly =
-          "Перевищено ліміт безкоштовних запитів на хвилину. Зачекай 15–20 секунд і спробуй ще раз.";
-      } else if (msg.includes("Failed to fetch")) {
-        friendly = "Немає інтернет-з'єднання або браузер заблокував запит.";
-      }
-      chatHistory.push({ role: "assistant", text: `⚠️ ${friendly}` });
+      chatHistory.push({ role: "assistant", text: `⚠️ ${friendlyGeminiError(err)}` });
       saveHistory();
     } finally {
       isSending = false;
@@ -521,6 +558,9 @@
 
   window.openAiChat = openAiChat;
   window.initAiChat = initAiChat;
+  window.askGeminiJson = askGeminiJson;
+  window.friendlyGeminiError = friendlyGeminiError;
+  window.hasGeminiKey = () => Boolean(getApiKey());
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initAiChat);
