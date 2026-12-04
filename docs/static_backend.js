@@ -321,6 +321,24 @@
       return saveState(st);
     }
 
+    if (url === "/api/srs/undo") {
+      const card = (st.srs.cards || []).find((c) => c.id === body.card_id);
+      if (card) {
+        card.interval_days = Math.max(1, Number(body.prev_interval_days || 1));
+        card.next_review = String(body.prev_next_review || today);
+        const srsXp = Number((st.gamification.xp_rewards || {}).srs_review || 5);
+        const dayEntry = (st.profile.daily_activity || {})[today];
+        if (dayEntry) {
+          dayEntry.xp = Math.max(0, (dayEntry.xp || 0) - srsXp);
+          dayEntry.actions = Math.max(0, (dayEntry.actions || 0) - 1);
+          dayEntry.srs_reviews = Math.max(0, (dayEntry.srs_reviews || 0) - 1);
+        }
+        st.profile.xp = Math.max(0, (st.profile.xp || 0) - srsXp);
+        st.progress.srs_reviews_total = Math.max(0, (st.progress.srs_reviews_total || 0) - 1);
+      }
+      return saveState(st);
+    }
+
     if (url === "/api/srs/add") {
       const cards = (st.srs.cards = st.srs.cards || []);
       cards.push({

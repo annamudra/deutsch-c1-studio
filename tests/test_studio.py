@@ -494,6 +494,37 @@ class ApiIntegrationTests(unittest.TestCase):
         status_bad, _ = self._post("/api/listening/complete", {"track_id": "nonexistent"})
         self.assertEqual(status_bad, 400)
 
+    def test_srs_review_and_undo(self) -> None:
+        initial = self._get("/api/state")
+        card = initial["srs"]["cards"][0]
+        prev_interval = card.get("interval_days", 1)
+        prev_next = card.get("next_review", initial["today"])
+        xp_before = initial["profile"]["xp"]
+
+        status1, after_review = self._post(
+            "/api/srs/review", {"card_id": card["id"], "quality": "easy"}
+        )
+        self.assertEqual(status1, 200)
+        self.assertGreater(after_review["profile"]["xp"], xp_before)
+
+        status2, after_undo = self._post(
+            "/api/srs/undo",
+            {
+                "card_id": card["id"],
+                "prev_interval_days": prev_interval,
+                "prev_next_review": prev_next,
+            },
+        )
+        self.assertEqual(status2, 200)
+        restored = next(c for c in after_undo["srs"]["cards"] if c["id"] == card["id"])
+        self.assertEqual(restored["interval_days"], prev_interval)
+        self.assertEqual(restored["next_review"], prev_next)
+        self.assertLess(after_undo["profile"]["xp"], after_review["profile"]["xp"])
+        self.assertEqual(
+            after_undo["progress"].get("srs_reviews_total", 0),
+            initial["progress"].get("srs_reviews_total", 0),
+        )
+
 
 class SyncTests(unittest.TestCase):
     """Run Node unit tests for Supabase cloud sync & merge logic."""

@@ -1,6 +1,6 @@
 # Handoff — Поточний стан проєкту «Deutsch C1 Studio»
 
-**Дата фіксації:** 2026-12-03  
+**Дата фіксації:** 2026-12-04  
 **Мета проєкту:** Локальна модульна система підготовки до екзамену з німецької мови рівня C1 (перехід з `B2 Beruf` → `C1`) без використання платних ШІ API.
 
 ## Що вже працює
@@ -14,8 +14,8 @@
    - `core/level_test.json` — **Діагностика рівня (B1 → B2 → C1)** (14 питань, оцінка CEFR).
    - `core/skill_tree.json` — усі **13 вузлів** мають шпаргалки `B2 → C1` та міні-квізи (4–5 питань).
    - `core/srs_cards.json` + `modules/*/exam.json` — картки та по 5 екзаменаційних тем із Leitpunkte і *C1-Redemittel*.
-3. **Фронтенд (`web/`: `index.html`, `styles.css`, `app.js`, `speech.js`, `essays_panel.js`, `skill_modal.js`, `level_test_modal.js`, `b2_audit_modal.js`, `vocab_panel.js`, `reading_modal.js`)**:
-   - 4 вкладки за Jobs to be Done у яскравому ігровому стилі, вбудована озвучка `de-DE` (Web Speech API), журнал *Schreiben*, редагування/видалення SRS-карток та компактні модальні вікна для всіх вправ.
+3. **Фронтенд (`web/`: `index.html`, `styles.css`, `app.js`, `srs_panel.js`, `exam_panel.js`, `speech.js`, `essays_panel.js`, `skill_modal.js`, `level_test_modal.js`, `b2_audit_modal.js`, `vocab_panel.js`, `reading_modal.js`, `listening_modal.js`, `speaking_modal.js`)**:
+   - 4 вкладки за Jobs to be Done у яскравому ігровому стилі (плюс мобільна нижня навігація), вбудована озвучка `de-DE` (Web Speech API), керований SRS-тренажер (спринти 10/20/Усі, фільтр тем, інтервали в днях, Undo), прямі кнопки запуску вправ у «4 блоках дня», підвкладки у розділі **Екзамен і ШІ**, журнал *Schreiben* і тренажери *Hören* / *Sprechen*.
 
 4. **GitHub та вебверсія**:
    - Репозиторій (публічний): https://github.com/annamudra/deutsch-c1-studio (гілка `main`).
@@ -27,4 +27,4 @@
 1. Відкрийте новий чат у цьому ж робочому просторі (`/Users/annmudra/Documents/Проєкти/Німецька`).
 2. Напишіть або скажіть: **«Продовжуємо роботу»**.
 3. Асистент автоматично прочитає `HANDOFF.md` і `DEV_QUEUE.md` (включно із секцією **Технічний борг (CTO Watchlist)**).
-4. **Стан черги й техборгу:** `TASK-001`..`TASK-020` завершені (120 SRS-карток, 14 текстів i+1, 6 аудіо-треків Hören, по 10 тем у Goethe C1 і DTB C1 Beruf, тренажер Sprechen із диктофоном, Gemini Prompt-Bridge для Schreiben); таблиця `user_progress` у Supabase створена й захищена RLS; усі автотести (`18/18 OK`) пройдено.
+4. **Стан черги й техборгу:** `TASK-001`..`TASK-021` завершені (120 SRS-карток, 14 текстів i+1, 6 аудіо-треків Hören, по 10 тем у Goethe C1 і DTB C1 Beruf, тренажер Sprechen із диктофоном, Gemini Prompt-Bridge для Schreiben, керований SRS зі спринтами й Undo, підвкладки екзамену та мобільна навігація); техборг `DEBT-002` закрито; усі автотести (`19/19 OK`) пройдено, `docs/` зібрано.

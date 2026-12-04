@@ -106,7 +106,7 @@
           </div>
           <div id="srsBox" class="srs-box"></div>
           <div class="srs-shortcuts muted" id="srsShortcutsHint">
-            Клавіші: <kbd>Пробіл</kbd> — показати відповідь · <kbd>1</kbd>–<kbd>4</kbd> — оцінити
+            Клавіші: <kbd>Пробіл</kbd> — показати відповідь · <kbd>1</kbd>–<kbd>4</kbd> — оцінити · <kbd>Z</kbd> — скасувати
           </div>
         </article>
 
@@ -270,7 +270,16 @@
         </div>
       </div>
 
-      <div class="exam-workspace">
+      <div class="vault-subtabs-bar exam-subtabs-bar">
+        <button type="button" class="mode-pill active" data-exam-subtab="sim">
+          ⏱️ Симулятор і теми
+        </button>
+        <button type="button" class="mode-pill" data-exam-subtab="ai">
+          ✍️ Есеї і ШІ-місток
+        </button>
+      </div>
+
+      <div id="examSimLayout" class="exam-subtab-layout">
         <!-- Timer & Sections -->
         <article class="card timer-card">
           <div class="card-header">
@@ -299,6 +308,24 @@
           <div id="sectionsList" class="sections-list"></div>
         </article>
 
+        <article class="card task-bank-card">
+          <div class="card-header">
+            <div>
+              <h2>🎯 Банк екзаменаційних тем (<span id="taskBankModuleName">Goethe C1</span>)</h2>
+              <p class="muted">Обери реальну тему для тренування — вона за один клік підставиться в ШІ-тренер і таймер</p>
+            </div>
+            <div class="filter-pills" id="taskBankFilters">
+              <button type="button" class="filter-pill active" data-task-filter="all">Усі</button>
+              <button type="button" class="filter-pill" data-task-filter="schreiben">✍️ Schreiben</button>
+              <button type="button" class="filter-pill" data-task-filter="sprechen">🎙️ Sprechen</button>
+              <button type="button" id="openSpeakingExamsBtn" class="btn gold sm">🎙️ Тренажер Sprechen</button>
+            </div>
+          </div>
+          <div id="taskBankGrid" class="task-bank-grid"></div>
+        </article>
+      </div>
+
+      <div id="examAiLayout" class="exam-subtab-layout" hidden>
         <!-- Gemini Pro Prompt Bridge -->
         <article class="card prompt-card">
           <div class="card-header">
@@ -330,97 +357,81 @@
           </div>
           <pre id="promptPreview" class="prompt-preview"></pre>
         </article>
-      </div>
 
-      <article class="card task-bank-card">
-        <div class="card-header">
-          <div>
-            <h2>🎯 Банк екзаменаційних тем (<span id="taskBankModuleName">Goethe C1</span>)</h2>
-            <p class="muted">Обери реальну тему для тренування — вона за один клік підставиться в ШІ-тренер і таймер</p>
-          </div>
-          <div class="filter-pills" id="taskBankFilters">
-            <button type="button" class="filter-pill active" data-task-filter="all">Усі</button>
-            <button type="button" class="filter-pill" data-task-filter="schreiben">✍️ Schreiben</button>
-            <button type="button" class="filter-pill" data-task-filter="sprechen">🎙️ Sprechen</button>
-            <button type="button" id="openSpeakingExamsBtn" class="btn gold sm">🎙️ Тренажер Sprechen</button>
-          </div>
-        </div>
-        <div id="taskBankGrid" class="task-bank-grid"></div>
-      </article>
-
-      <article class="card essay-journal-card" id="essayJournalSection">
-        <div class="card-header">
-          <div>
-            <h2>✍️ Журнал есеїв Schreiben (4 критерії C1)</h2>
-            <p class="muted">Зберігай власні тексти та оцінки після перевірки, щоб бачити прогрес стилю</p>
-          </div>
-          <span class="pill neutral" id="essayStatsBadge">0 есеїв</span>
-        </div>
-
-        <div class="essay-journal-grid">
-          <form id="essayAddForm" class="essay-form">
-            <div class="essay-form-top">
-              <label class="field-label" for="essayTopicInput">Тема есею</label>
-              <button type="button" id="essayPullDraftBtn" class="btn secondary sm">📋 Підтягнути з ШІ-тренера</button>
+        <article class="card essay-journal-card" id="essayJournalSection">
+          <div class="card-header">
+            <div>
+              <h2>✍️ Журнал есеїв Schreiben (4 критерії C1)</h2>
+              <p class="muted">Зберігай власні тексти та оцінки після перевірки, щоб бачити прогрес стилю</p>
             </div>
-            <input type="text" id="essayTopicInput" placeholder="Напр.: Homeoffice: Chance oder Risiko?" required />
+            <span class="pill neutral" id="essayStatsBadge">0 есеїв</span>
+          </div>
 
-            <div class="essay-form-top" style="margin-top:8px;">
-              <label class="field-label" for="essayTextInput">Твій німецький текст</label>
-              <span class="muted" id="essayWordCount">0 слів</span>
-            </div>
-            <textarea id="essayTextInput" rows="6" placeholder="Встав сюди фінальний текст свого есею..." required></textarea>
-
-            <div class="essay-gemini-actions">
-              <button type="button" id="essayCopyGeminiPromptBtn" class="btn blue sm">✨ Промпт для Gemini (оцінка + картки)</button>
-              <button type="button" id="essayToggleGeminiBoxBtn" class="btn secondary sm">📥 Вставити відповідь Gemini</button>
-            </div>
-
-            <div id="essayGeminiBox" class="essay-gemini-box" hidden>
+          <div class="essay-journal-grid">
+            <form id="essayAddForm" class="essay-form">
               <div class="essay-form-top">
-                <label class="field-label" for="essayGeminiJsonInput">Відповідь Gemini (JSON з оцінками та картками)</label>
-                <button type="button" id="essayPasteGeminiBtn" class="btn secondary sm">📋 Вставити з буфера</button>
+                <label class="field-label" for="essayTopicInput">Тема есею</label>
+                <button type="button" id="essayPullDraftBtn" class="btn secondary sm">📋 Підтягнути з ШІ-тренера</button>
               </div>
-              <textarea id="essayGeminiJsonInput" rows="4" placeholder='Встав сюди JSON-відповідь Gemini (з "scores", "feedback" та "cards")...'></textarea>
-              <div id="essayGeminiStatus" class="muted" style="font-size:0.84rem; margin-top:4px;"></div>
-              <button type="button" id="essayApplyGeminiBtn" class="btn gold sm" style="margin-top:8px; width:100%;">⚡ Застосувати оцінку та імпортувати картки</button>
+              <input type="text" id="essayTopicInput" placeholder="Напр.: Homeoffice: Chance oder Risiko?" required />
+
+              <div class="essay-form-top" style="margin-top:8px;">
+                <label class="field-label" for="essayTextInput">Твій німецький текст</label>
+                <span class="muted" id="essayWordCount">0 слів</span>
+              </div>
+              <textarea id="essayTextInput" rows="6" placeholder="Встав сюди фінальний текст свого есею..." required></textarea>
+
+              <div class="essay-gemini-actions">
+                <button type="button" id="essayCopyGeminiPromptBtn" class="btn blue sm">✨ Промпт для Gemini (оцінка + картки)</button>
+                <button type="button" id="essayToggleGeminiBoxBtn" class="btn secondary sm">📥 Вставити відповідь Gemini</button>
+              </div>
+
+              <div id="essayGeminiBox" class="essay-gemini-box" hidden>
+                <div class="essay-form-top">
+                  <label class="field-label" for="essayGeminiJsonInput">Відповідь Gemini (JSON з оцінками та картками)</label>
+                  <button type="button" id="essayPasteGeminiBtn" class="btn secondary sm">📋 Вставити з буфера</button>
+                </div>
+                <textarea id="essayGeminiJsonInput" rows="4" placeholder='Встав сюди JSON-відповідь Gemini (з "scores", "feedback" та "cards")...'></textarea>
+                <div id="essayGeminiStatus" class="muted" style="font-size:0.84rem; margin-top:4px;"></div>
+                <button type="button" id="essayApplyGeminiBtn" class="btn gold sm" style="margin-top:8px; width:100%;">⚡ Застосувати оцінку та імпортувати картки</button>
+              </div>
+
+              <div class="essay-criteria-inputs">
+                <div class="essay-crit-input">
+                  <div class="essay-crit-head"><span>1. Виконання завдання</span><strong id="essayScoreVal_task_fulfillment">3/5</strong></div>
+                  <input type="range" id="essayScore_task_fulfillment" min="1" max="5" value="3" />
+                </div>
+                <div class="essay-crit-input">
+                  <div class="essay-crit-head"><span>2. Зв'язність тексту</span><strong id="essayScoreVal_coherence">3/5</strong></div>
+                  <input type="range" id="essayScore_coherence" min="1" max="5" value="3" />
+                </div>
+                <div class="essay-crit-input">
+                  <div class="essay-crit-head"><span>3. Словник і регістр C1</span><strong id="essayScoreVal_lexis_register">3/5</strong></div>
+                  <input type="range" id="essayScore_lexis_register" min="1" max="5" value="3" />
+                </div>
+                <div class="essay-crit-input">
+                  <div class="essay-crit-head"><span>4. Граматична точність</span><strong id="essayScoreVal_grammar_accuracy">3/5</strong></div>
+                  <input type="range" id="essayScore_grammar_accuracy" min="1" max="5" value="3" />
+                </div>
+              </div>
+
+              <div class="essay-total-row">
+                <span class="pill blue" id="essayTotalPreview">Разом: 12 / 20 (60%)</span>
+              </div>
+
+              <label class="field-label" for="essayFeedbackInput" style="margin-top:8px;">Коментар і правки B2 → C1 (необов'язково)</label>
+              <textarea id="essayFeedbackInput" rows="2" placeholder="Напр.: Замінити «weil» на «da / aufgrund», додати Nomen-Verb-Verbindungen..."></textarea>
+
+              <button type="submit" class="btn green" style="margin-top:10px; width:100%;">💾 Зберегти есей у журнал (+25 XP)</button>
+            </form>
+
+            <div class="essay-history-wrap">
+              <h3 style="margin:0 0 10px;">Історія есеїв</h3>
+              <div id="essayHistoryList" class="essay-history-list"></div>
             </div>
-
-            <div class="essay-criteria-inputs">
-              <div class="essay-crit-input">
-                <div class="essay-crit-head"><span>1. Виконання завдання</span><strong id="essayScoreVal_task_fulfillment">3/5</strong></div>
-                <input type="range" id="essayScore_task_fulfillment" min="1" max="5" value="3" />
-              </div>
-              <div class="essay-crit-input">
-                <div class="essay-crit-head"><span>2. Зв'язність тексту</span><strong id="essayScoreVal_coherence">3/5</strong></div>
-                <input type="range" id="essayScore_coherence" min="1" max="5" value="3" />
-              </div>
-              <div class="essay-crit-input">
-                <div class="essay-crit-head"><span>3. Словник і регістр C1</span><strong id="essayScoreVal_lexis_register">3/5</strong></div>
-                <input type="range" id="essayScore_lexis_register" min="1" max="5" value="3" />
-              </div>
-              <div class="essay-crit-input">
-                <div class="essay-crit-head"><span>4. Граматична точність</span><strong id="essayScoreVal_grammar_accuracy">3/5</strong></div>
-                <input type="range" id="essayScore_grammar_accuracy" min="1" max="5" value="3" />
-              </div>
-            </div>
-
-            <div class="essay-total-row">
-              <span class="pill blue" id="essayTotalPreview">Разом: 12 / 20 (60%)</span>
-            </div>
-
-            <label class="field-label" for="essayFeedbackInput" style="margin-top:8px;">Коментар і правки B2 → C1 (необов'язково)</label>
-            <textarea id="essayFeedbackInput" rows="2" placeholder="Напр.: Замінити «weil» на «da / aufgrund», додати Nomen-Verb-Verbindungen..."></textarea>
-
-            <button type="submit" class="btn green" style="margin-top:10px; width:100%;">💾 Зберегти есей у журнал (+25 XP)</button>
-          </form>
-
-          <div class="essay-history-wrap">
-            <h3 style="margin:0 0 10px;">Історія есеїв</h3>
-            <div id="essayHistoryList" class="essay-history-list"></div>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
     </section>
 
     <!-- TAB 4: КАРТОТЕКА (SRS VAULT & VOCABULARY B2/C1) -->
@@ -833,6 +844,25 @@
     </div>
   </div>
 
+  <nav class="mobile-bottom-nav" aria-label="Мобільна навігація">
+    <button type="button" class="tab-btn active" data-tab="today">
+      <span class="tab-icon">🎯</span>
+      <span class="tab-label">Сьогодні</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="journey">
+      <span class="tab-icon">🗺️</span>
+      <span class="tab-label">Шлях</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="exam">
+      <span class="tab-icon">⏱️</span>
+      <span class="tab-label">Екзамен</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="vault">
+      <span class="tab-icon">🗂️</span>
+      <span class="tab-label">База</span>
+    </button>
+  </nav>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase_sync.js"></script>
   <script src="speech.js"></script>
@@ -844,6 +874,8 @@
   <script src="reading_modal.js"></script>
   <script src="listening_modal.js"></script>
   <script src="speaking_modal.js"></script>
+  <script src="srs_panel.js"></script>
+  <script src="exam_panel.js"></script>
   <script src="static_backend.js"></script>
   <script src="app.js"></script>
 </body>

@@ -2,19 +2,9 @@ let state = null;
 let activeTab = localStorage.getItem("c1_active_tab") || "today";
 let vaultMode = "single";
 let revealAnswer = false;
-let promptTaskType = "schreiben";
-let taskBankFilter = "all";
 let vaultFilter = "all";
 let vaultQuery = "";
 let parsedImportBatch = [];
-
-// Timer state
-let timerInterval = null;
-let timerTotalSeconds = 0;
-let timerRemainingSeconds = 0;
-let timerRunning = false;
-let timerSectionId = null;
-let timerSectionTitle = "";
 
 function escapeHtml(str) {
   return String(str ?? "")
@@ -419,98 +409,77 @@ function renderTodayBanner() {
     dueCount > 0 ? `${dueCount} ${pluralCardsUk(dueCount)} на сьогодні` : "Картки повторено ✓";
 }
 
-function renderSrs() {
-  const cards = state.srs.cards || [];
-  const due = cards.filter((c) => (c.next_review || "") <= state.today);
-
-  const counter = document.getElementById("dueCounter");
-  counter.textContent =
-    due.length > 0 ? `${due.length} на повторення` : "Усе повторено ✓";
-  counter.className = `pill ${due.length > 0 ? "blue" : "green"}`;
-
-  const box = document.getElementById("srsBox");
-  const hint = document.getElementById("srsShortcutsHint");
-
-  if (due.length === 0) {
-    hint.hidden = true;
-    box.innerHTML = `
-      <div class="srs-empty">
-        <div class="srs-empty-icon">🌟</div>
-        <h3>Усі картки на сьогодні повторено!</h3>
-        <p class="muted">Твоя пам'ять C1 працює як годинник. Додай нову колокацію або потренуй Schreiben із ШІ-тренером.</p>
-        <div class="srs-empty-actions">
-          <button type="button" class="btn green sm" id="goAddCardBtn">➕ Додати картку (+15 XP)</button>
-          <button type="button" class="btn blue sm" id="goExamBtn">🤖 До ШІ-тренера</button>
-        </div>
+function renderPillarQuickActions(pillarId) {
+  if (pillarId === "input") {
+    return `
+      <div class="pillar-quick-actions">
+        <button type="button" class="btn blue sm" data-pillar-action="reading">📖 Короткі тексти</button>
+        <button type="button" class="btn purple sm" data-pillar-action="listening">🎧 Hören</button>
       </div>
     `;
-    document
-      .getElementById("goAddCardBtn")
-      .addEventListener("click", () => setActiveTab("vault"));
-    document
-      .getElementById("goExamBtn")
-      .addEventListener("click", () => setActiveTab("exam"));
-    return;
   }
-
-  hint.hidden = false;
-  const card = due[0];
-  box.innerHTML = `
-    <div class="srs-meta-row">
-      <div class="srs-tags">
-        <span class="pill purple">${escapeHtml(card.category || "C1")}</span>
-        <span class="pill neutral">${escapeHtml(moduleShortLabel(card.module))}</span>
-        <button type="button" class="speak-btn" data-speak="${escapeHtml(card.sentence_cloze || "")}" data-speak-mask="${!revealAnswer}" title="Озвучити речення німецькою (de-DE)">🔊 Озвучити</button>
+  if (pillarId === "capture") {
+    return `
+      <div class="pillar-quick-actions">
+        <button type="button" class="btn blue sm" data-pillar-action="add-card">➕ Додати картку</button>
+        <button type="button" class="btn secondary sm" data-pillar-action="vocab">📖 Словничок</button>
       </div>
-      <span class="muted">Залишилось у черзі: <strong>${due.length}</strong></span>
-    </div>
-
-    <div class="srs-sentence-card">${formatCloze(card.sentence_cloze, revealAnswer)}</div>
-
-    ${
-      revealAnswer
-        ? `
-          <div class="srs-explanation">
-            <div><strong>Переклад:</strong> ${escapeHtml(card.translation_uk || "—")}</div>
-            <div><strong>Примітка C1:</strong> ${escapeHtml(card.note || "—")}</div>
-          </div>
-        `
-        : ""
-    }
-
-    <div class="srs-actions ${revealAnswer ? "" : "single"}">
-      ${
-        !revealAnswer
-          ? `<button type="button" id="showAnswerBtn" class="btn blue">Показати відповідь</button>`
-          : `
-            <button type="button" class="btn red sm" data-q="again">1 · Ще раз</button>
-            <button type="button" class="btn gold sm" data-q="hard">2 · Важко</button>
-            <button type="button" class="btn blue sm" data-q="good">3 · Добре (+5)</button>
-            <button type="button" class="btn green sm" data-q="easy">4 · Легко (+5)</button>
-          `
-      }
-    </div>
-  `;
-
-  const showBtn = document.getElementById("showAnswerBtn");
-  if (showBtn) {
-    showBtn.addEventListener("click", () => {
-      revealAnswer = true;
-      renderSrs();
-    });
+    `;
   }
-
-  box.querySelectorAll("button[data-q]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      await submitSrsReview(card.id, btn.dataset.q);
-    });
-  });
+  if (pillarId === "srs") {
+    return `
+      <div class="pillar-quick-actions">
+        <button type="button" class="btn blue sm" data-pillar-action="focus-srs">⚡ До тренажера</button>
+      </div>
+    `;
+  }
+  if (pillarId === "output") {
+    return `
+      <div class="pillar-quick-actions">
+        <button type="button" class="btn gold sm" data-pillar-action="speaking">🎙️ Sprechen</button>
+        <button type="button" class="btn green sm" data-pillar-action="schreiben">✍️ Schreiben</button>
+      </div>
+    `;
+  }
+  return "";
 }
 
-async function submitSrsReview(cardId, quality) {
-  revealAnswer = false;
-  state = await apiPost("/api/srs/review", { card_id: cardId, quality });
-  renderAll();
+function handlePillarQuickAction(action) {
+  if (action === "reading" && typeof window.openReadingModal === "function") {
+    window.openReadingModal();
+    return;
+  }
+  if (action === "listening" && typeof window.openListeningModal === "function") {
+    window.openListeningModal();
+    return;
+  }
+  if (action === "speaking" && typeof window.openSpeakingModal === "function") {
+    window.openSpeakingModal();
+    return;
+  }
+  if (action === "add-card" && typeof window.openCardAddModal === "function") {
+    window.openCardAddModal("single");
+    return;
+  }
+  if (action === "vocab") {
+    setActiveTab("vault");
+    const vocabBtn = document.querySelector('[data-vault-subtab="vocab"]');
+    if (vocabBtn) vocabBtn.click();
+    return;
+  }
+  if (action === "focus-srs") {
+    const srsEl = document.getElementById("srsBox");
+    if (srsEl) srsEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  if (action === "schreiben") {
+    setActiveTab("exam");
+    if (typeof window.setExamSubtab === "function") {
+      window.setExamSubtab("ai");
+    }
+    const topicEl = document.getElementById("essayTopicInput");
+    if (topicEl) topicEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 }
 
 function renderPillars() {
@@ -544,6 +513,7 @@ function renderPillars() {
           </div>
           <p class="pillar-desc">${escapeHtml(p.description)}</p>
           ${examplesHtml}
+          ${renderPillarQuickActions(p.id)}
           <div class="pillar-footer">
             <span class="muted">Нагорода: <strong>+${xpVal} XP</strong></span>
             <button type="button" class="btn sm ${
@@ -556,6 +526,12 @@ function renderPillars() {
       `;
     })
     .join("");
+
+  grid.querySelectorAll("button[data-pillar-action]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      handlePillarQuickAction(btn.dataset.pillarAction);
+    });
+  });
 
   grid.querySelectorAll("button[data-pillar]").forEach((btn) => {
     btn.addEventListener("click", async () => {
@@ -805,306 +781,7 @@ function renderAchievements() {
     .join("");
 }
 
-/* ---------- Render: Tab 3 (Exam & AI) ---------- */
-function formatClock(totalSeconds) {
-  const safe = Math.max(0, totalSeconds);
-  const mins = String(Math.floor(safe / 60)).padStart(2, "0");
-  const secs = String(safe % 60).padStart(2, "0");
-  return `${mins}:${secs}`;
-}
-
-function updateTimerUi() {
-  const display = document.getElementById("timerDisplay");
-  const label = document.getElementById("timerSectionLabel");
-  const badge = document.getElementById("timerStatusBadge");
-  const bar = document.getElementById("timerProgressBar");
-  const consoleEl = document.getElementById("timerConsole");
-  const toggleBtn = document.getElementById("timerToggleBtn");
-  const resetBtn = document.getElementById("timerResetBtn");
-  const plusBtn = document.getElementById("timerPlus5Btn");
-
-  display.textContent = formatClock(timerRemainingSeconds);
-  label.textContent = timerSectionTitle || "Обери секцію екзамену нижче";
-
-  const hasSection = timerTotalSeconds > 0;
-  toggleBtn.disabled = !hasSection;
-  resetBtn.disabled = !hasSection;
-  plusBtn.disabled = !hasSection;
-
-  const pct = hasSection
-    ? Math.max(0, Math.min(100, Math.round((timerRemainingSeconds / timerTotalSeconds) * 100)))
-    : 100;
-  bar.style.width = `${pct}%`;
-
-  const isFinished = hasSection && timerRemainingSeconds === 0;
-  consoleEl.classList.toggle("running", timerRunning);
-  consoleEl.classList.toggle("finished", isFinished);
-
-  if (isFinished) {
-    badge.textContent = "Час вийшов ✓";
-    badge.className = "pill green";
-    toggleBtn.textContent = "▶ Почати знову";
-    toggleBtn.className = "btn green";
-  } else if (timerRunning) {
-    badge.textContent = "Йде відлік";
-    badge.className = "pill blue";
-    toggleBtn.textContent = "⏸ Пауза";
-    toggleBtn.className = "btn gold";
-  } else if (hasSection) {
-    badge.textContent = "На паузі";
-    badge.className = "pill neutral";
-    toggleBtn.textContent = "▶ Старт";
-    toggleBtn.className = "btn green";
-  } else {
-    badge.textContent = "Готовий";
-    badge.className = "pill neutral";
-    toggleBtn.textContent = "▶ Старт";
-    toggleBtn.className = "btn green";
-  }
-}
-
-function selectExamTimer(section) {
-  clearInterval(timerInterval);
-  timerRunning = false;
-  timerSectionId = section.id;
-  timerSectionTitle = `${section.title} (${section.duration_min} хв)`;
-  timerTotalSeconds = section.duration_min * 60;
-  timerRemainingSeconds = timerTotalSeconds;
-  startExamTimer();
-  renderExamSections();
-}
-
-function startExamTimer() {
-  if (timerTotalSeconds <= 0) return;
-  if (timerRemainingSeconds <= 0) {
-    timerRemainingSeconds = timerTotalSeconds;
-  }
-  clearInterval(timerInterval);
-  timerRunning = true;
-  updateTimerUi();
-  timerInterval = setInterval(() => {
-    if (timerRemainingSeconds <= 1) {
-      timerRemainingSeconds = 0;
-      timerRunning = false;
-      clearInterval(timerInterval);
-      updateTimerUi();
-      showToast(`⏱️ Час секції «${timerSectionTitle}» завершено!`, "gold");
-      return;
-    }
-    timerRemainingSeconds -= 1;
-    updateTimerUi();
-  }, 1000);
-}
-
-function pauseExamTimer() {
-  clearInterval(timerInterval);
-  timerRunning = false;
-  updateTimerUi();
-}
-
-function renderExamSections() {
-  const mod = activeModule();
-  if (!mod) return;
-
-  document.getElementById("examProviderBadge").textContent = mod.provider || "C1";
-  document.getElementById("examModuleTitle").textContent = mod.name;
-  document.getElementById("examModuleNote").textContent = mod.format_note || "";
-
-  const pillsBox = document.getElementById("examModulePills");
-  pillsBox.innerHTML = state.modules
-    .map(
-      (m) => `
-      <button type="button" class="btn sm ${
-        m.id === mod.id ? "blue" : "secondary"
-      }" data-switch-mod="${escapeHtml(m.id)}">
-        ${escapeHtml(moduleShortLabel(m.id))}
-      </button>
-    `
-    )
-    .join("");
-
-  pillsBox.querySelectorAll("button[data-switch-mod]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      if (btn.dataset.switchMod === state.progress.active_module) return;
-      clearInterval(timerInterval);
-      timerRunning = false;
-      timerSectionId = null;
-      timerSectionTitle = "";
-      timerTotalSeconds = 0;
-      timerRemainingSeconds = 0;
-      state = await apiPost("/api/module/switch", {
-        module_id: btn.dataset.switchMod,
-      });
-      renderAll();
-    });
-  });
-
-  const list = document.getElementById("sectionsList");
-  list.innerHTML = mod.sections
-    .map((sec) => {
-      const isSelected = timerSectionId === sec.id;
-      return `
-        <div class="section-item ${isSelected ? "selected" : ""}">
-          <div>
-            <strong>${escapeHtml(sec.title)}</strong>
-            <div class="section-badges">
-              <span class="mini-tag">⏱ ${sec.duration_min} хв</span>
-              ${sec.parts ? `<span class="mini-tag">${sec.parts} част.</span>` : ""}
-              ${
-                sec.prep_min
-                  ? `<span class="mini-tag">Підготовка: ${sec.prep_min} хв</span>`
-                  : ""
-              }
-            </div>
-            <span class="muted">${escapeHtml(sec.tasks_summary)}</span>
-          </div>
-          <button type="button" class="btn sm ${
-            isSelected ? "blue" : "secondary"
-          }" data-sec-id="${escapeHtml(sec.id)}">
-            ${isSelected ? "Обрано" : "Старт"}
-          </button>
-        </div>
-      `;
-    })
-    .join("");
-
-  list.querySelectorAll("button[data-sec-id]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const sec = mod.sections.find((s) => s.id === btn.dataset.secId);
-      if (sec) selectExamTimer(sec);
-    });
-  });
-
-  updateTimerUi();
-}
-
-function buildPromptText() {
-  const mod = activeModule();
-  const draft =
-    document.getElementById("userDraftInput").value.trim() ||
-    "[Встав сюди свій німецький текст, тему або уривок статті]";
-
-  if (promptTaskType === "schreiben") {
-    return `Ти — досвідчений екзаменатор ${mod.name}. Перевір мій текст рівня B2→C1 за 4 критеріями: 1) виконання завдання, 2) зв'язність та структура, 3) лексика й діловий/академічний регістр C1, 4) граматика. Поясни помилки українською, запропонуй 3 перефразування на рівень C1 та випиши 2–3 фрази для карток повторення.\n\nМій текст:\n${draft}`;
-  }
-  if (promptTaskType === "mining") {
-    return `Виділи з цього німецького тексту 5 найцінніших C1-конструкцій (Nomen-Verb-Verbindungen, конектори, сталі звороти) для підготовки до ${mod.name}. Поверни ТІЛЬКИ валідний JSON-масив (без зайвих пояснень) з об'єктами, що мають поля:\n- "sentence_cloze": речення з пропуском у форматі {{цільова фраза}}\n- "answer": цільова фраза без дужок\n- "category": одне з "Konnektoren" | "Nomen-Verb-Verbindung" | "Argumentation" | "Beruf & E-Mail" | "Wortschatz"\n- "translation_uk": природний переклад речення українською\n- "note": коротка примітка про граматику або стиль C1\n\nТекст:\n${draft}`;
-  }
-  return `Проведи зі мною усну симуляцію частини Sprechen для екзамену ${mod.name}. Задай тему/ситуацію, дочекайся моєї відповіді й став уточнювальні запитання як екзаменатор/колега. Після діалогу дай зворотний зв'язок українською та 3 сильніші C1-формулювання.\n\nКонтекст або тема:\n${draft}`;
-}
-
-function renderPromptPreview() {
-  document.getElementById("promptPreview").textContent = buildPromptText();
-  const goImportBtn = document.getElementById("goImportFromPromptBtn");
-  if (goImportBtn) {
-    goImportBtn.hidden = promptTaskType !== "mining";
-  }
-}
-
-function renderTaskBank() {
-  const mod = activeModule();
-  if (!mod) return;
-
-  const titleEl = document.getElementById("taskBankModuleName");
-  if (titleEl) titleEl.textContent = moduleShortLabel(mod.id);
-
-  const tasks = (mod.sample_tasks || []).filter((t) =>
-    taskBankFilter === "all" ? true : t.prompt_mode === taskBankFilter
-  );
-
-  const grid = document.getElementById("taskBankGrid");
-  if (!grid) return;
-
-  if (tasks.length === 0) {
-    grid.innerHTML = `<p class="muted">Для цього фільтра тем поки немає.</p>`;
-    return;
-  }
-
-  grid.innerHTML = tasks
-    .map((task) => {
-      const isSprechen = task.prompt_mode === "sprechen";
-      const pointsHtml = (task.points || [])
-        .map((pt) => `<li>${escapeHtml(pt)}</li>`)
-        .join("");
-      const redemittelHtml = (task.redemittel || []).length
-        ? `
-          <div class="exam-task-redemittel">
-            <strong>💡 C1-Redemittel:</strong>
-            ${task.redemittel
-              .map((r) => `<span>• ${escapeHtml(r)}</span>`)
-              .join("")}
-          </div>
-        `
-        : "";
-      return `
-        <div class="exam-task-card">
-          <div style="display:flex;flex-direction:column;gap:8px;">
-            <div class="exam-task-top">
-              <span class="pill ${isSprechen ? "purple" : "blue"}">
-                ${isSprechen ? "🎙️" : "✍️"} ${escapeHtml(task.part_label)}
-              </span>
-              <span class="mini-tag">⏱ ${task.duration_min} хв</span>
-            </div>
-            <h3>${escapeHtml(task.title)}</h3>
-            <p class="exam-task-situation">${escapeHtml(task.situation)}</p>
-            ${pointsHtml ? `<ul class="exam-task-points">${pointsHtml}</ul>` : ""}
-            ${redemittelHtml}
-          </div>
-          <div class="exam-task-actions">
-            <button type="button" class="btn green sm" data-use-task="${escapeHtml(
-              task.id
-            )}">⚡ Вставити в ШІ-тренер</button>
-            <button type="button" class="btn secondary sm" data-timer-task="${escapeHtml(
-              task.id
-            )}">⏱ Таймер (${task.duration_min} хв)</button>
-          </div>
-        </div>
-      `;
-    })
-    .join("");
-
-  grid.querySelectorAll("button[data-use-task]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const task = (mod.sample_tasks || []).find(
-        (t) => t.id === btn.dataset.useTask
-      );
-      if (!task) return;
-      promptTaskType = task.prompt_mode === "sprechen" ? "sprechen" : "schreiben";
-      document.querySelectorAll("#promptModePills .mode-pill").forEach((p) => {
-        p.classList.toggle("active", p.dataset.mode === promptTaskType);
-      });
-      const bulletText = (task.points || []).map((pt) => `- ${pt}`).join("\n");
-      const draftTemplate =
-        promptTaskType === "sprechen"
-          ? `Тема (${task.part_label}): ${task.title}\nСитуація: ${task.situation}\nПункти:\n${bulletText}`
-          : `Завдання (${task.part_label}): ${task.title}\nСитуація: ${task.situation}\nПункти:\n${bulletText}\n\n[Напиши тут свою відповідь німецькою...]`;
-      const draftEl = document.getElementById("userDraftInput");
-      draftEl.value = draftTemplate;
-      renderPromptPreview();
-      draftEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      draftEl.focus();
-      showToast("⚡ Тему підставлено в ШІ-тренер!", "green");
-    });
-  });
-
-  grid.querySelectorAll("button[data-timer-task]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const task = (mod.sample_tasks || []).find(
-        (t) => t.id === btn.dataset.timerTask
-      );
-      if (!task) return;
-      selectExamTimer({
-        id: `task_${task.id}`,
-        title: task.title,
-        duration_min: task.duration_min,
-      });
-      document
-        .getElementById("timerConsole")
-        .scrollIntoView({ behavior: "smooth", block: "center" });
-      showToast(`⏱️ Таймер запущено на ${task.duration_min} хв`, "blue");
-    });
-  });
-}
+/* ---------- Render: Tab 3 (Exam & AI -> delegated to exam_panel.js) ---------- */
 
 /* ---------- Prompt-Bridge v2: Gemini JSON Import ---------- */
 function setVaultMode(mode) {
@@ -1493,15 +1170,17 @@ function renderAll() {
   renderHeader();
   updateAuthPill();
   renderTodayBanner();
-  renderSrs();
+  if (typeof window.renderSrs === "function") {
+    window.renderSrs();
+  }
   renderPillars();
   renderJourneyHero();
   renderSkillTree();
   renderHeatmap();
   renderAchievements();
-  renderExamSections();
-  renderTaskBank();
-  renderPromptPreview();
+  if (typeof window.renderExamPanel === "function") {
+    window.renderExamPanel();
+  }
   renderVault();
   if (typeof window.renderVocabPanel === "function") {
     window.renderVocabPanel();
@@ -1566,25 +1245,12 @@ async function init() {
       renderAll();
     });
 
-  // SRS keyboard shortcuts on Today tab
-  document.addEventListener("keydown", (e) => {
-    if (activeTab !== "today") return;
-    const tag = (e.target && e.target.tagName) || "";
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    const due = (state.srs.cards || []).filter(
-      (c) => (c.next_review || "") <= state.today
-    );
-    if (due.length === 0) return;
-
-    if (e.code === "Space" && !revealAnswer) {
-      e.preventDefault();
-      revealAnswer = true;
-      renderSrs();
-    } else if (revealAnswer && ["1", "2", "3", "4"].includes(e.key)) {
-      const map = { 1: "again", 2: "hard", 3: "good", 4: "easy" };
-      submitSrsReview(due[0].id, map[e.key]);
-    }
-  });
+  if (typeof window.initSrsPanel === "function") {
+    window.initSrsPanel();
+  }
+  if (typeof window.initExamPanel === "function") {
+    window.initExamPanel();
+  }
 
   // Habit settings
   document.getElementById("saveHabitBtn").addEventListener("click", async () => {
@@ -1614,69 +1280,6 @@ async function init() {
           : "Доступ до сповіщень заблоковано",
         perm === "granted" ? "green" : "gold"
       );
-    });
-
-  // Exam timer controls
-  document.getElementById("timerToggleBtn").addEventListener("click", () => {
-    if (timerRunning) pauseExamTimer();
-    else startExamTimer();
-  });
-
-  document.getElementById("timerResetBtn").addEventListener("click", () => {
-    pauseExamTimer();
-    timerRemainingSeconds = timerTotalSeconds;
-    updateTimerUi();
-  });
-
-  document.getElementById("timerPlus5Btn").addEventListener("click", () => {
-    timerTotalSeconds += 300;
-    timerRemainingSeconds += 300;
-    updateTimerUi();
-  });
-
-  // Exam task bank filters
-  document
-    .querySelectorAll("#taskBankFilters .filter-pill")
-    .forEach((pill) => {
-      pill.addEventListener("click", () => {
-        taskBankFilter = pill.dataset.taskFilter;
-        document
-          .querySelectorAll("#taskBankFilters .filter-pill")
-          .forEach((p) => p.classList.toggle("active", p === pill));
-        renderTaskBank();
-      });
-    });
-
-  // Prompt bridge controls
-  document.querySelectorAll("#promptModePills .mode-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      promptTaskType = pill.dataset.mode;
-      document
-        .querySelectorAll("#promptModePills .mode-pill")
-        .forEach((p) => p.classList.toggle("active", p === pill));
-      renderPromptPreview();
-    });
-  });
-
-  document
-    .getElementById("userDraftInput")
-    .addEventListener("input", renderPromptPreview);
-
-  document.getElementById("copyPromptBtn").addEventListener("click", async () => {
-    await navigator.clipboard.writeText(buildPromptText());
-    showToast("📋 Промпт скопійовано! Встав у Gemini Pro", "blue");
-  });
-
-  document
-    .getElementById("goImportFromPromptBtn")
-    .addEventListener("click", () => {
-      setActiveTab("vault");
-      const cardsTabBtn = document.querySelector('[data-vault-subtab="cards"]');
-      if (cardsTabBtn) cardsTabBtn.click();
-      document.getElementById("importDefaultModule").value =
-        state.progress.active_module || "shared";
-      openCardAddModal("import");
-      document.getElementById("geminiImportInput").focus();
     });
 
   function openCardAddModal(mode = "single") {
@@ -1709,6 +1312,7 @@ async function init() {
   if (openCardAddBtn) {
     openCardAddBtn.addEventListener("click", () => openCardAddModal("single"));
   }
+  window.openCardAddModal = openCardAddModal;
   if (openCardImportBtn) {
     openCardImportBtn.addEventListener("click", () => openCardAddModal("import"));
   }

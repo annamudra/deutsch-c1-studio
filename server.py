@@ -648,6 +648,37 @@ class StudioHandler(SimpleHTTPRequestHandler):
             self._send_json(HTTPStatus.OK, build_state_payload())
             return
 
+        if self.path == "/api/srs/undo":
+            card_id = str(body.get("card_id", "")).strip()
+            prev_interval = max(1, int(body.get("prev_interval_days", 1) or 1))
+            prev_next_review = str(body.get("prev_next_review", "")).strip() or dt.date.today().isoformat()
+            srs_data = read_json(CORE_DIR / "srs_cards.json")
+            found = False
+            for card in srs_data.get("cards", []):
+                if card.get("id") == card_id:
+                    card["interval_days"] = prev_interval
+                    card["next_review"] = prev_next_review
+                    found = True
+                    break
+            if found:
+                write_json(CORE_DIR / "srs_cards.json", srs_data)
+                gamification = read_json(CORE_DIR / "gamification.json")
+                srs_xp = int(gamification["xp_rewards"].get("srs_review", 5))
+                profile = read_json(CORE_DIR / "profile.json")
+                progress = read_json(CORE_DIR / "progress.json")
+                today_str = dt.date.today().isoformat()
+                day_entry = profile.get("daily_activity", {}).get(today_str)
+                if isinstance(day_entry, dict):
+                    day_entry["xp"] = max(0, int(day_entry.get("xp", 0)) - srs_xp)
+                    day_entry["actions"] = max(0, int(day_entry.get("actions", 0)) - 1)
+                    day_entry["srs_reviews"] = max(0, int(day_entry.get("srs_reviews", 0)) - 1)
+                profile["xp"] = max(0, int(profile.get("xp", 0)) - srs_xp)
+                progress["srs_reviews_total"] = max(0, int(progress.get("srs_reviews_total", 0)) - 1)
+                write_json(CORE_DIR / "profile.json", profile)
+                write_json(CORE_DIR / "progress.json", progress)
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
         if self.path == "/api/srs/add":
             sentence = str(body.get("sentence_cloze", "")).strip()
             answer = str(body.get("answer", "")).strip()
