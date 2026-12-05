@@ -75,12 +75,12 @@
   function buildClozeFromExample(example, phrase) {
     const ex = String(example || "").trim();
     const ph = String(phrase || "").trim();
-    if (!ex) return `___ (${ph})`;
+    if (!ex) return `{{${ph}}}`;
     if (!ph) return ex;
     const escaped = ph.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const re = new RegExp(escaped, "i");
-    if (re.test(ex)) return ex.replace(re, "___");
-    return `${ex} (___)`;
+    if (re.test(ex)) return ex.replace(re, (m) => `{{${m}}}`);
+    return `${ex} ({{${ph}}})`;
   }
 
   function startQuest(questId) {

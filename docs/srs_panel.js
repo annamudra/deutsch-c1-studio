@@ -515,13 +515,17 @@
       ? Math.min(100, Math.round((srsSessionDone / sprintTarget) * 100))
       : 0;
 
+    const cardCloze =
+      typeof window.normalizeLegacyCloze === "function"
+        ? window.normalizeLegacyCloze(card.sentence_cloze, card.answer)
+        : card.sentence_cloze;
     const typingCloze =
       srsTypingMode && !revealAnswer
-        ? buildTypingCloze(card.sentence_cloze, card.hint_uk)
+        ? buildTypingCloze(cardCloze, card.hint_uk)
         : null;
     const sentenceHtml = typingCloze
       ? typingCloze.html
-      : formatCloze(card.sentence_cloze, revealAnswer, card.hint_uk);
+      : formatCloze(cardCloze, revealAnswer, card.hint_uk);
 
     box.innerHTML = `
       ${toolbarHtml}

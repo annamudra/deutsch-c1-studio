@@ -520,7 +520,9 @@
         try {
           const esc = q.c1_phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
           const re = new RegExp(esc, "i");
-          const cloze = re.test(correctText) ? correctText.replace(re, "___") : `${correctText} (___)`;
+          const cloze = re.test(correctText)
+            ? correctText.replace(re, (m) => `{{${m}}}`)
+            : `${correctText} ({{${q.c1_phrase}}})`;
           const res = await apiPost("/api/srs/add", {
             module: "shared",
             category: "Redemittel C1",

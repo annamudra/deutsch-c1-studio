@@ -141,8 +141,18 @@ function formatCloze(sentence, show, hintUk = "") {
   });
 }
 
-function formatVaultSentence(sentence) {
-  const safe = escapeHtml(sentence);
+function normalizeLegacyCloze(sentence, answer = "") {
+  const s = String(sentence || "");
+  const a = String(answer || "").trim();
+  if (!s.includes("{{") && s.includes("___") && a) {
+    return s.replace("___", `{{${a}}}`);
+  }
+  return s;
+}
+window.normalizeLegacyCloze = normalizeLegacyCloze;
+
+function formatVaultSentence(sentence, answer = "") {
+  const safe = escapeHtml(normalizeLegacyCloze(sentence, answer));
   return safe.replace(
     /\{\{(.*?)\}\}/g,
     (_, word) => `<span class="vault-answer-highlight">${word}</span>`
@@ -1550,9 +1560,10 @@ function renderVault() {
           ? `<span class="pill blue">📖 Вчу (${interval} дн.)</span>`
           : `<span class="pill neutral">🌱 Нова</span>`;
 
+      const normalizedCloze = normalizeLegacyCloze(c.sentence_cloze, c.answer);
       const sentenceHtml = isHidden
-        ? formatCloze(c.sentence_cloze, false, c.hint_uk)
-        : formatVaultSentence(c.sentence_cloze);
+        ? formatCloze(normalizedCloze, false, c.hint_uk)
+        : formatVaultSentence(normalizedCloze, c.answer);
 
       return `
         <div class="vault-item">
