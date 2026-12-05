@@ -293,8 +293,12 @@
         stopTimer();
         checked = true;
         if (okCount >= Math.ceil(questions.length * 0.8)) {
+          const accuracyPct = questions.length
+            ? Math.round((okCount / questions.length) * 100)
+            : 100;
           state = await apiPost("/api/exam-reading/complete", {
             task_id: task.id,
+            accuracy_pct: accuracyPct,
           });
           if (state.exam_reading_xp_earned > 0) {
             showToast(

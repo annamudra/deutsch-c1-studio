@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Deutsch C1 Studio — Ігрова підготовка B2 → C1</title>
-  <link rel="stylesheet" href="styles.css?v=20261205114758" />
+  <link rel="stylesheet" href="styles.css?v=20261205131348" />
 </head>
 <body>
   <div id="toastRoot" class="toast-root" aria-live="polite"></div>
@@ -118,6 +118,14 @@
               <span id="dailyPillarsKpi">0/4 блоків</span>
               <span id="dailyDueKpi">0 карток на сьогодні</span>
             </div>
+            <div class="daily-combo-row">
+              <span class="combo-pill" id="dailyComboBadge" title="2 навички за день: +10 XP · 3+ навички: множник x1.25">⚖️ 0/3 навичок дня</span>
+              <div class="goal-presets" id="dailyGoalPresets" role="group" aria-label="Денна ціль XP">
+                <button type="button" class="goal-preset-btn" data-goal="30" title="Лайт: 30 XP">30</button>
+                <button type="button" class="goal-preset-btn" data-goal="60" title="Стандарт: 60 XP">60</button>
+                <button type="button" class="goal-preset-btn" data-goal="100" title="Інтенсив: 100 XP">100</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -214,6 +222,17 @@
             </div>
           </div>
         </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2>5 навичок готовності до C1</h2>
+            <p class="muted">Чесний баланс по всіх частинах іспиту (поріг: від 250 XP у кожній)</p>
+          </div>
+          <span class="pill green" id="c1ReadinessPill">0 / 5 готово</span>
+        </div>
+        <div id="skillTracksGrid" class="skill-tracks-grid"></div>
       </article>
 
       <article class="card">
@@ -1156,23 +1175,23 @@
   </aside>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase_sync.js?v=20261205114758"></script>
-  <script src="speech.js?v=20261205114758"></script>
-  <script src="ai_chat.js?v=20261205114758"></script>
-  <script src="ai_generators.js?v=20261205114758"></script>
-  <script src="skill_modal.js?v=20261205114758"></script>
-  <script src="level_test_modal.js?v=20261205114758"></script>
-  <script src="b2_audit_modal.js?v=20261205114758"></script>
-  <script src="vocab_panel.js?v=20261205114758"></script>
-  <script src="essays_panel.js?v=20261205114758"></script>
-  <script src="reading_modal.js?v=20261205114758"></script>
-  <script src="listening_modal.js?v=20261205114758"></script>
-  <script src="speaking_modal.js?v=20261205114758"></script>
-  <script src="sprachbausteine_modal.js?v=20261205114758"></script>
-  <script src="exam_reading_modal.js?v=20261205114758"></script>
-  <script src="srs_panel.js?v=20261205114758"></script>
-  <script src="exam_panel.js?v=20261205114758"></script>
-  <script src="static_backend.js?v=20261205114758"></script>
-  <script src="app.js?v=20261205114758"></script>
+  <script src="supabase_sync.js?v=20261205131348"></script>
+  <script src="speech.js?v=20261205131348"></script>
+  <script src="ai_chat.js?v=20261205131348"></script>
+  <script src="ai_generators.js?v=20261205131348"></script>
+  <script src="skill_modal.js?v=20261205131348"></script>
+  <script src="level_test_modal.js?v=20261205131348"></script>
+  <script src="b2_audit_modal.js?v=20261205131348"></script>
+  <script src="vocab_panel.js?v=20261205131348"></script>
+  <script src="essays_panel.js?v=20261205131348"></script>
+  <script src="reading_modal.js?v=20261205131348"></script>
+  <script src="listening_modal.js?v=20261205131348"></script>
+  <script src="speaking_modal.js?v=20261205131348"></script>
+  <script src="sprachbausteine_modal.js?v=20261205131348"></script>
+  <script src="exam_reading_modal.js?v=20261205131348"></script>
+  <script src="srs_panel.js?v=20261205131348"></script>
+  <script src="exam_panel.js?v=20261205131348"></script>
+  <script src="static_backend.js?v=20261205131348"></script>
+  <script src="app.js?v=20261205131348"></script>
 </body>
 </html>

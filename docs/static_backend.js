@@ -23,8 +23,75 @@
     return JSON.parse(JSON.stringify(obj));
   }
 
-  function computeLevel(xp, levels) {
+  const DEFAULT_SKILL_XP = { srs: 0, lesen: 0, hoeren: 0, schreiben: 0, sprechen: 0 };
+
+  function normalizeProfile(profile) {
+    if (!profile) return profile;
+    const sx = (profile.skill_xp = profile.skill_xp && typeof profile.skill_xp === "object" ? profile.skill_xp : {});
+    for (const [k, v] of Object.entries(DEFAULT_SKILL_XP)) {
+      if (sx[k] == null) sx[k] = v;
+    }
+    if (profile.streak_shields == null) profile.streak_shields = 1;
+    if (!Array.isArray(profile.shielded_dates)) profile.shielded_dates = [];
+    if (profile.last_shield_streak == null) profile.last_shield_streak = 0;
+    return profile;
+  }
+
+  function toRoman(num) {
+    const pairs = [
+      [10, "X"],
+      [9, "IX"],
+      [5, "V"],
+      [4, "IV"],
+      [1, "I"],
+    ];
+    let n = Math.max(1, num);
+    let out = "";
+    for (const [val, sym] of pairs) {
+      while (n >= val) {
+        out += sym;
+        n -= val;
+      }
+    }
+    return out;
+  }
+
+  function accuracyBonusXp(accuracyPct, fullBonus = 25, highBonus = 15) {
+    const pct = Number(accuracyPct);
+    if (!Number.isFinite(pct)) return 0;
+    if (pct >= 100) return fullBonus;
+    if (pct >= 80) return highBonus;
+    return 0;
+  }
+
+  function computeLevel(xp, levels, masteryStepXp = 500) {
     const sorted = [...(levels || [])].sort((a, b) => a.min_xp - b.min_xp);
+    const topLvl = sorted[sorted.length - 1] || { level: 10, min_xp: 2700, title_uk: "C1", title_de: "C1" };
+    const baseMaxXp = Number(topLvl.min_xp || 2700);
+    const step = Math.max(100, Number(masteryStepXp || 500));
+
+    if (xp >= baseMaxXp + step) {
+      const tier = Math.floor((xp - baseMaxXp) / step);
+      const roman = toRoman(tier);
+      const nextRoman = toRoman(tier + 1);
+      return {
+        current: {
+          level: Number(topLvl.level) + tier,
+          min_xp: baseMaxXp + tier * step,
+          title_uk: `C1+ Майстерність ${roman}`,
+          title_de: `C1+ Souveränität ${roman}`,
+          milestone: "Поглиблена автоматизація рівня C1+",
+          is_mastery: true,
+        },
+        next: {
+          level: Number(topLvl.level) + tier + 1,
+          min_xp: baseMaxXp + (tier + 1) * step,
+          title_uk: `C1+ Майстерність ${nextRoman}`,
+          title_de: `C1+ Souveränität ${nextRoman}`,
+        },
+      };
+    }
+
     let current = sorted[0] || { level: 1, min_xp: 0, title_uk: "Start", title_de: "Start" };
     let next = null;
     for (const lvl of sorted) {
@@ -35,24 +102,55 @@
         break;
       }
     }
+    if (current.level === topLvl.level && !next) {
+      next = {
+        level: Number(topLvl.level) + 1,
+        min_xp: baseMaxXp + step,
+        title_uk: "C1+ Майстерність I",
+        title_de: "C1+ Souveränität I",
+      };
+    }
     return { current, next };
   }
 
-  function computeStreak(dailyActivity, todayStr) {
+  function computeStreak(dailyActivity, todayStr, profile = null) {
     const active = new Set(
       Object.entries(dailyActivity || {})
         .filter(([, info]) => (info.xp || 0) > 0)
         .map(([d]) => d)
     );
     if (!active.size) return 0;
+
+    const shielded = new Set((profile && profile.shielded_dates) || []);
+    const yDate = new Date(`${todayStr}T00:00:00Z`);
+    yDate.setUTCDate(yDate.getUTCDate() - 1);
+    const yesterdayStr = yDate.toISOString().slice(0, 10);
+    const dbDate = new Date(`${todayStr}T00:00:00Z`);
+    dbDate.setUTCDate(dbDate.getUTCDate() - 2);
+    const dayBeforeStr = dbDate.toISOString().slice(0, 10);
+
+    if (
+      profile &&
+      !active.has(yesterdayStr) &&
+      !shielded.has(yesterdayStr) &&
+      (active.has(dayBeforeStr) || shielded.has(dayBeforeStr)) &&
+      Number(profile.streak_shields || 0) > 0
+    ) {
+      profile.streak_shields = Number(profile.streak_shields || 0) - 1;
+      shielded.add(yesterdayStr);
+      profile.shielded_dates = [...shielded].sort();
+    }
+
+    const covered = new Set([...active, ...shielded]);
     const cursor = new Date(`${todayStr}T00:00:00Z`);
-    if (!active.has(todayStr)) {
+    if (!covered.has(todayStr)) {
       cursor.setUTCDate(cursor.getUTCDate() - 1);
-      if (!active.has(cursor.toISOString().slice(0, 10))) return 0;
+      if (!covered.has(cursor.toISOString().slice(0, 10))) return 0;
     }
     let streak = 0;
-    while (active.has(cursor.toISOString().slice(0, 10))) {
-      streak += 1;
+    while (covered.has(cursor.toISOString().slice(0, 10))) {
+      const iso = cursor.toISOString().slice(0, 10);
+      if (active.has(iso)) streak += 1;
       cursor.setUTCDate(cursor.getUTCDate() - 1);
     }
     return streak;
@@ -60,15 +158,30 @@
 
   function applyGamification(st, xpGain, opts = {}) {
     const today = todayIso();
-    const profile = st.profile;
+    const profile = normalizeProfile(st.profile);
     const activity = (profile.daily_activity = profile.daily_activity || {});
     const dayEntry = (activity[today] = activity[today] || {
       xp: 0,
       actions: 0,
       pillars: [],
+      skills: [],
       srs_reviews: 0,
     });
-    dayEntry.xp = (dayEntry.xp || 0) + xpGain;
+    const daySkills = (dayEntry.skills = dayEntry.skills || []);
+    if (opts.skillId && !daySkills.includes(opts.skillId)) {
+      daySkills.push(opts.skillId);
+    }
+
+    const comboActive = daySkills.length >= 3;
+    const finalXp = comboActive && xpGain > 0 ? Math.round(xpGain * 1.25) : xpGain;
+    let balanceBonus = 0;
+    if (daySkills.length >= 2 && !dayEntry.balance_bonus_given) {
+      dayEntry.balance_bonus_given = true;
+      balanceBonus = Number(((st.gamification && st.gamification.xp_rewards) || {}).balance_bonus || 10);
+    }
+
+    dayEntry.combo_active = comboActive;
+    dayEntry.xp = (dayEntry.xp || 0) + finalXp + balanceBonus;
     dayEntry.actions = (dayEntry.actions || 0) + 1;
     dayEntry.srs_reviews = (dayEntry.srs_reviews || 0) + (opts.srsReviewInc || 0);
     if (opts.pillarId) {
@@ -78,9 +191,25 @@
       }
     }
 
-    profile.xp = (profile.xp || 0) + xpGain;
-    profile.streak_days = computeStreak(activity, today);
+    if (opts.skillId && profile.skill_xp[opts.skillId] != null && finalXp > 0) {
+      profile.skill_xp[opts.skillId] = Number(profile.skill_xp[opts.skillId] || 0) + finalXp;
+    }
+
+    profile.xp = (profile.xp || 0) + finalXp + balanceBonus;
+    profile.streak_days = computeStreak(activity, today, profile);
     st.progress.streak_days = profile.streak_days;
+
+    let shields = Number(profile.streak_shields || 0);
+    const streak = profile.streak_days;
+    if (streak > 0 && streak % 5 === 0 && Number(profile.last_shield_streak || 0) !== streak) {
+      profile.last_shield_streak = streak;
+      if (shields < 2) shields += 1;
+    }
+    if ((dayEntry.pillars || []).length >= 4 && !dayEntry.shield_awarded) {
+      dayEntry.shield_awarded = true;
+      if (shields < 2) shields += 1;
+    }
+    profile.streak_shields = Math.min(2, shields);
 
     const totalActions = Object.values(activity).reduce((s, d) => s + (d.actions || 0), 0);
     const totalReviews = Object.values(activity).reduce((s, d) => s + (d.srs_reviews || 0), 0);
@@ -116,7 +245,11 @@
     }
     profile.unlocked_achievements = [...unlocked].sort();
 
-    st.level_info = computeLevel(profile.xp, (st.gamification && st.gamification.levels) || []);
+    st.level_info = computeLevel(
+      profile.xp,
+      (st.gamification && st.gamification.levels) || [],
+      (st.gamification && st.gamification.mastery_step_xp) || 500
+    );
     profile.level = st.level_info.current.level;
 
     const completedSkills = new Set(profile.completed_skills || []);
@@ -129,6 +262,7 @@
       else if (rule.startsWith("level:") && profile.level >= Number(rule.split(":")[1])) gear.add(g.id);
     }
     profile.unlocked_gear = [...gear].sort();
+    return finalXp;
   }
 
   let seedCache = null;
@@ -184,9 +318,11 @@
         }
       }
     }
+    normalizeProfile(target.profile);
     target.level_info = computeLevel(
       (target.profile && target.profile.xp) || 0,
-      (seed.gamification && seed.gamification.levels) || []
+      (seed.gamification && seed.gamification.levels) || [],
+      (seed.gamification && seed.gamification.mastery_step_xp) || 500
     );
     return target;
   }
@@ -333,6 +469,7 @@
 
     if (url === "/api/srs/review") {
       const card = (st.srs.cards || []).find((c) => c.id === body.card_id);
+      let wasMistake = false;
       if (card) {
         const cur = Math.max(1, Number(card.interval_days || 1));
         const q = body.quality || "good";
@@ -351,6 +488,7 @@
         const mistakes = Array.isArray(st.progress.mistake_log)
           ? st.progress.mistake_log.slice()
           : [];
+        wasMistake = mistakes.includes(card.id);
         if (q === "again" || q === "hard") {
           if (!mistakes.includes(card.id)) mistakes.push(card.id);
         } else if (q === "good" || q === "easy") {
@@ -359,8 +497,21 @@
         }
         st.progress.mistake_log = mistakes;
       }
-      applyGamification(st, (st.gamification.xp_rewards || {}).srs_review || 5, { srsReviewInc: 1 });
-      return saveState(st);
+      const q = body.quality || "good";
+      const rewards = (st.gamification && st.gamification.xp_rewards) || {};
+      const baseSrsXp =
+        wasMistake && (q === "good" || q === "easy")
+          ? Number(rewards.srs_mistake_fix || 8)
+          : q === "again"
+          ? Number(rewards.srs_review_again || 2)
+          : q === "easy"
+          ? Number(rewards.srs_review_easy || 7)
+          : q === "hard"
+          ? Number(rewards.srs_review_hard || 5)
+          : Number(rewards.srs_review_good || rewards.srs_review || 5);
+      const earnedSrsXp = applyGamification(st, baseSrsXp, { srsReviewInc: 1, skillId: "srs" });
+      saveState(st);
+      return { ...st, srs_xp_earned: earnedSrsXp };
     }
 
     if (url === "/api/srs/undo") {
@@ -368,7 +519,9 @@
       if (card) {
         card.interval_days = Math.max(1, Number(body.prev_interval_days || 1));
         card.next_review = String(body.prev_next_review || today);
-        const srsXp = Number((st.gamification.xp_rewards || {}).srs_review || 5);
+        const defaultSrsXp = Number((st.gamification.xp_rewards || {}).srs_review || 5);
+        const srsXp = Number(body.xp_earned || defaultSrsXp);
+        normalizeProfile(st.profile);
         const dayEntry = (st.profile.daily_activity || {})[today];
         if (dayEntry) {
           dayEntry.xp = Math.max(0, (dayEntry.xp || 0) - srsXp);
@@ -376,6 +529,7 @@
           dayEntry.srs_reviews = Math.max(0, (dayEntry.srs_reviews || 0) - 1);
         }
         st.profile.xp = Math.max(0, (st.profile.xp || 0) - srsXp);
+        st.profile.skill_xp.srs = Math.max(0, Number(st.profile.skill_xp.srs || 0) - srsXp);
         st.progress.srs_reviews_total = Math.max(0, (st.progress.srs_reviews_total || 0) - 1);
       }
       return saveState(st);
@@ -395,7 +549,7 @@
         interval_days: 1,
         next_review: today,
       });
-      applyGamification(st, (st.gamification.xp_rewards || {}).srs_add || 15);
+      applyGamification(st, (st.gamification.xp_rewards || {}).srs_add || 15, { skillId: "srs" });
       return saveState(st);
     }
 
@@ -424,7 +578,7 @@
         addedCount += 1;
       }
       if (addedCount > 0) {
-        applyGamification(st, addedCount * ((st.gamification.xp_rewards || {}).srs_add || 15));
+        applyGamification(st, addedCount * ((st.gamification.xp_rewards || {}).srs_add || 15), { skillId: "srs" });
       }
       saveState(st);
       return { ...st, import_summary: { added_count: addedCount, skipped_duplicates: 0, skipped_invalid: 0 } };
@@ -442,7 +596,7 @@
         st.profile.completed_skills = st.profile.completed_skills || [];
         if (!st.profile.completed_skills.includes(skillId)) {
           st.profile.completed_skills.push(skillId);
-          applyGamification(st, target.xp || 45);
+          applyGamification(st, target.xp || 45, { skillId: "srs" });
         }
       }
       return saveState(st);
@@ -457,7 +611,8 @@
         module: st.progress.active_module,
       });
       const xpGain = (st.gamification.xp_rewards || {})[`pillar_${pillarId}`] || 25;
-      applyGamification(st, xpGain, { pillarId });
+      const skillMap = { input: "lesen", capture: "srs", srs: "srs", output: "sprechen" };
+      applyGamification(st, xpGain, { pillarId, skillId: skillMap[pillarId] });
       return saveState(st);
     }
 
@@ -551,8 +706,10 @@
       st.profile.level_history = (st.profile.level_history || [])
         .concat([{ date: today, cefr_code: cefrCode, score_pct: scorePct }])
         .slice(-10);
-      const xpEarned = alreadyToday ? 0 : bank.xp_reward || 30;
-      if (xpEarned > 0) applyGamification(st, xpEarned);
+      let xpEarned = alreadyToday ? 0 : bank.xp_reward || 30;
+      if (xpEarned > 0) {
+        xpEarned = applyGamification(st, xpEarned + accuracyBonusXp(scorePct, 20, 15), { skillId: "srs" });
+      }
       saveState(st);
       return { ...st, level_test_result: { ...result, xp_earned: xpEarned } };
     }
@@ -604,8 +761,10 @@
         gaps: finalTopics.filter((t) => t.has_gap).map((t) => t.id),
       };
       st.profile.b2_audit = result;
-      const xpEarned = alreadyToday ? 0 : bank.xp_reward || 35;
-      if (xpEarned > 0) applyGamification(st, xpEarned);
+      let xpEarned = alreadyToday ? 0 : bank.xp_reward || 35;
+      if (xpEarned > 0) {
+        xpEarned = applyGamification(st, xpEarned + accuracyBonusXp(result.overall_pct, 20, 15), { skillId: "srs" });
+      }
       saveState(st);
       return { ...st, b2_audit_result: { ...result, xp_earned: xpEarned } };
     }
@@ -650,7 +809,7 @@
         status: "learning",
         added_at: today,
       });
-      applyGamification(st, 10);
+      applyGamification(st, 10, { skillId: "srs" });
       return saveState(st);
     }
 
@@ -704,8 +863,8 @@
       let xpEarned = 0;
       if (!st.profile.completed_readings.includes(textId)) {
         st.profile.completed_readings.push(textId);
-        xpEarned = (st.reading_texts && st.reading_texts.xp_reward) || 25;
-        applyGamification(st, xpEarned);
+        const baseXp = (st.reading_texts && st.reading_texts.xp_reward) || 25;
+        xpEarned = applyGamification(st, baseXp + accuracyBonusXp(body.accuracy_pct, 15, 10), { skillId: "lesen" });
       }
       saveState(st);
       return { ...st, reading_result: { text_id: textId, xp_earned: xpEarned } };
@@ -717,8 +876,8 @@
       let xpEarned = 0;
       if (!st.profile.completed_listenings.includes(trackId)) {
         st.profile.completed_listenings.push(trackId);
-        xpEarned = (st.listening_tasks && st.listening_tasks.xp_reward) || 25;
-        applyGamification(st, xpEarned);
+        const baseXp = (st.listening_tasks && st.listening_tasks.xp_reward) || 25;
+        xpEarned = applyGamification(st, baseXp + accuracyBonusXp(body.accuracy_pct, 25, 15), { skillId: "hoeren" });
       }
       saveState(st);
       return { ...st, listening_result: { track_id: trackId, xp_earned: xpEarned } };
@@ -730,8 +889,8 @@
       let xpEarned = 0;
       if (!st.profile.completed_sprachbausteine.includes(taskId)) {
         st.profile.completed_sprachbausteine.push(taskId);
-        xpEarned = (st.sprachbausteine && st.sprachbausteine.xp_reward) || 30;
-        applyGamification(st, xpEarned);
+        const baseXp = (st.sprachbausteine && st.sprachbausteine.xp_reward) || 30;
+        xpEarned = applyGamification(st, baseXp + accuracyBonusXp(body.accuracy_pct, 25, 15), { skillId: "lesen" });
       }
       saveState(st);
       return { ...st, sprachbausteine_xp_earned: xpEarned };
@@ -743,8 +902,8 @@
       let xpEarned = 0;
       if (!st.profile.completed_exam_readings.includes(taskId)) {
         st.profile.completed_exam_readings.push(taskId);
-        xpEarned = (st.exam_reading && st.exam_reading.xp_reward) || 30;
-        applyGamification(st, xpEarned);
+        const baseXp = (st.exam_reading && st.exam_reading.xp_reward) || 30;
+        xpEarned = applyGamification(st, baseXp + accuracyBonusXp(body.accuracy_pct, 25, 15), { skillId: "lesen" });
       }
       saveState(st);
       return { ...st, exam_reading_xp_earned: xpEarned };
@@ -797,8 +956,9 @@
         max_score: 20,
         feedback: String(body.feedback || "").trim(),
       });
-      applyGamification(st, 25);
-      return saveState(st);
+      const essayXp = applyGamification(st, 15 + totalScore, { skillId: "schreiben" });
+      saveState(st);
+      return { ...st, essay_xp_earned: essayXp };
     }
 
     if (url === "/api/essays/delete") {

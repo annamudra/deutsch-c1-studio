@@ -288,7 +288,13 @@
     const completeBtn = body.querySelector("#listeningCompleteBtn");
     if (completeBtn && !isDone) {
       completeBtn.addEventListener("click", async () => {
-        state = await apiPost("/api/listening/complete", { track_id: track.id });
+        const totalQ = (track.questions || []).length;
+        const rightQ = (track.questions || []).filter((q, i) => selectedAnswers[i] === q.correct_index).length;
+        const accuracyPct = checkedAnswers && totalQ ? Math.round((rightQ / totalQ) * 100) : null;
+        state = await apiPost("/api/listening/complete", {
+          track_id: track.id,
+          accuracy_pct: accuracyPct,
+        });
         showToast("🎧 Аудіювання зараховано!", "green");
         renderAll();
         if (typeof window.autoCompletePillar === "function") {

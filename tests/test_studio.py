@@ -79,9 +79,13 @@ class LogicUnitTests(unittest.TestCase):
         self.assertEqual(lvl1["current"]["level"], 1)
         self.assertEqual(lvl1["next"]["level"], 2)
 
+        lvl_10 = server.compute_level(2700, levels)
+        self.assertEqual(lvl_10["current"]["level"], 10)
+        self.assertEqual(lvl_10["next"]["level"], 11)
+
         lvl_max = server.compute_level(5000, levels)
-        self.assertEqual(lvl_max["current"]["level"], 10)
-        self.assertIsNone(lvl_max["next"])
+        self.assertEqual(lvl_max["current"]["level"], 14)
+        self.assertEqual(lvl_max["next"]["level"], 15)
 
     def test_compute_streak(self) -> None:
         today = dt.date(2026, 12, 10)
@@ -299,7 +303,7 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(res["level_test_result"]["cefr_code"], "C1")
         self.assertEqual(res["level_test_result"]["score_pct"], 100)
-        self.assertEqual(res["level_test_result"]["xp_earned"], 30)
+        self.assertEqual(res["level_test_result"]["xp_earned"], 50)
         self.assertEqual(res["profile"]["last_level_check"]["cefr_code"], "C1")
 
         # Retaking on the same day should update assessment without awarding duplicate XP
@@ -328,7 +332,7 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertEqual(status, 200)
         audit = res["b2_audit_result"]
         self.assertEqual(audit["gaps"], [topics[0]["id"]])
-        self.assertEqual(audit["xp_earned"], 35)
+        self.assertEqual(audit["xp_earned"], 50)
 
         # Re-test only the gap topic with 100% correct -> gap should close, no extra XP same day
         gap_answers = {q["id"]: q["correct_index"] for q in topics[0]["questions"]}
@@ -634,6 +638,51 @@ class ApiIntegrationTests(unittest.TestCase):
         )
         self.assertEqual(status2, 200)
         self.assertNotIn(card_id, after_good["progress"].get("mistake_log", []))
+        self.assertEqual(after_again.get("srs_xp_earned"), 2)
+        self.assertEqual(after_good.get("srs_xp_earned"), 8)
+
+    def test_xp_combo_skill_tracks_and_mastery(self) -> None:
+        initial = self._get("/api/state")
+        reading_id = initial["reading_texts"]["texts"][0]["id"]
+        listening_id = initial["listening_tasks"]["tracks"][0]["id"]
+        card_id = initial["srs"]["cards"][0]["id"]
+
+        # 1st skill: srs
+        s1, st1 = self._post("/api/srs/review", {"card_id": card_id, "quality": "easy"})
+        self.assertEqual(s1, 200)
+        self.assertGreaterEqual(st1["profile"]["skill_xp"]["srs"], 7)
+
+        # 2nd skill: lesen -> triggers +10 balance bonus
+        s2, st2 = self._post("/api/reading/complete", {"text_id": reading_id, "accuracy_pct": 100})
+        self.assertEqual(s2, 200)
+        self.assertGreaterEqual(st2["profile"]["skill_xp"]["lesen"], 40)
+
+        # 3rd skill: hoeren -> triggers x1.25 combo multiplier
+        s3, st3 = self._post("/api/listening/complete", {"track_id": listening_id, "accuracy_pct": 100})
+        self.assertEqual(s3, 200)
+        today_entry = st3["profile"]["daily_activity"][st3["today"]]
+        self.assertTrue(today_entry.get("combo_active"))
+        self.assertGreaterEqual(len(today_entry.get("skills", [])), 3)
+
+        # C1+ Mastery levels after 2700 XP
+        levels = initial["gamification"]["levels"]
+        lvl_info = server.compute_level(3250, levels, 500)
+        self.assertEqual(lvl_info["current"]["level"], 11)
+        self.assertIn("C1+", lvl_info["current"]["title_uk"])
+
+    def test_streak_shield_protects_single_missed_day(self) -> None:
+        import datetime as dt
+        today = dt.date(2026, 12, 5)
+        two_days_ago = (today - dt.timedelta(days=2)).isoformat()
+        profile = {"streak_shields": 1, "shielded_dates": []}
+        activity = {
+            two_days_ago: {"xp": 40},
+            today.isoformat(): {"xp": 30},
+        }
+        streak = server.compute_streak(activity, today, profile=profile)
+        self.assertEqual(streak, 2)
+        self.assertEqual(profile["streak_shields"], 0)
+        self.assertIn((today - dt.timedelta(days=1)).isoformat(), profile["shielded_dates"])
 
 
 class SyncTests(unittest.TestCase):

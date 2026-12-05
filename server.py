@@ -131,9 +131,86 @@ def load_modules() -> list[dict[str, Any]]:
     return modules
 
 
-def compute_level(xp: int, levels: list[dict[str, Any]]) -> dict[str, Any]:
-    """Determine the current level object and next-level threshold."""
+DEFAULT_SKILL_XP = {
+    "srs": 0,
+    "lesen": 0,
+    "hoeren": 0,
+    "schreiben": 0,
+    "sprechen": 0,
+}
+
+
+def normalize_profile(profile: dict[str, Any]) -> dict[str, Any]:
+    """Ensure new XP economy fields exist on older profiles."""
+    skill_xp = profile.get("skill_xp")
+    if not isinstance(skill_xp, dict):
+        skill_xp = {}
+    for key, default_val in DEFAULT_SKILL_XP.items():
+        skill_xp.setdefault(key, default_val)
+    profile["skill_xp"] = skill_xp
+    profile.setdefault("streak_shields", 1)
+    if not isinstance(profile.get("shielded_dates"), list):
+        profile["shielded_dates"] = []
+    profile.setdefault("last_shield_streak", 0)
+    return profile
+
+
+def to_roman(num: int) -> str:
+    """Convert positive integer to Roman numeral for C1+ mastery tiers."""
+    pairs = [(10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
+    out: list[str] = []
+    n = max(1, num)
+    for val, sym in pairs:
+        while n >= val:
+            out.append(sym)
+            n -= val
+    return "".join(out)
+
+
+def accuracy_bonus_xp(accuracy_pct: Any, full_bonus: int = 25, high_bonus: int = 15) -> int:
+    """Return bonus XP for high accuracy in tests."""
+    try:
+        pct = float(accuracy_pct)
+    except (TypeError, ValueError):
+        return 0
+    if pct >= 100:
+        return full_bonus
+    if pct >= 80:
+        return high_bonus
+    return 0
+
+
+def compute_level(
+    xp: int,
+    levels: list[dict[str, Any]],
+    mastery_step_xp: int = 500,
+) -> dict[str, Any]:
+    """Determine the current level object (including C1+ mastery) and next threshold."""
     sorted_levels = sorted(levels, key=lambda item: item["min_xp"])
+    top_lvl = sorted_levels[-1]
+    base_max_xp = int(top_lvl["min_xp"])
+    step = max(100, int(mastery_step_xp or 500))
+
+    if xp >= base_max_xp + step:
+        tier = (xp - base_max_xp) // step
+        roman = to_roman(tier)
+        next_roman = to_roman(tier + 1)
+        current = {
+            "level": int(top_lvl["level"]) + tier,
+            "min_xp": base_max_xp + tier * step,
+            "title_uk": f"C1+ Майстерність {roman}",
+            "title_de": f"C1+ Souveränität {roman}",
+            "milestone": "Поглиблена автоматизація рівня C1+",
+            "is_mastery": True,
+        }
+        next_level = {
+            "level": int(top_lvl["level"]) + tier + 1,
+            "min_xp": base_max_xp + (tier + 1) * step,
+            "title_uk": f"C1+ Майстерність {next_roman}",
+            "title_de": f"C1+ Souveränität {next_roman}",
+        }
+        return {"current": current, "next": next_level}
+
     current = sorted_levels[0]
     next_level = None
     for lvl in sorted_levels:
@@ -142,11 +219,22 @@ def compute_level(xp: int, levels: list[dict[str, Any]]) -> dict[str, Any]:
         elif next_level is None:
             next_level = lvl
             break
+    if current["level"] == top_lvl["level"] and next_level is None:
+        next_level = {
+            "level": int(top_lvl["level"]) + 1,
+            "min_xp": base_max_xp + step,
+            "title_uk": "C1+ Майстерність I",
+            "title_de": "C1+ Souveränität I",
+        }
     return {"current": current, "next": next_level}
 
 
-def compute_streak(daily_activity: dict[str, Any], today: dt.date) -> int:
-    """Count consecutive active days ending today or yesterday."""
+def compute_streak(
+    daily_activity: dict[str, Any],
+    today: dt.date,
+    profile: dict[str, Any] | None = None,
+) -> int:
+    """Count consecutive active days, consuming a streak shield for a single missed day."""
     active_dates = {
         date_str
         for date_str, info in daily_activity.items()
@@ -154,12 +242,29 @@ def compute_streak(daily_activity: dict[str, Any], today: dt.date) -> int:
     }
     if not active_dates:
         return 0
-    cursor = today if today.isoformat() in active_dates else today - dt.timedelta(days=1)
-    if cursor.isoformat() not in active_dates:
+
+    shielded = set(profile.get("shielded_dates", []) if profile else [])
+    yesterday = today - dt.timedelta(days=1)
+    day_before = today - dt.timedelta(days=2)
+    if (
+        profile is not None
+        and yesterday.isoformat() not in active_dates
+        and yesterday.isoformat() not in shielded
+        and (day_before.isoformat() in active_dates or day_before.isoformat() in shielded)
+        and int(profile.get("streak_shields", 0)) > 0
+    ):
+        profile["streak_shields"] = int(profile.get("streak_shields", 0)) - 1
+        shielded.add(yesterday.isoformat())
+        profile["shielded_dates"] = sorted(shielded)
+
+    covered = active_dates | shielded
+    cursor = today if today.isoformat() in covered else yesterday
+    if cursor.isoformat() not in covered:
         return 0
     streak = 0
-    while cursor.isoformat() in active_dates:
-        streak += 1
+    while cursor.isoformat() in covered:
+        if cursor.isoformat() in active_dates:
+            streak += 1
         cursor -= dt.timedelta(days=1)
     return streak
 
@@ -168,12 +273,13 @@ def apply_gamification(
     xp_gain: int,
     pillar_id: str | None = None,
     srs_review_inc: int = 0,
-) -> None:
-    """Record activity, award XP, update level/streak, and unlock achievements."""
+    skill_id: str | None = None,
+) -> int:
+    """Record activity, award XP (with combo/balance/shields), and update achievements."""
     profile_path = CORE_DIR / "profile.json"
     progress_path = CORE_DIR / "progress.json"
     gamification = read_json(CORE_DIR / "gamification.json")
-    profile = read_json(profile_path)
+    profile = normalize_profile(read_json(profile_path))
     progress = read_json(progress_path)
     srs_data = read_json(CORE_DIR / "srs_cards.json")
 
@@ -182,17 +288,47 @@ def apply_gamification(
 
     activity = profile.setdefault("daily_activity", {})
     day_entry = activity.setdefault(
-        today_str, {"xp": 0, "actions": 0, "pillars": [], "srs_reviews": 0}
+        today_str,
+        {"xp": 0, "actions": 0, "pillars": [], "skills": [], "srs_reviews": 0},
     )
-    day_entry["xp"] = int(day_entry.get("xp", 0)) + xp_gain
+    day_skills = day_entry.setdefault("skills", [])
+    if skill_id and skill_id not in day_skills:
+        day_skills.append(skill_id)
+
+    combo_active = len(day_skills) >= 3
+    final_xp = round(xp_gain * 1.25) if (combo_active and xp_gain > 0) else xp_gain
+
+    balance_bonus = 0
+    if len(day_skills) >= 2 and not day_entry.get("balance_bonus_given"):
+        day_entry["balance_bonus_given"] = True
+        balance_bonus = int(gamification.get("xp_rewards", {}).get("balance_bonus", 10))
+
+    day_entry["combo_active"] = combo_active
+    day_entry["xp"] = int(day_entry.get("xp", 0)) + final_xp + balance_bonus
     day_entry["actions"] = int(day_entry.get("actions", 0)) + 1
     day_entry["srs_reviews"] = int(day_entry.get("srs_reviews", 0)) + srs_review_inc
     if pillar_id and pillar_id not in day_entry.setdefault("pillars", []):
         day_entry["pillars"].append(pillar_id)
 
-    profile["xp"] = int(profile.get("xp", 0)) + xp_gain
-    profile["streak_days"] = compute_streak(activity, today)
+    if skill_id and skill_id in profile["skill_xp"] and final_xp > 0:
+        profile["skill_xp"][skill_id] = int(profile["skill_xp"].get(skill_id, 0)) + final_xp
+
+    profile["xp"] = int(profile.get("xp", 0)) + final_xp + balance_bonus
+    profile["streak_days"] = compute_streak(activity, today, profile=profile)
     progress["streak_days"] = profile["streak_days"]
+
+    # Award streak shield (max 2) for every 5-day streak milestone or 4/4 pillars in a day
+    shields = int(profile.get("streak_shields", 0))
+    streak = profile["streak_days"]
+    if streak > 0 and streak % 5 == 0 and int(profile.get("last_shield_streak", 0)) != streak:
+        profile["last_shield_streak"] = streak
+        if shields < 2:
+            shields += 1
+    if len(day_entry.get("pillars", [])) >= 4 and not day_entry.get("shield_awarded"):
+        day_entry["shield_awarded"] = True
+        if shields < 2:
+            shields += 1
+    profile["streak_shields"] = min(2, shields)
 
     total_actions = sum(int(d.get("actions", 0)) for d in activity.values())
     total_reviews = sum(int(d.get("srs_reviews", 0)) for d in activity.values())
@@ -224,7 +360,11 @@ def apply_gamification(
             day_entry["xp"] += bonus
 
     profile["unlocked_achievements"] = sorted(unlocked)
-    lvl_info = compute_level(profile["xp"], gamification.get("levels", []))
+    lvl_info = compute_level(
+        profile["xp"],
+        gamification.get("levels", []),
+        int(gamification.get("mastery_step_xp", 500)),
+    )
     profile["level"] = lvl_info["current"]["level"]
 
     completed_skills = set(profile.get("completed_skills", []))
@@ -243,14 +383,19 @@ def apply_gamification(
 
     write_json(profile_path, profile)
     write_json(progress_path, progress)
+    return final_xp
 
 
 def build_state_payload() -> dict[str, Any]:
     """Aggregate profile, gamification, skill tree, methodology, progress, SRS, and modules."""
     ensure_user_files()
-    profile = read_json(CORE_DIR / "profile.json")
+    profile = normalize_profile(read_json(CORE_DIR / "profile.json"))
     gamification = read_json(CORE_DIR / "gamification.json")
-    lvl_info = compute_level(int(profile.get("xp", 0)), gamification.get("levels", []))
+    lvl_info = compute_level(
+        int(profile.get("xp", 0)),
+        gamification.get("levels", []),
+        int(gamification.get("mastery_step_xp", 500)),
+    )
     level_test_path = CORE_DIR / "level_test.json"
     level_test = read_json(level_test_path) if level_test_path.exists() else {"questions": []}
     b2_audit_path = CORE_DIR / "b2_audit.json"
@@ -667,9 +812,11 @@ class StudioHandler(SimpleHTTPRequestHandler):
                     ).isoformat()
                     break
             write_json(CORE_DIR / "srs_cards.json", srs_data)
+            was_mistake = False
             if card_id:
                 progress = read_json(CORE_DIR / "progress.json")
                 mistakes = list(progress.get("mistake_log") or [])
+                was_mistake = card_id in mistakes
                 if quality in ("again", "hard"):
                     if card_id not in mistakes:
                         mistakes.append(card_id)
@@ -679,11 +826,25 @@ class StudioHandler(SimpleHTTPRequestHandler):
                     progress["mistake_log"] = [m for m in mistakes if m != card_id]
                     write_json(CORE_DIR / "progress.json", progress)
             gamification = read_json(CORE_DIR / "gamification.json")
-            apply_gamification(
-                int(gamification["xp_rewards"].get("srs_review", 5)),
+            rewards = gamification.get("xp_rewards", {})
+            if was_mistake and quality in ("good", "easy"):
+                base_srs_xp = int(rewards.get("srs_mistake_fix", 8))
+            elif quality == "again":
+                base_srs_xp = int(rewards.get("srs_review_again", 2))
+            elif quality == "easy":
+                base_srs_xp = int(rewards.get("srs_review_easy", 7))
+            elif quality == "hard":
+                base_srs_xp = int(rewards.get("srs_review_hard", 5))
+            else:
+                base_srs_xp = int(rewards.get("srs_review_good", rewards.get("srs_review", 5)))
+            earned_srs_xp = apply_gamification(
+                base_srs_xp,
                 srs_review_inc=1,
+                skill_id="srs",
             )
-            self._send_json(HTTPStatus.OK, build_state_payload())
+            payload = build_state_payload()
+            payload["srs_xp_earned"] = earned_srs_xp
+            self._send_json(HTTPStatus.OK, payload)
             return
 
         if self.path == "/api/srs/undo":
@@ -701,8 +862,9 @@ class StudioHandler(SimpleHTTPRequestHandler):
             if found:
                 write_json(CORE_DIR / "srs_cards.json", srs_data)
                 gamification = read_json(CORE_DIR / "gamification.json")
-                srs_xp = int(gamification["xp_rewards"].get("srs_review", 5))
-                profile = read_json(CORE_DIR / "profile.json")
+                default_srs_xp = int(gamification["xp_rewards"].get("srs_review", 5))
+                srs_xp = int(body.get("xp_earned") or default_srs_xp)
+                profile = normalize_profile(read_json(CORE_DIR / "profile.json"))
                 progress = read_json(CORE_DIR / "progress.json")
                 today_str = dt.date.today().isoformat()
                 day_entry = profile.get("daily_activity", {}).get(today_str)
@@ -711,6 +873,7 @@ class StudioHandler(SimpleHTTPRequestHandler):
                     day_entry["actions"] = max(0, int(day_entry.get("actions", 0)) - 1)
                     day_entry["srs_reviews"] = max(0, int(day_entry.get("srs_reviews", 0)) - 1)
                 profile["xp"] = max(0, int(profile.get("xp", 0)) - srs_xp)
+                profile["skill_xp"]["srs"] = max(0, int(profile["skill_xp"].get("srs", 0)) - srs_xp)
                 progress["srs_reviews_total"] = max(0, int(progress.get("srs_reviews_total", 0)) - 1)
                 write_json(CORE_DIR / "profile.json", profile)
                 write_json(CORE_DIR / "progress.json", progress)
@@ -744,7 +907,10 @@ class StudioHandler(SimpleHTTPRequestHandler):
             cards.append(new_card)
             write_json(CORE_DIR / "srs_cards.json", srs_data)
             gamification = read_json(CORE_DIR / "gamification.json")
-            apply_gamification(int(gamification["xp_rewards"].get("srs_add", 15)))
+            apply_gamification(
+                int(gamification["xp_rewards"].get("srs_add", 15)),
+                skill_id="srs",
+            )
             self._send_json(HTTPStatus.OK, build_state_payload())
             return
 
@@ -830,7 +996,7 @@ class StudioHandler(SimpleHTTPRequestHandler):
                 gamification = read_json(CORE_DIR / "gamification.json")
                 xp_per_card = int(gamification["xp_rewards"].get("srs_add", 15))
                 xp_earned = len(added_cards) * xp_per_card
-                apply_gamification(xp_earned)
+                apply_gamification(xp_earned, skill_id="srs")
 
             payload = build_state_payload()
             payload["import_summary"] = {
@@ -886,7 +1052,17 @@ class StudioHandler(SimpleHTTPRequestHandler):
             gamification = read_json(CORE_DIR / "gamification.json")
             xp_key = f"pillar_{pillar_id}"
             xp_gain = int(gamification["xp_rewards"].get(xp_key, 25))
-            apply_gamification(xp_gain, pillar_id=pillar_id)
+            skill_map = {
+                "input": "lesen",
+                "capture": "srs",
+                "srs": "srs",
+                "output": "sprechen",
+            }
+            apply_gamification(
+                xp_gain,
+                pillar_id=pillar_id,
+                skill_id=skill_map.get(pillar_id),
+            )
             self._send_json(HTTPStatus.OK, build_state_payload())
             return
 
@@ -937,8 +1113,11 @@ class StudioHandler(SimpleHTTPRequestHandler):
 
             xp_earned = 0
             if not already_checked_today:
-                xp_earned = int(level_test_data.get("xp_reward", 30))
-                apply_gamification(xp_earned)
+                base_xp = int(level_test_data.get("xp_reward", 30))
+                xp_earned = apply_gamification(
+                    base_xp + accuracy_bonus_xp(result.get("score_pct"), full_bonus=20, high_bonus=15),
+                    skill_id="srs",
+                )
 
             payload = build_state_payload()
             payload["level_test_result"] = {**result, "xp_earned": xp_earned}
@@ -1011,8 +1190,11 @@ class StudioHandler(SimpleHTTPRequestHandler):
 
             xp_earned = 0
             if not already_done_today:
-                xp_earned = int(b2_data.get("xp_reward", 35))
-                apply_gamification(xp_earned)
+                base_xp = int(b2_data.get("xp_reward", 35))
+                xp_earned = apply_gamification(
+                    base_xp + accuracy_bonus_xp(result.get("overall_pct"), full_bonus=20, high_bonus=15),
+                    skill_id="srs",
+                )
 
             payload = build_state_payload()
             payload["b2_audit_result"] = {**result, "xp_earned": xp_earned}
@@ -1101,7 +1283,7 @@ class StudioHandler(SimpleHTTPRequestHandler):
             }
             words.append(new_entry)
             write_json(vocab_path, vocab_data)
-            apply_gamification(10)
+            apply_gamification(10, skill_id="srs")
             self._send_json(HTTPStatus.OK, build_state_payload())
             return
 
@@ -1212,8 +1394,9 @@ class StudioHandler(SimpleHTTPRequestHandler):
             if text_id not in completed:
                 completed.append(text_id)
                 write_json(CORE_DIR / "profile.json", profile)
-                xp_earned = int(reading_data.get("xp_reward", 25))
-                apply_gamification(xp_earned)
+                base_xp = int(reading_data.get("xp_reward", 25))
+                bonus = accuracy_bonus_xp(body.get("accuracy_pct"), full_bonus=15, high_bonus=10)
+                xp_earned = apply_gamification(base_xp + bonus, skill_id="lesen")
 
             payload = build_state_payload()
             payload["reading_xp_earned"] = xp_earned
@@ -1240,8 +1423,9 @@ class StudioHandler(SimpleHTTPRequestHandler):
             if track_id not in completed:
                 completed.append(track_id)
                 write_json(CORE_DIR / "profile.json", profile)
-                xp_earned = int(listening_data.get("xp_reward", 25))
-                apply_gamification(xp_earned)
+                base_xp = int(listening_data.get("xp_reward", 25))
+                bonus = accuracy_bonus_xp(body.get("accuracy_pct"), full_bonus=25, high_bonus=15)
+                xp_earned = apply_gamification(base_xp + bonus, skill_id="hoeren")
 
             payload = build_state_payload()
             payload["listening_xp_earned"] = xp_earned
@@ -1268,8 +1452,9 @@ class StudioHandler(SimpleHTTPRequestHandler):
             if task_id not in completed:
                 completed.append(task_id)
                 write_json(CORE_DIR / "profile.json", profile)
-                xp_earned = int(sb_data.get("xp_reward", 30))
-                apply_gamification(xp_earned)
+                base_xp = int(sb_data.get("xp_reward", 30))
+                bonus = accuracy_bonus_xp(body.get("accuracy_pct"), full_bonus=25, high_bonus=15)
+                xp_earned = apply_gamification(base_xp + bonus, skill_id="lesen")
 
             payload = build_state_payload()
             payload["sprachbausteine_xp_earned"] = xp_earned
@@ -1296,8 +1481,9 @@ class StudioHandler(SimpleHTTPRequestHandler):
             if task_id not in completed:
                 completed.append(task_id)
                 write_json(CORE_DIR / "profile.json", profile)
-                xp_earned = int(er_data.get("xp_reward", 30))
-                apply_gamification(xp_earned)
+                base_xp = int(er_data.get("xp_reward", 30))
+                bonus = accuracy_bonus_xp(body.get("accuracy_pct"), full_bonus=25, high_bonus=15)
+                xp_earned = apply_gamification(base_xp + bonus, skill_id="lesen")
 
             payload = build_state_payload()
             payload["exam_reading_xp_earned"] = xp_earned
@@ -1354,8 +1540,10 @@ class StudioHandler(SimpleHTTPRequestHandler):
             }
             entries.append(new_entry)
             write_json(essays_path, essays_data)
-            apply_gamification(25)
-            self._send_json(HTTPStatus.OK, build_state_payload())
+            essay_xp = apply_gamification(15 + total_score, skill_id="schreiben")
+            payload = build_state_payload()
+            payload["essay_xp_earned"] = essay_xp
+            self._send_json(HTTPStatus.OK, payload)
             return
 
         if self.path == "/api/essays/delete":

@@ -6,7 +6,16 @@
   "level": 1,
   "streak_days": 0,
   "streak_shields": 1,
+  "shielded_dates": [],
+  "last_shield_streak": 0,
   "daily_xp_goal": 60,
+  "skill_xp": {
+    "srs": 0,
+    "lesen": 0,
+    "hoeren": 0,
+    "schreiben": 0,
+    "sprechen": 0
+  },
   "habit_reminder_time": "19:00",
   "habit_reminder_enabled": true,
   "unlocked_achievements": [],

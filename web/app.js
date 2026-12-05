@@ -439,6 +439,22 @@ function renderTodayBanner() {
   document.getElementById("dailyPillarsKpi").textContent = `${donePillars.size}/4 блоків`;
   document.getElementById("dailyDueKpi").textContent =
     dueCount > 0 ? `${dueCount} ${pluralCardsUk(dueCount)} на сьогодні` : "Картки повторено ✓";
+
+  const comboEl = document.getElementById("dailyComboBadge");
+  if (comboEl) {
+    const skillsToday = Array.isArray(todayEntry.skills) ? todayEntry.skills.length : 0;
+    const isCombo = Boolean(todayEntry.combo_active) || skillsToday >= 3;
+    comboEl.classList.toggle("active", isCombo);
+    comboEl.textContent = isCombo
+      ? `🔥 Комбо x1.25 XP (${skillsToday} навички)`
+      : skillsToday === 2
+      ? `⚖️ +10 XP баланс · ще 1 до x1.25`
+      : `⚖️ ${skillsToday}/3 навичок дня`;
+  }
+
+  document.querySelectorAll("#dailyGoalPresets .goal-preset-btn").forEach((btn) => {
+    btn.classList.toggle("active", Number(btn.dataset.goal) === Number(goal));
+  });
 }
 
 function renderPillarQuickActions(pillarId) {
@@ -616,6 +632,49 @@ function renderPillars() {
   });
 }
 
+function renderSkillTracks() {
+  const grid = document.getElementById("skillTracksGrid");
+  const pill = document.getElementById("c1ReadinessPill");
+  if (!grid) return;
+
+  const tracks = (state.gamification && state.gamification.skill_tracks) || [
+    { id: "srs", label: "Лексика і SRS", icon: "🧠", c1_threshold: 250 },
+    { id: "lesen", label: "Lesen", icon: "📖", c1_threshold: 250 },
+    { id: "hoeren", label: "Hören", icon: "🎧", c1_threshold: 250 },
+    { id: "schreiben", label: "Schreiben", icon: "✍️", c1_threshold: 250 },
+    { id: "sprechen", label: "Sprechen", icon: "🎙️", c1_threshold: 250 },
+  ];
+  const skillXp = (state.profile && state.profile.skill_xp) || {};
+  let readyCount = 0;
+
+  grid.innerHTML = tracks
+    .map((t) => {
+      const val = Number(skillXp[t.id] || 0);
+      const thr = Number(t.c1_threshold || 250);
+      const pct = Math.max(0, Math.min(100, Math.round((val / thr) * 100)));
+      const ready = val >= thr;
+      if (ready) readyCount += 1;
+      return `
+        <div class="skill-track-card ${ready ? "ready" : ""}">
+          <div class="skill-track-head">
+            <span>${t.icon} ${escapeHtml(t.label)}</span>
+            <span>${ready ? "✅" : `${pct}%`}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill ${ready ? "green" : "blue"}" style="width: ${pct}%"></div>
+          </div>
+          <div class="skill-track-xp">${val} / ${thr} XP</div>
+        </div>
+      `;
+    })
+    .join("");
+
+  if (pill) {
+    pill.textContent = `${readyCount} / ${tracks.length} готово`;
+    pill.className = `pill ${readyCount === tracks.length ? "green" : "blue"}`;
+  }
+}
+
 /* ---------- Render: Tab 2 (Journey) ---------- */
 function renderJourneyHero() {
   const p = state.profile;
@@ -632,24 +691,28 @@ function renderJourneyHero() {
   ).textContent = `${current.title_uk} · Предметів: ${gearSet.size}/${(state.gamification.avatar_gear || []).length}`;
 
   document.getElementById("profileName").textContent = p.name;
-  document.getElementById(
-    "levelBadge"
-  ).textContent = `Рівень ${current.level} / ${maxLvl.level}`;
+  document.getElementById("levelBadge").textContent =
+    current.level > maxLvl.level
+      ? `Рівень ${current.level} · C1+`
+      : `Рівень ${current.level} / ${maxLvl.level}`;
 
   const pctToPointB = Math.max(
     0,
     Math.min(100, Math.round((p.xp / maxLvl.min_xp) * 100))
   );
-  document.getElementById(
-    "xpSummary"
-  ).textContent = `${p.xp} / ${maxLvl.min_xp} XP до Точки Б (${maxLvl.title_uk})`;
+  document.getElementById("xpSummary").textContent =
+    p.xp >= maxLvl.min_xp
+      ? `${p.xp} XP · Точка Б досягнута! (${current.title_uk})`
+      : `${p.xp} / ${maxLvl.min_xp} XP до Точки Б (${maxLvl.title_uk})`;
   document.getElementById("pointBPercent").textContent = `${pctToPointB}%`;
   document.getElementById("pointBBar").style.width = `${pctToPointB}%`;
 
   const nextText = next
-    ? `${Math.max(0, next.min_xp - p.xp)} XP до L${next.level}`
+    ? `${Math.max(0, next.min_xp - p.xp)} XP до ${next.level > maxLvl.level ? next.title_uk : `L${next.level}`}`
     : "Максимальний рівень! 👑";
   document.getElementById("nextLevelText").textContent = nextText;
+
+  renderSkillTracks();
 
   const measuredEl = document.getElementById("measuredCefrText");
   if (measuredEl) {
@@ -1628,7 +1691,17 @@ async function init() {
     window.initExamPanel();
   }
 
-  // Habit settings
+  // Habit settings & daily XP goal presets
+  document.querySelectorAll("#dailyGoalPresets .goal-preset-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const nextGoal = Number(btn.dataset.goal || 60);
+      state = await apiPost("/api/profile/update", { daily_xp_goal: nextGoal });
+      const labels = { 30: "Лайт (30 XP)", 60: "Стандарт (60 XP)", 100: "Інтенсив (100 XP)" };
+      showToast(`🎯 Денну ціль змінено: ${labels[nextGoal] || `${nextGoal} XP`}`, "blue");
+      renderAll();
+    });
+  });
+
   document.getElementById("saveHabitBtn").addEventListener("click", async () => {
     const timeVal = document.getElementById("habitTimeInput").value;
     state = await apiPost("/api/profile/update", {

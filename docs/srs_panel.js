@@ -225,6 +225,9 @@
     srsTypedResult = null;
     srsSessionDone += 1;
     state = await apiPost("/api/srs/review", { card_id: cardId, quality });
+    if (srsLastSnapshot && state && state.srs_xp_earned != null) {
+      srsLastSnapshot.xp_earned = state.srs_xp_earned;
+    }
     renderAll();
     const limitNum = srsSessionLimit === "all" ? null : Number(srsSessionLimit);
     const remaining = getFilteredDueCards().length;

@@ -7,7 +7,16 @@
     "level": 1,
     "streak_days": 0,
     "streak_shields": 1,
+    "shielded_dates": [],
+    "last_shield_streak": 0,
     "daily_xp_goal": 60,
+    "skill_xp": {
+      "srs": 0,
+      "lesen": 0,
+      "hoeren": 0,
+      "schreiben": 0,
+      "sprechen": 0
+    },
     "habit_reminder_time": "19:00",
     "habit_reminder_enabled": true,
     "unlocked_achievements": [],
@@ -45,10 +54,68 @@
       "pillar_srs": 25,
       "pillar_output": 40,
       "srs_review": 5,
+      "srs_review_again": 2,
+      "srs_review_hard": 5,
+      "srs_review_good": 5,
+      "srs_review_easy": 7,
+      "srs_mistake_fix": 8,
       "srs_add": 15,
+      "vocab_add": 10,
+      "essay_base": 15,
       "skill_complete": 45,
-      "boss_defeat": 120
+      "boss_defeat": 120,
+      "balance_bonus": 10
     },
+    "mastery_step_xp": 500,
+    "daily_goal_presets": [
+      {
+        "xp": 30,
+        "label": "Лайт",
+        "hint": "5–10 хв для підтримки серії"
+      },
+      {
+        "xp": 60,
+        "label": "Стандарт",
+        "hint": "Оптимальний темп до C1"
+      },
+      {
+        "xp": 100,
+        "label": "Інтенсив",
+        "hint": "Спринт перед іспитом"
+      }
+    ],
+    "skill_tracks": [
+      {
+        "id": "srs",
+        "label": "Лексика і SRS",
+        "icon": "🧠",
+        "c1_threshold": 250
+      },
+      {
+        "id": "lesen",
+        "label": "Lesen",
+        "icon": "📖",
+        "c1_threshold": 250
+      },
+      {
+        "id": "hoeren",
+        "label": "Hören",
+        "icon": "🎧",
+        "c1_threshold": 250
+      },
+      {
+        "id": "schreiben",
+        "label": "Schreiben",
+        "icon": "✍️",
+        "c1_threshold": 250
+      },
+      {
+        "id": "sprechen",
+        "label": "Sprechen",
+        "icon": "🎙️",
+        "c1_threshold": 250
+      }
+    ],
     "max_level": 10,
     "levels": [
       {

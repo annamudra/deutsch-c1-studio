@@ -335,8 +335,12 @@
             Number(userAnswers[g.num]) === Number(g.correct)
         ).length;
         if (okCount >= Math.ceil(gaps.length * 0.75)) {
+          const accuracyPct = gaps.length
+            ? Math.round((okCount / gaps.length) * 100)
+            : 100;
           state = await apiPost("/api/sprachbausteine/complete", {
             task_id: task.id,
+            accuracy_pct: accuracyPct,
           });
           if (state.sprachbausteine_xp_earned > 0) {
             showToast(
