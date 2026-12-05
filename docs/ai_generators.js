@@ -7,6 +7,7 @@
     sprachbausteine: "c1_ai_gen_sprachbausteine",
     listening: "c1_ai_gen_listening",
     speaking: "c1_ai_gen_speaking",
+    quests: "c1_ai_gen_quests",
   };
 
   function loadStoredList(storageKey) {
@@ -56,6 +57,9 @@
     }
     if (state.listening_tasks && Array.isArray(state.listening_tasks.tracks)) {
       mergeUnique(state.listening_tasks.tracks, loadStoredList(KEYS.listening));
+    }
+    if (state.quests && Array.isArray(state.quests.quests)) {
+      mergeUnique(state.quests.quests, loadStoredList(KEYS.quests));
     }
     if (Array.isArray(state.modules)) {
       const spList = loadStoredList(KEYS.speaking);
@@ -514,7 +518,8 @@
 - У кожному питанні має бути рівно 4 різні варіанти в options, лише один правильний (correct_index від 0 до 3), а prompt_de обов'язково містить ___.
 - ЖОДНИХ спойлерів у полі question: не вказуй артиклі (der/die/das), рід, відмінок, закінчення чи підказки в дужках, які видають правильний варіант. Формулюй question нейтрально (наприклад: «Обери правильний варіант для пропуску:»).
 - Правильний варіант має бути єдиним природним і граматично бездоганним у сучасній німецькій мові (без штучних номіналізацій, коли є усталений іменник), а решта 3 варіанти — однозначно помилковими в цьому контексті.
-- У поясненнях українською правильно називай частини мови (der/die/das — це означений артикль, а не займенник).`;
+- У поясненнях українською правильно називай частини мови (der/die/das — це означений артикль, а не займенник).
+- Суворо перевіряй німецьку граматику (Duden): підстав options[correct_index] у prompt_de і перевір керування дієслів, рід та відмінок (наприклад, після конкретного іменника не вживається wo(r)- — треба прийменник + відносний займенник: "das Projekt, an dem...", а не "worauf"). Переконайся, що explanation відповідає саме options[correct_index].`;
 
     const raw = await window.askGeminiJson(prompt, {
       temperature: 0.85,
@@ -568,6 +573,110 @@
     return valid;
   }
 
+  async function generateAiQuest(topic) {
+    if (!requireGeminiReady()) return null;
+    const modId = getActiveModuleId();
+    const cleanTopic = String(topic || "").trim();
+    const topicHint = cleanTopic
+      ? `Тема квесту: «${cleanTopic}».`
+      : "Обери цікаву життєву або професійну ситуацію в Німеччині рівня C1 (наприклад: складні переговори з банком, суперечка в офісі, співбесіда, захист проєкту, розмова з лікарем/страховою).";
+
+    const prompt = `Ти методист німецької мови рівня C1. Створи інтерактивний сюжетний діалог-квест (4 сцени) для україномовної студентки (перехід B2 -> C1).
+${topicHint}
+
+Поверни ЛИШЕ валідний JSON-об'єкт такої структури:
+{
+  "title": "Коротка назва українською (до 5 слів)",
+  "subtitle": "Короткий опис мети квесту українською",
+  "emoji": "один доречний емодзі",
+  "scenes": [
+    {
+      "id": "s1",
+      "speaker": "Ім'я та роль німецькою, напр. Frau Weber (Teamleiterin)",
+      "npc_text": "Репліка співрозмовника природною німецькою (1-2 речення)",
+      "npc_uk": "Короткий переклад репліки українською",
+      "options": [
+        {
+          "id": "a",
+          "text": "Відповідь гравця німецькою",
+          "register": "C1",
+          "trust_delta": 20,
+          "npc_reaction": "Жива реакція співрозмовника німецькою",
+          "feedback_uk": "Коротке пояснення українською, чому цей варіант вдалий або ні",
+          "c1_phrase": "Ключова фраза/колокація C1 німецькою",
+          "c1_translation_uk": "Переклад українською",
+          "c1_example": "Приклад речення з цією фразою німецькою"
+        },
+        {
+          "id": "b",
+          "text": "Простіша, але коректна відповідь рівня B2",
+          "register": "B2",
+          "trust_delta": 5,
+          "npc_reaction": "...",
+          "feedback_uk": "...",
+          "c1_phrase": "...",
+          "c1_translation_uk": "...",
+          "c1_example": "..."
+        },
+        {
+          "id": "c",
+          "text": "Занадто різка, розмовна або невдала відповідь",
+          "register": "Fauxpas",
+          "trust_delta": -15,
+          "npc_reaction": "...",
+          "feedback_uk": "...",
+          "c1_phrase": "...",
+          "c1_translation_uk": "...",
+          "c1_example": "..."
+        }
+      ]
+    }
+  ]
+}
+
+ВАЖЛИВО:
+- Перемішуй порядок варіантів (C1 не має завжди бути першим!).
+- Рівно 4 сцени, у кожній рівно 3 варіанти (один C1 з +20, один B2 з +5, один Fauxpas з -15).
+- Усі поля заповнені, німецька мова жива та природна.`;
+
+    const data = await window.askGeminiJson(prompt);
+    if (!data || !data.title || !Array.isArray(data.scenes) || data.scenes.length < 3) {
+      throw new Error("ШІ повернув неповний сценарій квесту. Спробуй ще раз.");
+    }
+
+    const quest = {
+      id: `ai-quest-${Date.now()}`,
+      module: modId,
+      level: "C1",
+      title: String(data.title).trim(),
+      subtitle: String(data.subtitle || "Згенерований ШІ-сценарій C1").trim(),
+      emoji: String(data.emoji || "🎭").trim(),
+      start_trust: 50,
+      ai_generated: true,
+      scenes: data.scenes.slice(0, 5).map((sc, sIdx) => ({
+        id: String(sc.id || `s${sIdx + 1}`),
+        speaker: String(sc.speaker || "Gesprächspartner/in"),
+        npc_text: String(sc.npc_text || ""),
+        npc_uk: String(sc.npc_uk || ""),
+        options: (Array.isArray(sc.options) ? sc.options : []).slice(0, 3).map((opt, oIdx) => ({
+          id: String(opt.id || ["a", "b", "c"][oIdx] || "a"),
+          text: String(opt.text || ""),
+          register: ["C1", "B2", "Fauxpas"].includes(opt.register) ? opt.register : "B2",
+          trust_delta: Number.isFinite(Number(opt.trust_delta)) ? Number(opt.trust_delta) : 5,
+          npc_reaction: String(opt.npc_reaction || ""),
+          feedback_uk: String(opt.feedback_uk || ""),
+          c1_phrase: String(opt.c1_phrase || ""),
+          c1_translation_uk: String(opt.c1_translation_uk || ""),
+          c1_example: String(opt.c1_example || ""),
+        })),
+      })),
+    };
+
+    saveStoredItem(KEYS.quests, quest, 10);
+    mergeAiGeneratedContent();
+    return quest;
+  }
+
   window.mergeAiGeneratedContent = mergeAiGeneratedContent;
   window.generateAiReadingText = generateAiReadingText;
   window.generateAiExamReading = generateAiExamReading;
@@ -575,6 +684,7 @@
   window.generateAiListeningTrack = generateAiListeningTrack;
   window.generateAiSpeakingTask = generateAiSpeakingTask;
   window.generateAiLevelTest = generateAiLevelTest;
+  window.generateAiQuest = generateAiQuest;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initVaultAiCardGenerator);
