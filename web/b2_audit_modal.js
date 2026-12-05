@@ -251,6 +251,25 @@
     const xpReward = b2Data.xp_reward || 35;
 
     if (stepMode === "overview") {
+      if (isGenerating) {
+        badge.textContent = "Генерація ШІ...";
+        badge.className = "pill blue";
+        body.innerHTML = `
+          <div class="lesson-progress-strip">
+            <span class="pill blue">🤖 ШІ-аудит B2</span>
+            <span class="muted">Готую ${TOTAL_QUESTIONS} свіжих питань по темах B2...</span>
+          </div>
+          <p class="lesson-summary">
+            ⏳ Зачекай кілька секунд — ШІ формує індивідуальний тест рівня <strong>B2</strong>.
+          </p>
+          <div class="lesson-footer">
+            <span class="muted">Це триває зазвичай 3–6 секунд</span>
+            <button type="button" class="btn blue" disabled>⏳ ШІ генерує питання B2...</button>
+          </div>
+        `;
+        return;
+      }
+
       badge.textContent = savedAudit
         ? `B2: ${savedAudit.overall_pct}%`
         : `+${xpReward} XP`;
@@ -286,10 +305,6 @@
         : "";
 
       body.innerHTML = `
-        <p class="lesson-summary">
-          Комплексна перевірка рівня <strong>B2</strong> одним натисканням: ШІ згенерує <strong>${TOTAL_QUESTIONS} свіжих питань</strong> по ключових граматико-лексичних темах B2 без вибіркового проходження.
-        </p>
-
         ${
           savedAudit
             ? `
@@ -325,18 +340,10 @@
         }
 
         <div class="lesson-footer">
-          <button type="button" class="btn secondary" id="b2CloseBtn" ${
-            isGenerating ? "disabled" : ""
-          }>Закрити</button>
-          <button type="button" class="btn blue" id="b2StartAiBtn" ${
-            isGenerating ? "disabled" : ""
-          }>${
-        isGenerating
-          ? "⏳ ШІ генерує питання B2..."
-          : savedAudit
-          ? "🤖 Пройти новий ШІ-аудит B2"
-          : `🤖 Запустити ШІ-аудит B2 (${TOTAL_QUESTIONS} пит.)`
-      }</button>
+          <button type="button" class="btn secondary" id="b2CloseBtn">Закрити</button>
+          <button type="button" class="btn blue" id="b2StartAiBtn">🤖 ${
+            genError ? "Спробувати ще раз" : "Пройти новий ШІ-аудит B2"
+          }</button>
         </div>
       `;
 
@@ -459,6 +466,7 @@
   }
 
   window.openB2AuditModal = function () {
+    if (!ensureGeminiReady()) return;
     stepMode = "overview";
     flatQuestions = [];
     qIndex = 0;
@@ -469,7 +477,7 @@
     if (!overlay) return;
     overlay.hidden = false;
     document.body.style.overflow = "hidden";
-    renderModal();
+    startAiB2Audit();
   };
 
   document.addEventListener("DOMContentLoaded", () => {

@@ -34,7 +34,7 @@
 
 ### UX-полірування та модуляризація
 - [x] **[TASK-045] ШІ-аудит B2 по одній кнопці без вибору тем** (2026-12-05):
-  - Перероблено `web/b2_audit_modal.js`: прибрано вибір окремих тем і шпаргалок перед тестом; залишено одну кнопку **«🤖 Запустити ШІ-аудит B2 (12 пит.)»**, яка через `window.askGeminiJson` генерує свіжий комплексний тест із 12 питань по 6 ключових темах B2 (`Passiv`, `Konjunktiv II`, `Relativsätze`, `Verben mit Präpositionen`, `Nebensätze & Konnektoren`, `Adjektivdeklination & Nominalisierung`) і збирає картки з помилок для імпорту в SRS (`c1_b2_ai_gap_cards`).
+  - Перероблено `web/b2_audit_modal.js`: прибрано проміжне вікно й вибір окремих тем — натискання **«🩹 Аудит B2 і пробіли»** одразу запускає генерацію 12 свіжих питань через `window.askGeminiJson` по 6 ключових темах B2 (`Passiv`, `Konjunktiv II`, `Relativsätze`, `Verben mit Präpositionen`, `Nebensätze & Konnektoren`, `Adjektivdeklination & Nominalisierung`) і переходить до тесту, а після завершення збирає картки з помилок для імпорту в SRS (`c1_b2_ai_gap_cards`).
   - Оновлено `/api/b2-audit/submit` у `server.py` (`evaluate_ai_b2_audit`) та `web/static_backend.js` для збереження `ai_topics` (зі зворотною сумісністю для існуючого тесту).
   - Додано автотест `test_b2_audit_ai_topics_submit` у `tests/test_studio.py` (`28/28` Python + `6/6` JS OK), перезібрано `docs/` (`build_pages.py`).
 - [x] **[TASK-044] Неповторювана діагностика рівня через ШІ** (2026-12-05):
