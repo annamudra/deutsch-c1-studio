@@ -125,7 +125,7 @@
   }
 
   function renderList(body, titleEl, badgeEl) {
-    titleEl.textContent = "🎭 Сюжетні квести C1";
+    titleEl.textContent = "🎮 Ігри C1 · Сюжетні квести";
     badgeEl.textContent = "Живі діалоги";
     const quests = getQuests();
     const completed = getCompletedSet();
@@ -486,7 +486,7 @@
   };
 
   function bindQuestTriggers() {
-    ["openQuestTodayBtn", "openQuestFromExamBtn"].forEach((id) => {
+    ["openQuestTodayBtn", "openGamesNavBtn", "openGamesMobileBtn"].forEach((id) => {
       const btn = document.getElementById(id);
       if (btn && !btn.dataset.questBound) {
         btn.dataset.questBound = "1";
