@@ -398,6 +398,29 @@ class ApiIntegrationTests(unittest.TestCase):
         )
         self.assertEqual(status_bad, 400)
 
+    def test_game_complete_awards_xp(self) -> None:
+        status_b, res_b = self._post(
+            "/api/game/complete",
+            {"game_type": "blitz", "score": 16, "max_score": 25},
+        )
+        self.assertEqual(status_b, 200)
+        self.assertEqual(res_b["game_xp_earned"], 24)
+        self.assertEqual(res_b["profile"]["game_stats"]["blitz_best"], 16)
+
+        status_u, res_u = self._post(
+            "/api/game/complete",
+            {"game_type": "style_upgrade", "score": 5, "max_score": 5},
+        )
+        self.assertEqual(status_u, 200)
+        self.assertEqual(res_u["game_xp_earned"], 40)
+        self.assertEqual(res_u["profile"]["game_stats"]["games_played"], 2)
+
+        status_bad, _ = self._post(
+            "/api/game/complete",
+            {"game_type": "unknown_game", "score": 5, "max_score": 5},
+        )
+        self.assertEqual(status_bad, 400)
+
     def test_subset_question_ids_and_reset_tests(self) -> None:
         state = self._get("/api/state")
         lt_subset = state["level_test"]["questions"][:14]

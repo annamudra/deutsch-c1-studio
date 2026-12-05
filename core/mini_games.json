@@ -1,0 +1,210 @@
+{
+  "blitz_articles": [
+    { "word": "Verantwortung", "article": "die", "uk": "відповідальність" },
+    { "word": "Kompromiss", "article": "der", "uk": "компроміс" },
+    { "word": "Entgegenkommen", "article": "das", "uk": "піти назустріч / поступка" },
+    { "word": "Mehrwert", "article": "der", "uk": "додана вартість / перевага" },
+    { "word": "Voraussetzung", "article": "die", "uk": "передумова" },
+    { "word": "Einwand", "article": "der", "uk": "заперечення" },
+    { "word": "Vorgehen", "article": "das", "uk": "порядок дій / підхід" },
+    { "word": "Nachhaltigkeit", "article": "die", "uk": "сталий розвиток" },
+    { "word": "Einfluss", "article": "der", "uk": "вплив" },
+    { "word": "Verhältnis", "article": "das", "uk": "співвідношення / стосунки" },
+    { "word": "Anforderung", "article": "die", "uk": "вимога" },
+    { "word": "Aufwand", "article": "der", "uk": "витрати зусиль / ресурсів" },
+    { "word": "Ergebnis", "article": "das", "uk": "результат" },
+    { "word": "Auswirkung", "article": "die", "uk": "наслідок / вплив" },
+    { "word": "Widerspruch", "article": "der", "uk": "суперечність / заперечення" },
+    { "word": "Bedürfnis", "article": "das", "uk": "потреба" },
+    { "word": "Maßnahme", "article": "die", "uk": "захід (дія)" },
+    { "word": "Fortschritt", "article": "der", "uk": "прогрес" },
+    { "word": "Engagement", "article": "das", "uk": "залученість / активність" },
+    { "word": "Erkenntnis", "article": "die", "uk": "висновок / усвідомлення" },
+    { "word": "Schwerpunkt", "article": "der", "uk": "основний акцент" },
+    { "word": "Potenzial", "article": "das", "uk": "потенціал" },
+    { "word": "Berücksichtigung", "article": "die", "uk": "врахування" },
+    { "word": "Beitrag", "article": "der", "uk": "внесок" }
+  ],
+  "blitz_prepositions": [
+    { "prompt": "Das hängt stark ___ der aktuellen Marktlage ab.", "answer": "von", "choices": ["von", "auf", "über", "mit"], "uk": "залежати від (abhängen von)" },
+    { "prompt": "Wir müssen leider ___ diesen Bonus verzichten.", "answer": "auf", "choices": ["auf", "von", "für", "um"], "uk": "відмовлятися від (verzichten auf)" },
+    { "prompt": "Alle Maßnahmen tragen ___ einer besseren Integration bei.", "answer": "zu", "choices": ["zu", "für", "auf", "an"], "uk": "сприяти чомусь (beitragen zu)" },
+    { "prompt": "Sie beruft sich ___ die neue gesetzliche Regelung.", "answer": "auf", "choices": ["auf", "über", "nach", "mit"], "uk": "посилатися на (sich berufen auf)" },
+    { "prompt": "Dieses Problem führt oft ___ Missverständnissen.", "answer": "zu", "choices": ["zu", "in", "auf", "bei"], "uk": "призводити до (führen zu)" },
+    { "prompt": "Ich bin ___ diesem Vorschlag völlig überzeugt.", "answer": "von", "choices": ["von", "über", "mit", "an"], "uk": "бути переконаним у (überzeugt sein von)" },
+    { "prompt": "Der Erfolg basiert ___ enger Zusammenarbeit.", "answer": "auf", "choices": ["auf", "in", "von", "zu"], "uk": "базуватися на (basieren auf)" },
+    { "prompt": "Wir müssen uns ___ die veränderten Bedingungen anpassen.", "answer": "an", "choices": ["an", "auf", "zu", "mit"], "uk": "адаптуватися до (sich anpassen an)" },
+    { "prompt": "Er verfügt ___ langjährige Führungserfahrung.", "answer": "über", "choices": ["über", "auf", "mit", "an"], "uk": "володіти / мати (verfügen über)" },
+    { "prompt": "Es mangelt dem Projekt ___ klaren Strukturen.", "answer": "an", "choices": ["an", "von", "mit", "in"], "uk": "бракувати чогось (mangeln an)" },
+    { "prompt": "Sie hat sich intensiv ___ die Prüfung vorbereitet.", "answer": "auf", "choices": ["auf", "für", "zu", "über"], "uk": "готуватися до (sich vorbereiten auf)" },
+    { "prompt": "Das Angebot richtet sich ___ erfahrene Fachkräfte.", "answer": "an", "choices": ["an", "für", "auf", "zu"], "uk": "бути адресованим (sich richten an)" },
+    { "prompt": "Wir rechnen ___ einer schnellen Antwort der Behörde.", "answer": "mit", "choices": ["mit", "auf", "von", "an"], "uk": "розраховувати на (rechnen mit)" },
+    { "prompt": "Die Studie weist ___ deutliche Unterschiede hin.", "answer": "auf", "choices": ["auf", "an", "über", "zu"], "uk": "вказувати на (hinweisen auf)" },
+    { "prompt": "Man muss ___ möglichen Risiken warnen.", "answer": "vor", "choices": ["vor", "über", "von", "gegen"], "uk": "застерігати від (warnen vor)" },
+    { "prompt": "Ich halte diese Lösung ___ besonders nachhaltig.", "answer": "für", "choices": ["für", "als", "zu", "auf"], "uk": "вважати за (halten für)" }
+  ],
+  "style_upgrade": [
+    {
+      "id": "up-1",
+      "b2": "Wir müssen dieses Problem schnell lösen.",
+      "b2_uk": "Нам потрібно швидко вирішити цю проблему.",
+      "options": [
+        "Wir müssen für dieses Problem schnell eine Lösung finden und machen.",
+        "Es gilt, für dieses Problem zeitnah eine tragfähige Lösung zu erarbeiten.",
+        "Man soll das Problem bald fertig machen."
+      ],
+      "correct_index": 1,
+      "explanation_uk": "«Es gilt, … zu erarbeiten» + «zeitnah» і «tragfähige Lösung» — елегантний діловий стиль C1 замість простого «schnell lösen».",
+      "c1_phrase": "eine tragfähige Lösung erarbeiten",
+      "c1_translation_uk": "виробити життєздатне рішення"
+    },
+    {
+      "id": "up-2",
+      "b2": "Weil das Wetter schlecht war, wurde die Veranstaltung abgesagt.",
+      "b2_uk": "Оскільки погода була погана, захід скасували.",
+      "options": [
+        "Aufgrund der widrigen Witterungsbedingungen musste die Veranstaltung abgesagt werden.",
+        "Wegen schlechtem Wetter hat man die Veranstaltung nicht gemacht.",
+        "Trotz des schlechten Wetters wurde die Veranstaltung abgesagt."
+      ],
+      "correct_index": 0,
+      "explanation_uk": "«Aufgrund + Genitiv» («der widrigen Witterungsbedingungen») робить причинно-наслідковий зв'язок стислим і офіційним. «Trotz» означало б «попри», що змінює сенс.",
+      "c1_phrase": "aufgrund (+ Genitiv)",
+      "c1_translation_uk": "внаслідок / через (офіц.)"
+    },
+    {
+      "id": "up-3",
+      "b2": "Die Firma will die Kosten senken, aber die Qualität soll gleich bleiben.",
+      "b2_uk": "Компанія хоче знизити витрати, але якість має залишитися такою ж.",
+      "options": [
+        "Das Unternehmen strebt eine Kostensenkung an, ohne dabei Abstriche bei der Qualität zu machen.",
+        "Die Firma will weniger Geld ausgeben und die Qualität gut lassen.",
+        "Obwohl die Firma Kosten senkt, bleibt die Qualität nicht gleich."
+      ],
+      "correct_index": 0,
+      "explanation_uk": "Nomen-Verb-Verbindung «eine Kostensenkung anstreben» + конструкція «ohne … Abstriche zu machen» (без поступок у якості) — чистий C1.",
+      "c1_phrase": "Abstriche machen bei",
+      "c1_translation_uk": "йти на поступки / знижувати вимоги щодо"
+    },
+    {
+      "id": "up-4",
+      "b2": "Viele Leute denken, dass Homeoffice sehr gut ist.",
+      "b2_uk": "Багато людей думають, що віддалена робота — це дуже добре.",
+      "options": [
+        "Es wird vielfach die Auffassung vertreten, dass mobiles Arbeiten erhebliche Vorteile bietet.",
+        "Viele Menschen finden das Homeoffice super gut.",
+        "Man denkt oft, dass zu Hause arbeiten besser als Büro ist."
+      ],
+      "correct_index": 0,
+      "explanation_uk": "Для есеїв C1 уникайте «viele Leute denken, dass… gut ist». Краще пасивна безособова формула «Es wird die Auffassung vertreten…».",
+      "c1_phrase": "die Auffassung vertreten",
+      "c1_translation_uk": "відстоювати думку / вважати"
+    },
+    {
+      "id": "up-5",
+      "b2": "Wir haben über dieses Thema lange gesprochen und uns geeinigt.",
+      "b2_uk": "Ми довго говорили про цю тему й дійшли згоди.",
+      "options": [
+        "Nach eingehender Diskussion konnten wir schließlich einen Konsens erzielen.",
+        "Wir haben viel über das Thema geredet und sind jetzt gleich.",
+        "Nach dem langen Sprechen hatten wir keine Diskussion mehr."
+      ],
+      "correct_index": 0,
+      "explanation_uk": "«Nach eingehender Diskussion» (після детального обговорення) + Nomen-Verb «einen Konsens erzielen» (досягти консенсусу).",
+      "c1_phrase": "einen Konsens erzielen",
+      "c1_translation_uk": "досягти консенсусу"
+    },
+    {
+      "id": "up-6",
+      "b2": "Die neuen Regeln sind für alle Mitarbeiter wichtig.",
+      "b2_uk": "Нові правила важливі для всіх працівників.",
+      "options": [
+        "Die neuen Richtlinien sind für sämtliche Beschäftigte von großer Bedeutung.",
+        "Die neuen Regeln machen für alle Leute viel Sinn.",
+        "Alle Mitarbeiter müssen die wichtigen Regeln benutzen."
+      ],
+      "correct_index": 0,
+      "explanation_uk": "«Richtlinien», «sämtliche Beschäftigte» та «von großer Bedeutung sein» замість простого «wichtig sein» піднімають текст на рівень C1.",
+      "c1_phrase": "von großer Bedeutung sein",
+      "c1_translation_uk": "мати велике значення"
+    },
+    {
+      "id": "up-7",
+      "b2": "Man muss auch an die Folgen für die Umwelt denken.",
+      "b2_uk": "Треба також думати про наслідки для довкілля.",
+      "options": [
+        "Darüber hinaus gilt es, die ökologischen Auswirkungen angemessen zu berücksichtigen.",
+        "Man soll auch an die Natur denken, was danach passiert.",
+        "Außerdem müssen wir über die Umweltfolgen viel nachdenken."
+      ],
+      "correct_index": 0,
+      "explanation_uk": "Конектор «Darüber hinaus» + «auswirkungen berücksichtigen» (враховувати наслідки) звучать природно в академічному та діловому дискурсі.",
+      "c1_phrase": "Auswirkungen berücksichtigen",
+      "c1_translation_uk": "враховувати наслідки"
+    },
+    {
+      "id": "up-8",
+      "b2": "Danke, dass Sie uns so schnell geholfen haben.",
+      "b2_uk": "Дякуємо, що ви так швидко нам допомогли.",
+      "options": [
+        "Wir danken Ihnen herzlich für Ihre rasche und unbürokratische Unterstützung.",
+        "Danke sehr für Ihre schnelle Hilfe gestern.",
+        "Wir sind froh, dass Sie so schnell zu uns gekommen sind."
+      ],
+      "correct_index": 0,
+      "explanation_uk": "У ділових листах «Unterstützung» та означення «rasch und unbürokratisch» звучать набагато професійніше за «schnelle Hilfe».",
+      "c1_phrase": "rasche Unterstützung",
+      "c1_translation_uk": "оперативна підтримка"
+    }
+  ],
+  "sentence_builder": [
+    {
+      "id": "sb-1",
+      "hint_uk": "Чим краще ми сплануємо проєкт, тим менше буде затримок.",
+      "grammar_tag": "je … desto",
+      "chunks": ["Je sorgfältiger", "wir das Projekt", "planen,", "desto weniger", "Verzögerungen", "werden auftreten."]
+    },
+    {
+      "id": "sb-2",
+      "hint_uk": "Замість того щоб шукати винних, нам слід розробити спільне рішення.",
+      "grammar_tag": "anstatt … zu",
+      "chunks": ["Anstatt", "nach Schuldigen", "zu suchen,", "sollten wir", "eine gemeinsame Lösung", "erarbeiten."]
+    },
+    {
+      "id": "sb-3",
+      "hint_uk": "Попри значні витрати, інвестиція окупиться в довгостроковій перспективі.",
+      "grammar_tag": "Trotz + Genitiv",
+      "chunks": ["Trotz", "der erheblichen Kosten", "wird sich", "diese Investition", "langfristig", "auszahlen."]
+    },
+    {
+      "id": "sb-4",
+      "hint_uk": "На мою думку, цифровізація пропонує не лише переваги, а й ризики.",
+      "grammar_tag": "nicht nur … sondern auch",
+      "chunks": ["Meines Erachtens", "bietet die Digitalisierung", "nicht nur Vorteile,", "sondern auch", "gewisse Risiken."]
+    },
+    {
+      "id": "sb-5",
+      "hint_uk": "Щоб гарантувати якість, усі дані потрібно ретельно перевірити.",
+      "grammar_tag": "um … zu + Passiv",
+      "chunks": ["Um die Qualität", "zu gewährleisten,", "müssen alle Daten", "sorgfältig", "überprüft werden."]
+    },
+    {
+      "id": "sb-6",
+      "hint_uk": "Навіть якщо бюджет обмежений, ми маємо інвестувати в навчання персоналу.",
+      "grammar_tag": "Auch wenn",
+      "chunks": ["Auch wenn", "das Budget", "begrenzt ist,", "müssen wir", "in die Weiterbildung", "investieren."]
+    },
+    {
+      "id": "sb-7",
+      "hint_uk": "З одного боку зростає гнучкість, з іншого боку зменшується особистий контакт.",
+      "grammar_tag": "Einerseits … andererseits",
+      "chunks": ["Einerseits", "steigt die Flexibilität,", "andererseits", "nimmt der persönliche", "Austausch ab."]
+    },
+    {
+      "id": "sb-8",
+      "hint_uk": "Оскільки попит значно зріс, виробництво необхідно розширити.",
+      "grammar_tag": "Da + Nebensatz",
+      "chunks": ["Da die Nachfrage", "deutlich gestiegen ist,", "muss die Produktion", "dringend", "ausgeweitet werden."]
+    }
+  ]
+}

@@ -289,6 +289,7 @@
     target.sprachbausteine = seed.sprachbausteine;
     target.exam_reading = seed.exam_reading;
     target.quests = seed.quests;
+    target.mini_games = seed.mini_games;
     if (
       target.srs &&
       Array.isArray(target.srs.cards) &&
@@ -959,6 +960,28 @@
       }
       saveState(st);
       return { ...st, quest_xp_earned: xpEarned };
+    }
+
+    if (url === "/api/game/complete") {
+      const gameType = String(body.game_type || "").trim();
+      const score = Math.max(0, Number(body.score) || 0);
+      const maxScore = Math.max(1, Number(body.max_score) || 1);
+      st.profile.game_stats = st.profile.game_stats || { games_played: 0, blitz_best: 0 };
+      st.profile.game_stats.games_played = (Number(st.profile.game_stats.games_played) || 0) + 1;
+      let rawXp = 0;
+      let skillId = "srs";
+      if (gameType === "blitz") {
+        st.profile.game_stats.blitz_best = Math.max(Number(st.profile.game_stats.blitz_best) || 0, score);
+        rawXp = score > 0 ? Math.min(40, Math.max(5, Math.round(score * 1.5))) : 0;
+        skillId = "srs";
+      } else {
+        const ratio = Math.min(1, score / maxScore);
+        rawXp = score > 0 ? Math.min(45, Math.max(8, Math.round(10 + ratio * 30))) : 5;
+        skillId = gameType === "style_upgrade" ? "schreiben" : "srs";
+      }
+      const xpEarned = rawXp > 0 ? applyGamification(st, rawXp, { skillId }) : 0;
+      saveState(st);
+      return { ...st, game_xp_earned: xpEarned };
     }
 
     if (url === "/api/srs/update") {

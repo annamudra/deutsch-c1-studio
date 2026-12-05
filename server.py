@@ -422,6 +422,10 @@ def build_state_payload() -> dict[str, Any]:
     quests = (
         read_json(quests_path) if quests_path.exists() else {"quests": []}
     )
+    mini_games_path = CORE_DIR / "mini_games.json"
+    mini_games = (
+        read_json(mini_games_path) if mini_games_path.exists() else {}
+    )
     essays_path = CORE_DIR / "essays.json"
     essays = read_json(essays_path) if essays_path.exists() else {"entries": []}
     return {
@@ -440,6 +444,7 @@ def build_state_payload() -> dict[str, Any]:
         "sprachbausteine": sprachbausteine,
         "exam_reading": exam_reading,
         "quests": quests,
+        "mini_games": mini_games,
         "essays": essays,
         "modules": load_modules(),
         "today": dt.date.today().isoformat(),
@@ -1601,6 +1606,40 @@ class StudioHandler(SimpleHTTPRequestHandler):
 
             payload = build_state_payload()
             payload["quest_xp_earned"] = xp_earned
+            self._send_json(HTTPStatus.OK, payload)
+            return
+
+        if self.path == "/api/game/complete":
+            game_type = str(body.get("game_type", "")).strip()
+            if game_type not in {"blitz", "style_upgrade", "sentence_builder"}:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Unknown game_type"})
+                return
+            try:
+                score = max(0, int(body.get("score", 0)))
+                max_score = max(1, int(body.get("max_score", 1)))
+            except (TypeError, ValueError):
+                score, max_score = 0, 1
+
+            profile = read_json(CORE_DIR / "profile.json")
+            stats = profile.setdefault("game_stats", {"games_played": 0, "blitz_best": 0})
+            stats["games_played"] = int(stats.get("games_played", 0)) + 1
+            if game_type == "blitz":
+                stats["blitz_best"] = max(int(stats.get("blitz_best", 0)), score)
+                raw_xp = min(40, max(5, round(score * 1.5))) if score > 0 else 0
+                skill_id = "srs"
+            elif game_type == "style_upgrade":
+                ratio = min(1.0, score / max_score)
+                raw_xp = min(45, max(8, round(10 + ratio * 30))) if score > 0 else 5
+                skill_id = "schreiben"
+            else:
+                ratio = min(1.0, score / max_score)
+                raw_xp = min(45, max(8, round(10 + ratio * 30))) if score > 0 else 5
+                skill_id = "srs"
+
+            write_json(CORE_DIR / "profile.json", profile)
+            xp_earned = apply_gamification(raw_xp, skill_id=skill_id) if raw_xp > 0 else 0
+            payload = build_state_payload()
+            payload["game_xp_earned"] = xp_earned
             self._send_json(HTTPStatus.OK, payload)
             return
 

@@ -5080,3 +5080,204 @@ mark.vocab-ex-highlight {
   justify-content: center;
   margin-top: 6px;
 }
+
+/* ===== Ігровий центр C1 і міні-ігри ===== */
+.games-hub-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.games-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.game-hub-card {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.game-hub-card.accent-purple { border-color: #ddd6fe; background: #faf5ff; }
+.game-hub-card.accent-gold   { border-color: #fde68a; background: #fefce8; }
+.game-hub-card.accent-blue   { border-color: #bfdbfe; background: #eff6ff; }
+.game-hub-card.accent-green  { border-color: #bbf7d0; background: #f0fdf4; }
+
+.game-hub-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.game-hub-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.game-hub-card p {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  flex: 1;
+}
+
+.game-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.game-hud-metrics {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.blitz-card {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 22px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.blitz-card.ok  { background: #f0fdf4; border-color: #4ade80; }
+.blitz-card.err { background: #fef2f2; border-color: #f87171; }
+
+.blitz-kind-tag {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.blitz-prompt {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.blitz-uk {
+  font-size: 0.9rem;
+}
+
+.blitz-choices {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.blitz-choice-btn {
+  min-width: 84px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.blitz-fb-text {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.upgrade-b2-box {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.upgrade-tag {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.upgrade-b2-text {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.quest-option-btn.opt-correct {
+  border-color: #22c55e;
+  background: #f0fdf4;
+}
+
+.quest-option-btn.opt-wrong {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.builder-dropzone {
+  min-height: 70px;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 12px;
+  margin: 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.builder-dropzone.ok  { border-color: #22c55e; border-style: solid; background: #f0fdf4; }
+.builder-dropzone.err { border-color: #ef4444; border-style: solid; background: #fef2f2; }
+
+.builder-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.builder-chip {
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #0f172a;
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+
+.builder-chip:hover:not(:disabled) {
+  border-color: #3b82f6;
+  transform: translateY(-1px);
+}
+
+.builder-chip.chosen {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.builder-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
