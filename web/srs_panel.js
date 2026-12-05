@@ -9,6 +9,8 @@
   let srsShuffleRanks = new Map();
   let srsSettingsOpen = false;
   let srsMistakeMode = false;
+  let srsCustomQueueIds = null;
+  let srsCustomLabel = "";
 
   function getShuffleRank(id) {
     if (!srsShuffleRanks.has(id)) {
@@ -43,6 +45,12 @@
   }
 
   function getFilteredDueCards() {
+    if (Array.isArray(srsCustomQueueIds)) {
+      const byId = new Map(
+        ((state && state.srs && state.srs.cards) || []).map((c) => [c.id, c])
+      );
+      return srsCustomQueueIds.map((id) => byId.get(id)).filter(Boolean);
+    }
     if (srsMistakeMode) return getMistakeCards();
     const allDue = getDueCards();
     if (srsCategoryFilter === "all") return allDue;
@@ -82,7 +90,12 @@
       <div class="srs-toolbar">
         <div class="srs-toolbar-left">
           ${
-            !srsMistakeMode && cats.length > 1
+            Array.isArray(srsCustomQueueIds)
+              ? `<div class="srs-custom-banner">
+                  <span class="pill blue">🎯 Вибірка: ${escapeHtml(srsCustomLabel || "Картотека")} (${srsCustomQueueIds.length})</span>
+                  <button type="button" id="srsExitCustomBtn" class="btn secondary sm">✕ Вийти</button>
+                </div>`
+              : !srsMistakeMode && cats.length > 1
               ? `
             <select id="srsCategorySelect" class="srs-cat-select" aria-label="Фільтр за категорією">
               <option value="all">Усі теми (${allDue.length})</option>
@@ -103,7 +116,7 @@
               : ""
           }
           ${
-            mistakeCount > 0 || srsMistakeMode
+            !Array.isArray(srsCustomQueueIds) && (mistakeCount > 0 || srsMistakeMode)
               ? `<button type="button" id="srsMistakeToggleBtn" class="filter-pill ${srsMistakeMode ? "active" : ""}" title="Повторити лише картки, де були помилки">🩹 Помилки (${mistakeCount})</button>`
               : ""
           }
@@ -190,10 +203,27 @@
       undoBtn.addEventListener("click", undoLastSrsReview);
     }
 
+    const exitCustomBtn = document.getElementById("srsExitCustomBtn");
+    if (exitCustomBtn) {
+      exitCustomBtn.addEventListener("click", () => {
+        srsCustomQueueIds = null;
+        srsCustomLabel = "";
+        srsSessionDone = 0;
+        revealAnswer = false;
+        srsTypedResult = null;
+        renderSrs();
+      });
+    }
+
     const shuffleBtn = document.getElementById("srsShuffleBtn");
     if (shuffleBtn) {
       shuffleBtn.addEventListener("click", () => {
         reshuffleSrsQueue();
+        if (Array.isArray(srsCustomQueueIds)) {
+          srsCustomQueueIds = srsCustomQueueIds
+            .slice()
+            .sort(() => Math.random() - 0.5);
+        }
         revealAnswer = false;
         srsTypedResult = null;
         renderSrs();
@@ -219,7 +249,11 @@
         card_id: card.id,
         prev_interval_days: card.interval_days || 1,
         prev_next_review: card.next_review || state.today,
+        was_custom: Array.isArray(srsCustomQueueIds),
       };
+    }
+    if (Array.isArray(srsCustomQueueIds)) {
+      srsCustomQueueIds = srsCustomQueueIds.filter((id) => id !== cardId);
     }
     revealAnswer = false;
     srsTypedResult = null;
@@ -242,6 +276,12 @@
     if (!srsLastSnapshot) return;
     const snap = srsLastSnapshot;
     srsLastSnapshot = null;
+    if (snap.was_custom) {
+      if (!Array.isArray(srsCustomQueueIds)) srsCustomQueueIds = [];
+      if (!srsCustomQueueIds.includes(snap.card_id)) {
+        srsCustomQueueIds.unshift(snap.card_id);
+      }
+    }
     revealAnswer = false;
     srsTypedResult = null;
     srsSessionDone = Math.max(0, srsSessionDone - 1);
@@ -339,7 +379,43 @@
     const hint = document.getElementById("srsShortcutsHint");
     if (!box) return;
 
-    if (allDue.length === 0 && !srsMistakeMode) {
+    if (Array.isArray(srsCustomQueueIds) && srsCustomQueueIds.length === 0) {
+      hint.hidden = true;
+      const doneLabel = srsCustomLabel || "Картотека";
+      box.innerHTML = `
+        ${srsLastSnapshot ? `<div class="srs-toolbar"><div class="srs-toolbar-right"><button type="button" id="srsUndoBtn" class="btn secondary sm">↩ Скасувати останню</button></div></div>` : ""}
+        <div class="srs-empty">
+          <div class="srs-empty-icon">🎯</div>
+          <h3>Вибірку «${escapeHtml(doneLabel)}» пройдено!</h3>
+          <p class="muted">Ти повторила всі ${srsSessionDone} карток із цієї вибірки.</p>
+          <div class="srs-empty-actions">
+            <button type="button" class="btn blue sm" id="srsCustomDoneQueueBtn">▶ До черги на сьогодні</button>
+            <button type="button" class="btn secondary sm" id="srsCustomDoneVaultBtn">🗂️ Назад до Картотеки</button>
+          </div>
+        </div>
+      `;
+      const undoBtn = document.getElementById("srsUndoBtn");
+      if (undoBtn) undoBtn.addEventListener("click", undoLastSrsReview);
+      document
+        .getElementById("srsCustomDoneQueueBtn")
+        .addEventListener("click", () => {
+          srsCustomQueueIds = null;
+          srsCustomLabel = "";
+          srsSessionDone = 0;
+          renderSrs();
+        });
+      document
+        .getElementById("srsCustomDoneVaultBtn")
+        .addEventListener("click", () => {
+          srsCustomQueueIds = null;
+          srsCustomLabel = "";
+          srsSessionDone = 0;
+          setActiveTab("vault");
+        });
+      return;
+    }
+
+    if (allDue.length === 0 && !srsMistakeMode && !Array.isArray(srsCustomQueueIds)) {
       hint.hidden = true;
       box.innerHTML = `
         ${srsLastSnapshot ? `<div class="srs-toolbar"><div class="srs-toolbar-right"><button type="button" id="srsUndoBtn" class="btn secondary sm">↩ Скасувати останню</button></div></div>` : ""}
@@ -466,6 +542,10 @@
           <span class="pill neutral">${escapeHtml(moduleShortLabel(card.module))}</span>
           <button type="button" class="speak-btn" data-speak="${escapeHtml(card.sentence_cloze || "")}" data-speak-mask="${!revealAnswer}" title="Озвучити речення німецькою (de-DE)">🔊 Озвучити</button>
         </div>
+        <div class="srs-card-tools">
+          <button type="button" id="srsEditCardBtn" class="btn secondary xs" title="Редагувати цю картку">✏️ Правити</button>
+          <button type="button" id="srsExplainAiBtn" class="btn purple xs" title="Запитати у ШІ нюанс вживання B2 → C1">🤖 Поясни</button>
+        </div>
       </div>
 
       <div class="srs-sentence-card">${sentenceHtml}</div>
@@ -540,6 +620,28 @@
       });
     }
 
+    const editCardBtn = document.getElementById("srsEditCardBtn");
+    if (editCardBtn) {
+      editCardBtn.addEventListener("click", () => {
+        if (typeof window.openCardEditModal === "function") {
+          window.openCardEditModal(card.id);
+        }
+      });
+    }
+
+    const explainAiBtn = document.getElementById("srsExplainAiBtn");
+    if (explainAiBtn) {
+      explainAiBtn.addEventListener("click", () => {
+        const cleanSentence = String(card.sentence_cloze || "").replace(/\{\{(.*?)\}\}/g, "$1");
+        const prompt = `Поясни коротко українською нюанс вживання цієї конструкції рівня C1 (різниця з B2, керування відмінком або стиль): «${cleanSentence}» (ключовий вираз: «${card.answer || ""}»). Наведи ще 1 короткий приклад рівня C1.`;
+        if (typeof window.openAiChatWithPrompt === "function") {
+          window.openAiChatWithPrompt("explain", prompt);
+        } else if (typeof window.openAiChat === "function") {
+          window.openAiChat("explain");
+        }
+      });
+    }
+
     box.querySelectorAll("button[data-q]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         await submitSrsReview(card.id, btn.dataset.q);
@@ -579,6 +681,8 @@
   window.submitSrsReview = submitSrsReview;
   window.initSrsPanel = initSrsPanel;
   window.focusSrsCategory = function (cat) {
+    srsCustomQueueIds = null;
+    srsCustomLabel = "";
     srsMistakeMode = false;
     srsCategoryFilter = cat || "all";
     srsSessionDone = 0;
@@ -594,7 +698,27 @@
     }
   };
   window.focusSrsMistakes = function () {
+    srsCustomQueueIds = null;
+    srsCustomLabel = "";
     srsMistakeMode = true;
+    srsSessionDone = 0;
+    revealAnswer = false;
+    srsTypedResult = null;
+    if (typeof setActiveTab === "function") {
+      setActiveTab("today");
+    }
+    renderSrs();
+    const box = document.getElementById("srsBox");
+    if (box) {
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+  window.startSrsCustomSession = function (cardIds, label) {
+    const cleanIds = Array.isArray(cardIds) ? cardIds.filter(Boolean) : [];
+    if (cleanIds.length === 0) return;
+    srsCustomQueueIds = cleanIds;
+    srsCustomLabel = label || "Картотека";
+    srsMistakeMode = false;
     srsSessionDone = 0;
     revealAnswer = false;
     srsTypedResult = null;

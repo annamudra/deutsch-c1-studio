@@ -3,8 +3,15 @@ let activeTab = localStorage.getItem("c1_active_tab") || "today";
 let vaultMode = "single";
 let revealAnswer = false;
 let vaultFilter = "all";
+let vaultCategory = "all";
+let vaultModule = "all";
+let vaultSort = "newest";
 let vaultQuery = "";
 let vaultVisibleLimit = 20;
+let vaultLastFilteredIds = [];
+let vaultHideAnswers = localStorage.getItem("c1_vault_hide_answers") === "1";
+let vaultViewMode = localStorage.getItem("c1_vault_view_mode") || "cards";
+const vaultRevealedIds = new Set();
 let parsedImportBatch = [];
 
 function escapeHtml(str) {
@@ -1346,17 +1353,128 @@ function renderImportPreview() {
 }
 
 /* ---------- Render: Tab 4 (Vault) ---------- */
+function getCardStage(card) {
+  const interval = Number((card && card.interval_days) || 1);
+  if (interval >= 7) return "mastered";
+  if (interval >= 2) return "learning";
+  return "new";
+}
+
+function setVaultStatusFilter(nextFilter) {
+  vaultFilter = nextFilter || "all";
+  vaultVisibleLimit = 20;
+  document.querySelectorAll("#vaultFilterPills .filter-pill").forEach((p) => {
+    p.classList.toggle("active", p.dataset.filter === vaultFilter);
+  });
+  renderVault();
+}
+
+function renderVaultStats(cards, mistakeSet) {
+  const statsBar = document.getElementById("vaultStatsBar");
+  if (!statsBar) return;
+  let newCnt = 0;
+  let learnCnt = 0;
+  let masteredCnt = 0;
+  let mistakeCnt = 0;
+  for (const c of cards) {
+    const st = getCardStage(c);
+    if (st === "mastered") masteredCnt += 1;
+    else if (st === "learning") learnCnt += 1;
+    else newCnt += 1;
+    if (mistakeSet.has(c.id)) mistakeCnt += 1;
+  }
+  const total = cards.length;
+  const pct = total > 0 ? Math.round((masteredCnt / total) * 100) : 0;
+  statsBar.innerHTML = `
+    <div class="vault-stats-pills">
+      <button type="button" class="vault-stat-chip ${vaultFilter === "new" ? "active" : ""}" data-stat-filter="new">🌱 Нові: ${newCnt}</button>
+      <button type="button" class="vault-stat-chip ${vaultFilter === "learning" ? "active" : ""}" data-stat-filter="learning">📖 Вчу: ${learnCnt}</button>
+      <button type="button" class="vault-stat-chip ${vaultFilter === "mastered" ? "active" : ""}" data-stat-filter="mastered">💎 Закріплені: ${masteredCnt}</button>
+      ${
+        mistakeCnt > 0
+          ? `<button type="button" class="vault-stat-chip ${vaultFilter === "mistakes" ? "active" : ""}" data-stat-filter="mistakes">🩹 Помилки: ${mistakeCnt}</button>`
+          : ""
+      }
+    </div>
+    <div class="vault-mastery-wrap">
+      <div class="vocab-progress-head">
+        <span class="vocab-progress-text">Готовність бази C1</span>
+        <span class="vocab-progress-text">${masteredCnt} / ${total} (${pct}%)</span>
+      </div>
+      <div class="vocab-progress-track">
+        <div class="vocab-progress-fill green" style="width: ${pct}%"></div>
+      </div>
+    </div>
+  `;
+  statsBar.querySelectorAll("[data-stat-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.statFilter;
+      setVaultStatusFilter(vaultFilter === target ? "all" : target);
+    });
+  });
+}
+
+function populateVaultCategorySelect(cards) {
+  const catSel = document.getElementById("vaultCategorySelect");
+  if (!catSel) return;
+  const counts = new Map();
+  for (const c of cards) {
+    const cat = c.category || "Wortschatz";
+    counts.set(cat, (counts.get(cat) || 0) + 1);
+  }
+  const cats = Array.from(counts.keys()).sort((a, b) => a.localeCompare(b));
+  if (vaultCategory !== "all" && !counts.has(vaultCategory)) {
+    vaultCategory = "all";
+  }
+  catSel.innerHTML = [
+    `<option value="all">Усі теми (${cards.length})</option>`,
+    ...cats.map(
+      (cat) =>
+        `<option value="${escapeHtml(cat)}" ${
+          vaultCategory === cat ? "selected" : ""
+        }>${escapeHtml(cat)} (${counts.get(cat)})</option>`
+    ),
+  ].join("");
+}
+
+function buildVaultSelectionLabel() {
+  const parts = [];
+  if (vaultCategory !== "all") parts.push(vaultCategory);
+  if (vaultModule !== "all") parts.push(moduleShortLabel(vaultModule));
+  const statusMap = {
+    due: "На сьогодні",
+    new: "Нові",
+    learning: "Вчу",
+    mastered: "Закріплені",
+    mistakes: "Помилки",
+  };
+  if (vaultFilter !== "all" && statusMap[vaultFilter]) {
+    parts.push(statusMap[vaultFilter]);
+  }
+  if (vaultQuery.trim()) parts.push(`«${vaultQuery.trim()}»`);
+  return parts.length > 0 ? parts.join(" · ") : "Усі картки";
+}
+
 function renderVault() {
   const cards = state.srs.cards || [];
+  const mistakeSet = new Set((state.progress && state.progress.mistake_log) || []);
   const q = vaultQuery.trim().toLowerCase();
 
+  renderVaultStats(cards, mistakeSet);
+  populateVaultCategorySelect(cards);
+
   const filtered = cards.filter((c) => {
-    if (vaultFilter === "due" && (c.next_review || "") > state.today) return false;
-    if (
-      vaultFilter !== "all" &&
-      vaultFilter !== "due" &&
-      c.module !== vaultFilter
-    ) {
+    const isDue = (c.next_review || "") <= state.today;
+    const stage = getCardStage(c);
+    if (vaultFilter === "due" && !isDue) return false;
+    if (vaultFilter === "new" && stage !== "new") return false;
+    if (vaultFilter === "learning" && stage !== "learning") return false;
+    if (vaultFilter === "mastered" && stage !== "mastered") return false;
+    if (vaultFilter === "mistakes" && !mistakeSet.has(c.id)) return false;
+    if (vaultCategory !== "all" && (c.category || "Wortschatz") !== vaultCategory) {
+      return false;
+    }
+    if (vaultModule !== "all" && c.module !== vaultModule) {
       return false;
     }
     if (!q) return true;
@@ -1364,49 +1482,124 @@ function renderVault() {
     return hay.includes(q);
   });
 
-  const ordered = filtered.slice().reverse();
+  let ordered;
+  if (vaultSort === "due_first") {
+    ordered = filtered.slice().sort((a, b) => {
+      const da = (a.next_review || "") <= state.today ? 0 : 1;
+      const db = (b.next_review || "") <= state.today ? 0 : 1;
+      if (da !== db) return da - db;
+      return (a.next_review || "").localeCompare(b.next_review || "");
+    });
+  } else if (vaultSort === "interval_asc") {
+    ordered = filtered
+      .slice()
+      .sort((a, b) => Number(a.interval_days || 1) - Number(b.interval_days || 1));
+  } else if (vaultSort === "alpha") {
+    ordered = filtered
+      .slice()
+      .sort((a, b) => String(a.answer || "").localeCompare(String(b.answer || ""), "de"));
+  } else {
+    ordered = filtered.slice().reverse();
+  }
+
+  vaultLastFilteredIds = ordered.map((c) => c.id);
+  const trainBtn = document.getElementById("vaultTrainFilteredBtn");
+  if (trainBtn) {
+    trainBtn.disabled = ordered.length === 0;
+    trainBtn.textContent = `▶ Тренувати вибірку (${ordered.length})`;
+  }
+
   const visible = ordered.slice(0, vaultVisibleLimit);
 
   document.getElementById(
     "vaultCountSubtitle"
   ).textContent = `Показано ${visible.length} із ${filtered.length} знайдених (усього ${cards.length})`;
 
+  const hideBtn = document.getElementById("vaultHideAnswersBtn");
+  if (hideBtn) {
+    hideBtn.classList.toggle("active", vaultHideAnswers);
+    hideBtn.textContent = vaultHideAnswers ? "👁️ Показати відповіді" : "🙈 Сховати відповіді";
+  }
+  const viewBtn = document.getElementById("vaultViewModeBtn");
+  if (viewBtn) {
+    viewBtn.classList.toggle("active", vaultViewMode === "compact");
+    viewBtn.textContent = vaultViewMode === "compact" ? "🗂️ Картки" : "📋 Компактно";
+  }
+
   const list = document.getElementById("vaultCardsList");
+  list.classList.toggle("vocab-cards-grid", vaultViewMode !== "compact");
+  list.classList.toggle("vocab-compact-list", vaultViewMode === "compact");
   if (filtered.length === 0) {
-    list.innerHTML = `<p class="muted">За цим фільтром карток поки немає. Спробуй інший запит або додай першу картку зліва.</p>`;
+    list.innerHTML = `<p class="muted">За цим фільтром карток поки немає. Спробуй інший запит або додай нову картку.</p>`;
     return;
   }
 
   const cardsHtml = visible
     .map((c) => {
       const isDue = (c.next_review || "") <= state.today;
+      const interval = Number(c.interval_days || 1);
+      const stage = getCardStage(c);
+      const isMistake = mistakeSet.has(c.id);
+      const isHidden = vaultHideAnswers && !vaultRevealedIds.has(c.id);
+      const isCompact = vaultViewMode === "compact";
+
+      const stageBadge =
+        stage === "mastered"
+          ? `<span class="pill green">💎 Закріплена (${interval} дн.)</span>`
+          : stage === "learning"
+          ? `<span class="pill blue">📖 Вчу (${interval} дн.)</span>`
+          : `<span class="pill neutral">🌱 Нова</span>`;
+
+      const sentenceHtml = isHidden
+        ? formatCloze(c.sentence_cloze, false, c.hint_uk)
+        : formatVaultSentence(c.sentence_cloze);
+
       return `
         <div class="vault-item">
           <div class="vault-item-top">
             <div class="srs-tags">
               <span class="pill purple">${escapeHtml(c.category || "Wortschatz")}</span>
               <span class="pill neutral">${escapeHtml(moduleShortLabel(c.module))}</span>
-              <span class="pill ${isDue ? "gold" : "green"}">
-                ${isDue ? "На сьогодні" : `Повтор: ${escapeHtml(c.next_review)}`}
-              </span>
+              ${stageBadge}
+              ${isDue ? `<span class="pill gold">На сьогодні</span>` : ""}
+              ${isMistake ? `<span class="pill red">🩹 Помилка</span>` : ""}
             </div>
             <div class="vocab-item-actions">
-              <button type="button" class="speak-btn inline-icon" data-speak="${escapeHtml(c.sentence_cloze || "")}" title="Озвучити речення німецькою">🔊</button>
+              <button type="button" class="speak-btn inline-icon" data-speak="${escapeHtml(c.sentence_cloze || "")}" data-speak-mask="${isHidden}" title="Озвучити речення німецькою">🔊</button>
               <button type="button" class="btn secondary sm" data-card-edit="${escapeHtml(c.id)}" title="Редагувати картку">✏️</button>
               <button type="button" class="btn secondary sm" data-card-del="${escapeHtml(c.id)}" title="Видалити картку">🗑️</button>
             </div>
           </div>
-          <div class="vault-sentence">${formatVaultSentence(c.sentence_cloze)}</div>
+          <div class="vault-sentence">${sentenceHtml}</div>
           ${
-            c.translation_uk
+            !isHidden && c.translation_uk
               ? `<div class="vault-meta">🇺🇦 ${escapeHtml(c.translation_uk)}</div>`
               : ""
           }
           ${
-            c.note
+            !isHidden && !isCompact && c.note
               ? `<div class="vault-meta">💡 ${escapeHtml(c.note)}</div>`
               : ""
           }
+          <div class="vault-item-footer">
+            <div class="vault-quick-actions">
+              ${
+                isHidden
+                  ? `<button type="button" class="btn blue xs" data-card-reveal="${escapeHtml(c.id)}">👁️ Перевірити себе</button>`
+                  : ""
+              }
+              ${
+                !isDue
+                  ? `<button type="button" class="btn secondary xs" data-card-status="due_today" data-card-id="${escapeHtml(c.id)}" title="Повернути в чергу на сьогодні">🔁 Повторити сьогодні</button>`
+                  : ""
+              }
+              ${
+                stage !== "mastered" || isDue || isMistake
+                  ? `<button type="button" class="btn secondary xs" data-card-status="master" data-card-id="${escapeHtml(c.id)}" title="Позначити як закріплену (14 дн.)">✅ Закріпити</button>`
+                  : ""
+              }
+            </div>
+          </div>
         </div>
       `;
     })
@@ -1439,6 +1632,28 @@ function renderVault() {
       renderVault();
     });
   }
+
+  list.querySelectorAll("button[data-card-reveal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      vaultRevealedIds.add(btn.dataset.cardReveal);
+      renderVault();
+    });
+  });
+
+  list.querySelectorAll("button[data-card-status]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const action = btn.dataset.cardStatus;
+      const id = btn.dataset.cardId;
+      state = await apiPost("/api/srs/status", { id, action });
+      showToast(
+        action === "due_today"
+          ? "🔁 Картку додано в чергу на сьогодні"
+          : "✅ Картку позначено як закріплену (14 дн.)",
+        action === "due_today" ? "blue" : "green"
+      );
+      renderAll();
+    });
+  });
 
   list.querySelectorAll("button[data-card-edit]").forEach((btn) => {
     btn.addEventListener("click", () => openCardEditModal(btn.dataset.cardEdit));
@@ -1484,6 +1699,7 @@ function openCardEditModal(cardId) {
     document.body.style.overflow = "hidden";
   }
 }
+window.openCardEditModal = openCardEditModal;
 
 function closeCardEditModal() {
   const overlay = document.getElementById("cardEditModalOverlay");
@@ -1924,18 +2140,76 @@ async function init() {
   // Vault search & filters
   document.getElementById("vaultSearchInput").addEventListener("input", (e) => {
     vaultQuery = e.target.value;
+    vaultVisibleLimit = 20;
     renderVault();
   });
 
   document.querySelectorAll("#vaultFilterPills .filter-pill").forEach((pill) => {
     pill.addEventListener("click", () => {
-      vaultFilter = pill.dataset.filter;
-      document
-        .querySelectorAll("#vaultFilterPills .filter-pill")
-        .forEach((p) => p.classList.toggle("active", p === pill));
-      renderVault();
+      setVaultStatusFilter(pill.dataset.filter);
     });
   });
+
+  const vaultCatSel = document.getElementById("vaultCategorySelect");
+  if (vaultCatSel) {
+    vaultCatSel.addEventListener("change", (e) => {
+      vaultCategory = e.target.value || "all";
+      vaultVisibleLimit = 20;
+      renderVault();
+    });
+  }
+
+  const vaultModSel = document.getElementById("vaultModuleSelect");
+  if (vaultModSel) {
+    vaultModSel.addEventListener("change", (e) => {
+      vaultModule = e.target.value || "all";
+      vaultVisibleLimit = 20;
+      renderVault();
+    });
+  }
+
+  const vaultSortSel = document.getElementById("vaultSortSelect");
+  if (vaultSortSel) {
+    vaultSortSel.addEventListener("change", (e) => {
+      vaultSort = e.target.value || "newest";
+      vaultVisibleLimit = 20;
+      renderVault();
+    });
+  }
+
+  const vaultTrainBtn = document.getElementById("vaultTrainFilteredBtn");
+  if (vaultTrainBtn) {
+    vaultTrainBtn.addEventListener("click", () => {
+      if (
+        vaultLastFilteredIds.length > 0 &&
+        typeof window.startSrsCustomSession === "function"
+      ) {
+        window.startSrsCustomSession(
+          vaultLastFilteredIds,
+          buildVaultSelectionLabel()
+        );
+      }
+    });
+  }
+
+  const vaultHideBtn = document.getElementById("vaultHideAnswersBtn");
+  if (vaultHideBtn) {
+    vaultHideBtn.addEventListener("click", () => {
+      vaultHideAnswers = !vaultHideAnswers;
+      localStorage.setItem("c1_vault_hide_answers", vaultHideAnswers ? "1" : "0");
+      vaultRevealedIds.clear();
+      renderVault();
+    });
+  }
+
+  const vaultViewBtn = document.getElementById("vaultViewModeBtn");
+  if (vaultViewBtn) {
+    vaultViewBtn.addEventListener("click", () => {
+      vaultViewMode = vaultViewMode === "compact" ? "cards" : "compact";
+      localStorage.setItem("c1_vault_view_mode", vaultViewMode);
+      renderVault();
+    });
+  }
 }
 
 init();

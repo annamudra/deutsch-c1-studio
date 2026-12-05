@@ -256,7 +256,10 @@
                     ? `<span class="vocab-in-srs-badge" title="Це слово вже є в тренажері карток">⚡ Уже в картках</span>`
                     : `<button type="button" class="btn green xs" data-vocab-srs="${escapeHtml(
                         w.id
-                      )}" title="Створити картку з пропуском для тренажера">+ У картки</button>`
+                      )}" title="Створити картку з пропуском для тренажера">+ У картки</button>
+                       <button type="button" class="btn purple xs" data-vocab-ai-srs="${escapeHtml(
+                         w.id
+                       )}" title="Оформити якісне C1-речення з пропуском через ШІ та додати в картки">✨ C1-картка</button>`
                 }
               </div>
               <div class="vocab-item-secondary-actions">
@@ -318,6 +321,58 @@
         renderAll();
         if (typeof window.autoCompletePillar === "function") {
           await window.autoCompletePillar("capture");
+        }
+      });
+    });
+
+    list.querySelectorAll("button[data-vocab-ai-srs]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const wordObj = words.find((w) => w.id === btn.dataset.vocabAiSrs);
+        if (!wordObj) return;
+        if (typeof window.hasGeminiKey === "function" && !window.hasGeminiKey()) {
+          showToast("🔑 Додай безкоштовний ключ Gemini у ШІ-тренері, щоб генерувати C1-картки", "gold");
+          if (typeof window.openAiChat === "function") window.openAiChat("explain");
+          return;
+        }
+        if (typeof window.askGeminiJson !== "function") return;
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "⏳ C1...";
+        try {
+          const activeMod = (state && state.active_module) || "shared";
+          const prompt = `Створи 1 якісну навчальну картку рівня німецької мови C1 для виразу «${wordObj.word}» (переклад: «${wordObj.translation_uk || ""}»).
+Поверни ЛИШЕ валідний JSON-об'єкт без пояснень:
+{
+  "sentence_cloze": "Природне ділове або академічне речення рівня C1 німецькою, де ключовий вираз взято в подвійні фігурні дужки {{...}}",
+  "answer": "точний текст усередині {{...}}",
+  "hint_uk": "коротка підказка українською (2-4 слова)",
+  "translation_uk": "природний переклад усього речення українською",
+  "note": "коротка примітка B2 -> C1 українською (керування/синонім/регістр)",
+  "category": "Wortschatz"
+}`;
+          const raw = await window.askGeminiJson(prompt, {
+            temperature: 0.4,
+            maxOutputTokens: 1024,
+          });
+          const item = Array.isArray(raw) ? raw[0] : raw;
+          const norm =
+            window.GeminiJsonHelper &&
+            window.GeminiJsonHelper.normalizeClientCard(item, activeMod);
+          const payload = norm || buildSrsPayloadFromVocab(wordObj);
+          state = await apiPost("/api/srs/add", payload);
+          showToast(`✨ C1-картку для «${wordObj.word}» створено!`, "green");
+          renderAll();
+          if (typeof window.autoCompletePillar === "function") {
+            await window.autoCompletePillar("capture");
+          }
+        } catch (err) {
+          const msg =
+            typeof window.friendlyGeminiError === "function"
+              ? window.friendlyGeminiError(err)
+              : err.message;
+          showToast(`⚠️ ${msg}`, "red");
+          btn.disabled = false;
+          btn.textContent = origText;
         }
       });
     });

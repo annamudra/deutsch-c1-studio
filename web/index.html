@@ -639,6 +639,8 @@
             </div>
           </div>
 
+          <div id="vaultStatsBar" class="vault-stats-bar" aria-label="Прогрес картотеки"></div>
+
           <div id="aiCardsGenBox" class="ai-inline-gen-box" hidden>
             <div class="ai-inline-gen-head">
               <strong>✨ Генератор C1-карток за темою</strong>
@@ -658,13 +660,34 @@
           </div>
 
           <div class="vault-toolbar">
-            <input type="search" id="vaultSearchInput" class="vault-search" placeholder="🔍 Пошук фрази чи перекладу..." />
-            <div class="filter-pills" id="vaultFilterPills">
+            <input type="search" id="vaultSearchInput" class="vault-search" placeholder="🔍 Пошук фрази, перекладу чи примітки..." />
+            <div class="filter-pills" id="vaultFilterPills" aria-label="Фільтр за статусом">
               <button type="button" class="filter-pill active" data-filter="all">Усі</button>
               <button type="button" class="filter-pill" data-filter="due">На сьогодні</button>
-              <button type="button" class="filter-pill" data-filter="shared">Спільна база</button>
-              <button type="button" class="filter-pill" data-filter="goethe_c1">Goethe C1</button>
-              <button type="button" class="filter-pill" data-filter="dtb_c1_beruf">DTB C1</button>
+              <button type="button" class="filter-pill" data-filter="new">🌱 Нові</button>
+              <button type="button" class="filter-pill" data-filter="learning">📖 Вчу</button>
+              <button type="button" class="filter-pill" data-filter="mastered">💎 Закріплені</button>
+              <button type="button" class="filter-pill" data-filter="mistakes">🩹 Помилки</button>
+            </div>
+            <div class="vocab-view-controls vault-controls-row">
+              <select id="vaultCategorySelect" class="vocab-sort-select" aria-label="Фільтр за категорією">
+                <option value="all">Усі теми</option>
+              </select>
+              <select id="vaultModuleSelect" class="vocab-sort-select" aria-label="Фільтр за екзаменом">
+                <option value="all">Усі екзамени</option>
+                <option value="shared">Спільна база</option>
+                <option value="goethe_c1">Goethe C1</option>
+                <option value="dtb_c1_beruf">DTB C1</option>
+              </select>
+              <select id="vaultSortSelect" class="vocab-sort-select" aria-label="Сортування карток">
+                <option value="newest">🕒 Спочатку нові</option>
+                <option value="due_first">🔥 Спочатку на сьогодні</option>
+                <option value="interval_asc">📉 Найменший інтервал</option>
+                <option value="alpha">🔤 За абеткою</option>
+              </select>
+              <button type="button" id="vaultHideAnswersBtn" class="btn secondary xs">🙈 Сховати відповіді</button>
+              <button type="button" id="vaultViewModeBtn" class="btn secondary xs">📋 Компактно</button>
+              <button type="button" id="vaultTrainFilteredBtn" class="btn green sm vault-train-btn">▶ Тренувати вибірку (0)</button>
             </div>
           </div>
 

@@ -2514,6 +2514,128 @@ input[type="time"] {
   background: var(--purple);
 }
 
+.vocab-progress-fill.green {
+  background: var(--green);
+}
+
+.vault-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+}
+
+.vault-stats-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vault-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.vault-stat-chip:hover {
+  border-color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.vault-stat-chip.active {
+  border-color: var(--blue);
+  background: var(--blue-soft, #eef6ff);
+}
+
+.vault-mastery-wrap {
+  min-width: 190px;
+  flex: 1 1 190px;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vault-controls-row {
+  margin-top: 2px;
+}
+
+.vault-train-btn {
+  margin-left: auto;
+}
+
+.srs-custom-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vault-item-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.vault-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vocab-compact-list .vault-item {
+  padding: 10px 12px;
+}
+
+.vocab-compact-list .vault-sentence {
+  font-size: 0.94rem;
+  margin-top: 6px;
+}
+
+.vocab-compact-list .vault-meta {
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.vocab-compact-list .vault-item-footer {
+  margin-top: 6px;
+  padding-top: 6px;
+}
+
+.srs-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.srs-card-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .vocab-filters-stack {
   display: flex;
   flex-direction: column;

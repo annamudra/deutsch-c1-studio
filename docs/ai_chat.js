@@ -482,6 +482,16 @@
     if (input) setTimeout(() => input.focus(), 60);
   }
 
+  function openAiChatWithPrompt(mode, promptText) {
+    openAiChat(mode);
+    const input = document.getElementById("aiChatInput");
+    if (!input) return;
+    input.value = String(promptText || "").trim();
+    if (getApiKey() && input.value) {
+      handleSend();
+    }
+  }
+
   function updateAutoSpeakUI() {
     const btn = document.getElementById("aiAutoSpeakBtn");
     if (!btn) return;
@@ -781,6 +791,7 @@
   }
 
   window.openAiChat = openAiChat;
+  window.openAiChatWithPrompt = openAiChatWithPrompt;
   window.initAiChat = initAiChat;
   window.askGeminiJson = askGeminiJson;
   window.friendlyGeminiError = friendlyGeminiError;

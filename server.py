@@ -1021,6 +1021,42 @@ class StudioHandler(SimpleHTTPRequestHandler):
             self._send_json(HTTPStatus.OK, build_state_payload())
             return
 
+        if self.path == "/api/srs/status":
+            card_id = str(body.get("id", "")).strip()
+            action = str(body.get("action", "")).strip()
+            if not card_id or action not in ("due_today", "master"):
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {"error": "id and valid action (due_today|master) are required"},
+                )
+                return
+            srs_data = read_json(CORE_DIR / "srs_cards.json")
+            cards = srs_data.get("cards", [])
+            today = dt.date.today()
+            found = False
+            for card in cards:
+                if card.get("id") == card_id:
+                    if action == "due_today":
+                        card["interval_days"] = 1
+                        card["next_review"] = today.isoformat()
+                    else:
+                        card["interval_days"] = 14
+                        card["next_review"] = (today + dt.timedelta(days=14)).isoformat()
+                    found = True
+                    break
+            if not found:
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "Card not found"})
+                return
+            write_json(CORE_DIR / "srs_cards.json", srs_data)
+            if action == "master":
+                progress = read_json(CORE_DIR / "progress.json")
+                mistakes = progress.get("mistake_log", [])
+                if card_id in mistakes:
+                    progress["mistake_log"] = [m for m in mistakes if m != card_id]
+                    write_json(CORE_DIR / "progress.json", progress)
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
         if self.path == "/api/srs/import":
             default_module = str(body.get("default_module", "shared")).strip() or "shared"
             valid_modules = {"shared"} | {m["id"] for m in load_modules()}

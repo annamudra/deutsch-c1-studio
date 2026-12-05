@@ -716,6 +716,28 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertEqual(after_again.get("srs_xp_earned"), 2)
         self.assertEqual(after_good.get("srs_xp_earned"), 8)
 
+    def test_srs_status_master_and_due_today(self) -> None:
+        initial = self._get("/api/state")
+        card_id = initial["srs"]["cards"][0]["id"]
+        self._post("/api/srs/review", {"card_id": card_id, "quality": "again"})
+
+        st_master, after_master = self._post(
+            "/api/srs/status", {"id": card_id, "action": "master"}
+        )
+        self.assertEqual(st_master, 200)
+        card_m = next(c for c in after_master["srs"]["cards"] if c["id"] == card_id)
+        self.assertEqual(card_m["interval_days"], 14)
+        self.assertGreater(card_m["next_review"], after_master["today"])
+        self.assertNotIn(card_id, after_master["progress"].get("mistake_log", []))
+
+        st_due, after_due = self._post(
+            "/api/srs/status", {"id": card_id, "action": "due_today"}
+        )
+        self.assertEqual(st_due, 200)
+        card_d = next(c for c in after_due["srs"]["cards"] if c["id"] == card_id)
+        self.assertEqual(card_d["interval_days"], 1)
+        self.assertEqual(card_d["next_review"], after_due["today"])
+
     def test_xp_combo_skill_tracks_and_mastery(self) -> None:
         initial = self._get("/api/state")
         reading_id = initial["reading_texts"]["texts"][0]["id"]

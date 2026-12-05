@@ -1006,6 +1006,26 @@
       return saveState(st);
     }
 
+    if (url === "/api/srs/status") {
+      const card = ((st.srs && st.srs.cards) || []).find((c) => c.id === body.id);
+      if (card) {
+        const today = todayIso();
+        if (body.action === "due_today") {
+          card.interval_days = 1;
+          card.next_review = today;
+        } else if (body.action === "master") {
+          card.interval_days = 14;
+          const d = new Date(`${today}T00:00:00Z`);
+          d.setUTCDate(d.getUTCDate() + 14);
+          card.next_review = d.toISOString().slice(0, 10);
+          if (st.progress && Array.isArray(st.progress.mistake_log)) {
+            st.progress.mistake_log = st.progress.mistake_log.filter((id) => id !== body.id);
+          }
+        }
+      }
+      return saveState(st);
+    }
+
     if (url === "/api/essays/add") {
       const entries = (st.essays = st.essays || { entries: [] }).entries;
       const rawScores = body.scores || {};
