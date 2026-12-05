@@ -639,7 +639,10 @@ ${topicHint}
 - Рівно 4 сцени, у кожній рівно 3 варіанти (один C1 з +20, один B2 з +5, один Fauxpas з -15).
 - Усі поля заповнені, німецька мова жива та природна.`;
 
-    const data = await window.askGeminiJson(prompt);
+    const data = await window.askGeminiJson(prompt, {
+      maxOutputTokens: 8192,
+      temperature: 0.7,
+    });
     if (!data || !data.title || !Array.isArray(data.scenes) || data.scenes.length < 3) {
       throw new Error("ШІ повернув неповний сценарій квесту. Спробуй ще раз.");
     }

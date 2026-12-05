@@ -135,6 +135,7 @@
         <input type="text" id="questAiTopicInput" class="quest-ai-input" placeholder="Своя тема (напр.: Розмова з банком про кредит, або залиш порожнім)..." />
         <button type="button" id="questAiGenBtn" class="btn purple sm">✨ Новий квест через ШІ</button>
       </div>
+      <div id="questAiErrorBox" class="auth-error" hidden></div>
       <div class="quest-list-grid">
         ${quests
           .map((q) => {
@@ -174,6 +175,11 @@
           return;
         }
         const origText = genBtn.textContent;
+        const errBox = document.getElementById("questAiErrorBox");
+        if (errBox) {
+          errBox.hidden = true;
+          errBox.textContent = "";
+        }
         genBtn.disabled = true;
         genBtn.textContent = "⏳ Пишу сценарій...";
         try {
@@ -186,6 +192,10 @@
           const msg = typeof window.friendlyGeminiError === "function"
             ? window.friendlyGeminiError(err)
             : (err && err.message) || "Помилка генерації квесту";
+          if (errBox) {
+            errBox.textContent = msg;
+            errBox.hidden = false;
+          }
           showToast(msg, "red");
         } finally {
           genBtn.disabled = false;
