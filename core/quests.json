@@ -1,0 +1,571 @@
+{
+  "xp_reward": 35,
+  "quests": [
+    {
+      "id": "quest-interview",
+      "module": "dtb_c1_beruf",
+      "level": "C1",
+      "title": "Співбесіда в Мюнхені: Teamleitung",
+      "subtitle": "Переконай HR-директорку, що ти готова очолити команду",
+      "emoji": "💼",
+      "start_trust": 50,
+      "scenes": [
+        {
+          "id": "s1",
+          "speaker": "Frau Dr. Weber (Personalleiterin)",
+          "npc_text": "Schön, dass Sie es einrichten konnten. Bevor wir in die Details gehen: Was hat Sie konkret dazu bewogen, sich auf diese Führungsposition zu bewerben?",
+          "npc_uk": "Рада, що ви змогли прийти. Перш ніж перейдемо до деталей: що саме спонукало вас податися на цю керівну позицію?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich suche einfach einen Job mit mehr Geld und Verantwortung, weil ich schon lange arbeite.",
+              "register": "Fauxpas",
+              "trust_delta": -15,
+              "npc_reaction": "Verstehe... Geld ist natürlich wichtig, aber wir suchen jemanden mit klarer Vision für das Team.",
+              "feedback_uk": "Занадто прямолінійно й звучить як «мені просто потрібні гроші». На C1 важливо показати мотивацію через розвиток і цінність для компанії.",
+              "c1_phrase": "Verantwortung übernehmen",
+              "c1_translation_uk": "брати на себе відповідальність",
+              "c1_example": "Ich bin bereit, mehr strategische Verantwortung für das Team zu übernehmen."
+            },
+            {
+              "id": "b",
+              "text": "Mich reizt vor allem die Möglichkeit, strategische Verantwortung zu übernehmen und meine Erfahrung in der Prozessoptimierung gezielt einzubringen.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Das klingt sehr überzeugend. Genau jemanden mit diesem Blick fürs Ganze brauchen wir aktuell.",
+              "feedback_uk": "Блискуче! Використано точні C1-звороти: «mich reizt die Möglichkeit», «Verantwortung übernehmen» та «gezielt einbringen».",
+              "c1_phrase": "gezielt einbringen",
+              "c1_translation_uk": "цілеспрямовано застосувати / внести (досвід)",
+              "c1_example": "Ich möchte meine Expertise gezielt in die neuen Projekte einbringen."
+            },
+            {
+              "id": "c",
+              "text": "Ich arbeite gern im Team und finde Ihre Firma sehr gut, deshalb möchte ich hier Teamleiterin werden.",
+              "register": "B2",
+              "trust_delta": 5,
+              "npc_reaction": "Vielen Dank. Könnten Sie das noch etwas konkreter an einem Beispiel festmachen?",
+              "feedback_uk": "Граматично правильно (B2), але занадто загально й без яскравих ділових колокацій.",
+              "c1_phrase": "einen Beitrag leisten zu",
+              "c1_translation_uk": "зробити внесок у щось",
+              "c1_example": "Ich möchte aktiv einen Beitrag zur Weiterentwicklung der Abteilung leisten."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "speaker": "Frau Dr. Weber (Personalleiterin)",
+          "npc_text": "In Ihrem Lebenslauf fällt auf, dass Sie vor zwei Jahren für sechs Monate pausiert haben. Wie erklären Sie diese Lücke?",
+          "npc_uk": "У вашому резюме помітно, що два роки тому у вас була перерва на 6 місяців. Як ви поясните цю паузу?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Diese Auszeit habe ich bewusst genutzt, um mich fachlich weiterzubilden und meine Deutschkenntnisse auf C1-Niveau zu festigen.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Sehr souverän gelöst. Lebenslanges Lernen schätzen wir in unserem Haus außerordentlich.",
+              "feedback_uk": "Ідеальна стратегія: перетворити паузу на плюс. Слово «Auszeit» і конструкція «bewusst nutzen, um … zu festigen» звучать дуже професійно.",
+              "c1_phrase": "eine Auszeit bewusst nutzen",
+              "c1_translation_uk": "свідомо використати перерву",
+              "c1_example": "Sie hat ihre berufliche Auszeit bewusst für eine Weiterbildung genutzt."
+            },
+            {
+              "id": "b",
+              "text": "Das war privat, ich musste mich ein bisschen ausruhen und habe nichts Besonderes gemacht.",
+              "register": "Fauxpas",
+              "trust_delta": -15,
+              "npc_reaction": "Aha. Nun ja, wir müssen uns natürlich darauf verlassen können, dass Sie voll belastbar sind.",
+              "feedback_uk": "Фраза «habe nichts Besonderes gemacht» створює враження пасивності. Краще коротко назвати мету або навчання.",
+              "c1_phrase": "sich fachlich weiterbilden",
+              "c1_translation_uk": "підвищувати фахову кваліфікацію",
+              "c1_example": "Es ist mir wichtig, mich kontinuierlich fachlich weiterzubilden."
+            },
+            {
+              "id": "c",
+              "text": "Ich hatte eine Pause, weil ich einen Sprachkurs gemacht und mich neu orientiert habe.",
+              "register": "B2",
+              "trust_delta": 5,
+              "npc_reaction": "Gut, eine Neuorientierung kann manchmal sehr sinnvoll sein.",
+              "feedback_uk": "Чесно й нормально (B2), але звучить трохи розмовно («eine Pause haben»).",
+              "c1_phrase": "Kenntnisse festigen",
+              "c1_translation_uk": "закріпити знання",
+              "c1_example": "Durch tägliche Praxis konnte ich meine Kenntnisse nachhaltig festigen."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "speaker": "Herr Klein (Abteilungsleiter)",
+          "npc_text": "Stellen Sie sich vor, zwei Kolleginnen sind sich über die Prioritäten eines Kundenprojekts völlig uneinig und blockieren die Arbeit. Wie greifen Sie ein?",
+          "npc_uk": "Уявіть, що двоє колег категорично не погоджуються щодо пріоритетів клієнтського проєкту й блокують роботу. Як ви втрутитеся?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich rede mit beiden und sage ihnen, dass sie aufhören müssen zu streiten, sonst entscheide ich allein.",
+              "register": "Fauxpas",
+              "trust_delta": -15,
+              "npc_reaction": "Hm, ein reines Machtwort löst den Konflikt meist nur kurzfristig, nicht nachhaltig.",
+              "feedback_uk": "Авторитарний тон без медіації на німецькій співбесіді сприймається негативно.",
+              "c1_phrase": "einen Konflikt konstruktiv beilegen",
+              "c1_translation_uk": "конструктивно врегулювати конфлікт",
+              "c1_example": "Als Führungskraft muss man Konflikte frühzeitig und konstruktiv beilegen."
+            },
+            {
+              "id": "b",
+              "text": "Ich spreche zuerst mit jeder einzeln und dann machen wir ein Meeting, um eine Lösung zu finden.",
+              "register": "B2",
+              "trust_delta": 5,
+              "npc_reaction": "Ein klassischer Ansatz. Wie würden Sie dieses Gespräch moderieren?",
+              "feedback_uk": "Хороша ідея (B2), але бракує точних ділових термінів на кшталт «vermitteln» або «einen Konsens erzielen».",
+              "c1_phrase": "einen Konsens erzielen",
+              "c1_translation_uk": "досягти консенсусу",
+              "c1_example": "Nach intensiver Diskussion konnten wir schließlich einen Konsens erzielen."
+            },
+            {
+              "id": "c",
+              "text": "Zunächst würde ich beide Perspektiven sachlich anhören, um anschließend gemeinsam einen tragfähigen Kompromiss zu erarbeiten.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Ausgezeichnet. Sachlichkeit und Lösungsorientierung sind bei uns entscheidend.",
+              "feedback_uk": "Прекрасний C1! Конструкція «sachlich anhören», «tragfähiger Kompromiss» і «erarbeiten» показують зрілість керівниці.",
+              "c1_phrase": "einen tragfähigen Kompromiss erarbeiten",
+              "c1_translation_uk": "виробити життєздатний компроміс",
+              "c1_example": "Beide Seiten waren bereit, einen tragfähigen Kompromiss zu erarbeiten."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "speaker": "Frau Dr. Weber (Personalleiterin)",
+          "npc_text": "Kommen wir zu den Rahmenbedingungen: Welche Gehaltsvorstellung haben Sie für diese Position?",
+          "npc_uk": "Перейдемо до умов: які у вас очікування щодо зарплати на цій посаді?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Angesichts meiner Berufserfahrung und der Verantwortung halte ich ein Jahresgehalt von 68.000 Euro für angemessen, bin aber bei zusätzlichen Leistungen gesprächsbereit.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Das bewegt sich durchaus in unserem Rahmen. Über das Gesamtpaket können wir gerne sprechen.",
+              "feedback_uk": "Зразкова формула переговорів на C1: «Angesichts + Genitiv», «für angemessen halten» та «gesprächsbereit sein».",
+              "c1_phrase": "etwas für angemessen halten",
+              "c1_translation_uk": "вважати щось доречним / справедливим",
+              "c1_example": "Angesichts der Aufgaben halte ich diese Vergütung für angemessen."
+            },
+            {
+              "id": "b",
+              "text": "Ich möchte 68.000 Euro im Jahr verdienen. Weniger geht leider nicht.",
+              "register": "Fauxpas",
+              "trust_delta": -10,
+              "npc_reaction": "Das klingt sehr starr. Bei uns spielt auch das Gesamtpaket eine Rolle.",
+              "feedback_uk": "Ультимативна позиція «weniger geht nicht» закриває простір для переговорів.",
+              "c1_phrase": "gesprächsbereit sein",
+              "c1_translation_uk": "бути готовою до діалогу / переговорів",
+              "c1_example": "In Bezug auf die Arbeitszeiten sind wir absolut gesprächsbereit."
+            },
+            {
+              "id": "c",
+              "text": "Ich denke an ungefähr 68.000 Euro pro Jahr, aber wir können darüber noch reden.",
+              "register": "B2",
+              "trust_delta": 5,
+              "npc_reaction": "Danke für die offene Einschätzung. Wir schauen uns das im Gesamtpaket an.",
+              "feedback_uk": "Нормально (B2), але бракує аргументації («angesichts meiner Erfahrung…»).",
+              "c1_phrase": "angesichts (+ Genitiv)",
+              "c1_translation_uk": "зважаючи на / з огляду на",
+              "c1_example": "Angesichts der aktuellen Marktlage müssen wir flexibel bleiben."
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "speaker": "Herr Klein (Abteilungsleiter)",
+          "npc_text": "Wir sind am Ende unserer Runde. Welche Frage möchten Sie uns zum Abschluss noch stellen?",
+          "npc_uk": "Ми на завершенні нашої розмови. Яке питання ви хотіли б поставити нам насамкінець?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wie viele Urlaubstage bekomme ich und wann kann ich Homeoffice machen?",
+              "register": "B2",
+              "trust_delta": 0,
+              "npc_reaction": "30 Tage Urlaub, Homeoffice nach Absprache. Die Details stehen dann im Vertragsentwurf.",
+              "feedback_uk": "Це важливі деталі, але ставити їх єдиним фінальним питанням до керівника відділу — не найкращий хід.",
+              "c1_phrase": "nach Absprache",
+              "c1_translation_uk": "за попередньою домовленістю",
+              "c1_example": "Mobiles Arbeiten ist bei uns zweimal pro Woche nach Absprache möglich."
+            },
+            {
+              "id": "b",
+              "text": "Eigentlich habe ich keine Fragen mehr, Sie haben schon alles gut erklärt.",
+              "register": "Fauxpas",
+              "trust_delta": -10,
+              "npc_reaction": "Alles klar, dann melden wir uns in den nächsten Tagen bei Ihnen.",
+              "feedback_uk": "Відсутність запитань наприкінці співбесіди часто трактується як брак інтересу.",
+              "c1_phrase": "sich ein Bild machen von",
+              "c1_translation_uk": "скласти уявлення про щось",
+              "c1_example": "Ich konnte mir heute bereits ein sehr gutes Bild von Ihrem Team machen."
+            },
+            {
+              "id": "c",
+              "text": "Woran würden Sie nach den ersten sechs Monaten erkennen, dass ich in dieser Rolle erfolgreich angekommen bin?",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Eine hervorragende Frage! Wenn das Team spürbar entlastet ist und die Übergaben reibungslos laufen.",
+              "feedback_uk": "Топ-питання рівня C1! Показує орієнтацію на результат і впевнене володіння непрямим питанням із Konjunktiv II.",
+              "c1_phrase": "spürbar entlastet sein",
+              "c1_translation_uk": "відчутно розвантажитися",
+              "c1_example": "Durch die neue Software wird die Buchhaltung spürbar entlastet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quest-landlord",
+      "module": "goethe_c1",
+      "level": "C1",
+      "title": "Переговори з орендодавцем",
+      "subtitle": "У квартирі з'явилася пліснява — добудь ремонт без сварки, але твердо",
+      "emoji": "🏠",
+      "start_trust": 50,
+      "scenes": [
+        {
+          "id": "s1",
+          "speaker": "Herr Braun (Vermieter)",
+          "npc_text": "Ja, Frau Mudra, Sie wollten mich dringend sprechen? Worum geht es denn genau?",
+          "npc_uk": "Так, пані Мудра, ви хотіли терміново поговорити? Про що саме йдеться?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Im Schlafzimmer hat sich an der Außenwand leider Feuchtigkeit gebildet. Ich möchte das frühzeitig melden, bevor größerer Schaden entsteht.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Danke, dass Sie mir direkt Bescheid geben. Seit wann beobachten Sie das denn?",
+              "feedback_uk": "Бездоганно! Спокійно, по суті й конструктивно: «bevor größerer Schaden entsteht» одразу показує вашу відповідальність.",
+              "c1_phrase": "frühzeitig melden",
+              "c1_translation_uk": "вчасно повідомити",
+              "c1_example": "Mängel in der Wohnung sollten der Hausverwaltung frühzeitig gemeldet werden."
+            },
+            {
+              "id": "b",
+              "text": "In meiner Wohnung ist überall Schimmel, das ist eine Katastrophe! Sie müssen das sofort wegmachen!",
+              "register": "Fauxpas",
+              "trust_delta": -15,
+              "npc_reaction": "Jetzt beruhigen Sie sich erst einmal. Mit Vorwürfen kommen wir hier nicht weiter.",
+              "feedback_uk": "Надто емоційний старт змушує орендодавця одразу захищатися замість шукати рішення.",
+              "c1_phrase": "Abhilfe schaffen",
+              "c1_translation_uk": "виправити ситуацію / усунути проблему",
+              "c1_example": "Wir müssen zeitnah Abhilfe schaffen, um Folgeschäden zu vermeiden."
+            },
+            {
+              "id": "c",
+              "text": "Hallo Herr Braun, an der Wand im Schlafzimmer ist ein Fleck, wahrscheinlich Schimmel.",
+              "register": "B2",
+              "trust_delta": 5,
+              "npc_reaction": "Oh, das klingt nicht gut. Wie groß ist der Fleck denn?",
+              "feedback_uk": "Зрозуміло (B2), але краще звучить уточнення про зовнішню стіну та турботу про збереження житла.",
+              "c1_phrase": "Schaden abwenden / vermeiden",
+              "c1_translation_uk": "відвернути / уникнути шкоди",
+              "c1_example": "Durch schnelles Handeln ließ sich ein größerer Schaden vermeiden."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "speaker": "Herr Braun (Vermieter)",
+          "npc_text": "Na hören Sie mal, das Haus ist saniert! Wahrscheinlich lüften Sie einfach nicht genug und heizen zu wenig.",
+          "npc_uk": "Та послухайте, будинок відремонтований! Мабуть, ви просто недостатньо провітрюєте і мало грієте.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Das stimmt überhaupt nicht! Ich lüfte jeden Tag, das ist eindeutig Ihre Schuld!",
+              "register": "Fauxpas",
+              "trust_delta": -15,
+              "npc_reaction": "Behaupten kann man viel. Ich sehe erst mal keinen Grund, einen Handwerker zu schicken.",
+              "feedback_uk": "Словесна перепалка без фактів не працює в німецькій комунікації.",
+              "c1_phrase": "ein Protokoll führen",
+              "c1_translation_uk": "вести протокол / фіксувати дані",
+              "c1_example": "Bei Feuchtigkeitsproblemen empfiehlt es sich, ein Lüftungsprotokoll zu führen."
+            },
+            {
+              "id": "b",
+              "text": "Ich lüfte regelmäßig stoßweise und halte die Raumtemperatur konstant. Dennoch liegt die Luftfeuchtigkeit an dieser Stelle ungewöhnlich hoch — das sollte ein Fachmann prüfen.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Hm, wenn die Werte tatsächlich so hoch sind, sollte sich das vielleicht wirklich jemand ansehen.",
+              "feedback_uk": "Блискучий контраргумент! «Stoßweise lüften», «dennoch» і переведення розмови в площину експертизи («Fachmann») знезброюють без грубості.",
+              "c1_phrase": "dennoch",
+              "c1_translation_uk": "тим не менш / проте",
+              "c1_example": "Die Heizung läuft normal, dennoch kühlt der Raum nachts stark aus."
+            },
+            {
+              "id": "c",
+              "text": "Ich mache das Fenster jeden Morgen auf und die Heizung ist auch an, aber der Fleck bleibt.",
+              "register": "B2",
+              "trust_delta": 5,
+              "npc_reaction": "Tja, im Winter muss man eben noch öfter lüften als sonst.",
+              "feedback_uk": "Побутова лексика рівня B1/B2 — не вистачає точних термінів (stoßweise lüften, Raumtemperatur, Luftfeuchtigkeit).",
+              "c1_phrase": "etwas fachgerecht prüfen lassen",
+              "c1_translation_uk": "дати фахівцю професійно перевірити",
+              "c1_example": "Wir sollten die Isolierung fachgerecht prüfen lassen."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "speaker": "Herr Braun (Vermieter)",
+          "npc_text": "Gut, aber vor nächstem Monat habe ich keinen Handwerker zur Hand. Bis dahin müssen Sie sich halt gedulden.",
+          "npc_uk": "Добре, але до наступного місяця у мене немає вільного майстра. До того часу доведеться потерпіти.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nächster Monat ist viel zu spät, dann zahle ich einfach keine Miete mehr!",
+              "register": "Fauxpas",
+              "trust_delta": -15,
+              "npc_reaction": "Wenn Sie einfach die Miete einbehalten, bekommen Sie sofort eine Abmahnung!",
+              "feedback_uk": "Погроза «не платити взагалі» юридично небезпечна і руйнує переговори.",
+              "c1_phrase": "eine angemessene Frist setzen",
+              "c1_translation_uk": "встановити розумний строк",
+              "c1_example": "Wir mussten der Firma eine angemessene Frist zur Mängelbeseitigung setzen."
+            },
+            {
+              "id": "b",
+              "text": "Ich verstehe, dass Handwerker schwer zu bekommen sind. Da es jedoch um die Bausubstanz und Gesundheit geht, bitte ich um eine Begutachtung innerhalb von zehn Tagen.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "In zehn Tagen? Nun gut, ich telefoniere morgen früh mit meinem Stammbetrieb.",
+              "feedback_uk": "Ідеальний баланс: емпатія («Ich verstehe...») + чіткий дедлайн + посилання на «Bausubstanz» (конструкцію будинку).",
+              "c1_phrase": "innerhalb einer Frist von …",
+              "c1_translation_uk": "у межах строку …",
+              "c1_example": "Der Schaden muss innerhalb einer Frist von zwei Wochen behoben werden."
+            },
+            {
+              "id": "c",
+              "text": "Ein ganzer Monat ist mir zu lang. Können Sie nicht jemanden für nächste Woche finden?",
+              "register": "B2",
+              "trust_delta": 5,
+              "npc_reaction": "Ich kann es versuchen, versprechen kann ich aber nichts.",
+              "feedback_uk": "Ввічливо (B2), але надто м'яко — орендодавець може легко відкласти справу.",
+              "c1_phrase": "um eine zeitnahe Lösung bitten",
+              "c1_translation_uk": "просити про якнайшвидше рішення",
+              "c1_example": "Aufgrund der Dringlichkeit bitte ich um eine zeitnahe Lösung."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "speaker": "Herr Braun (Vermieter)",
+          "npc_text": "Einverstanden, ich kümmere mich um den Termin. Reicht Ihnen das erst mal als Zusage?",
+          "npc_uk": "Домовилися, я подбаю про запис. Вам цього поки що достатньо як обіцянки?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ja, danke, dann warten wir ab, bis Sie sich melden.",
+              "register": "B2",
+              "trust_delta": 0,
+              "npc_reaction": "Alles klar, bis dann!",
+              "feedback_uk": "Ризиковано залишати таку справу лише на словах — у Німеччині важливо фіксувати домовленості письмово.",
+              "c1_phrase": "schriftlich festhalten",
+              "c1_translation_uk": "зафіксувати письмово",
+              "c1_example": "Lassen Sie uns die wichtigsten Punkte kurz schriftlich festhalten."
+            },
+            {
+              "id": "b",
+              "text": "Vielen Dank für Ihr Entgegenkommen! Ich fasse unser Gespräch der Ordnung halber noch kurz per E-Mail zusammen und füge Fotos bei.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Sehr vernünftig. Schicken Sie mir die Bilder gern direkt rüber.",
+              "feedback_uk": "Майстер-клас C1! Вираз «der Ordnung halber» (для порядку) робить письмову фіксацію абсолютно неконфліктною.",
+              "c1_phrase": "der Ordnung halber",
+              "c1_translation_uk": "для порядку / про всяк випадок",
+              "c1_example": "Der Ordnung halber sende ich Ihnen die Unterlagen nochmals als PDF."
+            },
+            {
+              "id": "c",
+              "text": "Ich vertraue Ihnen nicht nur mündlich, schicken Sie mir das sofort schriftlich mit Unterschrift!",
+              "register": "Fauxpas",
+              "trust_delta": -15,
+              "npc_reaction": "Wenn Sie mir so misstrauen, wird die weitere Zusammenarbeit schwierig.",
+              "feedback_uk": "Пряма недовіра після того, як людина вже пішла назустріч, усе псує.",
+              "c1_phrase": "Entgegenkommen zeigen",
+              "c1_translation_uk": "піти назустріч",
+              "c1_example": "Ich weiß Ihr Entgegenkommen in dieser Angelegenheit sehr zu schätzen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quest-presentation",
+      "module": "dtb_c1_beruf",
+      "level": "C1",
+      "title": "Кризова нарада: захист проєкту",
+      "subtitle": "Поясни затримку проєкту перед керівництвом і отримай додаткові ресурси",
+      "emoji": "📊",
+      "start_trust": 50,
+      "scenes": [
+        {
+          "id": "s1",
+          "speaker": "Herr Dr. Richter (Geschäftsführer)",
+          "npc_text": "Frau Mudra, laut Zeitplan sollte das Kundenportal morgen live gehen. Jetzt höre ich, es verzögert sich. Was ist da los?",
+          "npc_uk": "Пані Мудра, за графіком клієнтський портал мав запуститися завтра. Тепер я чую, що є затримка. Що відбувається?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Die IT-Abteilung war zu langsam und der Dienstleister hat Fehler gemacht, wir konnten nichts dafür.",
+              "register": "Fauxpas",
+              "trust_delta": -15,
+              "npc_reaction": "Schuldzuweisungen helfen uns jetzt wenig. Sie tragen schließlich die Projektverantwortung.",
+              "feedback_uk": "Перекладання провини на інших керівництво сприймає як слабкість.",
+              "c1_phrase": "die Verantwortung für etwas tragen",
+              "c1_translation_uk": "нести відповідальність за щось",
+              "c1_example": "Als Projektleiterin trage ich die Gesamtverantwortung für den Terminplan."
+            },
+            {
+              "id": "b",
+              "text": "Leider hatten wir unerwartete technische Probleme, deshalb brauchen wir noch ein paar Tage.",
+              "register": "B2",
+              "trust_delta": 5,
+              "npc_reaction": "Ein paar Tage — wie viele genau? Und was bedeutet das für das Budget?",
+              "feedback_uk": "Прийнятно (B2), але занадто розмито для рівня керівництва.",
+              "c1_phrase": "Transparenz schaffen",
+              "c1_translation_uk": "забезпечити прозорість",
+              "c1_example": "Es ist wichtig, gegenüber den Kunden volle Transparenz zu schaffen."
+            },
+            {
+              "id": "c",
+              "text": "Aufgrund unvorhergesehener Schnittstellenprobleme müssen wir den Launch um zehn Tage verschieben, um die Datensicherheit uneingeschränkt zu gewährleisten.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Gut, Sicherheit geht vor. Haben Sie bereits einen konkreten Maßnahmenplan?",
+              "feedback_uk": "Дуже сильно! «Aufgrund + Genitiv», точні терміни, конкретний строк і переконлива причина (безпека даних).",
+              "c1_phrase": "etwas uneingeschränkt gewährleisten",
+              "c1_translation_uk": "беззастережно гарантувати / забезпечити",
+              "c1_example": "Wir müssen die Qualität unserer Produkte uneingeschränkt gewährleisten."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "speaker": "Frau Sommer (Finanzchefin)",
+          "npc_text": "Zehn Tage Verzögerung kosten uns Geld. Warum sollten wir jetzt noch zusätzliches Budget für externe Tester freigeben?",
+          "npc_uk": "Затримка на десять днів коштує нам грошей. Чому ми маємо зараз виділити ще й додатковий бюджет на зовнішніх тестувальників?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Diese Investition steht in keinem Vergleich zu den Folgekosten, die durch einen fehlerhaften Produktivstart entstehen würden.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Ein stichhaltiges Argument. Wie hoch schätzen Sie die Kosten konkret ein?",
+              "feedback_uk": "Блискучий бізнес-аргумент рівня C1: «steht in keinem Vergleich zu» та «Folgekosten».",
+              "c1_phrase": "in keinem Vergleich stehen zu",
+              "c1_translation_uk": "не йти в жодне порівняння з",
+              "c1_example": "Der Aufwand steht in keinem Vergleich zum langfristigen Nutzen."
+            },
+            {
+              "id": "b",
+              "text": "Ohne externe Tester geht es einfach nicht, sonst wird das Portal schlecht.",
+              "register": "B2",
+              "trust_delta": 0,
+              "npc_reaction": "«Schlecht» ist keine betriebswirtschaftliche Kennzahl, Frau Mudra.",
+              "feedback_uk": "Занадто емоційно й непереконливо для фінансового директора.",
+              "c1_phrase": "ein stichhaltiges Argument",
+              "c1_translation_uk": "вагомий / переконливий аргумент",
+              "c1_example": "Für diese Entscheidung brauchen wir stichhaltige Argumente."
+            },
+            {
+              "id": "c",
+              "text": "Wenn Sie das Geld nicht geben, dann übernehme ich keine Garantie für das Projekt.",
+              "register": "Fauxpas",
+              "trust_delta": -15,
+              "npc_reaction": "Drohungen sind hier fehl am Platz.",
+              "feedback_uk": "Шантаж на раді директорів — прямий шлях до втрати довіри.",
+              "c1_phrase": "Folgekosten vermeiden",
+              "c1_translation_uk": "уникнути подальших витрат",
+              "c1_example": "Durch frühes Testen lassen sich hohe Folgekosten vermeiden."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "speaker": "Herr Weber (Vertriebsleiter)",
+          "npc_text": "Unsere Großkunden erwarten den Start aber morgen! Wie soll ich denen diese Verzögerung bitteschön verkaufen?",
+          "npc_uk": "Але наші великі клієнти очікують запуск завтра! Як я маю їм це, будь ласка, подати?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich stelle Ihnen noch heute eine präzise Kundeninformation zur Verfügung, in der wir die zusätzliche Qualitätsprüfung als Mehrwert hervorheben.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Das nimmt mir tatsächlich den Druck. Schicken Sie mir den Entwurf bis 16 Uhr!",
+              "feedback_uk": "Колегіальність і проактивність! Фрази «zur Verfügung stellen» і «als Mehrwert hervorheben» — чистий C1.",
+              "c1_phrase": "etwas als Mehrwert hervorheben",
+              "c1_translation_uk": "підкреслити щось як додаткову цінність",
+              "c1_example": "Im Gespräch mit Kunden sollten wir den besseren Service als Mehrwert hervorheben."
+            },
+            {
+              "id": "b",
+              "text": "Sagen Sie ihnen einfach die Wahrheit, dass wir noch nicht fertig sind.",
+              "register": "Fauxpas",
+              "trust_delta": -10,
+              "npc_reaction": "Das wäre für unseren Vertrieb absolut verheerend.",
+              "feedback_uk": "Ви залишаєте колегу сам на сам із проблемою замість запропонувати рішення.",
+              "c1_phrase": "den Druck nehmen",
+              "c1_translation_uk": "зняти тиск / напругу",
+              "c1_example": "Eine klare Kommunikation kann allen Beteiligten den Druck nehmen."
+            },
+            {
+              "id": "c",
+              "text": "Wir können den Kunden schreiben, dass wir noch testen und nächste Woche starten.",
+              "register": "B2",
+              "trust_delta": 5,
+              "npc_reaction": "Okay, aber wir brauchen da eine sehr professionelle Formulierung.",
+              "feedback_uk": "Непоганий вектор (B2), але можна звучати впевненіше й одразу запропонувати готовий текст.",
+              "c1_phrase": "zur Verfügung stellen",
+              "c1_translation_uk": "надати в розпорядження",
+              "c1_example": "Alle Unterlagen werden den Teilnehmenden rechtzeitig zur Verfügung gestellt."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "speaker": "Herr Dr. Richter (Geschäftsführer)",
+          "npc_text": "Gut. Fassen Sie bitte kurz zusammen: Was sind jetzt die nächsten verbindlichen Schritte?",
+          "npc_uk": "Добре. Підсумуйте, будь ласка, коротко: які зараз наступні обов'язкові кроки?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wir machen die Tests, reden mit den Kunden und schauen nächste Woche weiter.",
+              "register": "B2",
+              "trust_delta": 0,
+              "npc_reaction": "«Schauen wir weiter» reicht mir bei einem so wichtigen Projekt nicht.",
+              "feedback_uk": "Уникайте «mal schauen» на підсумку кризової наради — керівництву потрібні чіткі віхи.",
+              "c1_phrase": "verbindliche Meilensteine festlegen",
+              "c1_translation_uk": "визначити обов'язкові етапи / віхи",
+              "c1_example": "Am Ende des Meetings wurden verbindliche Meilensteine festgelegt."
+            },
+            {
+              "id": "b",
+              "text": "Erstens startet das externe Testing morgen früh, zweitens geht heute die Kundeninfo raus, und drittens gebe ich Ihnen am Freitag ein verbindliches Status-Update.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Strukturiert und klar. Sie haben das Budget — halten Sie mich am Freitag auf dem Laufenden.",
+              "feedback_uk": "Бездоганне структурування («Erstens…, zweitens…, drittens…») і чіткі зобов'язання. Задачу виконано на 100%!",
+              "c1_phrase": "jemanden auf dem Laufenden halten",
+              "c1_translation_uk": "тримати когось у курсі справ",
+              "c1_example": "Ich halte Sie über alle weiteren Entwicklungen auf dem Laufenden."
+            },
+            {
+              "id": "c",
+              "text": "Ich arbeite jetzt sehr hart, damit alles klappt.",
+              "register": "Fauxpas",
+              "trust_delta": -10,
+              "npc_reaction": "Das setze ich voraus, mir fehlen aber die konkreten Meilensteine.",
+              "feedback_uk": "Співрозмовник просив конкретні кроки, а не обіцянку «працювати наполегливо».",
+              "c1_phrase": "ein verbindliches Update geben",
+              "c1_translation_uk": "надати чітке оновлення статусу",
+              "c1_example": "Könnten Sie uns bis morgen Mittag ein verbindliches Update geben?"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

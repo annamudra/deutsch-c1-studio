@@ -288,6 +288,7 @@
     target.listening_tasks = seed.listening_tasks;
     target.sprachbausteine = seed.sprachbausteine;
     target.exam_reading = seed.exam_reading;
+    target.quests = seed.quests;
     if (
       target.srs &&
       Array.isArray(target.srs.cards) &&
@@ -943,6 +944,21 @@
       }
       saveState(st);
       return { ...st, exam_reading_xp_earned: xpEarned };
+    }
+
+    if (url === "/api/quest/complete") {
+      const questId = String(body.quest_id || "").trim();
+      const trustVal = Math.max(0, Math.min(100, Number(body.final_trust) || 50));
+      st.profile.completed_quests = st.profile.completed_quests || [];
+      let xpEarned = 0;
+      if (questId && !st.profile.completed_quests.includes(questId)) {
+        st.profile.completed_quests.push(questId);
+        const baseXp = (st.quests && st.quests.xp_reward) || 35;
+        const bonus = trustVal >= 80 ? 20 : trustVal >= 50 ? 10 : 0;
+        xpEarned = applyGamification(st, baseXp + bonus, { skillId: "sprechen" });
+      }
+      saveState(st);
+      return { ...st, quest_xp_earned: xpEarned };
     }
 
     if (url === "/api/srs/update") {

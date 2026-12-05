@@ -365,6 +365,39 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertEqual(audit["gaps"], ["b2_konjunktiv2"])
         self.assertGreater(audit["xp_earned"], 0)
 
+    def test_quest_complete_awards_xp(self) -> None:
+        status, res = self._post(
+            "/api/quest/complete",
+            {"quest_id": "quest-interview", "final_trust": 90},
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(res["quest_xp_earned"], 55)
+        self.assertIn("quest-interview", res["profile"]["completed_quests"])
+        self.assertEqual(res["profile"]["skill_xp"]["sprechen"], 55)
+
+        # Repeated completion of the same quest does not double-award XP
+        status2, res2 = self._post(
+            "/api/quest/complete",
+            {"quest_id": "quest-interview", "final_trust": 90},
+        )
+        self.assertEqual(status2, 200)
+        self.assertEqual(res2["quest_xp_earned"], 0)
+
+        # AI-generated quest IDs are accepted
+        status_ai, res_ai = self._post(
+            "/api/quest/complete",
+            {"quest_id": "ai-quest-999", "final_trust": 60},
+        )
+        self.assertEqual(status_ai, 200)
+        self.assertEqual(res_ai["quest_xp_earned"], 45)
+
+        # Unknown quest_id returns 400
+        status_bad, _ = self._post(
+            "/api/quest/complete",
+            {"quest_id": "unknown-quest", "final_trust": 80},
+        )
+        self.assertEqual(status_bad, 400)
+
     def test_subset_question_ids_and_reset_tests(self) -> None:
         state = self._get("/api/state")
         lt_subset = state["level_test"]["questions"][:14]

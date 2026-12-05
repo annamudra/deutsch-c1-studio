@@ -7,7 +7,8 @@
   const MODE_STORAGE_KEY = "c1_ai_chat_mode";
   const AUTO_SPEAK_KEY = "c1_ai_auto_speak";
   const MAX_HISTORY = 30;
-  const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+  const DEFAULT_MODEL = "gemini-3.5-flash";
+  const MODEL_MIGRATED_KEY = "c1_gemini_model_migrated_flash_v1";
   const DEPRECATED_MODELS = new Set([
     "gemini-2.5-flash",
     "gemini-2.0-flash",
@@ -68,6 +69,11 @@
     const saved = localStorage.getItem(MODEL_STORAGE_KEY);
     if (!saved || DEPRECATED_MODELS.has(saved)) {
       if (saved) localStorage.setItem(MODEL_STORAGE_KEY, DEFAULT_MODEL);
+      return DEFAULT_MODEL;
+    }
+    if (saved === "gemini-3.5-flash-lite" && !localStorage.getItem(MODEL_MIGRATED_KEY)) {
+      localStorage.setItem(MODEL_STORAGE_KEY, DEFAULT_MODEL);
+      localStorage.setItem(MODEL_MIGRATED_KEY, "1");
       return DEFAULT_MODEL;
     }
     return saved;

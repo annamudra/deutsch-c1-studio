@@ -418,6 +418,10 @@ def build_state_payload() -> dict[str, Any]:
     exam_reading = (
         read_json(er_path) if er_path.exists() else {"tasks": []}
     )
+    quests_path = CORE_DIR / "quests.json"
+    quests = (
+        read_json(quests_path) if quests_path.exists() else {"quests": []}
+    )
     essays_path = CORE_DIR / "essays.json"
     essays = read_json(essays_path) if essays_path.exists() else {"entries": []}
     return {
@@ -435,6 +439,7 @@ def build_state_payload() -> dict[str, Any]:
         "listening_tasks": listening_tasks,
         "sprachbausteine": sprachbausteine,
         "exam_reading": exam_reading,
+        "quests": quests,
         "essays": essays,
         "modules": load_modules(),
         "today": dt.date.today().isoformat(),
@@ -1564,6 +1569,38 @@ class StudioHandler(SimpleHTTPRequestHandler):
 
             payload = build_state_payload()
             payload["exam_reading_xp_earned"] = xp_earned
+            self._send_json(HTTPStatus.OK, payload)
+            return
+
+        if self.path == "/api/quest/complete":
+            quest_id = str(body.get("quest_id", "")).strip()
+            quests_path = CORE_DIR / "quests.json"
+            quests_data = (
+                read_json(quests_path) if quests_path.exists() else {"quests": []}
+            )
+            valid_ids = {q.get("id") for q in quests_data.get("quests", [])}
+            is_ai_quest = quest_id.startswith("ai-quest-")
+            if not quest_id or (quest_id not in valid_ids and not is_ai_quest):
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Unknown quest_id"})
+                return
+
+            try:
+                trust_val = max(0, min(100, int(body.get("final_trust", 50))))
+            except (TypeError, ValueError):
+                trust_val = 50
+
+            profile = read_json(CORE_DIR / "profile.json")
+            completed = profile.setdefault("completed_quests", [])
+            xp_earned = 0
+            if quest_id not in completed:
+                completed.append(quest_id)
+                write_json(CORE_DIR / "profile.json", profile)
+                base_xp = int(quests_data.get("xp_reward", 35))
+                bonus = 20 if trust_val >= 80 else (10 if trust_val >= 50 else 0)
+                xp_earned = apply_gamification(base_xp + bonus, skill_id="sprechen")
+
+            payload = build_state_payload()
+            payload["quest_xp_earned"] = xp_earned
             self._send_json(HTTPStatus.OK, payload)
             return
 
