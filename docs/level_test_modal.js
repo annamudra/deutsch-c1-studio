@@ -7,10 +7,60 @@
 
   let stepMode = "intro"; // "intro" | "question" | "result"
   let sessionQuestions = [];
+  let isAiMode = false;
+  let isGenerating = false;
   let qIndex = 0;
   let answers = {};
   let selectedOpt = null;
   let lastResult = null;
+
+  function withShuffledOptions(questions) {
+    return (questions || []).map((q) => ({
+      ...q,
+      shuffledOptions: shuffleArr(
+        (q.options || []).map((text, origIdx) => ({ text, origIdx }))
+      ),
+    }));
+  }
+
+  async function startAiLevelTest(btnEl) {
+    if (isGenerating) return;
+    if (typeof window.generateAiLevelTest !== "function") {
+      showToast("Генератор ШІ ще завантажується.", "gold");
+      return;
+    }
+    const origText = btnEl ? btnEl.textContent : "";
+    isGenerating = true;
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = "✨ Генерую 14 нових питань...";
+    }
+    try {
+      const generated = await window.generateAiLevelTest();
+      if (!generated || !generated.length) return;
+      sessionQuestions = withShuffledOptions(generated);
+      isAiMode = true;
+      stepMode = "question";
+      qIndex = 0;
+      answers = {};
+      selectedOpt = null;
+      renderModal();
+    } catch (err) {
+      const msg =
+        typeof window.friendlyGeminiError === "function"
+          ? window.friendlyGeminiError(err)
+          : err && err.message
+            ? err.message
+            : "Не вдалося згенерувати тест через ШІ.";
+      showToast(msg, "gold");
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = origText;
+      }
+    } finally {
+      isGenerating = false;
+    }
+  }
 
   function shuffleArr(arr) {
     const copy = arr.slice();
@@ -174,9 +224,10 @@
         }
         <div class="lesson-footer">
           <button type="button" class="btn secondary" id="ltCancelBtn">Пізніше</button>
-          <button type="button" class="btn purple" id="ltStartBtn" ${
+          <button type="button" class="btn secondary" id="ltStartBtn" ${
             bankQuestions.length === 0 ? "disabled" : ""
-          }>Почати тест →</button>
+          }>Стандартний тест</button>
+          <button type="button" class="btn purple" id="ltStartAiBtn">✨ Новий тест через ШІ →</button>
         </div>
       `;
 
@@ -187,12 +238,17 @@
       if (startBtn) {
         startBtn.addEventListener("click", () => {
           sessionQuestions = prepareSessionQuestions(bankQuestions);
+          isAiMode = false;
           stepMode = "question";
           qIndex = 0;
           answers = {};
           selectedOpt = null;
           renderModal();
         });
+      }
+      const startAiBtn = document.getElementById("ltStartAiBtn");
+      if (startAiBtn) {
+        startAiBtn.addEventListener("click", () => startAiLevelTest(startAiBtn));
       }
       return;
     }
@@ -228,7 +284,7 @@
         <div class="lesson-progress-strip">
           <span class="pill blue">${escapeHtml(q.cefr || "B2")} · ${escapeHtml(
         q.topic || "Загальне"
-      )}</span>
+      )}${isAiMode ? " · ✨ ШІ" : ""}</span>
           <span class="muted">Питання ${qIndex + 1} із ${questions.length}</span>
         </div>
         <div class="progress-track">
@@ -288,10 +344,22 @@
           } else {
             nextBtn.disabled = true;
             nextBtn.textContent = "Рахую результат...";
-            const res = await apiPost("/api/level-test/submit", {
+            const payload = {
               answers,
               question_ids: questions.map((item) => item.id),
-            });
+            };
+            if (isAiMode) {
+              payload.custom_questions = questions.map((item) => ({
+                id: item.id,
+                cefr: item.cefr,
+                weight: item.weight,
+                topic: item.topic,
+                recommended_skill: item.recommended_skill,
+                correct_index: item.correct_index,
+                explanation: item.explanation,
+              }));
+            }
+            const res = await apiPost("/api/level-test/submit", payload);
             state = res;
             lastResult = res.level_test_result || res.profile.last_level_check;
             stepMode = "result";
@@ -331,7 +399,13 @@
           <strong>🧭 Рекомендовані уроки в Дереві скілів:</strong>
           <div class="lt-rec-pills">
             ${res.recommended_skills
-              .map((sid) => `<span class="pill blue">${escapeHtml(findSkillTitle(sid))}</span>`)
+              .map((sid) => {
+                const label =
+                  typeof sid === "object" && sid !== null
+                    ? sid.title || findSkillTitle(sid.id)
+                    : findSkillTitle(sid);
+                return `<span class="pill blue">${escapeHtml(label)}</span>`;
+              })
               .join("")}
           </div>
         </div>
@@ -359,24 +433,32 @@
       ${recHtml}
 
       <div class="lesson-footer">
-        <button type="button" class="btn secondary" id="ltRetakeBtn">↺ Пройти ще раз</button>
+        <button type="button" class="btn secondary" id="ltRetakeBtn">↺ Стандартний тест</button>
+        <button type="button" class="btn purple" id="ltRetakeAiBtn">✨ Ще один ШІ-тест</button>
         <button type="button" class="btn blue" id="ltDoneBtn">Готово</button>
       </div>
     `;
 
     document.getElementById("ltRetakeBtn").addEventListener("click", () => {
       sessionQuestions = prepareSessionQuestions(bankQuestions);
+      isAiMode = false;
       stepMode = "question";
       qIndex = 0;
       answers = {};
       selectedOpt = null;
       renderModal();
     });
+    const retakeAiBtn = document.getElementById("ltRetakeAiBtn");
+    if (retakeAiBtn) {
+      retakeAiBtn.addEventListener("click", () => startAiLevelTest(retakeAiBtn));
+    }
     document.getElementById("ltDoneBtn").addEventListener("click", closeModal);
   }
 
   window.openLevelTestModal = function () {
     stepMode = "intro";
+    isAiMode = false;
+    isGenerating = false;
     qIndex = 0;
     answers = {};
     selectedOpt = null;

@@ -445,12 +445,132 @@
     return item;
   }
 
+  const AI_LT_HISTORY_KEY = "c1_ai_lt_history";
+  const AI_LT_CONTEXTS = [
+    "Arbeitswelt, Teamführung und Meetings",
+    "Digitalisierung, KI und Medienkompetenz",
+    "Umwelt, Energie und Nachhaltigkeit",
+    "Gesellschaft, Bildung und soziale Debatten",
+    "Wirtschaft, Kundenservice und Verhandlungen",
+    "Wissenschaft, Forschung und Alltagskommunikation",
+  ];
+
+  function loadAiLevelHistory() {
+    try {
+      const raw = localStorage.getItem(AI_LT_HISTORY_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveAiLevelHistory(prompts) {
+    try {
+      const merged = [...prompts, ...loadAiLevelHistory()].slice(0, 42);
+      localStorage.setItem(AI_LT_HISTORY_KEY, JSON.stringify(merged));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }
+
+  async function generateAiLevelTest() {
+    if (!requireGeminiReady()) return null;
+
+    const modId = getActiveModuleId();
+    const isDtb = modId === "dtb_c1_beruf";
+    const contextHint =
+      AI_LT_CONTEXTS[Math.floor(Math.random() * AI_LT_CONTEXTS.length)];
+    const recentPrompts = loadAiLevelHistory().slice(0, 14);
+    const avoidBlock = recentPrompts.length
+      ? `\nНЕ повторюй і не перефразовуй ці попередні речення:\n- ${recentPrompts.join("\n- ")}`
+      : "";
+
+    const prompt = `Створи унікальний діагностичний тест із німецької мови (14 питань) за зростанням складності (B1 → B2 → B2+ → C1).
+Тематичний фокус для свіжих контекстів: ${contextHint}${isDtb ? " (з акцентом на ділову німецьку DTB C1 Beruf)" : ""}.
+Точний розподіл 14 питань:
+- 3 питання рівня "B1" (weight: 1): базова граматика, сполучники, керування дієслів, ввічливі прохання.
+- 3 питання рівня "B2" (weight: 2): складні підрядні речення, Passiv, Konjunktiv II, діловий стиль.
+- 2 питання рівня "B2+" (weight: 2): перехідні конструкції, партиципи, точні конектори.
+- 6 питань рівня "C1" (weight: 3): Nomen-Verb-Verbindungen, двоелементні або рідкісні конектори, суб'єктивна модальність, номіналізація, стиль C1.${avoidBlock}
+
+Поверни JSON-об'єкт такого точного формату:
+{
+  "questions": [
+    {
+      "cefr": "B1 | B2 | B2+ | C1",
+      "weight": 1,
+      "topic": "Граматика | Конектори | Nomen-Verb-Verbindungen | Діловий стиль",
+      "recommended_skill": "core_grammar | core_konnektoren | core_nvv | dtb_lesen_schreiben | dtb_stellungnahme | goethe_forum",
+      "question": "Коротке формулювання завдання українською",
+      "prompt_de": "Німецьке речення з одним пропуском ___.",
+      "options": ["варіант 1", "варіант 2", "варіант 3", "варіант 4"],
+      "correct_index": 0,
+      "explanation": "Коротке й зрозуміле пояснення українською (1-2 речення), чому саме цей варіант правильний."
+    }
+  ]
+}
+Важливо: у кожному питанні має бути рівно 4 різних варіанти в options, лише один правильний (correct_index від 0 до 3), а prompt_de обов'язково містить ___.`;
+
+    const raw = await window.askGeminiJson(prompt, {
+      temperature: 0.85,
+      maxOutputTokens: 4200,
+    });
+    const list = Array.isArray(raw && raw.questions)
+      ? raw.questions
+      : Array.isArray(raw)
+        ? raw
+        : [];
+
+    const weightMap = { B1: 1, B2: 2, "B2+": 2, C1: 3 };
+    const tierOrder = { B1: 0, B2: 1, "B2+": 2, C1: 3 };
+    const stamp = Date.now();
+
+    const valid = list
+      .filter(
+        (q) =>
+          q &&
+          q.prompt_de &&
+          Array.isArray(q.options) &&
+          q.options.length === 4 &&
+          Number.isInteger(Number(q.correct_index)) &&
+          Number(q.correct_index) >= 0 &&
+          Number(q.correct_index) <= 3
+      )
+      .slice(0, 14)
+      .map((q, idx) => {
+        const cefr = weightMap[q.cefr] ? q.cefr : "B2";
+        return {
+          id: `ai-lt-${stamp}-${idx + 1}`,
+          cefr,
+          weight: Number(q.weight) || weightMap[cefr] || 2,
+          topic: String(q.topic || "Граматика"),
+          recommended_skill: String(q.recommended_skill || "core_grammar"),
+          question: String(q.question || "Обери правильний варіант:"),
+          prompt_de: String(q.prompt_de),
+          options: q.options.map((opt) => String(opt)),
+          correct_index: Number(q.correct_index),
+          explanation: String(q.explanation || ""),
+          ai_generated: true,
+        };
+      });
+
+    if (valid.length < 8) {
+      throw new Error("ШІ повернув замало валідних питань. Спробуй ще раз.");
+    }
+
+    valid.sort((a, b) => (tierOrder[a.cefr] ?? 1) - (tierOrder[b.cefr] ?? 1));
+    saveAiLevelHistory(valid.map((q) => q.prompt_de));
+    return valid;
+  }
+
   window.mergeAiGeneratedContent = mergeAiGeneratedContent;
   window.generateAiReadingText = generateAiReadingText;
   window.generateAiExamReading = generateAiExamReading;
   window.generateAiSprachbausteine = generateAiSprachbausteine;
   window.generateAiListeningTrack = generateAiListeningTrack;
   window.generateAiSpeakingTask = generateAiSpeakingTask;
+  window.generateAiLevelTest = generateAiLevelTest;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initVaultAiCardGenerator);

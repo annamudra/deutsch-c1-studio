@@ -1,16 +1,16 @@
-/* B2 Level Audit & Gap-Closing Study Modal */
+/* B2 Level AI Audit Modal (single-button AI-generated test, no topic picking) */
 
 (function () {
-  const SEEN_KEY = "c1_b2_seen_ids";
-  const QUESTIONS_PER_TOPIC = 3;
+  const GAP_CARDS_KEY = "c1_b2_ai_gap_cards";
+  const TOTAL_QUESTIONS = 12;
 
-  let stepMode = "overview"; // "overview" | "quiz" | "study_gap"
-  let activeTopicIds = null; // null = all topics, or array of topic IDs
+  let stepMode = "overview"; // "overview" | "quiz"
   let flatQuestions = [];
   let qIndex = 0;
   let answers = {};
   let selectedOpt = null;
-  let studyTopicId = null;
+  let isGenerating = false;
+  let genError = "";
 
   function shuffleArr(arr) {
     const copy = arr.slice();
@@ -21,19 +21,19 @@
     return copy;
   }
 
-  function loadSeenSet() {
+  function loadGapCards() {
     try {
-      const raw = localStorage.getItem(SEEN_KEY);
+      const raw = localStorage.getItem(GAP_CARDS_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
-      return new Set(Array.isArray(parsed) ? parsed : []);
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
-      return new Set();
+      return [];
     }
   }
 
-  function saveSeenSet(set) {
+  function saveGapCards(cards) {
     try {
-      localStorage.setItem(SEEN_KEY, JSON.stringify([...set]));
+      localStorage.setItem(GAP_CARDS_KEY, JSON.stringify(cards || []));
     } catch {
       // Ignore storage quota issues
     }
@@ -50,66 +50,146 @@
     document.body.style.overflow = "";
   }
 
-  function getTopics() {
-    return (state && state.b2_audit && state.b2_audit.topics) || [];
+  function ensureGeminiReady() {
+    if (typeof window.askGeminiJson !== "function") {
+      showToast("Модуль ШІ ще завантажується.", "gold");
+      return false;
+    }
+    if (typeof window.hasGeminiKey === "function" && !window.hasGeminiKey()) {
+      showToast(
+        "Спочатку встав безкоштовний ключ Gemini у «🤖 ШІ-тренер» → ⚙️",
+        "gold"
+      );
+      if (typeof window.openAiChat === "function") {
+        window.openAiChat();
+      }
+      return false;
+    }
+    return true;
   }
 
-  function startQuizForTopics(topicIdsOrNull) {
-    const topics = getTopics();
-    activeTopicIds = topicIdsOrNull;
-    const allowed = topicIdsOrNull ? new Set(topicIdsOrNull) : null;
-    const seen = loadSeenSet();
-    flatQuestions = [];
-    for (const t of topics) {
-      if (allowed && !allowed.has(t.id)) continue;
-      const pool = t.questions || [];
-      let picked = shuffleArr(pool.filter((q) => !seen.has(q.id)));
-      if (picked.length < QUESTIONS_PER_TOPIC) {
-        for (const q of pool) seen.delete(q.id);
-        const rest = shuffleArr(
-          pool.filter((q) => !picked.some((p) => p.id === q.id))
-        );
-        picked = picked.concat(rest);
+  async function startAiB2Audit() {
+    if (isGenerating || !ensureGeminiReady()) return;
+    isGenerating = true;
+    genError = "";
+    renderModal();
+
+    const prompt = `Згенеруй комплексний тест-аудит рівня німецької мови B2 із ${TOTAL_QUESTIONS} питань (по 2 питання на кожну з 6 тем):
+1. id: "b2_passiv", title: "Passiv & Alternativen"
+2. id: "b2_konjunktiv2", title: "Konjunktiv II"
+3. id: "b2_relativ", title: "Relativsätze"
+4. id: "b2_praep_verben", title: "Verben mit Präpositionen & Rektion"
+5. id: "b2_konnektoren", title: "Nebensätze & Konnektoren"
+6. id: "b2_nominalisierung", title: "Adjektivdeklination & Nominalisierung"
+
+Вимоги:
+- Рівень B2 (ділова й повсякденна німецька), без дублювання простих фраз рівня A2/B1.
+- Кожне питання має ОДИН чіткий пропуск ___ у prompt_de та рівно 4 варіанти відповіді в options (лише один правильний).
+- Поверни JSON-об'єкт такого формату:
+{
+  "questions": [
+    {
+      "id": "ai_b2_1",
+      "topic_id": "b2_passiv",
+      "topic_title": "Passiv & Alternativen",
+      "question": "Коротке завдання українською (наприклад: Обери правильну форму пасиву:)",
+      "prompt_de": "Німецьке речення з пропуском ___.",
+      "options": ["варіант A", "варіант B", "варіант C", "варіант D"],
+      "correct_index": 0,
+      "explanation": "Коротке зрозуміле пояснення правила українською (1–2 речення).",
+      "srs_card": {
+        "category": "Grammatik B2",
+        "sentence_cloze": "Повне німецьке речення з {{правильною відповіддю}}.",
+        "answer": "правильна відповідь",
+        "translation_uk": "Переклад речення українською.",
+        "note": "Коротка підказка правила."
       }
-      const chosen = picked.slice(0, QUESTIONS_PER_TOPIC);
-      for (const q of chosen) {
-        seen.add(q.id);
-        flatQuestions.push({
-          ...q,
-          topic_id: t.id,
-          topic_title: t.title,
+    }
+  ]
+}`;
+
+    try {
+      const raw = await window.askGeminiJson(prompt, {
+        temperature: 0.75,
+        maxOutputTokens: 3600,
+      });
+      const list = Array.isArray(raw)
+        ? raw
+        : raw && Array.isArray(raw.questions)
+        ? raw.questions
+        : [];
+
+      const normalized = [];
+      for (let i = 0; i < list.length; i += 1) {
+        const item = list[i];
+        if (!item || !Array.isArray(item.options) || item.options.length < 2) {
+          continue;
+        }
+        const correctIdx = Number(item.correct_index);
+        if (
+          !Number.isInteger(correctIdx) ||
+          correctIdx < 0 ||
+          correctIdx >= item.options.length
+        ) {
+          continue;
+        }
+        const qId = String(item.id || `ai_b2_${Date.now()}_${i + 1}`);
+        normalized.push({
+          id: qId,
+          topic_id: String(item.topic_id || `b2_topic_${(i % 6) + 1}`),
+          topic_title: String(item.topic_title || "B2 Grammatik"),
+          question: String(item.question || "Обери правильний варіант:"),
+          prompt_de: String(item.prompt_de || ""),
+          options: item.options.map((o) => String(o)),
+          correct_index: correctIdx,
+          explanation: String(item.explanation || ""),
+          srs_card:
+            item.srs_card &&
+            item.srs_card.sentence_cloze &&
+            item.srs_card.answer
+              ? {
+                  category: String(item.srs_card.category || "Grammatik B2"),
+                  sentence_cloze: String(item.srs_card.sentence_cloze),
+                  answer: String(item.srs_card.answer),
+                  translation_uk: String(item.srs_card.translation_uk || ""),
+                  note: String(item.srs_card.note || ""),
+                }
+              : null,
           shuffledOptions: shuffleArr(
-            (q.options || []).map((text, origIdx) => ({ text, origIdx }))
+            item.options.map((text, origIdx) => ({
+              text: String(text),
+              origIdx,
+            }))
           ),
         });
       }
+
+      if (normalized.length < 4) {
+        throw new Error("ШІ згенерував замало коректних питань. Спробуй ще раз.");
+      }
+
+      flatQuestions = shuffleArr(normalized);
+      stepMode = "quiz";
+      qIndex = 0;
+      answers = {};
+      selectedOpt = null;
+    } catch (err) {
+      genError =
+        typeof window.friendlyGeminiError === "function"
+          ? window.friendlyGeminiError(err)
+          : String((err && err.message) || err || "Помилка генерації");
+    } finally {
+      isGenerating = false;
+      renderModal();
     }
-    saveSeenSet(seen);
-    if (flatQuestions.length === 0) return;
-    stepMode = "quiz";
-    qIndex = 0;
-    answers = {};
-    selectedOpt = null;
-    renderModal();
   }
 
-  async function importGapCardsToSrs(gapIds) {
-    const topics = getTopics();
-    const gapSet = new Set(gapIds);
-    const cardsToImport = [];
-    for (const t of topics) {
-      if (!gapSet.has(t.id)) continue;
-      for (const c of t.srs_cards || []) {
-        cardsToImport.push({
-          ...c,
-          module: "shared",
-        });
-      }
-    }
-    if (cardsToImport.length === 0) return;
+  async function importGapCardsToSrs() {
+    const cards = loadGapCards();
+    if (cards.length === 0) return;
 
     const res = await apiPost("/api/srs/import", {
-      cards: cardsToImport,
+      cards: cards.map((c) => ({ ...c, module: "shared" })),
       default_module: "shared",
     });
     state = res;
@@ -117,12 +197,48 @@
     renderAll();
     if (summary.added > 0) {
       showToast(
-        `⚡ Додано ${summary.added} карток із прогалин B2 у тренажер!`,
+        `⚡ Додано ${summary.added} карток із помилок B2 у тренажер!`,
         "green"
       );
     } else {
-      showToast("Усі картки з цих прогалин уже є у твоїй картотеці ✓", "blue");
+      showToast("Усі картки з цих помилок уже є у твоїй картотеці ✓", "blue");
     }
+  }
+
+  async function submitAiAudit() {
+    const topicMap = new Map();
+    const gapCards = [];
+
+    for (const q of flatQuestions) {
+      const chosen = answers[q.id];
+      const isOk = chosen !== undefined && Number(chosen) === q.correct_index;
+
+      if (!topicMap.has(q.topic_id)) {
+        topicMap.set(q.topic_id, {
+          id: q.topic_id,
+          title: q.topic_title,
+          correct: 0,
+          total: 0,
+        });
+      }
+      const entry = topicMap.get(q.topic_id);
+      entry.total += 1;
+      if (isOk) {
+        entry.correct += 1;
+      } else if (q.srs_card) {
+        gapCards.push(q.srs_card);
+      }
+    }
+
+    saveGapCards(gapCards);
+
+    const res = await apiPost("/api/b2-audit/submit", {
+      ai_topics: Array.from(topicMap.values()),
+    });
+    state = res;
+    stepMode = "overview";
+    renderAll();
+    renderModal();
   }
 
   function renderModal() {
@@ -131,7 +247,6 @@
     if (!body || !state) return;
 
     const b2Data = state.b2_audit || {};
-    const topics = b2Data.topics || [];
     const savedAudit = state.profile && state.profile.b2_audit;
     const xpReward = b2Data.xp_reward || 35;
 
@@ -143,51 +258,36 @@
         savedAudit && savedAudit.overall_pct >= 85 ? "green" : "gold"
       }`;
 
-      const resultMap = new Map(
-        ((savedAudit && savedAudit.topics) || []).map((t) => [t.id, t])
-      );
+      const savedTopics = (savedAudit && savedAudit.topics) || [];
       const gaps = (savedAudit && savedAudit.gaps) || [];
+      const gapCards = loadGapCards();
 
-      const topicsHtml = topics
-        .map((t) => {
-          const r = resultMap.get(t.id);
-          const statusBadge = !r
-            ? `<span class="pill neutral">${Math.min(
-                QUESTIONS_PER_TOPIC,
-                (t.questions || []).length
-              )} із ${(t.questions || []).length} пит.</span>`
-            : r.has_gap
-            ? `<span class="pill gold">Пробіл · ${r.correct}/${r.total} (${r.pct}%)</span>`
-            : `<span class="pill green">✓ ${r.correct}/${r.total} (100%)</span>`;
-
-          return `
-            <div class="b2-topic-card ${r && r.has_gap ? "has-gap" : r ? "clean" : ""}">
-              <div class="b2-topic-top">
-                <strong>${escapeHtml(t.title)}</strong>
-                ${statusBadge}
-              </div>
-              <p class="muted">${escapeHtml(t.description)}</p>
-              <div class="b2-topic-actions">
-                <button type="button" class="btn secondary sm" data-study-topic="${escapeHtml(
-                  t.id
-                )}">📘 Вивчити правило</button>
-                <button type="button" class="btn blue sm" data-test-topic="${escapeHtml(
-                  t.id
-                )}">▶ Перевірити тему</button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
-      const totalQ = topics.reduce(
-        (acc, t) => acc + (t.questions || []).length,
-        0
-      );
+      const topicsSummaryHtml = savedTopics.length
+        ? `
+          <div class="b2-topics-grid">
+            ${savedTopics
+              .map(
+                (t) => `
+                  <div class="b2-topic-card ${t.has_gap ? "has-gap" : "clean"}">
+                    <div class="b2-topic-top">
+                      <strong>${escapeHtml(t.title)}</strong>
+                      ${
+                        t.has_gap
+                          ? `<span class="pill gold">Пробіл · ${t.correct}/${t.total} (${t.pct}%)</span>`
+                          : `<span class="pill green">✓ ${t.correct}/${t.total} (100%)</span>`
+                      }
+                    </div>
+                  </div>
+                `
+              )
+              .join("")}
+          </div>
+        `
+        : "";
 
       body.innerHTML = `
         <p class="lesson-summary">
-          Перевір 6 ключових граматико-лексичних тем рівня <strong>B2</strong>, знайди точні прогалини та закрий їх шпаргалками й картками з пропусками.
+          Комплексна перевірка рівня <strong>B2</strong> одним натисканням: ШІ згенерує <strong>${TOTAL_QUESTIONS} свіжих питань</strong> по ключових граматико-лексичних темах B2 без вибіркового проходження.
         </p>
 
         ${
@@ -197,18 +297,18 @@
                 <div>
                   <strong>${
                     gaps.length === 0
-                      ? "🎉 Рівень B2 повністю без прогалин!"
-                      : `🩹 Виявлено прогалин: ${gaps.length} із ${topics.length} тем`
+                      ? "🎉 Останній аудит B2 — без прогалин!"
+                      : `🩹 Виявлено прогалин: ${gaps.length} із ${savedTopics.length} тем`
                   }</strong>
-                  <div class="muted">Останній аудит (${escapeHtml(
+                  <div class="muted">Результат (${escapeHtml(
                     savedAudit.date
                   )}): ${savedAudit.correct} із ${savedAudit.total} (${
                 savedAudit.overall_pct
               }%)</div>
                 </div>
                 ${
-                  gaps.length > 0
-                    ? `<button type="button" id="b2ImportAllGapsBtn" class="btn green sm">⚡ Додати картки з прогалин у тренажер</button>`
+                  gapCards.length > 0
+                    ? `<button type="button" id="b2ImportGapCardsBtn" class="btn green sm">⚡ Картки з помилок у тренажер (${gapCards.length})</button>`
                     : ""
                 }
               </div>
@@ -216,106 +316,41 @@
             : ""
         }
 
-        <div class="b2-topics-grid">${topicsHtml}</div>
+        ${topicsSummaryHtml}
+
+        ${
+          genError
+            ? `<div class="quiz-feedback err"><p>${escapeHtml(genError)}</p></div>`
+            : ""
+        }
 
         <div class="lesson-footer">
-          <button type="button" class="btn secondary" id="b2CloseBtn">Закрити</button>
-          <div class="prompt-action-row">
-            ${
-              gaps.length > 0
-                ? `<button type="button" class="btn gold" id="b2RetestGapsBtn">🔁 Перевірити прогалини (${gaps.length})</button>`
-                : ""
-            }
-            <button type="button" class="btn blue" id="b2StartAllBtn">▶ Пройти весь аудит B2 (${
-              topics.length * QUESTIONS_PER_TOPIC
-            } із ${totalQ} пит.)</button>
-          </div>
+          <button type="button" class="btn secondary" id="b2CloseBtn" ${
+            isGenerating ? "disabled" : ""
+          }>Закрити</button>
+          <button type="button" class="btn blue" id="b2StartAiBtn" ${
+            isGenerating ? "disabled" : ""
+          }>${
+        isGenerating
+          ? "⏳ ШІ генерує питання B2..."
+          : savedAudit
+          ? "🤖 Пройти новий ШІ-аудит B2"
+          : `🤖 Запустити ШІ-аудит B2 (${TOTAL_QUESTIONS} пит.)`
+      }</button>
         </div>
       `;
 
-      document.getElementById("b2CloseBtn").addEventListener("click", closeModal);
       document
-        .getElementById("b2StartAllBtn")
-        .addEventListener("click", () => startQuizForTopics(null));
+        .getElementById("b2CloseBtn")
+        .addEventListener("click", closeModal);
+      document
+        .getElementById("b2StartAiBtn")
+        .addEventListener("click", startAiB2Audit);
 
-      const retestGapsBtn = document.getElementById("b2RetestGapsBtn");
-      if (retestGapsBtn) {
-        retestGapsBtn.addEventListener("click", () => startQuizForTopics(gaps));
-      }
-
-      const importBtn = document.getElementById("b2ImportAllGapsBtn");
+      const importBtn = document.getElementById("b2ImportGapCardsBtn");
       if (importBtn) {
-        importBtn.addEventListener("click", () => importGapCardsToSrs(gaps));
+        importBtn.addEventListener("click", importGapCardsToSrs);
       }
-
-      body.querySelectorAll("button[data-study-topic]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          studyTopicId = btn.dataset.studyTopic;
-          stepMode = "study_gap";
-          renderModal();
-        });
-      });
-
-      body.querySelectorAll("button[data-test-topic]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          startQuizForTopics([btn.dataset.testTopic]);
-        });
-      });
-      return;
-    }
-
-    if (stepMode === "study_gap") {
-      const topic = topics.find((t) => t.id === studyTopicId);
-      if (!topic) {
-        stepMode = "overview";
-        renderModal();
-        return;
-      }
-      const guide = topic.guide || {};
-      badge.textContent = "Розбір теми B2";
-      badge.className = "pill blue";
-
-      body.innerHTML = `
-        <div class="lesson-progress-strip">
-          <span class="pill blue">📘 ${escapeHtml(topic.title)}</span>
-          <span class="muted">Шпаргалка закриття прогалини</span>
-        </div>
-        <p class="lesson-summary">${escapeHtml(guide.summary || topic.description)}</p>
-        <div class="b2-guide-box">
-          <strong>Ключові правила B2:</strong>
-          <ul>
-            ${(guide.tips || [])
-              .map((tip) => `<li>${escapeHtml(tip)}</li>`)
-              .join("")}
-          </ul>
-        </div>
-        <div class="b2-examples-box">
-          <strong>Живі приклади:</strong>
-          ${(guide.examples || [])
-            .map((ex) => `<div>💬 ${escapeHtml(ex)}</div>`)
-            .join("")}
-        </div>
-        <div class="lesson-footer">
-          <button type="button" class="btn secondary" id="b2BackOverviewBtn">← До карти B2</button>
-          <div class="prompt-action-row">
-            <button type="button" class="btn green sm" id="b2ImportTopicCardsBtn">⚡ Картки теми в тренажер</button>
-            <button type="button" class="btn blue sm" id="b2TestThisTopicBtn">▶ Перевірити цю тему</button>
-          </div>
-        </div>
-      `;
-
-      document
-        .getElementById("b2BackOverviewBtn")
-        .addEventListener("click", () => {
-          stepMode = "overview";
-          renderModal();
-        });
-      document
-        .getElementById("b2ImportTopicCardsBtn")
-        .addEventListener("click", () => importGapCardsToSrs([topic.id]));
-      document
-        .getElementById("b2TestThisTopicBtn")
-        .addEventListener("click", () => startQuizForTopics([topic.id]));
       return;
     }
 
@@ -371,20 +406,22 @@
         answered
           ? `
             <div class="quiz-feedback ${isCorrect ? "ok" : "err"}">
-              <strong>${isCorrect ? "✅ Без прогалин!" : "❌ Тут є прогалина B2."}</strong>
+              <strong>${
+                isCorrect ? "✅ Без прогалин!" : "❌ Тут є прогалина B2."
+              }</strong>
               <p>${escapeHtml(q.explanation || "")}</p>
             </div>
           `
           : ""
       }
       <div class="lesson-footer">
-        <button type="button" class="btn secondary sm" id="b2QuizBackBtn">← До карти B2</button>
+        <button type="button" class="btn secondary sm" id="b2QuizBackBtn">← Завершити</button>
         ${
           answered
             ? `<button type="button" class="btn green" id="b2QuizNextBtn">${
                 qIndex + 1 < flatQuestions.length
                   ? "Наступне питання →"
-                  : "Зберегти карту прогалин →"
+                  : "Зберегти результат аудиту →"
               }</button>`
             : `<span class="muted">Обери правильний варіант</span>`
         }
@@ -414,16 +451,8 @@
           renderModal();
         } else {
           nextBtn.disabled = true;
-          nextBtn.textContent = "Аналізую прогалини...";
-          const res = await apiPost("/api/b2-audit/submit", {
-            answers,
-            topic_ids: activeTopicIds,
-            question_ids: flatQuestions.map((item) => item.id),
-          });
-          state = res;
-          stepMode = "overview";
-          renderAll();
-          renderModal();
+          nextBtn.textContent = "Зберігаю результат...";
+          await submitAiAudit();
         }
       });
     }
@@ -431,11 +460,11 @@
 
   window.openB2AuditModal = function () {
     stepMode = "overview";
-    activeTopicIds = null;
     flatQuestions = [];
     qIndex = 0;
     answers = {};
     selectedOpt = null;
+    genError = "";
     const overlay = modalEl();
     if (!overlay) return;
     overlay.hidden = false;
@@ -449,11 +478,11 @@
     if (closeBtn) closeBtn.addEventListener("click", closeModal);
     if (overlay) {
       overlay.addEventListener("click", (e) => {
-        if (e.target === overlay) closeModal();
+        if (e.target === overlay && !isGenerating) closeModal();
       });
     }
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && overlay && !overlay.hidden) {
+      if (e.key === "Escape" && overlay && !overlay.hidden && !isGenerating) {
         closeModal();
       }
     });

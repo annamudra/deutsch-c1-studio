@@ -618,8 +618,12 @@
 
     if (url === "/api/level-test/submit") {
       const bank = st.level_test || {};
+      const sourceQuestions =
+        Array.isArray(body.custom_questions) && body.custom_questions.length > 0
+          ? body.custom_questions
+          : bank.questions || [];
       const qFilter = Array.isArray(body.question_ids) ? new Set(body.question_ids) : null;
-      const questions = (bank.questions || []).filter((q) => !qFilter || qFilter.has(q.id));
+      const questions = sourceQuestions.filter((q) => !qFilter || qFilter.has(q.id));
       const answers = body.answers || {};
       let correct = 0;
       let earnedWeight = 0;
@@ -716,50 +720,82 @@
 
     if (url === "/api/b2-audit/submit") {
       const bank = st.b2_audit || {};
-      const topics = bank.topics || [];
-      const answers = body.answers || {};
-      const selected = Array.isArray(body.topic_ids) ? new Set(body.topic_ids) : null;
-      const qFilter = Array.isArray(body.question_ids) ? new Set(body.question_ids) : null;
       const prevAudit = st.profile.b2_audit || {};
       const alreadyToday = prevAudit.date === today;
 
-      const evaluated = topics
-        .filter((t) => !selected || selected.has(t.id))
-        .map((t) => {
-          const qs = (t.questions || []).filter((q) => !qFilter || qFilter.has(q.id));
-          let c = 0;
-          const details = qs.map((q) => {
-            const ch = answers[q.id];
-            const ok = ch !== undefined && ch !== null && Number(ch) === Number(q.correct_index);
-            if (ok) c += 1;
+      let result;
+      if (Array.isArray(body.ai_topics)) {
+        const finalTopics = body.ai_topics
+          .filter((item) => item && Number(item.total) > 0)
+          .map((item, idx) => {
+            const total = Math.max(0, Number(item.total) || 0);
+            const correct = Math.max(0, Math.min(total, Number(item.correct) || 0));
+            const pct = total ? Math.round((correct / total) * 100) : 0;
+            const id = String(item.id || `ai_topic_${idx + 1}`);
             return {
-              id: q.id,
-              is_correct: ok,
-              chosen: ch !== undefined ? Number(ch) : null,
-              correct_index: q.correct_index,
-              explanation: q.explanation || q.explanation_uk || "",
+              id,
+              title: String(item.title || id),
+              correct,
+              total,
+              pct,
+              has_gap: pct < 100,
             };
           });
-          const pct = qs.length ? Math.round((c / qs.length) * 100) : 0;
-          return { id: t.id, title: t.title, correct: c, total: qs.length, pct, has_gap: pct < 80, details };
-        });
+        const totC = finalTopics.reduce((s, t) => s + t.correct, 0);
+        const totQ = finalTopics.reduce((s, t) => s + t.total, 0);
+        result = {
+          date: today,
+          source: "ai",
+          correct: totC,
+          total: totQ,
+          overall_pct: totQ ? Math.round((totC / totQ) * 100) : 0,
+          topics: finalTopics,
+          gaps: finalTopics.filter((t) => t.has_gap).map((t) => t.id),
+        };
+      } else {
+        const topics = bank.topics || [];
+        const answers = body.answers || {};
+        const selected = Array.isArray(body.topic_ids) ? new Set(body.topic_ids) : null;
+        const qFilter = Array.isArray(body.question_ids) ? new Set(body.question_ids) : null;
 
-      let finalTopics = evaluated;
-      if (selected && Array.isArray(prevAudit.topics)) {
-        const merged = Object.fromEntries(prevAudit.topics.map((t) => [t.id, t]));
-        for (const t of evaluated) merged[t.id] = t;
-        finalTopics = topics.map((t) => merged[t.id]).filter(Boolean);
+        const evaluated = topics
+          .filter((t) => !selected || selected.has(t.id))
+          .map((t) => {
+            const qs = (t.questions || []).filter((q) => !qFilter || qFilter.has(q.id));
+            let c = 0;
+            const details = qs.map((q) => {
+              const ch = answers[q.id];
+              const ok = ch !== undefined && ch !== null && Number(ch) === Number(q.correct_index);
+              if (ok) c += 1;
+              return {
+                id: q.id,
+                is_correct: ok,
+                chosen: ch !== undefined ? Number(ch) : null,
+                correct_index: q.correct_index,
+                explanation: q.explanation || q.explanation_uk || "",
+              };
+            });
+            const pct = qs.length ? Math.round((c / qs.length) * 100) : 0;
+            return { id: t.id, title: t.title, correct: c, total: qs.length, pct, has_gap: pct < 80, details };
+          });
+
+        let finalTopics = evaluated;
+        if (selected && Array.isArray(prevAudit.topics)) {
+          const merged = Object.fromEntries(prevAudit.topics.map((t) => [t.id, t]));
+          for (const t of evaluated) merged[t.id] = t;
+          finalTopics = topics.map((t) => merged[t.id]).filter(Boolean);
+        }
+        const totC = finalTopics.reduce((s, t) => s + t.correct, 0);
+        const totQ = finalTopics.reduce((s, t) => s + t.total, 0);
+        result = {
+          date: today,
+          correct: totC,
+          total: totQ,
+          overall_pct: totQ ? Math.round((totC / totQ) * 100) : 0,
+          topics: finalTopics,
+          gaps: finalTopics.filter((t) => t.has_gap).map((t) => t.id),
+        };
       }
-      const totC = finalTopics.reduce((s, t) => s + t.correct, 0);
-      const totQ = finalTopics.reduce((s, t) => s + t.total, 0);
-      const result = {
-        date: today,
-        correct: totC,
-        total: totQ,
-        overall_pct: totQ ? Math.round((totC / totQ) * 100) : 0,
-        topics: finalTopics,
-        gaps: finalTopics.filter((t) => t.has_gap).map((t) => t.id),
-      };
       st.profile.b2_audit = result;
       let xpEarned = alreadyToday ? 0 : bank.xp_reward || 35;
       if (xpEarned > 0) {

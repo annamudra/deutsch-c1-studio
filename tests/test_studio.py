@@ -346,6 +346,25 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertEqual(audit2["overall_pct"], 100)
         self.assertEqual(audit2["xp_earned"], 0)
 
+    def test_b2_audit_ai_topics_submit(self) -> None:
+        status, res = self._post(
+            "/api/b2-audit/submit",
+            {
+                "ai_topics": [
+                    {"id": "b2_passiv", "title": "Passiv & Alternativen", "correct": 2, "total": 2},
+                    {"id": "b2_konjunktiv2", "title": "Konjunktiv II", "correct": 1, "total": 2},
+                ]
+            },
+        )
+        self.assertEqual(status, 200)
+        audit = res["b2_audit_result"]
+        self.assertEqual(audit["source"], "ai")
+        self.assertEqual(audit["correct"], 3)
+        self.assertEqual(audit["total"], 4)
+        self.assertEqual(audit["overall_pct"], 75)
+        self.assertEqual(audit["gaps"], ["b2_konjunktiv2"])
+        self.assertGreater(audit["xp_earned"], 0)
+
     def test_subset_question_ids_and_reset_tests(self) -> None:
         state = self._get("/api/state")
         lt_subset = state["level_test"]["questions"][:14]
@@ -683,6 +702,34 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertEqual(streak, 2)
         self.assertEqual(profile["streak_shields"], 0)
         self.assertIn((today - dt.timedelta(days=1)).isoformat(), profile["shielded_dates"])
+
+    def test_evaluate_level_test_with_custom_questions(self) -> None:
+        custom_qs = [
+            {
+                "id": "ai-lt-1",
+                "weight": 1,
+                "topic": "Граматика",
+                "recommended_skill": "core_grammar",
+                "correct_index": 2,
+            },
+            {
+                "id": "ai-lt-2",
+                "weight": 3,
+                "topic": "Конектори",
+                "recommended_skill": "core_konnektoren",
+                "correct_index": 0,
+            },
+        ]
+        res = server.evaluate_level_test(
+            {"ai-lt-1": 2, "ai-lt-2": 1},
+            {"questions": []},
+            question_ids=["ai-lt-1", "ai-lt-2"],
+            custom_questions=custom_qs,
+        )
+        self.assertEqual(res["total"], 2)
+        self.assertEqual(res["correct"], 1)
+        self.assertEqual(res["score_pct"], 25)
+        self.assertEqual(res["recommended_skills"], ["core_konnektoren"])
 
 
 class SyncTests(unittest.TestCase):

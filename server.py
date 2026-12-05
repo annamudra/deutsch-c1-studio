@@ -498,13 +498,66 @@ def evaluate_b2_audit(
     }
 
 
+def evaluate_ai_b2_audit(ai_topics: list[dict[str, Any]]) -> dict[str, Any]:
+    """Normalize and evaluate AI-generated B2 audit topic results."""
+    topic_results: list[dict[str, Any]] = []
+    gaps: list[str] = []
+    total_q = 0
+    total_correct = 0
+
+    for idx, item in enumerate(ai_topics):
+        if not isinstance(item, dict):
+            continue
+        tid = str(item.get("id") or f"ai_topic_{idx + 1}")
+        title = str(item.get("title") or tid)
+        try:
+            q_count = max(0, int(item.get("total", 0)))
+            correct = max(0, min(q_count, int(item.get("correct", 0))))
+        except (TypeError, ValueError):
+            continue
+        if q_count <= 0:
+            continue
+        pct = round((correct / q_count) * 100)
+        has_gap = pct < 100
+        if has_gap:
+            gaps.append(tid)
+        total_q += q_count
+        total_correct += correct
+        topic_results.append(
+            {
+                "id": tid,
+                "title": title,
+                "correct": correct,
+                "total": q_count,
+                "pct": pct,
+                "has_gap": has_gap,
+            }
+        )
+
+    overall_pct = round((total_correct / total_q) * 100) if total_q > 0 else 0
+    return {
+        "date": dt.date.today().isoformat(),
+        "source": "ai",
+        "correct": total_correct,
+        "total": total_q,
+        "overall_pct": overall_pct,
+        "topics": topic_results,
+        "gaps": gaps,
+    }
+
+
 def evaluate_level_test(
     answers: dict[str, int],
     level_test_data: dict[str, Any],
     question_ids: list[str] | None = None,
+    custom_questions: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Score a diagnostic placement test and determine estimated CEFR level."""
-    questions = level_test_data.get("questions", [])
+    questions = (
+        custom_questions
+        if custom_questions
+        else level_test_data.get("questions", [])
+    )
     if question_ids is not None:
         q_filter = set(question_ids)
         questions = [q for q in questions if str(q.get("id", "")) in q_filter]
@@ -1091,8 +1144,21 @@ class StudioHandler(SimpleHTTPRequestHandler):
             selected_q_ids = (
                 [str(qid) for qid in q_ids_raw] if isinstance(q_ids_raw, list) else None
             )
+            custom_q_raw = body.get("custom_questions")
+            custom_questions = (
+                [
+                    q
+                    for q in custom_q_raw
+                    if isinstance(q, dict) and q.get("id") and "correct_index" in q
+                ]
+                if isinstance(custom_q_raw, list)
+                else None
+            )
             result = evaluate_level_test(
-                parsed_answers, level_test_data, question_ids=selected_q_ids
+                parsed_answers,
+                level_test_data,
+                question_ids=selected_q_ids,
+                custom_questions=custom_questions,
             )
             profile = read_json(CORE_DIR / "profile.json")
             prev_check = profile.get("last_level_check") or {}
@@ -1125,65 +1191,76 @@ class StudioHandler(SimpleHTTPRequestHandler):
             return
 
         if self.path == "/api/b2-audit/submit":
-            answers_raw = body.get("answers", {})
-            topic_ids = body.get("topic_ids")
-            if not isinstance(answers_raw, dict):
-                self._send_json(
-                    HTTPStatus.BAD_REQUEST, {"error": "Expected answers mapping"}
-                )
-                return
             b2_path = CORE_DIR / "b2_audit.json"
-            if not b2_path.exists():
-                self._send_json(
-                    HTTPStatus.NOT_FOUND, {"error": "B2 audit bank not found"}
-                )
-                return
-            b2_data = read_json(b2_path)
-            parsed_answers: dict[str, int] = {}
-            for k, v in answers_raw.items():
-                try:
-                    parsed_answers[str(k)] = int(v)
-                except (TypeError, ValueError):
-                    continue
-
-            selected_topics = (
-                [str(t) for t in topic_ids] if isinstance(topic_ids, list) else None
-            )
-            q_ids_raw = body.get("question_ids")
-            selected_q_ids = (
-                [str(qid) for qid in q_ids_raw] if isinstance(q_ids_raw, list) else None
-            )
-            result = evaluate_b2_audit(
-                parsed_answers,
-                b2_data,
-                topic_ids=selected_topics,
-                question_ids=selected_q_ids,
-            )
+            b2_data = read_json(b2_path) if b2_path.exists() else {"xp_reward": 35, "topics": []}
             profile = read_json(CORE_DIR / "profile.json")
             prev_audit = profile.get("b2_audit") or {}
             today_iso = dt.date.today().isoformat()
             already_done_today = prev_audit.get("date") == today_iso
 
-            # Merge partial re-checks with previous topic scores if applicable
-            if selected_topics is not None and prev_audit.get("topics"):
-                merged_map = {t["id"]: t for t in prev_audit["topics"]}
-                for t in result["topics"]:
-                    merged_map[t["id"]] = t
-                ordered_topics = [
-                    merged_map[str(t["id"])]
-                    for t in b2_data.get("topics", [])
-                    if str(t["id"]) in merged_map
-                ]
-                tot_c = sum(t["correct"] for t in ordered_topics)
-                tot_q = sum(t["total"] for t in ordered_topics)
-                result = {
-                    "date": today_iso,
-                    "correct": tot_c,
-                    "total": tot_q,
-                    "overall_pct": round((tot_c / tot_q) * 100) if tot_q > 0 else 0,
-                    "topics": ordered_topics,
-                    "gaps": [t["id"] for t in ordered_topics if t["has_gap"]],
-                }
+            ai_topics = body.get("ai_topics")
+            if isinstance(ai_topics, list):
+                result = evaluate_ai_b2_audit(ai_topics)
+                if result["total"] <= 0:
+                    self._send_json(
+                        HTTPStatus.BAD_REQUEST,
+                        {"error": "Expected at least one evaluated AI topic"},
+                    )
+                    return
+            else:
+                answers_raw = body.get("answers", {})
+                topic_ids = body.get("topic_ids")
+                if not isinstance(answers_raw, dict):
+                    self._send_json(
+                        HTTPStatus.BAD_REQUEST, {"error": "Expected answers mapping"}
+                    )
+                    return
+                if not b2_path.exists():
+                    self._send_json(
+                        HTTPStatus.NOT_FOUND, {"error": "B2 audit bank not found"}
+                    )
+                    return
+                parsed_answers: dict[str, int] = {}
+                for k, v in answers_raw.items():
+                    try:
+                        parsed_answers[str(k)] = int(v)
+                    except (TypeError, ValueError):
+                        continue
+
+                selected_topics = (
+                    [str(t) for t in topic_ids] if isinstance(topic_ids, list) else None
+                )
+                q_ids_raw = body.get("question_ids")
+                selected_q_ids = (
+                    [str(qid) for qid in q_ids_raw] if isinstance(q_ids_raw, list) else None
+                )
+                result = evaluate_b2_audit(
+                    parsed_answers,
+                    b2_data,
+                    topic_ids=selected_topics,
+                    question_ids=selected_q_ids,
+                )
+
+                # Merge partial re-checks with previous topic scores if applicable
+                if selected_topics is not None and prev_audit.get("topics"):
+                    merged_map = {t["id"]: t for t in prev_audit["topics"]}
+                    for t in result["topics"]:
+                        merged_map[t["id"]] = t
+                    ordered_topics = [
+                        merged_map[str(t["id"])]
+                        for t in b2_data.get("topics", [])
+                        if str(t["id"]) in merged_map
+                    ]
+                    tot_c = sum(t["correct"] for t in ordered_topics)
+                    tot_q = sum(t["total"] for t in ordered_topics)
+                    result = {
+                        "date": today_iso,
+                        "correct": tot_c,
+                        "total": tot_q,
+                        "overall_pct": round((tot_c / tot_q) * 100) if tot_q > 0 else 0,
+                        "topics": ordered_topics,
+                        "gaps": [t["id"] for t in ordered_topics if t["has_gap"]],
+                    }
 
             profile["b2_audit"] = result
             write_json(CORE_DIR / "profile.json", profile)
