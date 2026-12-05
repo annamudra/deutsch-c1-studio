@@ -232,12 +232,81 @@
     });
   }
 
+  function parseJsonSafely(text) {
+    const cleaned = String(text || "")
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/i, "")
+      .trim();
+
+    const tryParse = (candidate) => {
+      try {
+        return JSON.parse(candidate);
+      } catch {
+        const noTrailingCommas = candidate.replace(/,\s*([\]}])/g, "$1");
+        try {
+          return JSON.parse(noTrailingCommas);
+        } catch {
+          return null;
+        }
+      }
+    };
+
+    const direct = tryParse(cleaned);
+    if (direct !== null) return direct;
+
+    const match = cleaned.match(/(\{[\s\S]*\}|\[[\s\S]*\])/);
+    if (match) {
+      const extracted = tryParse(match[1]);
+      if (extracted !== null) return extracted;
+    }
+
+    // Fallback: recover truncated JSON array (e.g., if maxOutputTokens cut off the last item)
+    const qMatch = cleaned.match(/"questions"\s*:\s*\[/);
+    const arrStart = qMatch ? qMatch.index + qMatch[0].length - 1 : cleaned.indexOf("[");
+    if (arrStart >= 0) {
+      let depth = 0;
+      let inStr = false;
+      let escaped = false;
+      let lastItemEnd = -1;
+      for (let i = arrStart + 1; i < cleaned.length; i += 1) {
+        const ch = cleaned[i];
+        if (escaped) {
+          escaped = false;
+          continue;
+        }
+        if (ch === "\\") {
+          escaped = true;
+          continue;
+        }
+        if (ch === '"') {
+          inStr = !inStr;
+          continue;
+        }
+        if (inStr) continue;
+        if (ch === "{") depth += 1;
+        else if (ch === "}") {
+          depth -= 1;
+          if (depth === 0) lastItemEnd = i;
+        }
+      }
+      if (lastItemEnd > arrStart) {
+        const prefix = cleaned.slice(arrStart, lastItemEnd + 1);
+        const recovered = qMatch
+          ? tryParse(`{"questions":${prefix}]}`)
+          : tryParse(`${prefix}]`);
+        if (recovered !== null) return recovered;
+      }
+    }
+
+    throw new Error("ШІ повернув пошкоджений JSON (відповідь обірвалася). Спробуй ще раз.");
+  }
+
   async function askGeminiJson(prompt, options = {}) {
     const payload = {
       contents: [{ role: "user", parts: [{ text: prompt }] }],
       generationConfig: {
         temperature: options.temperature ?? 0.65,
-        maxOutputTokens: options.maxOutputTokens ?? 2400,
+        maxOutputTokens: options.maxOutputTokens ?? 4096,
         responseMimeType: "application/json",
       },
     };
@@ -246,19 +315,7 @@
     }
 
     const raw = await requestGemini(payload);
-    const cleaned = raw
-      .replace(/^```(?:json)?\s*/i, "")
-      .replace(/\s*```$/i, "")
-      .trim();
-    try {
-      return JSON.parse(cleaned);
-    } catch {
-      const match = cleaned.match(/(\{[\s\S]*\}|\[[\s\S]*\])/);
-      if (match) {
-        return JSON.parse(match[1]);
-      }
-      throw new Error("ШІ повернув некоректний JSON. Спробуй згенерувати ще раз.");
-    }
+    return parseJsonSafely(raw);
   }
 
   function updateKeyStatusUI() {

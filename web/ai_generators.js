@@ -518,7 +518,7 @@
 
     const raw = await window.askGeminiJson(prompt, {
       temperature: 0.85,
-      maxOutputTokens: 4200,
+      maxOutputTokens: 6144,
     });
     const list = Array.isArray(raw && raw.questions)
       ? raw.questions
