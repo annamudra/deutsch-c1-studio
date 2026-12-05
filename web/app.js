@@ -1496,6 +1496,15 @@ function renderAll() {
 }
 
 async function init() {
+  // Bind navigation tabs immediately so UI navigation never breaks on render errors
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+  });
+  const brandAvatarBtn = document.getElementById("brandAvatarBtn");
+  if (brandAvatarBtn) {
+    brandAvatarBtn.addEventListener("click", () => setActiveTab("journey"));
+  }
+
   if (window.SupabaseSync) {
     await window.SupabaseSync.refreshSession();
   }
@@ -1504,14 +1513,6 @@ async function init() {
   renderAll();
   initAuthUi();
   setInterval(checkHabitReminderTick, 30000);
-
-  // Tabs
-  document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
-  });
-  document
-    .getElementById("brandAvatarBtn")
-    .addEventListener("click", () => setActiveTab("journey"));
 
   const openLevelTestBtn = document.getElementById("openLevelTestBtn");
   if (openLevelTestBtn) {

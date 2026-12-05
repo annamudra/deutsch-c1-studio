@@ -362,9 +362,9 @@
 
   function renderLesenHub() {
     const profile = (state && state.profile) || {};
-    const readings = (state && state.reading_texts) || [];
-    const examReadings = (state && state.exam_reading) || [];
-    const sprach = (state && state.sprachbausteine) || [];
+    const readings = (state && state.reading_texts && state.reading_texts.texts) || [];
+    const examReadings = (state && state.exam_reading && state.exam_reading.tasks) || [];
+    const sprach = (state && state.sprachbausteine && state.sprachbausteine.tasks) || [];
 
     const doneReadings = new Set(profile.completed_readings || []);
     const doneExamReadings = new Set(profile.completed_exam_readings || []);
@@ -464,7 +464,7 @@
 
   function renderHoerenHub() {
     const profile = (state && state.profile) || {};
-    const tracks = (state && state.listening_tasks) || [];
+    const tracks = (state && state.listening_tasks && state.listening_tasks.tracks) || [];
     const done = new Set(profile.completed_listenings || []);
 
     const badge = document.getElementById("examHoerenProgressBadge");
