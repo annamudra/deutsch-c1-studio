@@ -638,7 +638,7 @@ function renderSkillTracks() {
   if (!grid) return;
 
   const tracks = (state.gamification && state.gamification.skill_tracks) || [
-    { id: "srs", label: "Лексика і SRS", icon: "🧠", c1_threshold: 250 },
+    { id: "srs", label: "Лексика і картки", icon: "🧠", c1_threshold: 250 },
     { id: "lesen", label: "Lesen", icon: "📖", c1_threshold: 250 },
     { id: "hoeren", label: "Hören", icon: "🎧", c1_threshold: 250 },
     { id: "schreiben", label: "Schreiben", icon: "✍️", c1_threshold: 250 },
@@ -956,7 +956,7 @@ function renderAnalytics() {
   const totalMastered = catStats.reduce((s, c) => s + c.mastered, 0);
   const overallPct = cards.length ? Math.round((totalMastered / cards.length) * 100) : 0;
   if (badge) {
-    badge.textContent = `Освоєно ${overallPct}% SRS`;
+    badge.textContent = `Освоєно ${overallPct}% карток`;
     badge.className = `pill ${overallPct >= 60 ? "green" : "purple"}`;
   }
 
@@ -1067,7 +1067,7 @@ function renderAnalytics() {
 
   container.innerHTML = `
     <div class="analytics-panel">
-      <h3>🧠 Категорії SRS</h3>
+      <h3>🧠 Категорії карток</h3>
       ${srsRowsHtml}
       ${
         weakestCat

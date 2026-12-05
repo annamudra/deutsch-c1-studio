@@ -24,7 +24,7 @@
     { "xp": 100, "label": "Інтенсив", "hint": "Спринт перед іспитом" }
   ],
   "skill_tracks": [
-    { "id": "srs", "label": "Лексика і SRS", "icon": "🧠", "c1_threshold": 250 },
+    { "id": "srs", "label": "Лексика і картки", "icon": "🧠", "c1_threshold": 250 },
     { "id": "lesen", "label": "Lesen", "icon": "📖", "c1_threshold": 250 },
     { "id": "hoeren", "label": "Hören", "icon": "🎧", "c1_threshold": 250 },
     { "id": "schreiben", "label": "Schreiben", "icon": "✍️", "c1_threshold": 250 },

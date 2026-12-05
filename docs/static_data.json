@@ -87,7 +87,7 @@
     "skill_tracks": [
       {
         "id": "srs",
-        "label": "Лексика і SRS",
+        "label": "Лексика і картки",
         "icon": "🧠",
         "c1_threshold": 250
       },
