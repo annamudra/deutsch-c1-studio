@@ -5403,3 +5403,235 @@ mark.vocab-ex-highlight {
   gap: 10px;
   margin-top: 12px;
 }
+
+/* ===== Аркадні ігри (Свайп, Бомба, Раннер, Змійка) ===== */
+.swipe-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  padding: 6px 4px;
+}
+
+.swipe-hint-row {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.swipe-tag.left  { color: #dc2626; }
+.swipe-tag.right { color: #16a34a; }
+
+.swipe-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  min-height: 150px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 26px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.swipe-card.ok  { background: #f0fdf4; border-color: #22c55e; }
+.swipe-card.err { background: #fef2f2; border-color: #ef4444; }
+
+.swipe-card-text {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #0f172a;
+}
+
+.swipe-stamp {
+  position: absolute;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.swipe-stamp.left  { left: 12px; border: 2px solid #ef4444; color: #ef4444; transform: rotate(-10deg); }
+.swipe-stamp.right { right: 12px; border: 2px solid #22c55e; color: #16a34a; transform: rotate(10deg); }
+
+.swipe-btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.swipe-action-btn.bad {
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+/* Bomb Defusal */
+.bomb-panel {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bomb-panel.defused { background: #064e3b; }
+.bomb-panel.boom    { background: #7f1d1d; }
+
+.bomb-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bomb-panel .muted { color: #cbd5e1; }
+
+.bomb-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.bomb-clock {
+  font-family: monospace;
+  font-size: 1.7rem;
+  font-weight: 900;
+  background: #020617;
+  color: #ef4444;
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: 2px solid #334155;
+}
+
+.bomb-wires-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bomb-wire-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+}
+
+.bomb-wire-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.bomb-wire-btn.cut {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.wire-line {
+  width: 38px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.wire-blue .wire-line  { background: #3b82f6; }
+.wire-red .wire-line   { background: #ef4444; }
+.wire-green .wire-line { background: #22c55e; }
+.wire-gold .wire-line  { background: #eab308; }
+
+.bomb-outcome {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Canvas Arcades */
+.arcade-canvas-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.arcade-canvas {
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  touch-action: manipulation;
+}
+
+.arcade-controls-hint {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.snake-prompt-bar {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.snake-legend-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.snake-legend-pill {
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1.5px solid;
+  background: #ffffff;
+}
+
+.snake-dpad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.snake-dpad-mid {
+  display: flex;
+  gap: 10px;
+}

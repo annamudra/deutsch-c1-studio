@@ -1647,7 +1647,15 @@ class StudioHandler(SimpleHTTPRequestHandler):
 
         if self.path == "/api/game/complete":
             game_type = str(body.get("game_type", "")).strip()
-            if game_type not in {"blitz", "style_upgrade", "sentence_builder"}:
+            if game_type not in {
+                "blitz",
+                "style_upgrade",
+                "sentence_builder",
+                "swipe",
+                "bomb",
+                "runner",
+                "snake",
+            }:
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Unknown game_type"})
                 return
             try:
@@ -1662,6 +1670,10 @@ class StudioHandler(SimpleHTTPRequestHandler):
             if game_type == "blitz":
                 stats["blitz_best"] = max(int(stats.get("blitz_best", 0)), score)
                 raw_xp = min(40, max(5, round(score * 1.5))) if score > 0 else 0
+                skill_id = "srs"
+            elif game_type in {"runner", "snake"}:
+                stats[f"{game_type}_best"] = max(int(stats.get(f"{game_type}_best", 0)), score)
+                raw_xp = min(45, max(5, round(score * 3))) if score > 0 else 0
                 skill_id = "srs"
             elif game_type == "style_upgrade":
                 ratio = min(1.0, score / max_score)

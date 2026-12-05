@@ -83,11 +83,64 @@
 
   function closeModal() {
     stopBlitzTimer();
+    if (arcadeInstances) {
+      Object.values(arcadeInstances).forEach((g) => g && typeof g.cleanup === "function" && g.cleanup());
+    }
     if (typeof stopGermanSpeech === "function") stopGermanSpeech();
     const overlay = document.getElementById("gamesHubOverlay");
     if (!overlay) return;
     overlay.hidden = true;
     document.body.style.overflow = "";
+  }
+
+  let arcadeInstances = null;
+
+  function getArcadeInstances() {
+    if (arcadeInstances) return arcadeInstances;
+    if (!window.C1ArcadeGames) return null;
+    const ctx = {
+      getMiniGames,
+      isClosed: () => {
+        const el = document.getElementById("gamesHubOverlay");
+        return !el || el.hidden;
+      },
+      rerender: renderModal,
+      submitResult: submitGameResult,
+      resultHtml: ({ scoreText, headline, againId, againLabel }) => `
+        <div class="quest-result-card">
+          <div class="quest-result-score">${escapeHtml(scoreText)}</div>
+          <h3>${escapeHtml(headline)}</h3>
+          <div class="quest-result-stats">
+            ${
+              roundXpEarned === null
+                ? '<span class="pill neutral">⏳ Зберігаю XP...</span>'
+                : `<span class="pill purple">⚡ +${roundXpEarned} XP</span>`
+            }
+          </div>
+          <div class="quest-result-actions">
+            <button type="button" id="${escapeHtml(againId)}" class="btn green">${escapeHtml(againLabel)}</button>
+            <button type="button" id="gameBackHubBtn" class="btn secondary">🎮 Інші ігри</button>
+          </div>
+        </div>
+      `,
+      bindBackHub: (extraCleanup) => {
+        const back = document.getElementById("gameBackHubBtn");
+        if (back) {
+          back.addEventListener("click", () => {
+            if (typeof extraCleanup === "function") extraCleanup();
+            activeScreen = "hub";
+            renderModal();
+          });
+        }
+      },
+    };
+    arcadeInstances = {
+      swipe: window.C1ArcadeGames.createSwipeGame(ctx),
+      bomb: window.C1ArcadeGames.createBombGame(ctx),
+      runner: window.C1ArcadeGames.createRunnerGame(ctx),
+      snake: window.C1ArcadeGames.createSnakeGame(ctx),
+    };
+    return arcadeInstances;
   }
 
   function getMiniGames() {
@@ -119,8 +172,11 @@
   /* ==================== HUB ==================== */
   function renderHub(body, titleEl, badgeEl) {
     stopBlitzTimer();
+    if (arcadeInstances) {
+      Object.values(arcadeInstances).forEach((g) => g && typeof g.cleanup === "function" && g.cleanup());
+    }
     titleEl.textContent = "🎮 Ігровий центр C1";
-    badgeEl.textContent = "4 формати";
+    badgeEl.textContent = "8 ігор";
 
     const stats = (state && state.profile && state.profile.game_stats) || {};
     const blitzBest = Number(stats.blitz_best || 0);
@@ -134,6 +190,34 @@
         <span class="pill green">🎭 Квестів пройдено: ${completedQuests}</span>
       </div>
       <div class="games-hub-grid">
+        <div class="game-hub-card accent-purple">
+          <div class="game-hub-icon">🔥</div>
+          <h3>Свайп-дуель: Правда чи Фейк</h3>
+          <p class="muted">Свайпай картку праворуч (C1) або ліворуч (пастка) мишкою, пальцем чи стрілками.</p>
+          <button type="button" class="btn purple sm" id="hubStartSwipeBtn">🔥 Свайпати</button>
+        </div>
+
+        <div class="game-hub-card accent-gold">
+          <div class="game-hub-icon">💣</div>
+          <h3>Знешкодь бомбу</h3>
+          <p class="muted">Перерізай кольорові дроти в точному порядку за 30 секунд до вибуху!</p>
+          <button type="button" class="btn gold sm" id="hubStartBombBtn">💣 Розмінувати</button>
+        </div>
+
+        <div class="game-hub-card accent-green">
+          <div class="game-hub-icon">🏃</div>
+          <h3>Раннер B2 → C1</h3>
+          <p class="muted">Canvas-аркада: стрибай пробілом чи тапом, збирай зелені звороти C1 і уникай пасток.</p>
+          <button type="button" class="btn green sm" id="hubStartRunnerBtn">🏃 Бігти!</button>
+        </div>
+
+        <div class="game-hub-card accent-blue">
+          <div class="game-hub-icon">🐍</div>
+          <h3>Змійка-складач</h3>
+          <p class="muted">Керуй змійкою на полі та «з'їдай» правильне німецьке слово за підказкою.</p>
+          <button type="button" class="btn blue sm" id="hubStartSnakeBtn">🐍 Грати змійкою</button>
+        </div>
+
         <div class="game-hub-card accent-purple">
           <div class="game-hub-icon">🎭</div>
           <h3>Сюжетний квест C1</h3>
@@ -163,6 +247,23 @@
         </div>
       </div>
     `;
+
+    const launchArcade = (key) => {
+      const arc = getArcadeInstances();
+      if (!arc || !arc[key]) {
+        showToast("Модуль аркад ще завантажується.", "gold");
+        return;
+      }
+      if (arc[key].start()) {
+        activeScreen = key;
+        renderModal();
+      }
+    };
+
+    document.getElementById("hubStartSwipeBtn").addEventListener("click", () => launchArcade("swipe"));
+    document.getElementById("hubStartBombBtn").addEventListener("click", () => launchArcade("bomb"));
+    document.getElementById("hubStartRunnerBtn").addEventListener("click", () => launchArcade("runner"));
+    document.getElementById("hubStartSnakeBtn").addEventListener("click", () => launchArcade("snake"));
 
     document.getElementById("hubStartQuestBtn").addEventListener("click", () => {
       closeModal();
@@ -755,7 +856,14 @@
     if (activeScreen === "blitz") renderBlitz(body, titleEl, badgeEl);
     else if (activeScreen === "upgrade") renderUpgrade(body, titleEl, badgeEl);
     else if (activeScreen === "builder") renderBuilder(body, titleEl, badgeEl);
-    else renderHub(body, titleEl, badgeEl);
+    else if (["swipe", "bomb", "runner", "snake"].includes(activeScreen)) {
+      const arc = getArcadeInstances();
+      if (arc && arc[activeScreen]) {
+        arc[activeScreen].render(body, titleEl, badgeEl);
+      } else {
+        renderHub(body, titleEl, badgeEl);
+      }
+    } else renderHub(body, titleEl, badgeEl);
   }
 
   window.openGamesHub = function openGamesHub() {

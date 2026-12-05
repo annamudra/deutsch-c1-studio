@@ -974,6 +974,11 @@
         st.profile.game_stats.blitz_best = Math.max(Number(st.profile.game_stats.blitz_best) || 0, score);
         rawXp = score > 0 ? Math.min(40, Math.max(5, Math.round(score * 1.5))) : 0;
         skillId = "srs";
+      } else if (gameType === "runner" || gameType === "snake") {
+        const key = `${gameType}_best`;
+        st.profile.game_stats[key] = Math.max(Number(st.profile.game_stats[key]) || 0, score);
+        rawXp = score > 0 ? Math.min(45, Math.max(5, Math.round(score * 3))) : 0;
+        skillId = "srs";
       } else {
         const ratio = Math.min(1, score / maxScore);
         rawXp = score > 0 ? Math.min(45, Math.max(8, Math.round(10 + ratio * 30))) : 5;

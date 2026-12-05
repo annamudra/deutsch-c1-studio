@@ -206,5 +206,117 @@
       "grammar_tag": "Da + Nebensatz",
       "chunks": ["Da die Nachfrage", "deutlich gestiegen ist,", "muss die Produktion", "dringend", "ausgeweitet werden."]
     }
+  ],
+  "swipe_truth": [
+    { "text": "Aufgrund des starken Regens fiel das Konzert aus.", "is_valid": true, "explanation_uk": "Правильно! «Aufgrund» вимагає родового відмінка (Genitiv): des starken Regens." },
+    { "text": "Aufgrund dem starken Regen fiel das Konzert aus.", "is_valid": false, "explanation_uk": "Пастка! Після «aufgrund» у літературній C1-нормі вживається Genitiv (des Regens), а не Dativ." },
+    { "text": "Trotz der hohen Kosten wurde das Projekt genehmigt.", "is_valid": true, "explanation_uk": "Точно! «Trotz + Genitiv» (der hohen Kosten) і правильний зворотний порядок слів." },
+    { "text": "Obwohl es regnete stark, gingen wir spazieren.", "is_valid": false, "explanation_uk": "Помилка порядку слів! «Obwohl» — підрядний сполучник, дієслово «regnete» має стояти в кінці." },
+    { "text": "Wir müssen Maßnahmen ergreifen, um Abhilfe zu schaffen.", "is_valid": true, "explanation_uk": "Чистий C1! Два усталені звороти: «Maßnahmen ergreifen» та «Abhilfe schaffen»." },
+    { "text": "Sie hat die Entscheidung getroffen, bald umzuziehen.", "is_valid": true, "explanation_uk": "Правильна колокація: «eine Entscheidung treffen» (прийняти рішення)." },
+    { "text": "Sie hat eine wichtige Entscheidung gemacht.", "is_valid": false, "explanation_uk": "Калька! У німецькій рішення не «machen», а «treffen» (eine Entscheidung treffen)." },
+    { "text": "Je mehr man übt, desto sicherer wird man.", "is_valid": true, "explanation_uk": "Бездоганно! Після «desto» одразу йде прикметник і дієслово." },
+    { "text": "Je mehr man übt, desto man wird sicherer.", "is_valid": false, "explanation_uk": "Помилка! У частині з «desto» дієслово (wird) має йти одразу після прикметника (sicherer)." },
+    { "text": "Ich verzichte auf einen weiteren Kommentar.", "is_valid": true, "explanation_uk": "Правильне керування: «verzichten auf + Akkusativ»." },
+    { "text": "Das hängt von der aktuellen Lage ab.", "is_valid": true, "explanation_uk": "Точно! «abhängen von + Dativ»." },
+    { "text": "Das hängt auf der aktuellen Lage ab.", "is_valid": false, "explanation_uk": "Неправильний прийменник! Дієслово «abhängen» завжди керує «von»." },
+    { "text": "Anstatt zu jammern, sollten wir handeln.", "is_valid": true, "explanation_uk": "Правильний інфінітивний зворот «anstatt … zu»." },
+    { "text": "Er beruft sich über die neue Vorschrift.", "is_valid": false, "explanation_uk": "Пастка! «sich berufen» вживається з «auf + Akkusativ», а не «über»." },
+    { "text": "Diese Investition steht in keinem Vergleich zum Risiko.", "is_valid": true, "explanation_uk": "Чудовий C1-зворот: «in keinem Vergleich stehen zu»." },
+    { "text": "Ich halte diese Idee für sehr vielversprechend.", "is_valid": true, "explanation_uk": "Правильно: «halten für + Akkusativ»." }
+  ],
+  "bomb_defusal": [
+    {
+      "id": "bm-1",
+      "title": "Місія 1: Рамкова конструкція",
+      "hint_uk": "Переріж 3 дроти у порядку правильного речення: «Щоб уникнути помилок…» (1 дріт зайвий!)",
+      "wires": [
+        { "color": "blue", "label": "Um Fehler", "order": 1 },
+        { "color": "red", "label": "zu vermeiden", "order": 2 },
+        { "color": "green", "label": "prüfen wir alles.", "order": 3 },
+        { "color": "gold", "label": "damit Fehler", "order": 0 }
+      ]
+    },
+    {
+      "id": "bm-2",
+      "title": "Місія 2: Nomen-Verb-Verbindung",
+      "hint_uk": "Збери 3 дроти для фрази «Ми беремо це до уваги» (зайвий дріт не ріж!)",
+      "wires": [
+        { "color": "green", "label": "Wir ziehen", "order": 1 },
+        { "color": "blue", "label": "diesen Punkt", "order": 2 },
+        { "color": "gold", "label": "in Betracht.", "order": 3 },
+        { "color": "red", "label": "in Rücksicht.", "order": 0 }
+      ]
+    },
+    {
+      "id": "bm-3",
+      "title": "Місія 3: Подвійний сполучник",
+      "hint_uk": "Порядок: «Чим швидше ти реагуєш, тим краще»",
+      "wires": [
+        { "color": "gold", "label": "Je schneller", "order": 1 },
+        { "color": "red", "label": "du reagierst,", "order": 2 },
+        { "color": "blue", "label": "desto besser.", "order": 3 },
+        { "color": "green", "label": "umso mehr gut.", "order": 0 }
+      ]
+    },
+    {
+      "id": "bm-4",
+      "title": "Місія 4: Офіційна подяка",
+      "hint_uk": "Порядок: «Ми дякуємо за ваше порозуміння»",
+      "wires": [
+        { "color": "blue", "label": "Wir danken", "order": 1 },
+        { "color": "green", "label": "Ihnen herzlich", "order": 2 },
+        { "color": "red", "label": "für Ihr Verständnis.", "order": 3 },
+        { "color": "gold", "label": "über Ihr Verständnis.", "order": 0 }
+      ]
+    },
+    {
+      "id": "bm-5",
+      "title": "Місія 5: Причина в Genitiv",
+      "hint_uk": "Порядок: «З огляду на ситуацію ми діємо негайно»",
+      "wires": [
+        { "color": "red", "label": "Angesichts", "order": 1 },
+        { "color": "gold", "label": "der Lage", "order": 2 },
+        { "color": "green", "label": "handeln wir sofort.", "order": 3 },
+        { "color": "blue", "label": "dem Lage", "order": 0 }
+      ]
+    },
+    {
+      "id": "bm-6",
+      "title": "Місія 6: Пасив з модальним дієсловом",
+      "hint_uk": "Порядок: «Заявку потрібно подати вчасно»",
+      "wires": [
+        { "color": "green", "label": "Der Antrag", "order": 1 },
+        { "color": "blue", "label": "muss fristgerecht", "order": 2 },
+        { "color": "gold", "label": "eingereicht werden.", "order": 3 },
+        { "color": "red", "label": "einreichen worden.", "order": 0 }
+      ]
+    }
+  ],
+  "runner_items": [
+    { "good": "Entscheidung treffen", "bad": "Entscheidung machen", "tag_uk": "прийняти рішення" },
+    { "good": "aufgrund des Wetters", "bad": "aufgrund dem Wetter", "tag_uk": "через погоду (Gen.)" },
+    { "good": "verzichten auf", "bad": "verzichten von", "tag_uk": "відмовитися від" },
+    { "good": "Kritik üben", "bad": "Kritik machen", "tag_uk": "критикувати" },
+    { "good": "abhängen von", "bad": "abhängen auf", "tag_uk": "залежати від" },
+    { "good": "Einfluss nehmen", "bad": "Einfluss tun", "tag_uk": "впливати" },
+    { "good": "beitragen zu", "bad": "beitragen für", "tag_uk": "сприяти чомусь" },
+    { "good": "Abhilfe schaffen", "bad": "Abhilfe geben", "tag_uk": "усунути проблему" },
+    { "good": "trotz der Kälte", "bad": "trotz die Kälte", "tag_uk": "попри холод (Gen.)" },
+    { "good": "in Betracht ziehen", "bad": "in Betracht nehmen", "tag_uk": "брати до уваги" },
+    { "good": "rechnen mit", "bad": "rechnen auf", "tag_uk": "розраховувати на" },
+    { "good": "Maßnahmen ergreifen", "bad": "Maßnahmen machen", "tag_uk": "вжити заходів" }
+  ],
+  "snake_tasks": [
+    { "prompt_uk": "Знайди слово: «відповідальність»", "answer": "Verantwortung", "decoys": ["Voraussetzung", "Verzögerung"] },
+    { "prompt_uk": "Знайди слово: «тим не менш / проте»", "answer": "dennoch", "decoys": ["deshalb", "demnach"] },
+    { "prompt_uk": "Знайди слово: «стійкий / довготривалий»", "answer": "nachhaltig", "decoys": ["nachträglich", "nachlässig"] },
+    { "prompt_uk": "Знайди слово: «перевага / додана цінність»", "answer": "Mehrwert", "decoys": ["Mehraufwand", "Mittelwert"] },
+    { "prompt_uk": "Знайди слово: «зважаючи на»", "answer": "angesichts", "decoys": ["abseits", "anhand"] },
+    { "prompt_uk": "Знайди слово: «передумова»", "answer": "Voraussetzung", "decoys": ["Vorstellung", "Vorschrift"] },
+    { "prompt_uk": "Знайди слово: «досягти (консенсусу)»", "answer": "erzielen", "decoys": ["erziehen", "erzählen"] },
+    { "prompt_uk": "Знайди слово: «беззастережно / повною мірою»", "answer": "uneingeschränkt", "decoys": ["unentschlossen", "unvermeidlich"] },
+    { "prompt_uk": "Знайди слово: «попри»", "answer": "trotz", "decoys": ["während", "mittels"] },
+    { "prompt_uk": "Знайди слово: «підкреслити / виділити»", "answer": "hervorheben", "decoys": ["herabsetzen", "herstellen"] }
   ]
 }

@@ -415,6 +415,14 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertEqual(res_u["game_xp_earned"], 40)
         self.assertEqual(res_u["profile"]["game_stats"]["games_played"], 2)
 
+        for arcade_type in ("swipe", "bomb", "runner", "snake"):
+            st_a, res_a = self._post(
+                "/api/game/complete",
+                {"game_type": arcade_type, "score": 4, "max_score": 10},
+            )
+            self.assertEqual(st_a, 200)
+            self.assertGreater(res_a["game_xp_earned"], 0)
+
         status_bad, _ = self._post(
             "/api/game/complete",
             {"game_type": "unknown_game", "score": 5, "max_score": 5},

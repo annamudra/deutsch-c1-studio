@@ -33,6 +33,10 @@
 ## Завершені завдання
 
 ### UX-полірування та модуляризація
+- [x] **[TASK-053] 4 візуальні аркади: Свайп-дуель, Знешкодь бомбу, Раннер B2 → C1, Змійка-складач** (2026-12-05):
+  - Додано набори завдань `swipe_truth`, `bomb_defusal`, `runner_items`, `snake_tasks` у `core/mini_games.json`.
+  - Створено `web/arcade_games.js` (4 інтерактивні/Canvas-ігри зі звуковими ефектами Web Audio API та перемикачем звуку, підтримкою свайпів, клавіатури та мобільного керування) і інтегровано в `web/games_hub.js` (тепер 8 ігор у Ігровому центрі C1), `web/index.html`, `web/styles.css`.
+  - Розширено `/api/game/complete` у `server.py` і `web/static_backend.js` для `swipe`, `bomb`, `runner`, `snake`, оновлено `test_game_complete_awards_xp` у `tests/test_studio.py` (`30/30` OK) і перезібрано `docs/`.
 - [x] **[TASK-052] Покращення концепції Картотеки — Етап 3 (синергія з ШІ та Словничком)** (2026-12-05):
   - У тренажері карток (`web/srs_panel.js`, `web/styles.css`) додано кнопки `✏️ Правити` (відкриває `window.openCardEditModal` із `web/app.js` прямо під час вправи) та `🤖 Поясни` (відкриває ШІ-тренер через `window.openAiChatWithPrompt` у `web/ai_chat.js` із готовим розбором *B2 → C1* для активної фрази).
   - У Словничку (`web/vocab_panel.js`) поруч із `+ У картки` додано кнопку `✨ C1-картка`, яка через `window.askGeminiJson` генерує контекстне C1-речення з пропуском, перекладом і приміткою та одразу додає його в Картотеку.
