@@ -1042,8 +1042,8 @@ function renderAnalytics() {
   if (goEssaysBtn) {
     goEssaysBtn.addEventListener("click", () => {
       setActiveTab("exam");
-      const aiTabBtn = document.querySelector('[data-exam-subtab="ai"]');
-      if (aiTabBtn) aiTabBtn.click();
+      const schTabBtn = document.querySelector('[data-exam-subtab="schreiben"]');
+      if (schTabBtn) schTabBtn.click();
     });
   }
 }

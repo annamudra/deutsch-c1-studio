@@ -3555,6 +3555,81 @@ mark.vocab-ex-highlight {
   padding: 12px 0 4px;
 }
 
+.skill-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.skill-hub-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--bg-subtle, #f8fafc);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.skill-hub-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.skill-hub-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  flex: 1;
+}
+
+.skill-hub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.skill-hub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill-hub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg, #fff);
+  flex-wrap: wrap;
+}
+
+.skill-hub-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.skill-hub-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.skill-hub-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 @media (max-width: 760px) {
   html,
   body {

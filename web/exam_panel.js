@@ -1,8 +1,12 @@
-/* ---------- Exam Simulator, Task Bank & AI Prompt Bridge Module ---------- */
+/* ---------- Exam Simulator, 4 Skills Hub & AI Prompt Bridge Module ---------- */
 (function () {
-  let examSubtab = localStorage.getItem("c1_exam_subtab") || "sim";
+  const VALID_SUBTABS = ["lesen", "hoeren", "sprechen", "schreiben", "sim"];
+  let savedSubtab = localStorage.getItem("c1_exam_subtab") || "lesen";
+  if (savedSubtab === "ai") savedSubtab = "schreiben";
+  let examSubtab = VALID_SUBTABS.includes(savedSubtab) ? savedSubtab : "lesen";
   let promptTaskType = "schreiben";
   let taskBankFilter = "all";
+  let lesenFilter = "all";
 
   let timerInterval = null;
   let timerTotalSeconds = 0;
@@ -12,17 +16,24 @@
   let timerSectionTitle = "";
 
   function setExamSubtab(subtab) {
-    examSubtab = subtab === "ai" ? "ai" : "sim";
+    const normalized = subtab === "ai" ? "schreiben" : subtab;
+    examSubtab = VALID_SUBTABS.includes(normalized) ? normalized : "lesen";
     localStorage.setItem("c1_exam_subtab", examSubtab);
 
     document.querySelectorAll("[data-exam-subtab]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.examSubtab === examSubtab);
     });
 
-    const simEl = document.getElementById("examSimLayout");
-    const aiEl = document.getElementById("examAiLayout");
-    if (simEl) simEl.hidden = examSubtab !== "sim";
-    if (aiEl) aiEl.hidden = examSubtab !== "ai";
+    const layouts = {
+      lesen: document.getElementById("examLesenLayout"),
+      hoeren: document.getElementById("examHoerenLayout"),
+      sprechen: document.getElementById("examSprechenLayout"),
+      schreiben: document.getElementById("examSchreibenLayout"),
+      sim: document.getElementById("examSimLayout"),
+    };
+    Object.entries(layouts).forEach(([key, el]) => {
+      if (el) el.hidden = key !== examSubtab;
+    });
   }
 
   function formatClock(totalSeconds) {
@@ -225,18 +236,7 @@
     }
   }
 
-  function renderTaskBank() {
-    const mod = activeModule();
-    if (!mod) return;
-
-    const titleEl = document.getElementById("taskBankModuleName");
-    if (titleEl) titleEl.textContent = moduleShortLabel(mod.id);
-
-    const tasks = (mod.sample_tasks || []).filter((t) =>
-      taskBankFilter === "all" ? true : t.prompt_mode === taskBankFilter
-    );
-
-    const grid = document.getElementById("taskBankGrid");
+  function renderTaskCardsInto(grid, tasks, mod) {
     if (!grid) return;
 
     if (tasks.length === 0) {
@@ -305,7 +305,7 @@
         const draftEl = document.getElementById("userDraftInput");
         draftEl.value = draftTemplate;
         renderPromptPreview();
-        setExamSubtab("ai");
+        setExamSubtab("schreiben");
         draftEl.scrollIntoView({ behavior: "smooth", block: "center" });
         draftEl.focus();
         showToast("⚡ Тему підставлено в ШІ-тренер!", "green");
@@ -332,7 +332,204 @@
     });
   }
 
+  function renderTaskBank() {
+    const mod = activeModule();
+    if (!mod) return;
+
+    const label = moduleShortLabel(mod.id);
+    const titleEl = document.getElementById("taskBankModuleName");
+    if (titleEl) titleEl.textContent = label;
+    const schTitleEl = document.getElementById("schreibenModuleName");
+    if (schTitleEl) schTitleEl.textContent = label;
+
+    const allTasks = mod.sample_tasks || [];
+    const filteredTasks = allTasks.filter((t) =>
+      taskBankFilter === "all" ? true : t.prompt_mode === taskBankFilter
+    );
+
+    renderTaskCardsInto(document.getElementById("taskBankGrid"), filteredTasks, mod);
+    renderTaskCardsInto(
+      document.getElementById("examSprechenGrid"),
+      allTasks.filter((t) => t.prompt_mode === "sprechen"),
+      mod
+    );
+    renderTaskCardsInto(
+      document.getElementById("examSchreibenGrid"),
+      allTasks.filter((t) => t.prompt_mode !== "sprechen"),
+      mod
+    );
+  }
+
+  function renderLesenHub() {
+    const profile = (state && state.profile) || {};
+    const readings = (state && state.reading_texts) || [];
+    const examReadings = (state && state.exam_reading) || [];
+    const sprach = (state && state.sprachbausteine) || [];
+
+    const doneReadings = new Set(profile.completed_readings || []);
+    const doneExamReadings = new Set(profile.completed_exam_readings || []);
+    const doneSprach = new Set(profile.completed_sprachbausteine || []);
+
+    const rCount = document.getElementById("examHubReadingCount");
+    if (rCount) rCount.textContent = `${doneReadings.size} / ${readings.length}`;
+    const erCount = document.getElementById("examHubExamReadingCount");
+    if (erCount) erCount.textContent = `${doneExamReadings.size} / ${examReadings.length}`;
+    const spCount = document.getElementById("examHubSprachCount");
+    if (spCount) spCount.textContent = `${doneSprach.size} / ${sprach.length}`;
+
+    const totalDone = doneReadings.size + doneExamReadings.size + doneSprach.size;
+    const totalAll = readings.length + examReadings.length + sprach.length;
+    const badge = document.getElementById("examLesenProgressBadge");
+    if (badge) badge.textContent = `${totalDone} / ${totalAll} виконано`;
+
+    const listEl = document.getElementById("examLesenList");
+    if (!listEl) return;
+
+    const items = [];
+    if (lesenFilter === "all" || lesenFilter === "reading") {
+      readings.forEach((item) => {
+        items.push({
+          kind: "reading",
+          badge: "📖 i+1",
+          badgeClass: "green",
+          title: item.title,
+          meta: item.topic || item.level || "C1",
+          done: doneReadings.has(item.id),
+        });
+      });
+    }
+    if (lesenFilter === "all" || lesenFilter === "exam_reading") {
+      examReadings.forEach((item) => {
+        items.push({
+          kind: "exam_reading",
+          badge: "📰 Leseverstehen",
+          badgeClass: "blue",
+          title: item.title,
+          meta: `${(item.exam || "").toUpperCase()} • ${item.duration_min || 15} хв`,
+          done: doneExamReadings.has(item.id),
+        });
+      });
+    }
+    if (lesenFilter === "all" || lesenFilter === "sprachbausteine") {
+      sprach.forEach((item) => {
+        items.push({
+          kind: "sprachbausteine",
+          badge: "🧩 Sprachbausteine",
+          badgeClass: "purple",
+          title: item.title,
+          meta: `${(item.exam || "").toUpperCase()} • ${(item.gaps || []).length} пропусків`,
+          done: doneSprach.has(item.id),
+        });
+      });
+    }
+
+    if (items.length === 0) {
+      listEl.innerHTML = `<p class="muted">Немає вправ для цього фільтра.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = items
+      .map(
+        (it) => `
+        <div class="skill-hub-row">
+          <div class="skill-hub-row-main">
+            <div class="skill-hub-row-meta">
+              <span class="pill ${it.badgeClass}">${it.badge}</span>
+              <span class="muted" style="font-size:0.84rem;">${escapeHtml(it.meta)}</span>
+              ${it.done ? `<span class="pill green">✓ Пройдено</span>` : ""}
+            </div>
+            <strong>${escapeHtml(it.title)}</strong>
+          </div>
+          <div class="skill-hub-row-actions">
+            <button type="button" class="btn secondary sm" data-open-lesen-kind="${it.kind}">Відкрити →</button>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    listEl.querySelectorAll("[data-open-lesen-kind]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const kind = btn.dataset.openLesenKind;
+        if (kind === "reading" && typeof window.openReadingModal === "function") {
+          window.openReadingModal();
+        } else if (kind === "exam_reading" && typeof window.openExamReadingModal === "function") {
+          window.openExamReadingModal();
+        } else if (kind === "sprachbausteine" && typeof window.openSprachbausteineModal === "function") {
+          window.openSprachbausteineModal();
+        }
+      });
+    });
+  }
+
+  function renderHoerenHub() {
+    const profile = (state && state.profile) || {};
+    const tracks = (state && state.listening_tasks) || [];
+    const done = new Set(profile.completed_listenings || []);
+
+    const badge = document.getElementById("examHoerenProgressBadge");
+    if (badge) badge.textContent = `${done.size} / ${tracks.length} пройдено`;
+
+    const listEl = document.getElementById("examHoerenList");
+    if (!listEl) return;
+
+    if (tracks.length === 0) {
+      listEl.innerHTML = `<p class="muted">Аудіо-треків поки немає.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = tracks
+      .map(
+        (tr) => `
+        <div class="skill-hub-row">
+          <div class="skill-hub-row-main">
+            <div class="skill-hub-row-meta">
+              <span class="pill blue">🎧 ${escapeHtml(tr.format || "Hören C1")}</span>
+              <span class="muted" style="font-size:0.84rem;">${escapeHtml(
+                (tr.exam || "C1").toUpperCase()
+              )} • ${(tr.questions || []).length} питань</span>
+              ${done.has(tr.id) ? `<span class="pill green">✓ Пройдено</span>` : ""}
+            </div>
+            <strong>${escapeHtml(tr.title)}</strong>
+          </div>
+          <div class="skill-hub-row-actions">
+            <button type="button" class="btn blue sm" data-open-hoeren-modal="1">Слухати →</button>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    listEl.querySelectorAll("[data-open-hoeren-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (typeof window.openListeningModal === "function") {
+          window.openListeningModal();
+        }
+      });
+    });
+  }
+
   function renderExamPanel() {
+    setExamSubtab(examSubtab);
+    renderExamSections();
+    renderTaskBank();
+    renderLesenHub();
+    renderHoerenHub();
+    renderPromptPreview();
+  }
+
+  function initExamPanel() {
+    document.querySelectorAll("[data-exam-subtab]").forEach((btn) => {
+      btn.addEventListener("click", () => setExamSubtab(btn.dataset.examSubtab));
+    });
+
+    const iPlusBtn = document.getElementById("openExamIPlusReadingBtn");
+    if (iPlusBtn) {
+      iPlusBtn.addEventListener("click", () => {
+        if (typeof window.openReadingModal === "function") window.openReadingModal();
+      });
+    }
+
     const sbBtn = document.getElementById("openSprachbausteineBtn");
     if (sbBtn) {
       sbBtn.addEventListener("click", () => {
@@ -351,15 +548,56 @@
       });
     }
 
-    setExamSubtab(examSubtab);
-    renderExamSections();
-    renderTaskBank();
-    renderPromptPreview();
-  }
+    const listenBtn = document.getElementById("openExamListeningBtn");
+    if (listenBtn) {
+      listenBtn.addEventListener("click", () => {
+        if (typeof window.openListeningModal === "function") {
+          window.openListeningModal();
+        }
+      });
+    }
 
-  function initExamPanel() {
-    document.querySelectorAll("[data-exam-subtab]").forEach((btn) => {
-      btn.addEventListener("click", () => setExamSubtab(btn.dataset.examSubtab));
+    const aiListenBtn = document.getElementById("examAiGenerateListeningBtn");
+    if (aiListenBtn) {
+      aiListenBtn.addEventListener("click", async () => {
+        if (typeof window.generateAiListeningTrack !== "function") return;
+        const orig = aiListenBtn.textContent;
+        aiListenBtn.disabled = true;
+        aiListenBtn.textContent = "⏳ Генерую...";
+        try {
+          await window.generateAiListeningTrack();
+          renderHoerenHub();
+          showToast("🎧 Нове аудіо додано до списку!", "green");
+        } catch (err) {
+          const msg =
+            typeof window.friendlyGeminiError === "function"
+              ? window.friendlyGeminiError(err)
+              : err.message;
+          showToast(msg, "red");
+        } finally {
+          aiListenBtn.disabled = false;
+          aiListenBtn.textContent = orig;
+        }
+      });
+    }
+
+    const aiSpeakBtn = document.getElementById("openAiSpeakingFromExamBtn");
+    if (aiSpeakBtn) {
+      aiSpeakBtn.addEventListener("click", () => {
+        if (typeof window.openAiChat === "function") {
+          window.openAiChat("sprechen");
+        }
+      });
+    }
+
+    document.querySelectorAll("#examLesenFilters .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        lesenFilter = pill.dataset.lesenFilter;
+        document
+          .querySelectorAll("#examLesenFilters .filter-pill")
+          .forEach((p) => p.classList.toggle("active", p === pill));
+        renderLesenHub();
+      });
     });
 
     document.getElementById("timerToggleBtn").addEventListener("click", () => {

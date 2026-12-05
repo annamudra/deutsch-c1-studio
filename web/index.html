@@ -306,65 +306,131 @@
       </div>
 
       <div class="vault-subtabs-bar exam-subtabs-bar">
-        <button type="button" class="mode-pill active" data-exam-subtab="sim">
-          ⏱️ Симулятор і теми
+        <button type="button" class="mode-pill active" data-exam-subtab="lesen">
+          📖 Lesen
         </button>
-        <button type="button" class="mode-pill" data-exam-subtab="ai">
-          ✍️ Есеї і ШІ-місток
+        <button type="button" class="mode-pill" data-exam-subtab="hoeren">
+          🎧 Hören
         </button>
-        <div class="exam-quick-tools" style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn secondary sm" id="openExamReadingBtn">📰 Leseverstehen</button>
-          <button type="button" class="btn blue sm" id="openSprachbausteineBtn">🧩 Sprachbausteine</button>
-        </div>
+        <button type="button" class="mode-pill" data-exam-subtab="sprechen">
+          🎙️ Sprechen
+        </button>
+        <button type="button" class="mode-pill" data-exam-subtab="schreiben">
+          ✍️ Schreiben
+        </button>
+        <button type="button" class="mode-pill" data-exam-subtab="sim">
+          ⏱️ Симулятор
+        </button>
       </div>
 
-      <div id="examSimLayout" class="exam-subtab-layout">
-        <!-- Timer & Sections -->
-        <article class="card timer-card">
+      <!-- SUBTAB 1: LESEN -->
+      <div id="examLesenLayout" class="exam-subtab-layout">
+        <article class="card">
           <div class="card-header">
             <div>
-              <h2>Таймер іспиту</h2>
-              <p class="muted">Обери секцію нижче для тренування темпу</p>
+              <h2>📖 Lesen та Sprachbausteine C1</h2>
+              <p class="muted">Читання текстів i+1, екзаменаційні тести Leseverstehen і граматичні пропуски</p>
             </div>
+            <span class="pill blue" id="examLesenProgressBadge">0 виконано</span>
           </div>
 
-          <div class="timer-console" id="timerConsole">
-            <div class="timer-meta-row">
-              <span class="timer-active-label" id="timerSectionLabel">Обери секцію екзамену</span>
-              <span class="pill neutral" id="timerStatusBadge">Готовий</span>
+          <div class="skill-hub-grid">
+            <div class="skill-hub-card">
+              <div class="skill-hub-head">
+                <span class="pill green">i+1 Тексти</span>
+                <strong id="examHubReadingCount">0 / 0</strong>
+              </div>
+              <h3>Читання з перекладом</h3>
+              <p class="muted">Автентичні статті C1 з клікабельним перекладом слів у Словничок.</p>
+              <button type="button" class="btn green sm" id="openExamIPlusReadingBtn">📖 Відкрити читання</button>
             </div>
-            <div class="timer-digits" id="timerDisplay">00:00</div>
-            <div class="progress-track">
-              <div class="progress-fill blue" id="timerProgressBar" style="width: 100%"></div>
+
+            <div class="skill-hub-card">
+              <div class="skill-hub-head">
+                <span class="pill blue">Екзамен</span>
+                <strong id="examHubExamReadingCount">0 / 0</strong>
+              </div>
+              <h3>Leseverstehen C1</h3>
+              <p class="muted">Формат Richtig / Falsch / Nicht im Text і ділові інструкції з таймером.</p>
+              <button type="button" class="btn blue sm" id="openExamReadingBtn">📰 Відкрити Leseverstehen</button>
             </div>
-            <div class="timer-controls">
-              <button type="button" id="timerToggleBtn" class="btn green" disabled>▶ Старт</button>
-              <button type="button" id="timerResetBtn" class="btn secondary" disabled>↺ Скинути</button>
-              <button type="button" id="timerPlus5Btn" class="btn secondary" disabled>+5 хв</button>
+
+            <div class="skill-hub-card">
+              <div class="skill-hub-head">
+                <span class="pill purple">Lückentext</span>
+                <strong id="examHubSprachCount">0 / 0</strong>
+              </div>
+              <h3>Sprachbausteine C1</h3>
+              <p class="muted">Відпрацювання конекторів, прийменників і граматики у зв'язному тексті.</p>
+              <button type="button" class="btn purple sm" id="openSprachbausteineBtn">🧩 Відкрити Sprachbausteine</button>
             </div>
           </div>
-
-          <div id="sectionsList" class="sections-list"></div>
         </article>
 
-        <article class="card task-bank-card">
+        <article class="card">
           <div class="card-header">
             <div>
-              <h2>Банк тем (<span id="taskBankModuleName">Goethe C1</span>)</h2>
-              <p class="muted">Обери тему — вона підставиться у ШІ-тренер і таймер</p>
+              <h3>Доступні матеріали для читання</h3>
+              <p class="muted">Натисни на будь-яку вправу, щоб одразу відкрити її в тренажері</p>
             </div>
-            <div class="filter-pills" id="taskBankFilters">
-              <button type="button" class="filter-pill active" data-task-filter="all">Усі</button>
-              <button type="button" class="filter-pill" data-task-filter="schreiben">✍️ Schreiben</button>
-              <button type="button" class="filter-pill" data-task-filter="sprechen">🎙️ Sprechen</button>
+            <div class="filter-pills" id="examLesenFilters">
+              <button type="button" class="filter-pill active" data-lesen-filter="all">Усі</button>
+              <button type="button" class="filter-pill" data-lesen-filter="reading">📖 i+1</button>
+              <button type="button" class="filter-pill" data-lesen-filter="exam_reading">📰 Leseverstehen</button>
+              <button type="button" class="filter-pill" data-lesen-filter="sprachbausteine">🧩 Sprachbausteine</button>
+            </div>
+          </div>
+          <div id="examLesenList" class="skill-hub-list"></div>
+        </article>
+      </div>
+
+      <!-- SUBTAB 2: HÖREN -->
+      <div id="examHoerenLayout" class="exam-subtab-layout" hidden>
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>🎧 Hören C1 (Аудіювання)</h2>
+              <p class="muted">Озвучка de-DE у різних темпах, транскрипт із підказками та тестові питання</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <span class="pill blue" id="examHoerenProgressBadge">0 / 0 пройдено</span>
+              <button type="button" class="btn blue sm" id="openExamListeningBtn">🎧 Відкрити тренажер</button>
+              <button type="button" class="btn purple sm" id="examAiGenerateListeningBtn">✨ Нове аудіо з ШІ</button>
+            </div>
+          </div>
+          <div id="examHoerenList" class="skill-hub-list"></div>
+        </article>
+      </div>
+
+      <!-- SUBTAB 3: SPRECHEN -->
+      <div id="examSprechenLayout" class="exam-subtab-layout" hidden>
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>🎙️ Sprechen C1 (Говоріння)</h2>
+              <p class="muted">Монолог, дискусія та презентація: таймер підготовки, Redemittel і спаринг з ШІ</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" id="openSpeakingExamsBtn" class="btn gold sm">🎙️ Тренажер Sprechen</button>
+              <button type="button" id="openAiSpeakingFromExamBtn" class="btn purple sm">🤖 Живий ШІ-екзаменатор</button>
             </div>
           </div>
-          <div id="taskBankGrid" class="task-bank-grid"></div>
+          <div id="examSprechenGrid" class="task-bank-grid"></div>
         </article>
       </div>
 
-      <div id="examAiLayout" class="exam-subtab-layout" hidden>
+      <!-- SUBTAB 4: SCHREIBEN -->
+      <div id="examSchreibenLayout" class="exam-subtab-layout" hidden>
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>✍️ Теми Schreiben (<span id="schreibenModuleName">Goethe C1</span>)</h2>
+              <p class="muted">Обери тему — вона підставиться у ШІ-тренер нижче або запустить таймер</p>
+            </div>
+          </div>
+          <div id="examSchreibenGrid" class="task-bank-grid"></div>
+        </article>
+
         <!-- Gemini Pro Prompt Bridge -->
         <article class="card prompt-card">
           <div class="card-header">
@@ -471,6 +537,52 @@
               <div id="essayHistoryList" class="essay-history-list"></div>
             </div>
           </div>
+        </article>
+      </div>
+
+      <!-- SUBTAB 5: SIMULATOR -->
+      <div id="examSimLayout" class="exam-subtab-layout" hidden>
+        <!-- Timer & Sections -->
+        <article class="card timer-card">
+          <div class="card-header">
+            <div>
+              <h2>Таймер іспиту</h2>
+              <p class="muted">Обери секцію нижче для тренування темпу</p>
+            </div>
+          </div>
+
+          <div class="timer-console" id="timerConsole">
+            <div class="timer-meta-row">
+              <span class="timer-active-label" id="timerSectionLabel">Обери секцію екзамену</span>
+              <span class="pill neutral" id="timerStatusBadge">Готовий</span>
+            </div>
+            <div class="timer-digits" id="timerDisplay">00:00</div>
+            <div class="progress-track">
+              <div class="progress-fill blue" id="timerProgressBar" style="width: 100%"></div>
+            </div>
+            <div class="timer-controls">
+              <button type="button" id="timerToggleBtn" class="btn green" disabled>▶ Старт</button>
+              <button type="button" id="timerResetBtn" class="btn secondary" disabled>↺ Скинути</button>
+              <button type="button" id="timerPlus5Btn" class="btn secondary" disabled>+5 хв</button>
+            </div>
+          </div>
+
+          <div id="sectionsList" class="sections-list"></div>
+        </article>
+
+        <article class="card task-bank-card">
+          <div class="card-header">
+            <div>
+              <h2>Увесь банк тем (<span id="taskBankModuleName">Goethe C1</span>)</h2>
+              <p class="muted">Обери тему — вона підставиться у ШІ-тренер і таймер</p>
+            </div>
+            <div class="filter-pills" id="taskBankFilters">
+              <button type="button" class="filter-pill active" data-task-filter="all">Усі</button>
+              <button type="button" class="filter-pill" data-task-filter="schreiben">✍️ Schreiben</button>
+              <button type="button" class="filter-pill" data-task-filter="sprechen">🎙️ Sprechen</button>
+            </div>
+          </div>
+          <div id="taskBankGrid" class="task-bank-grid"></div>
         </article>
       </div>
     </section>
