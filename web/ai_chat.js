@@ -7,7 +7,12 @@
   const MODE_STORAGE_KEY = "c1_ai_chat_mode";
   const AUTO_SPEAK_KEY = "c1_ai_auto_speak";
   const MAX_HISTORY = 30;
-  const DEFAULT_MODEL = "gemini-2.5-flash";
+  const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+  const DEPRECATED_MODELS = new Set([
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+    "gemini-2.5-pro",
+  ]);
 
   const MODE_CONFIG = {
     dialog: {
@@ -60,7 +65,12 @@
   }
 
   function getModel() {
-    return localStorage.getItem(MODEL_STORAGE_KEY) || DEFAULT_MODEL;
+    const saved = localStorage.getItem(MODEL_STORAGE_KEY);
+    if (!saved || DEPRECATED_MODELS.has(saved)) {
+      if (saved) localStorage.setItem(MODEL_STORAGE_KEY, DEFAULT_MODEL);
+      return DEFAULT_MODEL;
+    }
+    return saved;
   }
 
   function saveModel(model) {
