@@ -1022,7 +1022,7 @@ function renderAnalytics() {
   const p = state.profile || {};
   const modulesProgress = [
     {
-      label: "📖 Читання i+1",
+      label: "📖 Читання B2+/C1",
       done: (p.completed_readings || []).length,
       total: ((state.reading_texts && state.reading_texts.texts) || []).length,
     },

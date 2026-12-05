@@ -390,7 +390,7 @@
       readings.forEach((item) => {
         items.push({
           kind: "reading",
-          badge: "📖 i+1",
+          badge: "📖 Тексти B2+/C1",
           badgeClass: "green",
           title: item.title,
           meta: item.topic || item.level || "C1",
