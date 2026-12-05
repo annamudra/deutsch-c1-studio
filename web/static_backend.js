@@ -269,7 +269,7 @@
 
   async function loadSeed() {
     if (!seedCache) {
-      const res = await fetch("static_data.json");
+      const res = await fetch("static_data.json", { cache: "no-store" });
       seedCache = await res.json();
     }
     return seedCache;

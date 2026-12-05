@@ -367,6 +367,10 @@
   function startUpgrade() {
     const mg = getMiniGames();
     const raw = Array.isArray(mg.style_upgrade) ? mg.style_upgrade : [];
+    if (raw.length === 0) {
+      showToast("Завдання ще не завантажились. Натисни Cmd + Shift + R!", "gold");
+      return;
+    }
     upgradeRound = shuffle(raw).slice(0, 5).map((item) => {
       const tagged = item.options.map((text, idx) => ({
         text,
@@ -563,6 +567,10 @@
   function startBuilder() {
     const mg = getMiniGames();
     const raw = Array.isArray(mg.sentence_builder) ? mg.sentence_builder : [];
+    if (raw.length === 0) {
+      showToast("Завдання ще не завантажились. Натисни Cmd + Shift + R!", "gold");
+      return;
+    }
     builderRound = shuffle(raw).slice(0, 5);
     builderIdx = 0;
     builderCorrect = 0;
