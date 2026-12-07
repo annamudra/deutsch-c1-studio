@@ -40,6 +40,7 @@ function buildTestSeed() {
     exam_reading: loadJson("core/exam_reading.json"),
     quests: loadJson("core/quests.json"),
     mini_games: loadJson("core/mini_games.json"),
+    umformung: loadJson("core/umformung.json"),
     srs: loadJson("core/srs_cards.json"),
     vocab: loadJson("core/vocab.json"),
     modules: [
@@ -89,10 +90,12 @@ test("Profile update sets settings_updated_at and clamps daily_xp_goal", async (
     daily_xp_goal: 100,
     habit_reminder_time: "20:30",
     habit_reminder_enabled: true,
+    exam_date: "2027-03-15",
   });
   assert.strictEqual(st.profile.name, "Anna");
   assert.strictEqual(st.profile.daily_xp_goal, 100);
   assert.strictEqual(st.profile.habit_reminder_time, "20:30");
+  assert.strictEqual(st.profile.exam_date, "2027-03-15");
   assert.ok(st.profile.settings_updated_at);
 });
 
@@ -175,6 +178,23 @@ test("All completion endpoints (reading, listening, sprachbausteine, exam_readin
   assert.ok(g1.game_xp_earned > 0);
   assert.strictEqual(g1.profile.game_stats.games_played, 1);
 
+  const sp1 = await sb.handlePost("/api/speaking/complete", {
+    task_id: "goethe_sprechen_vortrag",
+    word_count: 95,
+    used_redemittel_count: 2,
+    ai_score_pct: 85,
+  });
+  assert.ok(sp1.speaking_xp_earned >= 42);
+  assert.ok(sp1.profile.completed_speakings.includes("goethe_sprechen_vortrag"));
+  const sp2 = await sb.handlePost("/api/speaking/complete", { task_id: "goethe_sprechen_vortrag" });
+  assert.strictEqual(sp2.speaking_xp_earned, 0);
+
+  const u1 = await sb.handlePost("/api/umformung/complete", { item_id: "umf-01" });
+  assert.ok(u1.umformung_xp_earned > 0);
+  assert.ok(u1.profile.completed_umformung.includes("umf-01"));
+  const u2 = await sb.handlePost("/api/umformung/complete", { item_id: "umf-01" });
+  assert.strictEqual(u2.umformung_xp_earned, 0);
+
   const es1 = await sb.handlePost("/api/essays/add", {
     topic_title: "Homeoffice",
     text: "Ein ausführlicher C1-Text über flexible Arbeitsmodelle.",
@@ -203,6 +223,7 @@ test("Backup restore validates schema and restores full user state", async () =>
     srs: { cards: init.srs.cards },
     vocab: { words: [{ id: "v-1", word: "der Meilenstein", translation_uk: "віха", level: "C1", status: "learning" }] },
     essays: { entries: [{ id: "e-1", topic_title: "Test", text: "Hallo", total_score: 18 }] },
+    ai_generated: { umformung: [{ id: "ai-umf-1", source_b2: "Weil...", answer: "Aufgrund..." }] },
   };
   const restored = await sb.handlePost("/api/backup/restore", backup);
   assert.strictEqual(restored.profile.name, "Restored");
@@ -210,6 +231,7 @@ test("Backup restore validates schema and restores full user state", async () =>
   assert.strictEqual(restored.progress.active_module, "dtb_c1_beruf");
   assert.strictEqual(restored.vocab.words.length, 1);
   assert.strictEqual(restored.essays.entries.length, 1);
+  assert.strictEqual(restored.ai_generated.umformung.length, 1);
   assert.ok(restored.profile.full_reset_at);
 });
 

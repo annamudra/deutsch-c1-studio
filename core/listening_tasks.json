@@ -465,6 +465,159 @@
           "explanation_uk": "В останньому реченні: «denn Algorithmen erkennen weder Ironie noch komplexe lokale Zusammenhänge zuverlässig»."
         }
       ]
+    },
+    {
+      "id": "ht-09",
+      "module": "dtb_c1_beruf",
+      "level": "C1",
+      "task_type": "phone_note",
+      "time_minutes": 5,
+      "format_label": "DTB C1 · Hören und Schreiben (Нотатка 5 хв)",
+      "title": "Telefonnotiz: Geänderter Liefertermin & Rückrufbitte",
+      "speaker_hint": "Формат DTB C1 Hören und Schreiben: прослухай голосове повідомлення (1–2 рази) й за 5 хвилин зафіксуй структуровану телефонну нотатку для керівниці відділу пані Бергер.",
+      "script": "Guten Tag, hier spricht Markus Weber von der Firma Nordlogistik GmbH. Es geht um Ihren Auftrag mit der Nummer vier-acht-zwei-neun für die Messeausstattung in Hannover. Leider ist bei unserem Zulieferer ein Kühltransporter ausgefallen, weshalb wir die Lieferung nicht wie vereinbart am Dienstagvormittag, sondern erst am Mittwoch, den vierzehnten Mai, gegen dreizehn Uhr anliefern können. Falls dieser Termin für Ihren Aufbau zu spät ist, könnten wir vorab bereits die Hälfte der Displays per Expresskurier schicken. Bitte richten Sie Frau Berger aus, dass sie mich noch heute bis spätestens siebzehn Uhr dreißig unter der Durchwahl null-vier-null, acht-sieben-zwei-eins-neun zurückrufen möchte, damit wir die Expresslösung rechtzeitig auslösen können. Vielen Dank und auf Wiederhören.",
+      "key_phrases": [
+        {
+          "word": "etwas ausrichten",
+          "translation_uk": "передати комусь повідомлення / доручення",
+          "note": "обов'язкове дієслово для телефонних нотаток DTB C1"
+        },
+        {
+          "word": "vorab per Expresskurier",
+          "translation_uk": "попередньо експрес-кур'єром",
+          "note": "ділова логістична лексика"
+        },
+        {
+          "word": "unter der Durchwahl",
+          "translation_uk": "за внутрішнім/прямим номером",
+          "note": "стандартний телефонний зворот"
+        }
+      ],
+      "note_fields": [
+        {
+          "id": "caller",
+          "label_uk": "1. Від кого дзвінок (Ім'я, фірма, номер)",
+          "placeholder_de": "z. B. Markus Weber, Nordlogistik GmbH, Tel. 040 87219",
+          "keywords": [
+            ["weber"],
+            ["nordlogistik"],
+            ["87219", "040", "acht"]
+          ],
+          "model_answer": "Markus Weber, Nordlogistik GmbH (Tel.: 040 87219)",
+          "explanation_uk": "Потрібно зафіксувати прізвище (Weber), компанію (Nordlogistik) та зворотний номер (040 87219)."
+        },
+        {
+          "id": "subject",
+          "label_uk": "2. Тема / Номер замовлення",
+          "placeholder_de": "z. B. Auftrag 4829, Messeausstattung Hannover",
+          "keywords": [
+            ["4829", "vier"],
+            ["messe", "hannover", "lieferung", "auftrag"]
+          ],
+          "model_answer": "Auftrag Nr. 4829 (Messeausstattung Hannover) – Lieferverzögerung",
+          "explanation_uk": "Обов'язково вказати номер замовлення (4829) та предмет поставки (Messeausstattung / Hannover)."
+        },
+        {
+          "id": "details",
+          "label_uk": "3. Ключові деталі (причина, новий термін, альтернатива)",
+          "placeholder_de": "z. B. Fahrzeugausfall; Lieferung erst Mi., 14. Mai, ca. 13 Uhr; Alternative: Hälfte vorab per Express",
+          "keywords": [
+            ["mittwoch", "14.", "14 ", "vierzehnten"],
+            ["13", "dreizehn"],
+            ["express", "hälfte", "vorab"]
+          ],
+          "model_answer": "Wegen Fahrzeugausfalls verschiebt sich die Lieferung von Dienstag auf Mittwoch, 14. Mai, ca. 13:00 Uhr. Alternativ: Vorablieferung der Hälfte der Displays per Expresskurier möglich.",
+          "explanation_uk": "Важливі факти: перенесення на середу 14 травня близько 13:00 та альтернатива — половина стендів завчасно експрес-кур'єром."
+        },
+        {
+          "id": "action_required",
+          "label_uk": "4. Що потрібно зробити / дедлайн",
+          "placeholder_de": "z. B. Rückruf durch Frau Berger noch heute bis 17:30 Uhr",
+          "keywords": [
+            ["berger"],
+            ["rückruf", "zurückrufen", "anrufen"],
+            ["17:30", "17.30", "17 uhr 30", "siebzehn"]
+          ],
+          "model_answer": "Frau Berger soll Herrn Weber noch heute bis spätestens 17:30 Uhr zurückrufen, um ggf. den Expresskurier zu veranlassen.",
+          "explanation_uk": "Ключова дія: пані Бергер має передзвонити ще сьогодні до 17:30."
+        }
+      ]
+    },
+    {
+      "id": "ht-10",
+      "module": "dtb_c1_beruf",
+      "level": "C1",
+      "task_type": "phone_note",
+      "time_minutes": 5,
+      "format_label": "DTB C1 · Hören und Schreiben (Нотатка 5 хв)",
+      "title": "Telefonnotiz: Verlegung eines Kundentermins & Raumänderung",
+      "speaker_hint": "Формат DTB C1 Hören und Schreiben: зафіксуй усі деталі повідомлення від партнерки для колеги пана Шульца за 5 хвилин.",
+      "script": "Hallo, hier ist Elena Kovacs von der Agentur Medienwerk in Frankfurt. Ich wollte Herrn Schulz eigentlich persönlich erreichen, aber sein Anschluss ist besetzt. Es betrifft unsere morgige Vertragsbesprechung um zehn Uhr. Da sich mein Zug aus Frankfurt voraussichtlich um eine Stunde verspätet, schlage ich vor, das Treffen auf elf Uhr dreißig zu verschieben. Außerdem bringt unser technischer Leiter, Herr Dr. Klein, eine Präsentation mit, weshalb wir unbedingt einen Beamer und ein stabiles Gäste-WLAN benötigen. Könnten Sie Herrn Schulz bitten, mir bis heute Abend per E-Mail an kovacs@medienwerk.de kurz zu bestätigen, ob elf Uhr dreißig und ein größerer Konferenzraum machbar sind? Herzlichen Dank!",
+      "key_phrases": [
+        {
+          "word": "der Anschluss ist besetzt",
+          "translation_uk": "лінія зайнята",
+          "note": "типовий офісний вираз"
+        },
+        {
+          "word": "voraussichtlich",
+          "translation_uk": "ймовірно, за прогнозом",
+          "note": "обов'язковий діловий прислівник C1"
+        },
+        {
+          "word": "kurz bestätigen, ob ... machbar ist",
+          "translation_uk": "коротко підтвердити, чи можливо...",
+          "note": "ввічливий діловий зворот"
+        }
+      ],
+      "note_fields": [
+        {
+          "id": "caller",
+          "label_uk": "1. Від кого дзвінок (Ім'я, компанія, контакт)",
+          "placeholder_de": "z. B. Elena Kovacs, Medienwerk Frankfurt, kovacs@medienwerk.de",
+          "keywords": [
+            ["kovacs"],
+            ["medienwerk"],
+            ["kovacs@medienwerk", "e-mail", "email", "mail"]
+          ],
+          "model_answer": "Elena Kovacs, Agentur Medienwerk (Frankfurt), E-Mail: kovacs@medienwerk.de",
+          "explanation_uk": "Потрібно зафіксувати ім'я (Kovacs), агенцію (Medienwerk) та канал зв'язку (kovacs@medienwerk.de)."
+        },
+        {
+          "id": "subject",
+          "label_uk": "2. Тема повідомлення",
+          "placeholder_de": "z. B. Verschiebung der morgigen Vertragsbesprechung",
+          "keywords": [
+            ["vertragsbesprechung", "besprechung", "treffen", "termin"]
+          ],
+          "model_answer": "Morgige Vertragsbesprechung – Terminverschiebung und Raumbedarf",
+          "explanation_uk": "Ідеться про завтрашнє обговорення договору (Vertragsbesprechung)."
+        },
+        {
+          "id": "details",
+          "label_uk": "3. Новий час та технічні вимоги",
+          "placeholder_de": "z. B. Zugverspätung → neu 11:30 Uhr; Dr. Klein kommt mit; Beamer & Gäste-WLAN benötigt",
+          "keywords": [
+            ["11:30", "11.30", "elf"],
+            ["klein"],
+            ["beamer", "wlan", "konferenzraum"]
+          ],
+          "model_answer": "Wegen Zugverspätung Verschiebung von 10:00 auf 11:30 Uhr. Dr. Klein (technischer Leiter) kommt mit; größerer Konferenzraum mit Beamer und stabilem Gäste-WLAN erforderlich.",
+          "explanation_uk": "Ключові факти: новий час 11:30, присутність Dr. Klein та потреба в проекторі (Beamer), Gäste-WLAN і більшій переговорній."
+        },
+        {
+          "id": "action_required",
+          "label_uk": "4. Необхідна дія / кому передати",
+          "placeholder_de": "z. B. Herr Schulz soll bis heute Abend per E-Mail bestätigen",
+          "keywords": [
+            ["schulz"],
+            ["bestätig", "mail", "antwort"],
+            ["abend", "heute"]
+          ],
+          "model_answer": "Herr Schulz soll bis heute Abend per E-Mail an kovacs@medienwerk.de bestätigen, ob 11:30 Uhr und ein größerer Raum möglich sind.",
+          "explanation_uk": "Пан Шульц має підтвердити сьогодні до вечора листом на kovacs@medienwerk.de."
+        }
+      ]
     }
   ]
 }

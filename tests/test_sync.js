@@ -259,6 +259,43 @@ test("mergeStates preserves games, quests, exam reading, sprachbausteine, daily 
   assert.strictEqual(merged.profile.daily_activity["2026-12-07"].combo_active, true);
 });
 
+test("mergeStates preserves completed_speakings, completed_umformung, exam_date & ai_generated content", () => {
+  const dev = makeDevice(new Map());
+  const local = baseState();
+  local.profile.completed_speakings = ["goethe_sprechen_vortrag"];
+  local.profile.completed_umformung = ["umf-01", "umf-02"];
+  local.profile.exam_date = "2027-04-20";
+  local.profile.settings_updated_at = "2026-12-07T23:00:00.000Z";
+  local.ai_generated = {
+    reading: [{ id: "ai-read-1", title: "KI im Beruf" }],
+    umformung: [{ id: "ai-umf-1", answer: "Trotz des Regens" }],
+  };
+
+  const remote = baseState();
+  remote.profile.completed_speakings = ["dtb_sprechen_praesentation"];
+  remote.profile.completed_umformung = ["umf-02", "umf-08"];
+  remote.profile.exam_date = "2027-03-01";
+  remote.profile.settings_updated_at = "2026-12-07T12:00:00.000Z";
+  remote.ai_generated = {
+    reading: [{ id: "ai-read-2", title: "Nachhaltigkeit" }],
+    quests: [{ id: "ai-quest-1", title: "Meeting" }],
+  };
+
+  const merged = dev.mergeStates(local, remote);
+  assert.deepStrictEqual(
+    [...merged.profile.completed_speakings],
+    ["dtb_sprechen_praesentation", "goethe_sprechen_vortrag"]
+  );
+  assert.deepStrictEqual(
+    [...merged.profile.completed_umformung],
+    ["umf-01", "umf-02", "umf-08"]
+  );
+  assert.strictEqual(merged.profile.exam_date, "2027-04-20");
+  assert.strictEqual(merged.ai_generated.reading.length, 2);
+  assert.strictEqual(merged.ai_generated.umformung.length, 1);
+  assert.strictEqual(merged.ai_generated.quests.length, 1);
+});
+
 (async () => {
   let failed = 0;
   for (const { name, fn } of tests) {

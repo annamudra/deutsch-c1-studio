@@ -66,7 +66,32 @@
       srs: st.srs || { cards: [] },
       vocab: st.vocab || { words: [] },
       essays: st.essays || { entries: [] },
+      ai_generated:
+        st && st.ai_generated && typeof st.ai_generated === "object"
+          ? st.ai_generated
+          : {},
     };
+  }
+
+  function mergeAiGenerated(localAi, remoteAi) {
+    const l = localAi && typeof localAi === "object" ? localAi : {};
+    const r = remoteAi && typeof remoteAi === "object" ? remoteAi : {};
+    const keys = new Set([...Object.keys(r), ...Object.keys(l)]);
+    const out = {};
+    for (const k of keys) {
+      const lList = Array.isArray(l[k]) ? l[k] : [];
+      const rList = Array.isArray(r[k]) ? r[k] : [];
+      const byId = new Map();
+      for (const item of rList) {
+        if (item && item.id) byId.set(item.id, item);
+      }
+      for (const item of lList) {
+        if (item && item.id) byId.set(item.id, item);
+      }
+      const combined = [...byId.values()].slice(0, 12);
+      if (combined.length > 0) out[k] = combined;
+    }
+    return out;
   }
 
   function unionSorted(a, b) {
@@ -164,6 +189,8 @@
       "completed_sprachbausteine",
       "completed_exam_readings",
       "completed_quests",
+      "completed_speakings",
+      "completed_umformung",
       "unlocked_gear",
       "shielded_dates",
     ]) {
@@ -193,6 +220,7 @@
       if (sWin.daily_xp_goal != null) merged.daily_xp_goal = sWin.daily_xp_goal;
       if (sWin.habit_reminder_time) merged.habit_reminder_time = sWin.habit_reminder_time;
       if (sWin.habit_reminder_enabled !== undefined) merged.habit_reminder_enabled = sWin.habit_reminder_enabled;
+      if (sWin.exam_date !== undefined) merged.exam_date = sWin.exam_date;
     }
     const lSkills = l.skill_xp || {};
     const rSkills = r.skill_xp || {};
@@ -239,6 +267,7 @@
         srs: { ...winner.srs },
         vocab: { ...winner.vocab },
         essays: { ...winner.essays },
+        ai_generated: { ...(winner.ai_generated || {}) },
       };
     }
 
@@ -272,6 +301,7 @@
         entries: mergeById(local.essays.entries, remote.essays.entries, deletedEssays, (l) => l),
         deleted_ids: deletedEssays,
       },
+      ai_generated: mergeAiGenerated(local.ai_generated, remote.ai_generated),
     };
   }
 

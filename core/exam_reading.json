@@ -396,6 +396,276 @@
           "explanation_uk": "Richtig: В останньому реченні вказано, що відповідальність за зміст несе відповідний співробітник («die jeweilige Sachbearbeitung»)."
         }
       ]
+    },
+    {
+      "id": "er-recon-1",
+      "module": "goethe_c1",
+      "task_type": "reconstruction",
+      "title": "Biometrische Zahlungssysteme im Alltag",
+      "format_label": "Реконструкція тексту (Goethe C1 Teil 2)",
+      "time_minutes": 14,
+      "intro_uk": "Формат Goethe C1 Lesen Teil 2: встав 4 пропущені речення (A–E) у відповідні місця тексту [1]–[4]. Один варіант зайвий. Звертай увагу на опорні слова зв'язку (Diese, Demgegenüber, Dennoch).",
+      "text": "Das Bezahlen per Fingerabdruck, Gesichtserkennung oder Handvenenscan galt noch vor wenigen Jahren als Zukunftsmusik aus Science-Fiction-Filmen. Inzwischen testen erste Supermarktketten und Kantinen solche Verfahren auch im deutschsprachigen Raum. [1] Insbesondere zu Stoßzeiten versprechen sich Handelsunternehmen davon deutlich kürzere Warteschlangen an den Kassen.\n\nDatenschutzorganisationen beobachten diesen Trend jedoch mit großer Skepsis. [2] Im Gegensatz zu einer gestohlenen PIN oder einer gesperrten Bankkarte lassen sich biologische Merkmale wie die Struktur der eigenen Handfläche nämlich nicht einfach zurücksetzen.\n\nBefürworter halten dagegen, dass moderne Systeme gar keine Rohbilder speichern, sondern lediglich verschlüsselte mathematische Prüfsummen. [3] Selbst bei einem Angriff auf die Datenbank ließen sich daraus nach Angaben der Hersteller keine verwertbaren Körperdaten rekonstruieren.\n\nOb sich die Technik hierzulande flächendeckend durchsetzt, hängt letztlich weniger von der technischen Machbarkeit als vom gesellschaftlichen Vertrauen ab. [4] Erst wenn transparente Prüfverfahren und klare gesetzliche Haftungsregeln greifen, dürfte die Mehrheit der Kundschaft bereit sein, das klassische Portemonnaie endgültig zu Hause zu lassen.",
+      "snippets": [
+        {
+          "key": "A",
+          "text": "Wer einmal Opfer eines Datenlecks wird, trägt das Sicherheitsrisiko unter Umständen ein Leben lang."
+        },
+        {
+          "key": "B",
+          "text": "Ihr Hauptargument lautet, dass der Bezahlvorgang damit nicht nur schneller, sondern auch ohne Karte oder Smartphone funktioniert."
+        },
+        {
+          "key": "C",
+          "text": "Diese sogenannten Templates bleiben zudem lokal auf gesicherten Modulen und werden nicht an Werbepartner weitergegeben."
+        },
+        {
+          "key": "D",
+          "text": "Gleichzeitig stiegen die Preise für bargeldlose Kassenterminals im vergangenen Jahr wegen hoher Stromkosten um fast vierzig Prozent."
+        },
+        {
+          "key": "E",
+          "text": "Umfragen zeigen nämlich, dass viele Verbraucherinnen und Verbraucher in Deutschland weiterhin großen Wert auf Anonymität beim Einkauf legen."
+        }
+      ],
+      "questions": [
+        {
+          "id": "g1",
+          "gap_num": 1,
+          "statement": "Пропуск [1]",
+          "options": ["A", "B", "C", "D", "E"],
+          "correct": 1,
+          "explanation_uk": "B: «Ihr Hauptargument...» логічно продовжує думку про мережі супермаркетів і пояснює перевагу швидкості перед реченням «Insbesondere zu Stoßzeiten...»."
+        },
+        {
+          "id": "g2",
+          "gap_num": 2,
+          "statement": "Пропуск [2]",
+          "options": ["A", "B", "C", "D", "E"],
+          "correct": 0,
+          "explanation_uk": "A: Пояснює скепсис правозахисників («ein Leben lang»), що далі підкріплюється «nämlich nicht einfach zurücksetzen»."
+        },
+        {
+          "id": "g3",
+          "gap_num": 3,
+          "statement": "Пропуск [3]",
+          "options": ["A", "B", "C", "D", "E"],
+          "correct": 2,
+          "explanation_uk": "C: «Diese sogenannten Templates» прямо відсилає до «verschlüsselte mathematische Prüfsummen» із попереднього речення."
+        },
+        {
+          "id": "g4",
+          "gap_num": 4,
+          "statement": "Пропуск [4]",
+          "options": ["A", "B", "C", "D", "E"],
+          "correct": 4,
+          "explanation_uk": "E: Пояснює («nämlich»), чому вирішальною є саме довіра суспільства (варіант D про ціну терміналів — зайвий дистрактор)."
+        }
+      ]
+    },
+    {
+      "id": "er-recon-2",
+      "module": "dtb_c1_beruf",
+      "task_type": "reconstruction",
+      "title": "Aufbau einer internen Wissensdatenbank im Mittelstand",
+      "format_label": "Реконструкція тексту (DTB C1 Beruf)",
+      "time_minutes": 12,
+      "intro_uk": "Ділова стаття з пропущеними реченнями [1]–[4]. Обери правильні фрагменти (A–E), один із яких зайвий.",
+      "text": "Wenn erfahrene Fachkräfte ein Unternehmen verlassen, geht oft weit mehr verloren als reine Arbeitszeit. [1] Gerade in mittelständischen Betrieben fehlen jedoch häufig systematische Strukturen, um dieses Erfahrungswissen rechtzeitig zu sichern.\n\nEine zentrale Wissensdatenbank kann hier wirksam Abhilfe schaffen, sofern sie sinnvoll in den Arbeitsalltag integriert wird. [2] Statt umfangreiche Handbücher zu verfassen, die niemand liest, bewähren sich kurze, klar verschlagwortete Leitfäden und Checklisten.\n\nEntscheidend für den langfristigen Erfolg ist außerdem eine klare Zuständigkeit für die Pflege der Einträge. [3] Veraltete Anleitungen untergraben nämlich rasch das Vertrauen der Belegschaft und führen dazu, dass das System nach wenigen Monaten wieder verwaist.\n\nNicht zuletzt sollte die Unternehmensleitung genügend zeitlichen Spielraum für die Dokumentation einräumen. [4] Wer Wissenssicherung dagegen als unbezahlte Zusatzaufgabe neben dem Tagesgeschäft behandelt, wird kaum nachhaltige Beteiligung erreichen.",
+      "snippets": [
+        {
+          "key": "A",
+          "text": "Ohne feste Redaktionsroutinen häufen sich rasch doppelte oder widersprüchliche Dokumente an."
+        },
+        {
+          "key": "B",
+          "text": "Denn zahlreiche Abläufe, Kundenbesonderheiten und Lösungswege existieren ausschließlich in den Köpfen einzelner Mitarbeitender."
+        },
+        {
+          "key": "C",
+          "text": "Deshalb empfiehlt es sich, feste Zeitfenster pro Woche im Teamkalender zu reservieren und gute Beiträge sichtbar anzuerkennen."
+        },
+        {
+          "key": "D",
+          "text": "Ausschlaggebend ist dabei weniger eine teure Spezialsoftware als vielmehr eine niedrige Einstiegshürde für alle Beteiligten."
+        },
+        {
+          "key": "E",
+          "text": "Für die steuerliche Abschreibung von Büromöbeln gelten in solchen Fällen allerdings gesonderte gesetzliche Fristen."
+        }
+      ],
+      "questions": [
+        {
+          "id": "g1",
+          "gap_num": 1,
+          "statement": "Пропуск [1]",
+          "options": ["A", "B", "C", "D", "E"],
+          "correct": 1,
+          "explanation_uk": "B: «Denn...» розкриває, що саме втрачається крім робочого часу — досвід у головах працівників («dieses Erfahrungswissen» у наступному реченні)."
+        },
+        {
+          "id": "g2",
+          "gap_num": 2,
+          "statement": "Пропуск [2]",
+          "options": ["A", "B", "C", "D", "E"],
+          "correct": 3,
+          "explanation_uk": "D: «niedrige Einstiegshürde» логічно переходить у приклади коротких чеклістів замість товстих посібників."
+        },
+        {
+          "id": "g3",
+          "gap_num": 3,
+          "statement": "Пропуск [3]",
+          "options": ["A", "B", "C", "D", "E"],
+          "correct": 0,
+          "explanation_uk": "A: Пов'язує «klare Zuständigkeit» із ризиком дублів і застарілих інструкцій («Veraltete Anleitungen...»)."
+        },
+        {
+          "id": "g4",
+          "gap_num": 4,
+          "statement": "Пропуск [4]",
+          "options": ["A", "B", "C", "D", "E"],
+          "correct": 2,
+          "explanation_uk": "C: «Deshalb... feste Zeitfenster» безпосередньо підхоплює «zeitlichen Spielraum» і контрастує з «dagegen» у фіналі (E — зайвий)."
+        }
+      ]
+    },
+    {
+      "id": "er-match-1",
+      "module": "goethe_c1",
+      "task_type": "matching",
+      "title": "Zukunft der Hochschullehre: Vier Expertenstimmen",
+      "format_label": "Зіставлення позицій (Goethe C1 Teil 4)",
+      "time_minutes": 12,
+      "intro_uk": "Формат Goethe C1 Lesen Teil 4 (Zuordnung): прочитай 4 короткі позиції експертів (A–D) і визнач, кому належить кожне з 5 тверджень. Одна літера може зустрічатися більше одного разу.",
+      "text": "",
+      "experts": [
+        {
+          "key": "A",
+          "name": "Prof. Dr. Sabine Keller (Bildungsforscherin)",
+          "text": "Digitale Vorlesungsaufzeichnungen sind ein enormer Fortschritt für Chancengleichheit: Berufstätige Studierende oder Eltern können Inhalte im eigenen Tempo wiederholen. Dennoch warne ich davor, Seminare komplett ins Netz zu verlagern. Kritisches Denken entsteht im spontanen Widerspruch im Hörsaal, nicht in stummen Videokacheln."
+        },
+        {
+          "key": "B",
+          "name": "Dr. Lukas Brenner (IT-Didaktiker)",
+          "text": "Viele Universitäten haben zwar in moderne Plattformen investiert, die eigentliche Lehre aber kaum verändert. Ein abgefilmter neunzigminütiger Vortrag bleibt ermüdend, egal wie hoch die Auflösung ist. Erst wenn interaktive Fallstudien, kurze Lernmodule und regelmäßiges Peer-Feedback ineinandergreifen, entfaltet digitale Lehre ihr Potenzial."
+        },
+        {
+          "key": "C",
+          "name": "Miriam Vogt (Vorsitzende einer Studierendenvertretung)",
+          "text": "Für uns steht vor allem die soziale Dimension auf dem Spiel. Während der reinen Online-Semester haben viele Erstsemester kaum Anschluss gefunden und ihr Studium aus reiner Isolation abgebrochen. Hybride Formate begrüßen wir ausdrücklich, solange auf dem Campus genügend kostenfreie Lernräume und persönliche Sprechstunden erhalten bleiben."
+        },
+        {
+          "key": "D",
+          "name": "Henrik Lindner (Hochschulkanzler)",
+          "text": "Angesichts steigender Energiekosten und begrenzter Raumkapazitäten können wir auf flexible digitale Bausteine schlicht nicht mehr verzichten. Gleichzeitig müssen wir die Dozierenden besser schulen und rechtliche Fragen rund um Urheberrecht und digitale Prüfungen endlich bundeseinheitlich klären, statt jede Fakultät allein zu lassen."
+        }
+      ],
+      "questions": [
+        {
+          "id": "m1",
+          "statement": "Wer kritisiert, dass bloßes Abfilmen traditioneller Vorlesungen noch keine gute digitale Lehre ausmacht?",
+          "options": ["A", "B", "C", "D"],
+          "correct": 1,
+          "explanation_uk": "B (Dr. Brenner): «Ein abgefilmter neunzigminütiger Vortrag bleibt ermüdend...» — потрібні інтерактивні модулі та Peer-Feedback."
+        },
+        {
+          "id": "m2",
+          "statement": "Wer weist auf erhöhte Studienabbruchraten infolge mangelnder sozialer Kontakte hin?",
+          "options": ["A", "B", "C", "D"],
+          "correct": 2,
+          "explanation_uk": "C (Miriam Vogt): Першокурсники не знаходили контактів і кидали навчання через ізоляцію («aus reiner Isolation abgebrochen»)."
+        },
+        {
+          "id": "m3",
+          "statement": "Wer fordert einheitliche rechtliche Rahmenbedingungen für digitale Prüfungen und Urheberrecht?",
+          "options": ["A", "B", "C", "D"],
+          "correct": 3,
+          "explanation_uk": "D (Henrik Lindner): Вимагає нарешті врегулювати питання авторського права та цифрових іспитів на рівні всієї країни («bundeseinheitlich klären»)."
+        },
+        {
+          "id": "m4",
+          "statement": "Wer sieht in Videoaufzeichnungen vor allem eine Entlastung für Studierende mit Beruf oder Familie?",
+          "options": ["A", "B", "C", "D"],
+          "correct": 0,
+          "explanation_uk": "A (Prof. Keller): Наголошує на рівності можливостей для працюючих студентів та батьків («Berufstätige Studierende oder Eltern»)."
+        },
+        {
+          "id": "m5",
+          "statement": "Wer nennt wirtschaftliche Gründe wie Energiekosten als Argument für digitale Lehranteile?",
+          "options": ["A", "B", "C", "D"],
+          "correct": 3,
+          "explanation_uk": "D (Henrik Lindner): Посилається на зростання витрат на енергію та обмеженість аудиторій («Angesichts steigender Energiekosten»)."
+        }
+      ]
+    },
+    {
+      "id": "er-match-2",
+      "module": "dtb_c1_beruf",
+      "task_type": "matching",
+      "title": "Offene Großraumbüros: Vier Stimmen aus der Praxis",
+      "format_label": "Зіставлення позицій (DTB C1 Beruf)",
+      "time_minutes": 10,
+      "intro_uk": "Чотири думки співробітників і фахівців щодо офісів відкритого типу (A–D). Зістав кожне твердження з правильним спікером.",
+      "text": "",
+      "experts": [
+        {
+          "key": "A",
+          "name": "Katrin Sommer (Projektleiterin)",
+          "text": "Für kurze Abstimmungen im agilen Projektalltag schätze ich offene Flächen durchaus: Man sieht sofort, wer ansprechbar ist, und klärt Kleinigkeiten in zwei Minuten statt über zehn E-Mails. Sobald es jedoch um vertrauliche Personalgespräche geht, fehlen uns schlicht genügend schalldichte Rückzugsräume."
+        },
+        {
+          "key": "B",
+          "name": "Tobias Reinhardt (Arbeitspsychologe)",
+          "text": "Studien belegen eindeutig, dass unkontrollierbare Hintergrundgespräche die kognitive Ermüdung massiv beschleunigen. Selbst wenn Mitarbeitende Kopfhörer tragen, kostet das ständige Ausblenden von Bewegungen im Blickfeld Energie. Ohne klare Zonen für konzentrierte Stillarbeit sinkt die Fehlerfreiheit spürbar."
+        },
+        {
+          "key": "C",
+          "name": "Nadia Al-Mansoor (Softwareentwicklerin)",
+          "text": "Bei uns wurde das Großraumbüro eingeführt, um die Teamkultur zu stärken, doch paradoxe Effekte ließen nicht lange auf sich warten: Weil alle Rücksicht aufeinander nehmen wollen, schreiben sich Kolleginnen, die drei Meter auseinandersitzen, plötzlich nur noch im Chat. Ich weiche für komplexe Aufgaben längst an drei Tagen ins Homeoffice aus."
+        },
+        {
+          "key": "D",
+          "name": "Stefan Kröger (Facility-Manager)",
+          "text": "Aus betriebswirtschaftlicher Sicht reduzieren flexible Büroflächen die Miet- und Heizkosten um rund zwanzig Prozent, weil an normalen Tagen ohnehin ein Drittel der Belegschaft mobil arbeitet. Entscheidend ist aber, dass ein Teil der Einsparungen direkt in professionelle Akustikdecken und ergonomische Möbel fließt."
+        }
+      ],
+      "questions": [
+        {
+          "id": "m1",
+          "statement": "Wer berichtet davon, dass Kolleginnen im Großraumbüro aus Rücksicht eher chatten als miteinander zu sprechen?",
+          "options": ["A", "B", "C", "D"],
+          "correct": 2,
+          "explanation_uk": "C (Nadia Al-Mansoor): Описує парадоксальний ефект — колеги за три метри пишуть одне одному в чаті, щоб не заважати."
+        },
+        {
+          "id": "m2",
+          "statement": "Wer empfiehlt, finanzielle Einsparungen teilweise in besseren Schallschutz und Ergonomie zu investieren?",
+          "options": ["A", "B", "C", "D"],
+          "correct": 3,
+          "explanation_uk": "D (Stefan Kröger): Частина економії на оренді й опаленні має йти на акустичні стелі та ергономічні меблі."
+        },
+        {
+          "id": "m3",
+          "statement": "Wer erklärt, dass selbst Kopfhörer die geistige Belastung durch visuelle Unruhe nicht völlig verhindern?",
+          "options": ["A", "B", "C", "D"],
+          "correct": 1,
+          "explanation_uk": "B (Tobias Reinhardt): Навіть у навушниках постійне ігнорування рухів у полі зору забирає енергію."
+        },
+        {
+          "id": "m4",
+          "statement": "Wer hebt hervor, dass kurze Absprachen ohne lange E-Mail-Ketten schneller gelingen?",
+          "options": ["A", "B", "C", "D"],
+          "correct": 0,
+          "explanation_uk": "A (Katrin Sommer): Дрібниці можна узгодити за дві хвилини замість десяти листів."
+        },
+        {
+          "id": "m5",
+          "statement": "Wer bemängelt speziell das Fehlen diskreter Räume für vertrauliche Gespräche?",
+          "options": ["A", "B", "C", "D"],
+          "correct": 0,
+          "explanation_uk": "A (Katrin Sommer): Вказує на нестачу звукоізольованих кімнат для конфіденційних кадрових розмов."
+        }
+      ]
     }
   ]
 }

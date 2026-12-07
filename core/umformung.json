@@ -1,0 +1,356 @@
+{
+  "version": "1.0",
+  "xp_per_item": 12,
+  "categories": [
+    {
+      "id": "nominalisierung",
+      "label": "📦 Номіналізація",
+      "subtitle": "Підрядне речення (B2) ↔ прийменник + іменник (C1)"
+    },
+    {
+      "id": "partizipial",
+      "label": "🧩 Партиципи",
+      "subtitle": "Relativsatz ↔ розширене означення (Linksattribut)"
+    },
+    {
+      "id": "passiversatz",
+      "label": "🔄 Passiversatz",
+      "subtitle": "Пасив із können/müssen ↔ sich lassen, sein + zu, -bar"
+    }
+  ],
+  "items": [
+    {
+      "id": "umf-01",
+      "category": "nominalisierung",
+      "direction_uk": "Перефразуй підрядне речення через «Trotz + Genitiv» (іменник: der Kostenanstieg)",
+      "source_b2": "Obwohl die Kosten stark gestiegen sind, halten wir am Projekt fest.",
+      "template_before": "",
+      "template_after": " halten wir am Projekt fest.",
+      "answer": "Trotz des starken Kostenanstiegs",
+      "accepted": [
+        "Trotz des starken Kostenanstiegs",
+        "Trotz des starken Kostenanstieges",
+        "Trotz der stark gestiegenen Kosten"
+      ],
+      "hint_uk": "Trotz + Genitiv (des starken Kostenanstiegs)",
+      "explanation_uk": "На C1 замість допустового «obwohl + дієслово» часто використовують номінальну групу «Trotz + Genitiv»: der starke Kostenanstieg → des starken Kostenanstiegs.",
+      "card_translation_uk": "Попри сильне зростання витрат, ми дотримуємося проєкту."
+    },
+    {
+      "id": "umf-02",
+      "category": "nominalisierung",
+      "direction_uk": "Перетвори причину з «Weil» на «Aufgrund + Genitiv» (іменник: der Wetterumschlag)",
+      "source_b2": "Weil das Wetter plötzlich umschlug, musste die Veranstaltung abgesagt werden.",
+      "template_before": "",
+      "template_after": " musste die Veranstaltung abgesagt werden.",
+      "answer": "Aufgrund des plötzlichen Wetterumschlags",
+      "accepted": [
+        "Aufgrund des plötzlichen Wetterumschlags",
+        "Aufgrund des plötzlichen Wetterumschlages",
+        "Wegen des plötzlichen Wetterumschlags"
+      ],
+      "hint_uk": "Aufgrund + Genitiv (des plötzlichen Wetterumschlags)",
+      "explanation_uk": "Офіційно-ділове «aufgrund + Genitiv» стискає ціле підрядне речення причини в компактну конструкцію на початку речення.",
+      "card_translation_uk": "Через раптову зміну погоди захід довелося скасувати."
+    },
+    {
+      "id": "umf-03",
+      "category": "nominalisierung",
+      "direction_uk": "Перетвори «Bevor...» на «Vor + Dativ» (іменник: die Unterzeichnung)",
+      "source_b2": "Bevor der neue Vertrag unterzeichnet wird, prüft die Rechtsabteilung alle Klauseln.",
+      "template_before": "",
+      "template_after": " prüft die Rechtsabteilung alle Klauseln.",
+      "answer": "Vor der Unterzeichnung des neuen Vertrags",
+      "accepted": [
+        "Vor der Unterzeichnung des neuen Vertrags",
+        "Vor der Unterzeichnung des neuen Vertrages",
+        "Vor Unterzeichnung des neuen Vertrags"
+      ],
+      "hint_uk": "Vor + Dativ (der Unterzeichnung) + Genitiv (des neuen Vertrags)",
+      "explanation_uk": "Прийменник «vor» вимагає Dativ (vor der Unterzeichnung), а об'єкт дії приєднується в Genitiv (des neuen Vertrags).",
+      "card_translation_uk": "Перед підписанням нового договору юридичний відділ перевіряє всі пункти."
+    },
+    {
+      "id": "umf-04",
+      "category": "nominalisierung",
+      "direction_uk": "Перетвори умову «Wenn...» на «Bei + Dativ» (іменник: die Umsetzung)",
+      "source_b2": "Wenn die Maßnahmen konsequent umgesetzt werden, sinkt der Energieverbrauch spürbar.",
+      "template_before": "",
+      "template_after": " sinkt der Energieverbrauch spürbar.",
+      "answer": "Bei konsequenter Umsetzung der Maßnahmen",
+      "accepted": [
+        "Bei konsequenter Umsetzung der Maßnahmen",
+        "Bei einer konsequenten Umsetzung der Maßnahmen",
+        "Bei der konsequenten Umsetzung der Maßnahmen"
+      ],
+      "hint_uk": "Bei + Dativ (konsequenter Umsetzung) + Genitiv (der Maßnahmen)",
+      "explanation_uk": "Умовне «wenn» на рівні C1 елегантно замінюється прийменником «bei + Dativ» без артикля (сильне відмінювання прикметника: konsequenter Umsetzung).",
+      "card_translation_uk": "За умови послідовної реалізації заходів споживання енергії відчутно знижується."
+    },
+    {
+      "id": "umf-05",
+      "category": "nominalisierung",
+      "direction_uk": "Перетвори «Nachdem...» на «Nach + Dativ» (іменник: die Aktualisierung)",
+      "source_b2": "Nachdem die Software erfolgreich aktualisiert wurde, lief das System deutlich stabiler.",
+      "template_before": "",
+      "template_after": " lief das System deutlich stabiler.",
+      "answer": "Nach der erfolgreichen Aktualisierung der Software",
+      "accepted": [
+        "Nach der erfolgreichen Aktualisierung der Software",
+        "Nach erfolgreicher Aktualisierung der Software"
+      ],
+      "hint_uk": "Nach + Dativ (der erfolgreichen Aktualisierung) + Genitiv (der Software)",
+      "explanation_uk": "Часове «nachdem» переходить у «nach + Dativ». Дієслово «aktualisieren» стає іменником жіночого роду на -ung (die Aktualisierung).",
+      "card_translation_uk": "Після успішного оновлення програмного забезпечення система працювала значно стабільніше."
+    },
+    {
+      "id": "umf-06",
+      "category": "nominalisierung",
+      "direction_uk": "Перетвори мету «Damit...» на «Zur + Dativ» (іменник: die Bindung)",
+      "source_b2": "Damit die Fachkräfte besser gebunden werden, bietet das Unternehmen flexible Arbeitszeiten an.",
+      "template_before": "",
+      "template_after": " bietet das Unternehmen flexible Arbeitszeiten an.",
+      "answer": "Zur besseren Bindung der Fachkräfte",
+      "accepted": [
+        "Zur besseren Bindung der Fachkräfte",
+        "Zur besseren Mitarbeiterbindung"
+      ],
+      "hint_uk": "Zur + besseren Bindung + Genitiv (der Fachkräfte)",
+      "explanation_uk": "Фінальне підрядне «damit» у діловому стилі C1 скорочується до «zu + Dativ» (zu + der = zur besseren Bindung).",
+      "card_translation_uk": "Для кращого утримання фахівців компанія пропонує гнучкий графік."
+    },
+    {
+      "id": "umf-07",
+      "category": "nominalisierung",
+      "direction_uk": "Зворотне перетворення (Verbalisierung): розгорни «Infolge...» у підрядне речення з «Weil»",
+      "source_b2": "Infolge einer kurzfristigen Lieferverzögerung verschiebt sich der Starttermin.",
+      "template_before": "",
+      "template_after": ", verschiebt sich der Starttermin.",
+      "answer": "Weil sich die Lieferung kurzfristig verzögert",
+      "accepted": [
+        "Weil sich die Lieferung kurzfristig verzögert",
+        "Da sich die Lieferung kurzfristig verzögert",
+        "Weil sich die Lieferung kurzfristig verzögerte",
+        "Weil es eine kurzfristige Lieferverzögerung gibt"
+      ],
+      "hint_uk": "Weil + sich die Lieferung kurzfristig verzögert (дієслово в кінці)",
+      "explanation_uk": "Вміння розгортати важкі номінальні фрази назад у живі дієслівні речення критично важливе для Sprechen та зрозумілих листів.",
+      "card_translation_uk": "Оскільки доставка короткостроково затримується, дата старту переноситься."
+    },
+    {
+      "id": "umf-08",
+      "category": "partizipial",
+      "direction_uk": "Згорни Relativsatz у розширене означення з Partizip II перед іменником «Studie»",
+      "source_b2": "Die Studie, die kürzlich veröffentlicht wurde, liefert überraschende Ergebnisse.",
+      "template_before": "",
+      "template_after": " liefert überraschende Ergebnisse.",
+      "answer": "Die kürzlich veröffentlichte Studie",
+      "accepted": [
+        "Die kürzlich veröffentlichte Studie"
+      ],
+      "hint_uk": "Die + kürzlich + Partizip II + -e + Studie",
+      "explanation_uk": "Пасивний Relativsatz (die veröffentlicht wurde) стискається в Partizip II із закінченням прикметника: die kürzlich veröffentlichte Studie.",
+      "card_translation_uk": "Нещодавно опубліковане дослідження дає несподівані результати."
+    },
+    {
+      "id": "umf-09",
+      "category": "partizipial",
+      "direction_uk": "Згорни активний Relativsatz у Partizip I перед «Beschäftigten»",
+      "source_b2": "Die Beschäftigten, die im Homeoffice arbeiten, sparen täglich viel Pendelzeit.",
+      "template_before": "",
+      "template_after": " sparen täglich viel Pendelzeit.",
+      "answer": "Die im Homeoffice arbeitenden Beschäftigten",
+      "accepted": [
+        "Die im Homeoffice arbeitenden Beschäftigten"
+      ],
+      "hint_uk": "Die + im Homeoffice + Partizip I (arbeitend-) + -en + Beschäftigten",
+      "explanation_uk": "Активна дія (die arbeiten) передається через Partizip I (Infinitiv + d + закінчення множини після «die»: -en).",
+      "card_translation_uk": "Працівники, які працюють із дому, щодня економлять багато часу на дорогу."
+    },
+    {
+      "id": "umf-10",
+      "category": "partizipial",
+      "direction_uk": "Перетвори Relativsatz на Linksattribut перед іменником «Konzept»",
+      "source_b2": "Das Konzept, das vom Team gemeinsam entwickelt wurde, stieß auf große Zustimmung.",
+      "template_before": "",
+      "template_after": " stieß auf große Zustimmung.",
+      "answer": "Das vom Team gemeinsam entwickelte Konzept",
+      "accepted": [
+        "Das vom Team gemeinsam entwickelte Konzept",
+        "Das gemeinsam vom Team entwickelte Konzept"
+      ],
+      "hint_uk": "Das + vom Team gemeinsam + entwickelte + Konzept",
+      "explanation_uk": "Усі залежні слова (vom Team gemeinsam) ставляться між артиклем «Das» і дієприкметником «entwickelte».",
+      "card_translation_uk": "Спільно розроблена командою концепція зустріла велике схвалення."
+    },
+    {
+      "id": "umf-11",
+      "category": "partizipial",
+      "direction_uk": "Згорни «die ständig steigen» у Partizip I перед «Anforderungen»",
+      "source_b2": "Die Anforderungen, die ständig steigen, stellen viele Betriebe vor neue Hürden.",
+      "template_before": "",
+      "template_after": " stellen viele Betriebe vor neue Hürden.",
+      "answer": "Die ständig steigenden Anforderungen",
+      "accepted": [
+        "Die ständig steigenden Anforderungen"
+      ],
+      "hint_uk": "Die + ständig + steigenden + Anforderungen",
+      "explanation_uk": "«Steigen» — активний процес, тому використовуємо Partizip I: die ständig steigenden Anforderungen (множина → закінчення -en).",
+      "card_translation_uk": "Вимоги, що постійно зростають, ставлять багато підприємств перед новими перешкодами."
+    },
+    {
+      "id": "umf-12",
+      "category": "partizipial",
+      "direction_uk": "Використай Gerundiv (zu + Partizip I) для «die unbedingt eingehalten werden muss»",
+      "source_b2": "Die Frist, die unbedingt eingehalten werden muss, endet bereits am Freitag.",
+      "template_before": "",
+      "template_after": " endet bereits am Freitag.",
+      "answer": "Die unbedingt einzuhaltende Frist",
+      "accepted": [
+        "Die unbedingt einzuhaltende Frist"
+      ],
+      "hint_uk": "ein|halten → einzuhaltend + -e (Gerundiv для відокремлюваного префікса)",
+      "explanation_uk": "Конструкція Gerundiv (zu + Partizip I) передає пасивну необхідність (muss eingehalten werden). У дієсловах із відокремлюваним префіксом «zu» стоїть усередині: einzuhaltende.",
+      "card_translation_uk": "Строк, якого обов'язково потрібно дотриматися, спливає вже в п'ятницю."
+    },
+    {
+      "id": "umf-13",
+      "category": "partizipial",
+      "direction_uk": "Використай Gerundiv (zu + Partizip I) для «der kaum umgesetzt werden kann»",
+      "source_b2": "Ein Vorschlag, der kaum umgesetzt werden kann, hilft in dieser Krise nicht weiter.",
+      "template_before": "",
+      "template_after": " hilft in dieser Krise nicht weiter.",
+      "answer": "Ein kaum umzusetzender Vorschlag",
+      "accepted": [
+        "Ein kaum umzusetzender Vorschlag"
+      ],
+      "hint_uk": "Ein + kaum + umzusetzend + -er (чоловічий рід Nominativ) + Vorschlag",
+      "explanation_uk": "Gerundiv також замінює пасив із «können». Після неозначеного артикля «ein» у чоловічому роді додаємо закінчення -er: umzusetzender.",
+      "card_translation_uk": "Пропозиція, яку майже неможливо реалізувати, не допоможе в цій кризі."
+    },
+    {
+      "id": "umf-14",
+      "category": "partizipial",
+      "direction_uk": "Зворотне перетворення: розгорни Linksattribut у Relativsatz",
+      "source_b2": "Die seit Monaten kontrovers diskutierte Reform tritt nun in Kraft.",
+      "template_before": "",
+      "template_after": " tritt nun in Kraft.",
+      "answer": "Die Reform, die seit Monaten kontrovers diskutiert wird,",
+      "accepted": [
+        "Die Reform, die seit Monaten kontrovers diskutiert wird,",
+        "Die Reform, die seit Monaten kontrovers diskutiert wird",
+        "Die Reform, die seit Monaten kontrovers diskutiert wurde,"
+      ],
+      "hint_uk": "Die Reform, die seit Monaten kontrovers diskutiert wird,",
+      "explanation_uk": "Щоб швидко розшифровувати складні речення в Goethe C1 Lesen, став іменник (Die Reform) наперед, а Partizip II розгортай у пасивний Relativsatz.",
+      "card_translation_uk": "Реформа, яку місяцями суперечливо обговорюють, тепер набуває чинності."
+    },
+    {
+      "id": "umf-15",
+      "category": "passiversatz",
+      "direction_uk": "Заміни «kann ... gelöst werden» конструкцією «sich lassen + Infinitiv»",
+      "source_b2": "Dieses Problem kann leicht gelöst werden.",
+      "template_before": "Dieses Problem ",
+      "template_after": ".",
+      "answer": "lässt sich leicht lösen",
+      "accepted": [
+        "lässt sich leicht lösen",
+        "lässt sich einfach lösen"
+      ],
+      "hint_uk": "lassen (3-тя ос. одн.) + sich + leicht + Infinitiv",
+      "explanation_uk": "«Sich lassen + Infinitiv» — найприродніша C1-заміна пасиву можливості (kann gelöst werden → lässt sich lösen).",
+      "card_translation_uk": "Цю проблему легко вирішити (вона легко піддається вирішенню)."
+    },
+    {
+      "id": "umf-16",
+      "category": "passiversatz",
+      "direction_uk": "Заміни «müssen ... beachtet werden» конструкцією «sein + zu + Infinitiv»",
+      "source_b2": "Die neuen Sicherheitsregeln müssen streng beachtet werden.",
+      "template_before": "Die neuen Sicherheitsregeln ",
+      "template_after": ".",
+      "answer": "sind streng zu beachten",
+      "accepted": [
+        "sind streng zu beachten"
+      ],
+      "hint_uk": "sind + streng + zu + beachten",
+      "explanation_uk": "Конструкція «sein + zu + Infinitiv» у ділових регламентах DTB C1 передає чітку вимогу замість «müssen + Passiv».",
+      "card_translation_uk": "Нових правил безпеки слід суворо дотримуватися."
+    },
+    {
+      "id": "umf-17",
+      "category": "passiversatz",
+      "direction_uk": "Заміни «kann deutlich erkannt werden» прикметником на «-bar»",
+      "source_b2": "Die hohe Qualität der Daten kann deutlich erkannt werden.",
+      "template_before": "Die hohe Qualität der Daten ",
+      "template_after": ".",
+      "answer": "ist deutlich erkennbar",
+      "accepted": [
+        "ist deutlich erkennbar"
+      ],
+      "hint_uk": "ist + deutlich + erkennbar",
+      "explanation_uk": "Прикметники на -bar (erkennbar, nachvollziehbar, umsetzbar) елегантно замінюють громіздкий пасив із «können».",
+      "card_translation_uk": "Висока якість даних чітко помітна (розпізнавана)."
+    },
+    {
+      "id": "umf-18",
+      "category": "passiversatz",
+      "direction_uk": "Заміни «müssen ... nachgereicht werden» через «sein + zu + Infinitiv» (відокремлюваний префікс!)",
+      "source_b2": "Die fehlenden Unterlagen müssen bis Montag nachgereicht werden.",
+      "template_before": "Die fehlenden Unterlagen ",
+      "template_after": ".",
+      "answer": "sind bis Montag nachzureichen",
+      "accepted": [
+        "sind bis Montag nachzureichen"
+      ],
+      "hint_uk": "sind + bis Montag + nach-zu-reichen",
+      "explanation_uk": "У дієслові «nachreichen» префікс «nach-» відокремлюваний, тому частка «zu» ставиться всередину: nachzureichen.",
+      "card_translation_uk": "Відсутні документи необхідно донести до понеділка."
+    },
+    {
+      "id": "umf-19",
+      "category": "passiversatz",
+      "direction_uk": "Заміни «kann leider nicht vollständig ausgeschlossen werden» через «sich lassen»",
+      "source_b2": "Ein solcher Fehler kann leider nicht vollständig ausgeschlossen werden.",
+      "template_before": "Ein solcher Fehler ",
+      "template_after": ".",
+      "answer": "lässt sich leider nicht vollständig ausschließen",
+      "accepted": [
+        "lässt sich leider nicht vollständig ausschließen",
+        "lässt sich leider nicht völlig ausschließen"
+      ],
+      "hint_uk": "lässt sich + leider nicht vollständig + ausschließen",
+      "explanation_uk": "«Sich nicht ausschließen lassen» — частотна фраза C1 у діловій кореспонденції та аргументації ризиків.",
+      "card_translation_uk": "Таку помилку, на жаль, неможливо повністю виключити."
+    },
+    {
+      "id": "umf-20",
+      "category": "passiversatz",
+      "direction_uk": "Заміни «kann nur schwer nachvollzogen werden» прикметником на «-bar»",
+      "source_b2": "Seine Argumentation kann nur schwer nachvollzogen werden.",
+      "template_before": "Seine Argumentation ",
+      "template_after": ".",
+      "answer": "ist nur schwer nachvollziehbar",
+      "accepted": [
+        "ist nur schwer nachvollziehbar"
+      ],
+      "hint_uk": "ist + nur schwer + nachvollziehbar",
+      "explanation_uk": "«Nachvollziehbar sein» (бути зрозумілим/логічним) — ідеальний маркер C1 для Forumbeitrag та дебатів.",
+      "card_translation_uk": "Його аргументацію важко зрозуміти (простежити)."
+    },
+    {
+      "id": "umf-21",
+      "category": "passiversatz",
+      "direction_uk": "Заміни «kann noch verhandelt werden» прикметником на «-bar»",
+      "source_b2": "Dieser Punkt kann noch verhandelt werden.",
+      "template_before": "Dieser Punkt ",
+      "template_after": ".",
+      "answer": "ist noch verhandelbar",
+      "accepted": [
+        "ist noch verhandelbar"
+      ],
+      "hint_uk": "ist + noch + verhandelbar",
+      "explanation_uk": "У дієсловах на -eln при утворенні -bar літера «e» перед «l» залишається: verhandeln → verhandelbar (подлягає обговоренню).",
+      "card_translation_uk": "Цей пункт ще можна обговорювати (він є предметом переговорів)."
+    }
+  ]
+}

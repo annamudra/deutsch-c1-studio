@@ -314,8 +314,8 @@
     const speakBtn = document.getElementById("sbSpeakBtn");
     if (speakBtn) {
       speakBtn.addEventListener("click", () => {
-        if (typeof window.speakGermanText === "function") {
-          window.speakGermanText(buildCompletedTextForSpeech(task), speakBtn, {
+        if (typeof window.speakGerman === "function") {
+          window.speakGerman(buildCompletedTextForSpeech(task), speakBtn, {
             rate: 0.95,
           });
         }

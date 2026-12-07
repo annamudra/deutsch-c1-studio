@@ -23,7 +23,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261207214025" />
+  <link rel="stylesheet" href="styles.css?v=20261207224416" />
 </head>
 <body>
   <div id="toastRoot" class="toast-root" aria-live="polite"></div>
@@ -133,6 +133,7 @@
             <p class="banner-sub" id="dailySubtext">Залишилось 60 XP до денної цілі — повтори картки або закрий блок методики.</p>
             <div class="daily-quick-actions">
               <button type="button" id="openQuestTodayBtn" class="btn purple sm">🎮 Ігри C1</button>
+              <button type="button" id="openUmformungTodayBtn" class="btn secondary sm">🔄 Перетворення B2→C1</button>
             </div>
           </div>
           <div class="daily-progress-card">
@@ -269,6 +270,40 @@
         <div id="skillTracksGrid" class="skill-tracks-grid"></div>
       </article>
 
+      <div class="journey-insights-grid">
+        <article class="card" id="examCountdownCard">
+          <div class="card-header">
+            <div>
+              <h2>📅 План до дати іспиту</h2>
+              <p class="muted">Зворотний відлік, темп і зведений індекс готовності до C1</p>
+            </div>
+            <span class="pill blue" id="readinessIndexPill">Готовність: 0%</span>
+          </div>
+          <div class="exam-date-bar">
+            <label class="exam-date-field">
+              <span>Цільова дата іспиту:</span>
+              <input type="date" id="examDateInput" />
+            </label>
+            <div class="exam-date-actions">
+              <button type="button" id="saveExamDateBtn" class="btn blue sm">Зберегти</button>
+              <button type="button" id="clearExamDateBtn" class="btn secondary sm" hidden title="Очистити дату">✕</button>
+            </div>
+          </div>
+          <div id="examCountdownBody" class="exam-countdown-body"></div>
+        </article>
+
+        <article class="card" id="weeklySummaryCard">
+          <div class="card-header">
+            <div>
+              <h2>🗓️ Підсумок за 7 днів</h2>
+              <p class="muted">Активність тижня, уперті слова та динаміка балів</p>
+            </div>
+            <span class="pill purple" id="weeklySummaryBadge">0 / 7 дн.</span>
+          </div>
+          <div id="weeklySummaryBody" class="weekly-summary-body"></div>
+        </article>
+      </div>
+
       <article class="card">
         <div class="card-header">
           <div>
@@ -319,6 +354,7 @@
               <button type="button" id="enableNotifyBtn" class="btn blue sm">Увімкнути сповіщення</button>
             </div>
           </div>
+          <div id="journeySpeechPrefsSlot" style="margin-top:10px;"></div>
         </article>
 
         <article class="card" id="analyticsCard">
@@ -416,6 +452,16 @@
               <h3>Sprachbausteine C1</h3>
               <p class="muted">Відпрацювання конекторів, прийменників і граматики у зв'язному тексті.</p>
               <button type="button" class="btn purple sm" id="openSprachbausteineBtn">🧩 Відкрити Sprachbausteine</button>
+            </div>
+
+            <div class="skill-hub-card">
+              <div class="skill-hub-head">
+                <span class="pill gold">Граматика C1</span>
+                <strong id="examHubUmfCount">0 / 0</strong>
+              </div>
+              <h3>Umformung B2 → C1</h3>
+              <p class="muted">Номіналізація, Partizipialattribute та Passiversatzformen для письма й тестів.</p>
+              <button type="button" class="btn gold sm" id="openUmformungBtn">🔄 Тренувати перетворення</button>
             </div>
           </div>
         </article>
@@ -1252,27 +1298,28 @@
   </aside>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase_sync.js?v=20261207214025"></script>
-  <script src="speech.js?v=20261207214025"></script>
-  <script src="ai_chat.js?v=20261207214025"></script>
-  <script src="ai_generators.js?v=20261207214025"></script>
-  <script src="skill_modal.js?v=20261207214025"></script>
-  <script src="level_test_modal.js?v=20261207214025"></script>
-  <script src="b2_audit_modal.js?v=20261207214025"></script>
-  <script src="vocab_panel.js?v=20261207214025"></script>
-  <script src="essays_panel.js?v=20261207214025"></script>
-  <script src="reading_modal.js?v=20261207214025"></script>
-  <script src="listening_modal.js?v=20261207214025"></script>
-  <script src="speaking_modal.js?v=20261207214025"></script>
-  <script src="sprachbausteine_modal.js?v=20261207214025"></script>
-  <script src="exam_reading_modal.js?v=20261207214025"></script>
-  <script src="quest_modal.js?v=20261207214025"></script>
-  <script src="mock_exam_modal.js?v=20261207214025"></script>
-  <script src="arcade_games.js?v=20261207214025"></script>
-  <script src="games_hub.js?v=20261207214025"></script>
-  <script src="srs_panel.js?v=20261207214025"></script>
-  <script src="exam_panel.js?v=20261207214025"></script>
-  <script src="static_backend.js?v=20261207214025"></script>
-  <script src="app.js?v=20261207214025"></script>
+  <script src="supabase_sync.js?v=20261207224416"></script>
+  <script src="speech.js?v=20261207224416"></script>
+  <script src="ai_chat.js?v=20261207224416"></script>
+  <script src="ai_generators.js?v=20261207224416"></script>
+  <script src="skill_modal.js?v=20261207224416"></script>
+  <script src="level_test_modal.js?v=20261207224416"></script>
+  <script src="b2_audit_modal.js?v=20261207224416"></script>
+  <script src="vocab_panel.js?v=20261207224416"></script>
+  <script src="essays_panel.js?v=20261207224416"></script>
+  <script src="reading_modal.js?v=20261207224416"></script>
+  <script src="listening_modal.js?v=20261207224416"></script>
+  <script src="speaking_modal.js?v=20261207224416"></script>
+  <script src="sprachbausteine_modal.js?v=20261207224416"></script>
+  <script src="exam_reading_modal.js?v=20261207224416"></script>
+  <script src="umformung_modal.js?v=20261207224416"></script>
+  <script src="quest_modal.js?v=20261207224416"></script>
+  <script src="mock_exam_modal.js?v=20261207224416"></script>
+  <script src="arcade_games.js?v=20261207224416"></script>
+  <script src="games_hub.js?v=20261207224416"></script>
+  <script src="srs_panel.js?v=20261207224416"></script>
+  <script src="exam_panel.js?v=20261207224416"></script>
+  <script src="static_backend.js?v=20261207224416"></script>
+  <script src="app.js?v=20261207224416"></script>
 </body>
 </html>

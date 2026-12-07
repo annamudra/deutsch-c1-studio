@@ -5989,3 +5989,401 @@ mark.vocab-ex-highlight {
     align-items: stretch;
   }
 }
+
+/* ---------- Deutsch C1 Studio 2.1 Components ---------- */
+.speech-prefs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+
+.speech-pref-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-strong);
+  font-weight: 700;
+}
+
+.speech-pref-field select {
+  max-width: 210px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+
+.speaking-rm-row.used {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+
+.speaking-transcript-area {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.speaking-ai-eval-box {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--purple-soft);
+  border: 1px solid var(--border);
+}
+
+.speaking-upgrades-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.speaking-upgrade-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+/* Umformung B2 -> C1 Trainer */
+.umf-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.umf-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.umf-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.umf-source-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.umf-source-text {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.umf-instruction {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--blue-ink);
+  background: var(--blue-soft);
+  padding: 9px 12px;
+  border-radius: 10px;
+}
+
+.umf-template-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  line-height: 1.6;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.umf-input {
+  flex: 1 1 260px;
+  min-width: 200px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--blue);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.umf-input.ok {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.umf-input.err {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.umf-hint-box {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+  font-size: 0.86rem;
+}
+
+.umf-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.umf-feedback {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.umf-feedback.ok {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+
+.umf-feedback.err {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+}
+
+.umf-expected-sentence {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.umf-exp-text {
+  margin-top: 6px;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+/* Exam Reading Reconstruction & Matching + DTB Phone Note */
+.er-snippets-bank {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.er-snippet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.er-snippet-item.used {
+  opacity: 0.65;
+}
+
+.er-experts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.er-expert-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.er-expert-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.er-expert-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.phone-note-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.phone-note-field {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.phone-note-field.ok {
+  border-color: var(--green);
+}
+
+.phone-note-field.err {
+  border-color: var(--gold);
+}
+
+/* Exam Countdown & Weekly Summary */
+.journey-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.exam-date-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.exam-date-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.exam-date-field input[type="date"] {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+}
+
+.exam-date-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.countdown-kpi-grid,
+.weekly-kpis-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.countdown-kpi,
+.weekly-kpi {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.countdown-kpi strong,
+.weekly-kpi strong {
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.countdown-callout {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--blue-soft);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.weekly-stubborn-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.weekly-stubborn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.weekly-stubborn-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+@media (max-width: 860px) {
+  .journey-insights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sb-task-tabs {
+  max-height: 126px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+@media (min-width: 861px) {
+  .er-questions-pane {
+    position: sticky;
+    top: 10px;
+    align-self: start;
+  }
+}

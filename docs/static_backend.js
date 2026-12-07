@@ -34,6 +34,9 @@
     if (profile.streak_shields == null) profile.streak_shields = 1;
     if (!Array.isArray(profile.shielded_dates)) profile.shielded_dates = [];
     if (profile.last_shield_streak == null) profile.last_shield_streak = 0;
+    if (!Array.isArray(profile.completed_speakings)) profile.completed_speakings = [];
+    if (!Array.isArray(profile.completed_umformung)) profile.completed_umformung = [];
+    if (profile.exam_date == null) profile.exam_date = "";
     return profile;
   }
 
@@ -351,6 +354,7 @@
     target.exam_reading = seed.exam_reading;
     target.quests = seed.quests;
     target.mini_games = seed.mini_games;
+    target.umformung = seed.umformung;
     if (
       target.srs &&
       Array.isArray(target.srs.cards) &&
@@ -391,12 +395,19 @@
   }
 
   function pickUserState(st, seed) {
+    const aiGen =
+      st && st.ai_generated && typeof st.ai_generated === "object"
+        ? st.ai_generated
+        : typeof window.exportAiGeneratedContent === "function"
+        ? window.exportAiGeneratedContent()
+        : {};
     return {
       profile: st.profile,
       progress: st.progress || clone(seed.progress),
       srs: st.srs || clone(seed.srs),
       vocab: st.vocab || clone(seed.vocab),
       essays: st.essays || clone(seed.essays || { entries: [] }),
+      ai_generated: aiGen,
     };
   }
 
@@ -424,6 +435,9 @@
           }
           window.SupabaseSync.rememberRev(cloud.rev);
           const merged = mergeSeedBanks(userState, seed);
+          if (merged.ai_generated && typeof window.importAiGeneratedContent === "function") {
+            window.importAiGeneratedContent(merged.ai_generated, { merge: true });
+          }
           localStorage.setItem(key, JSON.stringify(merged));
           if (needsMerge) saveState(merged);
           return merged;
@@ -462,11 +476,17 @@
   async function applyMergedFromCloud(userState) {
     const seed = await loadSeed();
     const merged = mergeSeedBanks(pickUserState(userState, seed), seed);
+    if (merged.ai_generated && typeof window.importAiGeneratedContent === "function") {
+      window.importAiGeneratedContent(merged.ai_generated, { merge: true });
+    }
     localStorage.setItem(storageKey(), JSON.stringify(merged));
     window.dispatchEvent(new CustomEvent("c1-cloud-merged", { detail: { state: merged } }));
   }
 
   function saveState(st) {
+    if (typeof window.exportAiGeneratedContent === "function") {
+      st.ai_generated = window.exportAiGeneratedContent();
+    }
     localStorage.setItem(storageKey(), JSON.stringify(st));
     const user = window.SupabaseSync && window.SupabaseSync.getUser();
     if (user) {
@@ -521,6 +541,12 @@
       if (body.habit_reminder_time) st.profile.habit_reminder_time = String(body.habit_reminder_time).trim();
       if (body.habit_reminder_enabled !== undefined) {
         st.profile.habit_reminder_enabled = Boolean(body.habit_reminder_enabled);
+      }
+      if (body.exam_date !== undefined) {
+        const rawDate = String(body.exam_date || "").trim();
+        if (rawDate === "" || /^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+          st.profile.exam_date = rawDate;
+        }
       }
       st.profile.settings_updated_at = new Date().toISOString();
       return saveState(st);
@@ -929,6 +955,12 @@
         body.essays && Array.isArray(body.essays.entries)
           ? clone(body.essays)
           : { entries: [] };
+      if (body.ai_generated && typeof body.ai_generated === "object") {
+        restored.ai_generated = clone(body.ai_generated);
+        if (typeof window.importAiGeneratedContent === "function") {
+          window.importAiGeneratedContent(restored.ai_generated, { merge: false });
+        }
+      }
       mergeSeedBanks(restored, seed);
       saveState(restored);
       return restored;
@@ -1118,6 +1150,49 @@
       return { ...st, mock_exam_result: { ...entry, xp_earned: xpEarned } };
     }
 
+    if (url === "/api/speaking/complete") {
+      const taskId = String(body.task_id || "").trim();
+      normalizeProfile(st.profile);
+      let xpEarned = 0;
+      if (taskId && !st.profile.completed_speakings.includes(taskId)) {
+        st.profile.completed_speakings.push(taskId);
+        let bonus = accuracyBonusXp(body.ai_score_pct, 20, 12);
+        if (bonus === 0) {
+          const wc = Number(body.word_count || 0);
+          const rm = Number(body.used_redemittel_count || 0);
+          if (wc >= 60 || rm >= 2) bonus = 10;
+        }
+        xpEarned = applyGamification(st, 30 + bonus, { skillId: "sprechen" });
+      }
+      saveState(st);
+      return { ...st, speaking_xp_earned: xpEarned };
+    }
+
+    if (url === "/api/umformung/complete") {
+      normalizeProfile(st.profile);
+      const rawIds = Array.isArray(body.item_ids)
+        ? body.item_ids.map((x) => String(x || "").trim()).filter(Boolean)
+        : body.item_id
+        ? [String(body.item_id).trim()]
+        : [];
+      const newlyAdded = [];
+      for (const iid of rawIds) {
+        if (!st.profile.completed_umformung.includes(iid)) {
+          st.profile.completed_umformung.push(iid);
+          newlyAdded.push(iid);
+        }
+      }
+      let xpEarned = 0;
+      if (newlyAdded.length > 0) {
+        const xpPer = (st.umformung && st.umformung.xp_per_item) || 12;
+        xpEarned = applyGamification(st, Math.min(72, newlyAdded.length * xpPer), {
+          skillId: "schreiben",
+        });
+      }
+      saveState(st);
+      return { ...st, umformung_xp_earned: xpEarned };
+    }
+
     if (url === "/api/srs/update") {
       const card = ((st.srs && st.srs.cards) || []).find((c) => c.id === body.id);
       if (card) {
@@ -1199,6 +1274,20 @@
     }
 
     return st;
+  }
+
+  if (typeof window.addEventListener === "function") {
+    window.addEventListener("c1-ai-content-updated", () => {
+      const key = storageKey();
+      const raw = localStorage.getItem(key);
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        saveState(parsed);
+      } catch {
+        // ignore
+      }
+    });
   }
 
   window.StaticBackend = {

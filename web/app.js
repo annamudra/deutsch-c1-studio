@@ -1853,6 +1853,224 @@ function renderSmartNextStep() {
   if (btn) btn.addEventListener("click", rec.run);
 }
 
+/* ---------- Exam Countdown, Readiness Index & Weekly Summary ---------- */
+function renderExamCountdown() {
+  const body = document.getElementById("examCountdownBody");
+  const pill = document.getElementById("readinessIndexPill");
+  const dateInp = document.getElementById("examDateInput");
+  const clearBtn = document.getElementById("clearExamDateBtn");
+  if (!body || !state) return;
+
+  const p = state.profile || {};
+  const examDateStr = String(p.exam_date || "").trim();
+  if (dateInp && document.activeElement !== dateInp) {
+    dateInp.value = examDateStr;
+  }
+  if (clearBtn) clearBtn.hidden = !examDateStr;
+
+  const skillXp = p.skill_xp || {};
+  const skillKeys = ["srs", "lesen", "hoeren", "schreiben", "sprechen"];
+  const skillAvgPct = Math.round(
+    (skillKeys.reduce((s, k) => s + Math.min(250, Number(skillXp[k] || 0)) / 250, 0) /
+      skillKeys.length) *
+      100
+  );
+  const mocks = Array.isArray(p.mock_exam_history) ? p.mock_exam_history : [];
+  const recentMocks = mocks.slice(-3);
+  const mockAvgPct = recentMocks.length
+    ? Math.round(
+        recentMocks.reduce((s, m) => s + Number(m.total_pct || 0), 0) / recentMocks.length
+      )
+    : null;
+  const readiness =
+    mockAvgPct !== null
+      ? Math.round(skillAvgPct * 0.65 + mockAvgPct * 0.35)
+      : skillAvgPct;
+
+  if (pill) {
+    pill.textContent = `Готовність: ${readiness}%`;
+    pill.className = `pill ${readiness >= 75 ? "green" : readiness >= 40 ? "blue" : "gold"}`;
+  }
+
+  let countdownHtml = "";
+  if (examDateStr) {
+    const todayMs = Date.parse(`${state.today || new Date().toISOString().slice(0, 10)}T00:00:00Z`);
+    const targetMs = Date.parse(`${examDateStr}T00:00:00Z`);
+    const daysLeft = Number.isFinite(targetMs)
+      ? Math.round((targetMs - todayMs) / 86400000)
+      : null;
+
+    if (daysLeft === null) {
+      countdownHtml = `<p class="muted">Некоректний формат дати.</p>`;
+    } else if (daysLeft < 0) {
+      countdownHtml = `
+        <div class="countdown-callout">
+          <strong>🎉 Дата іспиту (${escapeHtml(examDateStr)}) вже минула!</strong>
+          <div class="muted">Сподіваюся, усе пройшло чудово — можеш задати нову ціль або очистити дату.</div>
+        </div>
+      `;
+    } else if (daysLeft === 0) {
+      countdownHtml = `
+        <div class="countdown-callout">
+          <strong>🌟 Сьогодні день іспиту!</strong>
+          <div class="muted">Спокійне дихання, чітка структура й твої C1-Redemittel — ти готова!</div>
+        </div>
+      `;
+    } else {
+      const weeksLeft = Math.max(1, Math.ceil(daysLeft / 7));
+      const remainingSkillXp = skillKeys.reduce(
+        (s, k) => s + Math.max(0, 250 - Number(skillXp[k] || 0)),
+        0
+      );
+      const recXpPerDay = Math.max(30, Math.min(120, Math.ceil(remainingSkillXp / daysLeft)));
+      const recEssaysPerWeek = daysLeft <= 21 ? 2 : 1;
+      const recMocksPerWeek = daysLeft <= 28 ? 1 : 0.5;
+      countdownHtml = `
+        <div class="countdown-kpi-grid">
+          <div class="countdown-kpi">
+            <span class="muted">Залишилось</span>
+            <strong>${daysLeft} дн.</strong>
+            <span class="muted" style="font-size:0.78rem;">~${weeksLeft} тиж.</span>
+          </div>
+          <div class="countdown-kpi">
+            <span class="muted">Рекомендований темп</span>
+            <strong>${recXpPerDay} XP/день</strong>
+            <span class="muted" style="font-size:0.78rem;">${recEssaysPerWeek} есей + ${recMocksPerWeek >= 1 ? "1 пробний/тиж" : "1 пробний/2 тиж"}</span>
+          </div>
+        </div>
+      `;
+    }
+  } else {
+    countdownHtml = `
+      <div class="countdown-callout">
+        <strong>Задай орієнтовну дату іспиту</strong>
+        <div class="muted">Студія розрахує зворотний відлік і комфортний тижневий темп до 100% готовності.</div>
+      </div>
+    `;
+  }
+
+  body.innerHTML = `
+    <div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:0.84rem;margin-bottom:4px;">
+        <span>Індекс готовності до C1</span>
+        <strong>${readiness}% ${mockAvgPct !== null ? `(5 навичок: ${skillAvgPct}% · іспити: ${mockAvgPct}%)` : `(5 навичок: ${skillAvgPct}%)`}</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill ${readiness >= 75 ? "green" : "blue"}" style="width:${readiness}%"></div>
+      </div>
+    </div>
+    ${countdownHtml}
+    ${
+      mockAvgPct === null
+        ? `<div class="muted" style="font-size:0.8rem;margin-top:8px;">💡 Пройди хоча б один Повний пробний іспит C1, щоб індекс враховував реальні бали.</div>`
+        : ""
+    }
+  `;
+}
+
+function renderWeeklySummary() {
+  const body = document.getElementById("weeklySummaryBody");
+  const badge = document.getElementById("weeklySummaryBadge");
+  if (!body || !state) return;
+
+  const p = state.profile || {};
+  const activity = p.daily_activity || {};
+  const todayStr = state.today || new Date().toISOString().slice(0, 10);
+  const baseDate = new Date(`${todayStr}T00:00:00Z`);
+
+  let activeDays = 0;
+  let weekXp = 0;
+  let weekReviews = 0;
+  for (let i = 0; i < 7; i += 1) {
+    const d = new Date(baseDate);
+    d.setUTCDate(baseDate.getUTCDate() - i);
+    const iso = d.toISOString().slice(0, 10);
+    const entry = activity[iso];
+    if (entry && Number(entry.xp || 0) > 0) {
+      activeDays += 1;
+      weekXp += Number(entry.xp || 0);
+      weekReviews += Number(entry.srs_reviews || 0);
+    }
+  }
+
+  if (badge) {
+    badge.textContent = `${activeDays} / 7 дн.`;
+    badge.className = `pill ${activeDays >= 5 ? "green" : activeDays >= 3 ? "blue" : "neutral"}`;
+  }
+
+  const cards = (state.srs && state.srs.cards) || [];
+  let stubborn = cards
+    .filter((c) => Number(c.lapses || 0) > 0)
+    .sort((a, b) => Number(b.lapses || 0) - Number(a.lapses || 0))
+    .slice(0, 3);
+  if (stubborn.length === 0) {
+    const mIds = new Set((state.progress && state.progress.mistake_log) || []);
+    stubborn = cards.filter((c) => mIds.has(c.id)).slice(0, 3);
+  }
+
+  const essays = (state.essays && state.essays.entries) || [];
+  const essayAvg = essays.length
+    ? (
+        essays.reduce((s, e) => s + Number(e.total_score || 0), 0) / essays.length
+      ).toFixed(1)
+    : null;
+  const mocks = Array.isArray(p.mock_exam_history) ? p.mock_exam_history : [];
+  const lastMock = mocks.length ? mocks[mocks.length - 1] : null;
+
+  const stubbornHtml = stubborn.length
+    ? `
+      <div class="weekly-stubborn-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+          <strong style="font-size:0.86rem;">🔥 Топ «упертих» фраз:</strong>
+          <button type="button" class="btn gold sm" id="trainWeeklyStubbornBtn">⚡ Потренувати (${stubborn.length})</button>
+        </div>
+        <div class="weekly-stubborn-list">
+          ${stubborn
+            .map(
+              (c) => `
+            <div class="weekly-stubborn-item">
+              <span><strong>${escapeHtml(c.answer || "")}</strong> — <span class="muted">${escapeHtml((c.translation_uk || "").slice(0, 60))}</span></span>
+              <span class="pill gold">${Number(c.lapses || 0) > 0 ? `🔥 ${c.lapses}` : "🩹"}</span>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `
+    : `<div class="muted" style="font-size:0.84rem;">✨ Поки немає «упертих» карток — гарний старт!</div>`;
+
+  body.innerHTML = `
+    <div class="weekly-kpis-row">
+      <div class="weekly-kpi">
+        <span class="muted">XP за 7 днів</span>
+        <strong>+${weekXp}</strong>
+      </div>
+      <div class="weekly-kpi">
+        <span class="muted">Повторень</span>
+        <strong>${weekReviews}</strong>
+      </div>
+      <div class="weekly-kpi">
+        <span class="muted">Schreiben / Іспит</span>
+        <strong>${essayAvg ? `${essayAvg}/20` : "—"}${lastMock ? ` · ${lastMock.total_pct}%` : ""}</strong>
+      </div>
+    </div>
+    ${stubbornHtml}
+  `;
+
+  const trainBtn = document.getElementById("trainWeeklyStubbornBtn");
+  if (trainBtn && stubborn.length) {
+    trainBtn.addEventListener("click", () => {
+      if (typeof window.startSrsCustomSession === "function") {
+        window.startSrsCustomSession(
+          stubborn.map((c) => c.id),
+          "Уперті фрази тижня"
+        );
+      }
+    });
+  }
+}
+
 /* ---------- Master Render & Init ---------- */
 function renderAll() {
   if (typeof window.mergeAiGeneratedContent === "function") {
@@ -1867,6 +2085,8 @@ function renderAll() {
   }
   renderPillars();
   renderJourneyHero();
+  renderExamCountdown();
+  renderWeeklySummary();
   renderSkillTree();
   renderHeatmap();
   renderAnalytics();
@@ -1978,14 +2198,19 @@ async function init() {
   if (exportBackupBtn) {
     exportBackupBtn.addEventListener("click", () => {
       if (!state) return;
+      const aiGen =
+        typeof window.exportAiGeneratedContent === "function"
+          ? window.exportAiGeneratedContent()
+          : {};
       const backupPayload = {
-        format: "deutsch-c1-backup-v1",
+        format: "deutsch-c1-backup-v2",
         exported_at: new Date().toISOString(),
         profile: state.profile || {},
         progress: state.progress || {},
         srs: state.srs || { cards: [] },
         vocab: state.vocab || { words: [] },
         essays: state.essays || { entries: [] },
+        ai_generated: aiGen,
       };
       const blob = new Blob([JSON.stringify(backupPayload, null, 2)], {
         type: "application/json;charset=utf-8",
@@ -1999,7 +2224,7 @@ async function init() {
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast("💾 Резервну копію прогресу збережено!", "green");
+      showToast("💾 Резервну копію прогресу та ШІ-матеріалів збережено!", "green");
     });
   }
 
@@ -2032,8 +2257,16 @@ async function init() {
         const cardsCount = parsed.srs.cards.length;
         const wordsCount = parsed.vocab.words.length;
         const essaysCount = (parsed.essays && Array.isArray(parsed.essays.entries)) ? parsed.essays.entries.length : 0;
+        const aiItemsCount =
+          parsed.ai_generated && typeof parsed.ai_generated === "object"
+            ? Object.values(parsed.ai_generated).reduce(
+                (s, arr) => s + (Array.isArray(arr) ? arr.length : 0),
+                0
+              )
+            : 0;
+        const aiLine = aiItemsCount > 0 ? `\n• ШІ-матеріалів: ${aiItemsCount}` : "";
         const ok = window.confirm(
-          `Відновити прогрес із файлу «${file.name}»?\n\n• Досвід: ${xpVal} XP\n• Карток: ${cardsCount}\n• Слів у словничку: ${wordsCount}\n• Есеїв: ${essaysCount}\n\nПоточний прогрес буде замінено цими даними.`
+          `Відновити прогрес із файлу «${file.name}»?\n\n• Досвід: ${xpVal} XP\n• Карток: ${cardsCount}\n• Слів у словничку: ${wordsCount}\n• Есеїв: ${essaysCount}${aiLine}\n\nПоточний прогрес буде замінено цими даними.`
         );
         if (!ok) return;
         const nextState = await apiPost("/api/backup/restore", parsed);
@@ -2042,6 +2275,12 @@ async function init() {
           return;
         }
         state = nextState;
+        if (
+          parsed.ai_generated &&
+          typeof window.importAiGeneratedContent === "function"
+        ) {
+          window.importAiGeneratedContent(parsed.ai_generated, { merge: false });
+        }
         if (typeof window.mergeAiGeneratedContent === "function") {
           window.mergeAiGeneratedContent(state);
         }
@@ -2106,6 +2345,39 @@ async function init() {
     showToast(`⏰ Нагадування збережено на ${timeVal}`, "blue");
     renderAll();
   });
+
+  const saveExamDateBtn = document.getElementById("saveExamDateBtn");
+  const clearExamDateBtn = document.getElementById("clearExamDateBtn");
+  if (saveExamDateBtn) {
+    saveExamDateBtn.addEventListener("click", async () => {
+      const inp = document.getElementById("examDateInput");
+      const val = inp ? inp.value.trim() : "";
+      if (!val) {
+        showToast("Обери дату іспиту в календарі.", "gold");
+        return;
+      }
+      state = await apiPost("/api/profile/update", { exam_date: val });
+      showToast(`📅 Дату іспиту збережено: ${val}`, "green");
+      renderAll();
+    });
+  }
+  if (clearExamDateBtn) {
+    clearExamDateBtn.addEventListener("click", async () => {
+      state = await apiPost("/api/profile/update", { exam_date: "" });
+      showToast("Дату іспиту очищено", "blue");
+      renderAll();
+    });
+  }
+
+  const mountJourneySpeechPrefs = () => {
+    const slot = document.getElementById("journeySpeechPrefsSlot");
+    if (slot && typeof window.renderSpeechPrefsControl === "function") {
+      window.renderSpeechPrefsControl(slot);
+    }
+  };
+  mountJourneySpeechPrefs();
+  window.addEventListener("c1-voices-updated", mountJourneySpeechPrefs);
+  window.addEventListener("c1-speech-prefs-changed", mountJourneySpeechPrefs);
 
   document
     .getElementById("enableNotifyBtn")

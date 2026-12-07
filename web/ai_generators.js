@@ -8,7 +8,49 @@
     listening: "c1_ai_gen_listening",
     speaking: "c1_ai_gen_speaking",
     quests: "c1_ai_gen_quests",
+    umformung: "c1_ai_gen_umformung",
   };
+
+  function exportAiGeneratedContent() {
+    const bundle = {};
+    for (const [k, storageKey] of Object.entries(KEYS)) {
+      const list = loadStoredList(storageKey).slice(0, 12);
+      if (list.length > 0) bundle[k] = list;
+    }
+    return bundle;
+  }
+
+  function importAiGeneratedContent(bundle, { merge = true } = {}) {
+    if (!bundle || typeof bundle !== "object") return;
+    for (const [k, storageKey] of Object.entries(KEYS)) {
+      const incoming = Array.isArray(bundle[k]) ? bundle[k] : [];
+      if (!merge && incoming.length === 0) {
+        try {
+          localStorage.removeItem(storageKey);
+        } catch {
+          // ignore
+        }
+        continue;
+      }
+      const existing = merge ? loadStoredList(storageKey) : [];
+      const byId = new Map();
+      for (const item of existing) {
+        if (item && item.id) byId.set(item.id, item);
+      }
+      for (const item of incoming) {
+        if (item && item.id) byId.set(item.id, item);
+      }
+      const combined = [...byId.values()].slice(0, 12);
+      try {
+        if (combined.length > 0) {
+          localStorage.setItem(storageKey, JSON.stringify(combined));
+        }
+      } catch {
+        // ignore quota errors
+      }
+    }
+    mergeAiGeneratedContent();
+  }
 
   function loadStoredList(storageKey) {
     try {
@@ -28,6 +70,7 @@
     } catch {
       // Ignore storage quota errors
     }
+    window.dispatchEvent(new CustomEvent("c1-ai-content-updated"));
   }
 
   function mergeUnique(targetArr, storedArr) {
@@ -60,6 +103,9 @@
     }
     if (state.quests && Array.isArray(state.quests.quests)) {
       mergeUnique(state.quests.quests, loadStoredList(KEYS.quests));
+    }
+    if (state.umformung && Array.isArray(state.umformung.items)) {
+      mergeUnique(state.umformung.items, loadStoredList(KEYS.umformung));
     }
     if (Array.isArray(state.modules)) {
       const spList = loadStoredList(KEYS.speaking);
@@ -680,7 +726,68 @@ ${topicHint}
     return quest;
   }
 
+  async function generateAiUmformungItems(category = "nominalisierung") {
+    if (!requireGeminiReady()) return [];
+    const catLabels = {
+      nominalisierung: "Nominalisierung ↔ Verbalisierung (Obwohl/Weil/Wenn/Nachdem ↔ Trotz/Aufgrund/Bei/Nach + Genitiv/Dativ)",
+      partizipial: "Partizipialattribute ↔ Relativsätze (Partizip I, Partizip II, Gerundiv zu + Partizip I)",
+      passiversatz: "Passiversatzformen (sich lassen + Infinitiv, sein + zu + Infinitiv, Adjektive auf -bar)",
+    };
+    const catDesc = catLabels[category] || catLabels.nominalisierung;
+    const prompt = `Створи 3 свіжі, бездоганні за Duden вправи на перетворення B2 → C1 (Umformung) у категорії: ${catDesc}.
+Поверни ТІЛЬКИ валідний JSON-масив з 3 об'єктів:
+[
+  {
+    "direction_uk": "Конкретна інструкція українською (яку конструкцію/іменник використати)",
+    "source_b2": "Вихідне німецьке речення рівня B2.",
+    "template_before": "початок речення перед пропуском (може бути порожнім рядком)",
+    "template_after": "продовження речення після пропуску з пробілом на початку або розділовим знаком",
+    "answer": "точна C1-конструкція, яку треба вставити",
+    "accepted": ["точна C1-конструкція", "альтернативний коректний варіант якщо існує"],
+    "hint_uk": "коротка граматична підказка українською",
+    "explanation_uk": "пояснення правила українською (1-2 речення)",
+    "card_translation_uk": "природний переклад готового C1-речення українською"
+  }
+]
+ВАЖЛИВО: template_before + answer + template_after має утворювати граматично бездоганне німецьке речення C1.`;
+
+    const raw = await window.askGeminiJson(prompt, {
+      temperature: 0.65,
+      maxOutputTokens: 2800,
+    });
+    const list = Array.isArray(raw) ? raw : [];
+    const ts = Date.now();
+    const created = [];
+    list.slice(0, 3).forEach((it, idx) => {
+      if (!it || !it.source_b2 || !it.answer) return;
+      const item = {
+        id: `ai-umf-${ts}-${idx + 1}`,
+        category: ["nominalisierung", "partizipial", "passiversatz"].includes(category)
+          ? category
+          : "nominalisierung",
+        direction_uk: String(it.direction_uk || "Перефразуй на рівень C1").trim(),
+        source_b2: String(it.source_b2).trim(),
+        template_before: String(it.template_before || ""),
+        template_after: String(it.template_after || ""),
+        answer: String(it.answer).trim(),
+        accepted: Array.isArray(it.accepted) && it.accepted.length
+          ? it.accepted.map((a) => String(a).trim()).filter(Boolean)
+          : [String(it.answer).trim()],
+        hint_uk: String(it.hint_uk || "").trim(),
+        explanation_uk: String(it.explanation_uk || "").trim(),
+        card_translation_uk: String(it.card_translation_uk || "").trim(),
+        ai_generated: true,
+      };
+      saveStoredItem(KEYS.umformung, item, 12);
+      created.push(item);
+    });
+    mergeAiGeneratedContent();
+    return created;
+  }
+
   window.mergeAiGeneratedContent = mergeAiGeneratedContent;
+  window.exportAiGeneratedContent = exportAiGeneratedContent;
+  window.importAiGeneratedContent = importAiGeneratedContent;
   window.generateAiReadingText = generateAiReadingText;
   window.generateAiExamReading = generateAiExamReading;
   window.generateAiSprachbausteine = generateAiSprachbausteine;
@@ -688,6 +795,7 @@ ${topicHint}
   window.generateAiSpeakingTask = generateAiSpeakingTask;
   window.generateAiLevelTest = generateAiLevelTest;
   window.generateAiQuest = generateAiQuest;
+  window.generateAiUmformungItems = generateAiUmformungItems;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initVaultAiCardGenerator);

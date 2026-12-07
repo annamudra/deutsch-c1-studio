@@ -18,10 +18,13 @@
   },
   "habit_reminder_time": "19:00",
   "habit_reminder_enabled": true,
+  "exam_date": "",
   "unlocked_achievements": [],
   "completed_skills": [],
   "completed_readings": [],
   "completed_listenings": [],
+  "completed_speakings": [],
+  "completed_umformung": [],
   "unlocked_gear": [
     "boots_basic"
   ],

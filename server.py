@@ -141,7 +141,7 @@ DEFAULT_SKILL_XP = {
 
 
 def normalize_profile(profile: dict[str, Any]) -> dict[str, Any]:
-    """Ensure new XP economy fields exist on older profiles."""
+    """Ensure new XP economy and 2.1 fields exist on older profiles."""
     skill_xp = profile.get("skill_xp")
     if not isinstance(skill_xp, dict):
         skill_xp = {}
@@ -152,6 +152,11 @@ def normalize_profile(profile: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(profile.get("shielded_dates"), list):
         profile["shielded_dates"] = []
     profile.setdefault("last_shield_streak", 0)
+    if not isinstance(profile.get("completed_speakings"), list):
+        profile["completed_speakings"] = []
+    if not isinstance(profile.get("completed_umformung"), list):
+        profile["completed_umformung"] = []
+    profile.setdefault("exam_date", "")
     return profile
 
 
@@ -493,6 +498,10 @@ def build_state_payload() -> dict[str, Any]:
     mini_games = (
         read_json(mini_games_path) if mini_games_path.exists() else {}
     )
+    umformung_path = CORE_DIR / "umformung.json"
+    umformung = (
+        read_json(umformung_path) if umformung_path.exists() else {"items": []}
+    )
     essays_path = CORE_DIR / "essays.json"
     essays = read_json(essays_path) if essays_path.exists() else {"entries": []}
     return {
@@ -512,6 +521,7 @@ def build_state_payload() -> dict[str, Any]:
         "exam_reading": exam_reading,
         "quests": quests,
         "mini_games": mini_games,
+        "umformung": umformung,
         "essays": essays,
         "modules": load_modules(),
         "today": dt.date.today().isoformat(),
@@ -904,6 +914,10 @@ class StudioHandler(SimpleHTTPRequestHandler):
                 profile["habit_reminder_time"] = str(body["habit_reminder_time"]).strip()
             if "habit_reminder_enabled" in body:
                 profile["habit_reminder_enabled"] = bool(body["habit_reminder_enabled"])
+            if "exam_date" in body:
+                raw_date = str(body["exam_date"] or "").strip()
+                if raw_date == "" or re.match(r"^\d{4}-\d{2}-\d{2}$", raw_date):
+                    profile["exam_date"] = raw_date
             profile["settings_updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
             write_json(CORE_DIR / "profile.json", profile)
             self._send_json(HTTPStatus.OK, build_state_payload())
@@ -1617,7 +1631,7 @@ class StudioHandler(SimpleHTTPRequestHandler):
                 return
             reading_data = read_json(reading_path)
             valid_ids = {t.get("id") for t in reading_data.get("texts", [])}
-            if text_id not in valid_ids:
+            if not text_id or (text_id not in valid_ids and not text_id.startswith("ai-")):
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Unknown text_id"})
                 return
 
@@ -1646,7 +1660,7 @@ class StudioHandler(SimpleHTTPRequestHandler):
                 return
             listening_data = read_json(listening_path)
             valid_ids = {t.get("id") for t in listening_data.get("tracks", [])}
-            if track_id not in valid_ids:
+            if not track_id or (track_id not in valid_ids and not track_id.startswith("ai-")):
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Unknown track_id"})
                 return
 
@@ -1675,7 +1689,7 @@ class StudioHandler(SimpleHTTPRequestHandler):
                 return
             sb_data = read_json(sb_path)
             valid_ids = {t.get("id") for t in sb_data.get("tasks", [])}
-            if task_id not in valid_ids:
+            if not task_id or (task_id not in valid_ids and not task_id.startswith("ai-")):
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Unknown task_id"})
                 return
 
@@ -1704,7 +1718,7 @@ class StudioHandler(SimpleHTTPRequestHandler):
                 return
             er_data = read_json(er_path)
             valid_ids = {t.get("id") for t in er_data.get("tasks", [])}
-            if task_id not in valid_ids:
+            if not task_id or (task_id not in valid_ids and not task_id.startswith("ai-")):
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Unknown task_id"})
                 return
 
@@ -1841,6 +1855,72 @@ class StudioHandler(SimpleHTTPRequestHandler):
             xp_earned = apply_gamification(raw_xp, skill_id="schreiben")
             payload = build_state_payload()
             payload["mock_exam_result"] = {**entry, "xp_earned": xp_earned}
+            self._send_json(HTTPStatus.OK, payload)
+            return
+
+        if self.path == "/api/speaking/complete":
+            task_id = str(body.get("task_id", "")).strip()
+            valid_ids: set[str] = set()
+            for mod in load_modules():
+                for t in mod.get("sample_tasks", []):
+                    if t.get("prompt_mode") == "sprechen" and t.get("id"):
+                        valid_ids.add(str(t["id"]))
+            if not task_id or (task_id not in valid_ids and not task_id.startswith("ai-")):
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Unknown speaking task_id"})
+                return
+
+            profile = normalize_profile(read_json(CORE_DIR / "profile.json"))
+            completed = profile.setdefault("completed_speakings", [])
+            xp_earned = 0
+            if task_id not in completed:
+                completed.append(task_id)
+                write_json(CORE_DIR / "profile.json", profile)
+                bonus = accuracy_bonus_xp(body.get("ai_score_pct"), full_bonus=20, high_bonus=12)
+                if bonus == 0:
+                    wc = int(body.get("word_count") or 0)
+                    rm = int(body.get("used_redemittel_count") or 0)
+                    if wc >= 60 or rm >= 2:
+                        bonus = 10
+                xp_earned = apply_gamification(30 + bonus, skill_id="sprechen")
+
+            payload = build_state_payload()
+            payload["speaking_xp_earned"] = xp_earned
+            self._send_json(HTTPStatus.OK, payload)
+            return
+
+        if self.path == "/api/umformung/complete":
+            umf_path = CORE_DIR / "umformung.json"
+            umf_data = read_json(umf_path) if umf_path.exists() else {"items": []}
+            valid_ids = {str(it.get("id")) for it in umf_data.get("items", []) if it.get("id")}
+            raw_ids: list[str] = []
+            if isinstance(body.get("item_ids"), list):
+                raw_ids = [str(x).strip() for x in body["item_ids"] if str(x).strip()]
+            elif body.get("item_id"):
+                raw_ids = [str(body["item_id"]).strip()]
+            valid_incoming = [
+                iid for iid in raw_ids if iid in valid_ids or iid.startswith("ai-")
+            ]
+            if not valid_incoming:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Unknown umformung item_id"})
+                return
+
+            profile = normalize_profile(read_json(CORE_DIR / "profile.json"))
+            completed = profile.setdefault("completed_umformung", [])
+            newly_added: list[str] = []
+            for iid in valid_incoming:
+                if iid not in completed:
+                    completed.append(iid)
+                    newly_added.append(iid)
+            xp_earned = 0
+            if newly_added:
+                write_json(CORE_DIR / "profile.json", profile)
+                xp_per_item = int(umf_data.get("xp_per_item", 12))
+                xp_earned = apply_gamification(
+                    min(72, len(newly_added) * xp_per_item), skill_id="schreiben"
+                )
+
+            payload = build_state_payload()
+            payload["umformung_xp_earned"] = xp_earned
             self._send_json(HTTPStatus.OK, payload)
             return
 

@@ -879,6 +879,67 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertEqual(res["score_pct"], 25)
         self.assertEqual(res["recommended_skills"], ["core_konnektoren"])
 
+    def test_speaking_complete_awards_xp_once(self) -> None:
+        status, data = self._post(
+            "/api/speaking/complete",
+            {
+                "task_id": "goethe_sprechen_vortrag",
+                "word_count": 90,
+                "used_redemittel_count": 2,
+                "ai_score_pct": 85,
+            },
+        )
+        self.assertEqual(status, 200)
+        self.assertGreaterEqual(data["speaking_xp_earned"], 42)
+        self.assertIn("goethe_sprechen_vortrag", data["profile"]["completed_speakings"])
+        self.assertGreater(data["profile"]["skill_xp"]["sprechen"], 0)
+
+        status2, data2 = self._post(
+            "/api/speaking/complete",
+            {"task_id": "goethe_sprechen_vortrag"},
+        )
+        self.assertEqual(status2, 200)
+        self.assertEqual(data2["speaking_xp_earned"], 0)
+
+        status3, data3 = self._post(
+            "/api/speaking/complete",
+            {"task_id": "ai-speaking-12345", "word_count": 70},
+        )
+        self.assertEqual(status3, 200)
+        self.assertGreater(data3["speaking_xp_earned"], 0)
+
+    def test_umformung_complete_and_exam_date(self) -> None:
+        status, data = self._post("/api/umformung/complete", {"item_id": "umf-01"})
+        self.assertEqual(status, 200)
+        self.assertGreater(data["umformung_xp_earned"], 0)
+        self.assertIn("umf-01", data["profile"]["completed_umformung"])
+
+        status_dup, data_dup = self._post("/api/umformung/complete", {"item_id": "umf-01"})
+        self.assertEqual(status_dup, 200)
+        self.assertEqual(data_dup["umformung_xp_earned"], 0)
+
+        st_set, d_set = self._post("/api/profile/update", {"exam_date": "2027-06-10"})
+        self.assertEqual(st_set, 200)
+        self.assertEqual(d_set["profile"]["exam_date"], "2027-06-10")
+
+        st_clr, d_clr = self._post("/api/profile/update", {"exam_date": ""})
+        self.assertEqual(st_clr, 200)
+        self.assertEqual(d_clr["profile"]["exam_date"], "")
+
+    def test_v21_content_banks_valid(self) -> None:
+        state = self._get("/api/state")
+        umf_items = state.get("umformung", {}).get("items", [])
+        self.assertGreaterEqual(len(umf_items), 18)
+        self.assertEqual(
+            {it["category"] for it in umf_items},
+            {"nominalisierung", "partizipial", "passiversatz"},
+        )
+        er_tasks = state.get("exam_reading", {}).get("tasks", [])
+        er_types = {t.get("task_type", "rf_nit") for t in er_tasks}
+        self.assertTrue({"rf_nit", "reconstruction", "matching"}.issubset(er_types))
+        lt_tracks = state.get("listening_tasks", {}).get("tracks", [])
+        self.assertTrue(any(t.get("task_type") == "phone_note" for t in lt_tracks))
+
 
 class SyncTests(unittest.TestCase):
     """Run Node unit tests for Supabase cloud sync & merge logic."""

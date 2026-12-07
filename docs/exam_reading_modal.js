@@ -1,5 +1,8 @@
-/* Interactive Exam Leseverstehen C1 modal (Richtig / Falsch / Nicht im Text
- * & DTB C1 Beruf comprehension) with timer and trap explanations.
+/* Interactive Exam Leseverstehen C1 modal:
+ * Supports 3 authentic C1 exam formats:
+ *  1. Richtig / Falsch / Nicht im Text & DTB C1 regulations (default)
+ *  2. Text Reconstruction / Textrekonstruktion (Goethe C1 Lesen Teil 2)
+ *  3. Expert Opinion Matching / Zuordnung (Goethe C1 Lesen Teil 4 / DTB)
  */
 
 (function () {
@@ -36,7 +39,7 @@
         <div class="modal-header">
           <div class="modal-title-wrap">
             <h2 id="erModalTitle">📰 Екзаменаційний Leseverstehen C1</h2>
-            <p class="muted">Тренування Richtig / Falsch / Nicht im Text та ділових регламентів із розбором пасток</p>
+            <p class="muted">Richtig/Falsch/NiT, Реконструкція тексту (Teil 2) та Зіставлення позицій (Zuordnung)</p>
           </div>
           <button type="button" class="modal-close-btn" id="erCloseBtn" aria-label="Закрити">✕</button>
         </div>
@@ -64,11 +67,117 @@
 
   function selectTask(task) {
     stopTimer();
+    if (typeof window.stopGermanSpeech === "function") {
+      window.stopGermanSpeech();
+    }
     activeTaskId = task.id;
     userAnswers = {};
     checked = false;
     timerSeconds = (Number(task.time_minutes) || 10) * 60;
     renderModal();
+  }
+
+  function buildSpeechTextForTask(task) {
+    if (task.task_type === "matching") {
+      return (task.experts || [])
+        .map((ex) => `${ex.key}. ${ex.name}. ${ex.text}`)
+        .join(" ");
+    }
+    if (task.task_type === "reconstruction") {
+      const snippets = task.snippets || [];
+      return (task.text || "").replace(/\[(\d+)\]/g, (_, n) => {
+        const q = (task.questions || []).find((x) => Number(x.gap_num) === Number(n));
+        if (!q) return "";
+        const idx = checked ? q.correct : userAnswers[q.id];
+        if (idx === undefined || idx === "") return "...";
+        const key = (q.options || [])[Number(idx)];
+        const sn = snippets.find((s) => s.key === key);
+        return sn ? sn.text : "";
+      });
+    }
+    return task.text || "";
+  }
+
+  function renderLeftPane(task) {
+    if (task.task_type === "matching") {
+      const experts = task.experts || [];
+      return `
+        <div class="er-experts-list">
+          ${experts
+            .map(
+              (ex) => `
+            <div class="er-expert-card">
+              <div class="er-expert-head">
+                <span class="pill blue">${escapeHtml(ex.key)}</span>
+                <strong>${escapeHtml(ex.name)}</strong>
+                <button type="button" class="speak-btn inline-icon" data-speak="${escapeHtml(ex.text)}" title="Озвучити позицію ${escapeHtml(ex.key)}">🔊</button>
+              </div>
+              <p>${escapeHtml(ex.text)}</p>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    if (task.task_type === "reconstruction") {
+      const snippets = task.snippets || [];
+      const usedKeys = new Set();
+      (task.questions || []).forEach((q) => {
+        const ch = userAnswers[q.id];
+        if (ch !== undefined && ch !== "") {
+          const letter = (q.options || [])[Number(ch)];
+          if (letter) usedKeys.add(letter);
+        }
+      });
+
+      const formatted = escapeHtml(task.text || "").replace(/\[(\d+)\]/g, (_, n) => {
+        const q = (task.questions || []).find((x) => Number(x.gap_num) === Number(n));
+        const ch = q ? userAnswers[q.id] : undefined;
+        const hasChoice = ch !== undefined && ch !== "";
+        const letter = hasChoice ? (q.options || [])[Number(ch)] : null;
+        let cls = "neutral";
+        if (checked && q) {
+          cls = hasChoice && Number(ch) === Number(q.correct) ? "green" : "red";
+        } else if (hasChoice) {
+          cls = "blue";
+        }
+        return `<strong class="pill ${cls}" style="margin:0 3px;">[${n}] ${letter ? escapeHtml(letter) : "___"}</strong>`;
+      });
+
+      const paragraphs = formatted
+        .split(/\n\n+/)
+        .map((p) => `<p>${p.replace(/\n/g, "<br/>")}</p>`)
+        .join("");
+
+      const bankHtml = snippets
+        .map(
+          (sn) => `
+          <div class="er-snippet-item ${usedKeys.has(sn.key) ? "used" : ""}">
+            <span class="pill ${usedKeys.has(sn.key) ? "blue" : "neutral"}">${escapeHtml(sn.key)}</span>
+            <span>${escapeHtml(sn.text)}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      return `
+        <div class="sb-paper er-text-pane">
+          ${paragraphs}
+          <div class="er-snippets-bank">
+            <div style="font-weight:800;margin-bottom:8px;">🧩 Варіанти речень (1 зайвий):</div>
+            ${bankHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    const paragraphsHtml = (task.text || "")
+      .split(/\n\n+/)
+      .map((p) => `<p>${escapeHtml(p).replace(/\n/g, "<br/>")}</p>`)
+      .join("");
+    return `<div class="sb-paper er-text-pane">${paragraphsHtml}</div>`;
   }
 
   function renderModal() {
@@ -96,19 +205,20 @@
       .map((t) => {
         const isDone = completedSet.has(t.id);
         const isActive = t.id === task.id;
+        const typeTag =
+          t.task_type === "reconstruction"
+            ? "🧩"
+            : t.task_type === "matching"
+            ? "👥"
+            : "📰";
         return `
           <button type="button" class="sb-task-tab ${isActive ? "active" : ""}" data-er-id="${escapeHtml(t.id)}">
-            <span class="sb-tab-mod">${escapeHtml(moduleShortLabel(t.module))}</span>
+            <span class="sb-tab-mod">${typeTag} ${escapeHtml(moduleShortLabel(t.module))}</span>
             <span class="sb-tab-title">${escapeHtml(t.title)}</span>
             ${isDone ? `<span class="sb-tab-done">✓</span>` : ""}
           </button>
         `;
       })
-      .join("");
-
-    const paragraphsHtml = (task.text || "")
-      .split(/\n\n+/)
-      .map((p) => `<p>${escapeHtml(p).replace(/\n/g, "<br/>")}</p>`)
       .join("");
 
     const questions = task.questions || [];
@@ -145,7 +255,7 @@
             <div class="er-opts-row">${optsHtml}</div>
             ${
               checked
-                ? `<div class="er-q-exp">${escapeHtml(q.explanation_uk || "")}</div>`
+                ? `<div class="er-q-exp">💡 ${escapeHtml(q.explanation_uk || "")}</div>`
                 : ""
             }
           </div>
@@ -182,7 +292,7 @@
       <p class="sb-intro muted">${escapeHtml(task.intro_uk || "")}</p>
 
       <div class="er-split">
-        <div class="sb-paper er-text-pane">${paragraphsHtml}</div>
+        ${renderLeftPane(task)}
         <div class="er-questions-pane">
           ${questionsHtml}
         </div>
@@ -195,8 +305,8 @@
           <div class="sb-results-summary">
             <strong>Результат: ${okCount} / ${questions.length}</strong>
             <span class="muted">${
-              okCount >= Math.ceil(questions.length * 0.8)
-                ? "Супер! Пастки C1 пройдено (+30 XP)."
+              okCount >= Math.ceil(questions.length * 0.75)
+                ? "Супер! Завдання C1 пройдено (+30 XP)."
                 : "Переглянь пояснення під кожним питанням і спробуй ще раз."
             }</span>
           </div>
@@ -281,8 +391,8 @@
     const speakBtn = document.getElementById("erSpeakBtn");
     if (speakBtn) {
       speakBtn.addEventListener("click", () => {
-        if (typeof window.speakGermanText === "function") {
-          window.speakGermanText(task.text || "", speakBtn, { rate: 0.95 });
+        if (typeof window.speakGerman === "function") {
+          window.speakGerman(buildSpeechTextForTask(task), speakBtn, { rate: 0.95 });
         }
       });
     }
@@ -292,7 +402,7 @@
       checkBtn.addEventListener("click", async () => {
         stopTimer();
         checked = true;
-        if (okCount >= Math.ceil(questions.length * 0.8)) {
+        if (okCount >= Math.ceil(questions.length * 0.75)) {
           const accuracyPct = questions.length
             ? Math.round((okCount / questions.length) * 100)
             : 100;

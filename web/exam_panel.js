@@ -215,18 +215,29 @@
       const history = ((state && state.profile && state.profile.mock_exam_history) || []).slice(-5).reverse();
       mockHistoryBox.hidden = history.length === 0;
       mockHistoryList.innerHTML = history
-        .map(
-          (item) => `
+        .map((item, idx) => {
+          const prev = history[idx + 1];
+          const diff = prev ? Number(item.total_pct || 0) - Number(prev.total_pct || 0) : null;
+          const diffBadge =
+            diff !== null && diff !== 0
+              ? `<span class="muted" style="font-size:0.78rem;">${diff > 0 ? `↗ +${diff}%` : `↘ ${diff}%`}</span>`
+              : "";
+          const s = item.sections || {};
+          return `
           <div class="mock-history-item">
-            <span>
+            <div>
               <strong>${escapeHtml(item.date || "")}</strong> · ${escapeHtml(moduleShortLabel(item.module))}
-            </span>
-            <span class="pill ${item.passed ? "green" : "gold"}">
-              ${item.passed ? "✅ Bestanden" : "📈 Практика"} · ${Number(item.total_pct || 0)}%
-            </span>
+              <div class="muted" style="font-size:0.76rem;">📖 ${Number(s.lesen || 0)}% · 🧩 ${Number(s.sprachbausteine || 0)}% · 🎧 ${Number(s.hoeren || 0)}% · ✍️ ${Number(s.schreiben || 0)}%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              ${diffBadge}
+              <span class="pill ${item.passed ? "green" : "gold"}">
+                ${item.passed ? "✅ Bestanden" : "📈 Практика"} · ${Number(item.total_pct || 0)}%
+              </span>
+            </div>
           </div>
-        `
-        )
+        `;
+        })
         .join("");
     }
 
@@ -386,10 +397,12 @@
     const readings = (state && state.reading_texts && state.reading_texts.texts) || [];
     const examReadings = (state && state.exam_reading && state.exam_reading.tasks) || [];
     const sprach = (state && state.sprachbausteine && state.sprachbausteine.tasks) || [];
+    const umfItems = (state && state.umformung && state.umformung.items) || [];
 
     const doneReadings = new Set(profile.completed_readings || []);
     const doneExamReadings = new Set(profile.completed_exam_readings || []);
     const doneSprach = new Set(profile.completed_sprachbausteine || []);
+    const doneUmf = new Set(profile.completed_umformung || []);
 
     const rCount = document.getElementById("examHubReadingCount");
     if (rCount) rCount.textContent = `${doneReadings.size} / ${readings.length}`;
@@ -397,6 +410,8 @@
     if (erCount) erCount.textContent = `${doneExamReadings.size} / ${examReadings.length}`;
     const spCount = document.getElementById("examHubSprachCount");
     if (spCount) spCount.textContent = `${doneSprach.size} / ${sprach.length}`;
+    const umfCount = document.getElementById("examHubUmfCount");
+    if (umfCount) umfCount.textContent = `${doneUmf.size} / ${umfItems.length}`;
 
     const totalDone = doneReadings.size + doneExamReadings.size + doneSprach.size;
     const totalAll = readings.length + examReadings.length + sprach.length;
@@ -426,7 +441,7 @@
           badge: "📰 Leseverstehen",
           badgeClass: "blue",
           title: item.title,
-          meta: `${(item.exam || "").toUpperCase()} • ${item.duration_min || 15} хв`,
+          meta: `${moduleShortLabel(item.module)} • ${item.format_label || "Lesen C1"} • ${item.time_minutes || 12} хв`,
           done: doneExamReadings.has(item.id),
         });
       });
@@ -438,7 +453,7 @@
           badge: "🧩 Sprachbausteine",
           badgeClass: "purple",
           title: item.title,
-          meta: `${(item.exam || "").toUpperCase()} • ${(item.gaps || []).length} пропусків`,
+          meta: `${moduleShortLabel(item.module)} • ${(item.gaps || []).length} пропусків`,
           done: doneSprach.has(item.id),
         });
       });
@@ -505,10 +520,10 @@
         <div class="skill-hub-row">
           <div class="skill-hub-row-main">
             <div class="skill-hub-row-meta">
-              <span class="pill blue">🎧 ${escapeHtml(tr.format || "Hören C1")}</span>
+              <span class="pill blue">🎧 ${escapeHtml(tr.format_label || "Hören C1")}</span>
               <span class="muted" style="font-size:0.84rem;">${escapeHtml(
-                (tr.exam || "C1").toUpperCase()
-              )} • ${(tr.questions || []).length} питань</span>
+                moduleShortLabel(tr.module)
+              )} • ${tr.task_type === "phone_note" ? "Телефонна нотатка (5 хв)" : `${(tr.questions || []).length} питань`}</span>
               ${done.has(tr.id) ? `<span class="pill green">✓ Пройдено</span>` : ""}
             </div>
             <strong>${escapeHtml(tr.title)}</strong>
