@@ -1,0 +1,20 @@
+{
+  "name": "Deutsch C1 Studio",
+  "short_name": "Deutsch C1",
+  "description": "Персональна ігрова студія підготовки до іспиту з німецької мови рівня C1 (Goethe C1 та DTB C1 Beruf).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#2563eb",
+  "background_color": "#f6f8fa",
+  "lang": "uk",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,47 +1,303 @@
 {
   "blitz_articles": [
-    { "word": "Verantwortung", "article": "die", "uk": "відповідальність" },
-    { "word": "Kompromiss", "article": "der", "uk": "компроміс" },
-    { "word": "Entgegenkommen", "article": "das", "uk": "піти назустріч / поступка" },
-    { "word": "Mehrwert", "article": "der", "uk": "додана вартість / перевага" },
-    { "word": "Voraussetzung", "article": "die", "uk": "передумова" },
-    { "word": "Einwand", "article": "der", "uk": "заперечення" },
-    { "word": "Vorgehen", "article": "das", "uk": "порядок дій / підхід" },
-    { "word": "Nachhaltigkeit", "article": "die", "uk": "сталий розвиток" },
-    { "word": "Einfluss", "article": "der", "uk": "вплив" },
-    { "word": "Verhältnis", "article": "das", "uk": "співвідношення / стосунки" },
-    { "word": "Anforderung", "article": "die", "uk": "вимога" },
-    { "word": "Aufwand", "article": "der", "uk": "витрати зусиль / ресурсів" },
-    { "word": "Ergebnis", "article": "das", "uk": "результат" },
-    { "word": "Auswirkung", "article": "die", "uk": "наслідок / вплив" },
-    { "word": "Widerspruch", "article": "der", "uk": "суперечність / заперечення" },
-    { "word": "Bedürfnis", "article": "das", "uk": "потреба" },
-    { "word": "Maßnahme", "article": "die", "uk": "захід (дія)" },
-    { "word": "Fortschritt", "article": "der", "uk": "прогрес" },
-    { "word": "Engagement", "article": "das", "uk": "залученість / активність" },
-    { "word": "Erkenntnis", "article": "die", "uk": "висновок / усвідомлення" },
-    { "word": "Schwerpunkt", "article": "der", "uk": "основний акцент" },
-    { "word": "Potenzial", "article": "das", "uk": "потенціал" },
-    { "word": "Berücksichtigung", "article": "die", "uk": "врахування" },
-    { "word": "Beitrag", "article": "der", "uk": "внесок" }
+    {
+      "word": "Verantwortung",
+      "article": "die",
+      "uk": "відповідальність"
+    },
+    {
+      "word": "Kompromiss",
+      "article": "der",
+      "uk": "компроміс"
+    },
+    {
+      "word": "Entgegenkommen",
+      "article": "das",
+      "uk": "піти назустріч / поступка"
+    },
+    {
+      "word": "Mehrwert",
+      "article": "der",
+      "uk": "додана вартість / перевага"
+    },
+    {
+      "word": "Voraussetzung",
+      "article": "die",
+      "uk": "передумова"
+    },
+    {
+      "word": "Einwand",
+      "article": "der",
+      "uk": "заперечення"
+    },
+    {
+      "word": "Vorgehen",
+      "article": "das",
+      "uk": "порядок дій / підхід"
+    },
+    {
+      "word": "Nachhaltigkeit",
+      "article": "die",
+      "uk": "сталий розвиток"
+    },
+    {
+      "word": "Einfluss",
+      "article": "der",
+      "uk": "вплив"
+    },
+    {
+      "word": "Verhältnis",
+      "article": "das",
+      "uk": "співвідношення / стосунки"
+    },
+    {
+      "word": "Anforderung",
+      "article": "die",
+      "uk": "вимога"
+    },
+    {
+      "word": "Aufwand",
+      "article": "der",
+      "uk": "витрати зусиль / ресурсів"
+    },
+    {
+      "word": "Ergebnis",
+      "article": "das",
+      "uk": "результат"
+    },
+    {
+      "word": "Auswirkung",
+      "article": "die",
+      "uk": "наслідок / вплив"
+    },
+    {
+      "word": "Widerspruch",
+      "article": "der",
+      "uk": "суперечність / заперечення"
+    },
+    {
+      "word": "Bedürfnis",
+      "article": "das",
+      "uk": "потреба"
+    },
+    {
+      "word": "Maßnahme",
+      "article": "die",
+      "uk": "захід (дія)"
+    },
+    {
+      "word": "Fortschritt",
+      "article": "der",
+      "uk": "прогрес"
+    },
+    {
+      "word": "Engagement",
+      "article": "das",
+      "uk": "залученість / активність"
+    },
+    {
+      "word": "Erkenntnis",
+      "article": "die",
+      "uk": "висновок / усвідомлення"
+    },
+    {
+      "word": "Schwerpunkt",
+      "article": "der",
+      "uk": "основний акцент"
+    },
+    {
+      "word": "Potenzial",
+      "article": "das",
+      "uk": "потенціал"
+    },
+    {
+      "word": "Berücksichtigung",
+      "article": "die",
+      "uk": "врахування"
+    },
+    {
+      "word": "Beitrag",
+      "article": "der",
+      "uk": "внесок"
+    }
   ],
   "blitz_prepositions": [
-    { "prompt": "Das hängt stark ___ der aktuellen Marktlage ab.", "answer": "von", "choices": ["von", "auf", "über", "mit"], "uk": "залежати від (abhängen von)" },
-    { "prompt": "Wir müssen leider ___ diesen Bonus verzichten.", "answer": "auf", "choices": ["auf", "von", "für", "um"], "uk": "відмовлятися від (verzichten auf)" },
-    { "prompt": "Alle Maßnahmen tragen ___ einer besseren Integration bei.", "answer": "zu", "choices": ["zu", "für", "auf", "an"], "uk": "сприяти чомусь (beitragen zu)" },
-    { "prompt": "Sie beruft sich ___ die neue gesetzliche Regelung.", "answer": "auf", "choices": ["auf", "über", "nach", "mit"], "uk": "посилатися на (sich berufen auf)" },
-    { "prompt": "Dieses Problem führt oft ___ Missverständnissen.", "answer": "zu", "choices": ["zu", "in", "auf", "bei"], "uk": "призводити до (führen zu)" },
-    { "prompt": "Ich bin ___ diesem Vorschlag völlig überzeugt.", "answer": "von", "choices": ["von", "über", "mit", "an"], "uk": "бути переконаним у (überzeugt sein von)" },
-    { "prompt": "Der Erfolg basiert ___ enger Zusammenarbeit.", "answer": "auf", "choices": ["auf", "in", "von", "zu"], "uk": "базуватися на (basieren auf)" },
-    { "prompt": "Wir müssen uns ___ die veränderten Bedingungen anpassen.", "answer": "an", "choices": ["an", "auf", "zu", "mit"], "uk": "адаптуватися до (sich anpassen an)" },
-    { "prompt": "Er verfügt ___ langjährige Führungserfahrung.", "answer": "über", "choices": ["über", "auf", "mit", "an"], "uk": "володіти / мати (verfügen über)" },
-    { "prompt": "Es mangelt dem Projekt ___ klaren Strukturen.", "answer": "an", "choices": ["an", "von", "mit", "in"], "uk": "бракувати чогось (mangeln an)" },
-    { "prompt": "Sie hat sich intensiv ___ die Prüfung vorbereitet.", "answer": "auf", "choices": ["auf", "für", "zu", "über"], "uk": "готуватися до (sich vorbereiten auf)" },
-    { "prompt": "Das Angebot richtet sich ___ erfahrene Fachkräfte.", "answer": "an", "choices": ["an", "für", "auf", "zu"], "uk": "бути адресованим (sich richten an)" },
-    { "prompt": "Wir rechnen ___ einer schnellen Antwort der Behörde.", "answer": "mit", "choices": ["mit", "auf", "von", "an"], "uk": "розраховувати на (rechnen mit)" },
-    { "prompt": "Die Studie weist ___ deutliche Unterschiede hin.", "answer": "auf", "choices": ["auf", "an", "über", "zu"], "uk": "вказувати на (hinweisen auf)" },
-    { "prompt": "Man muss ___ möglichen Risiken warnen.", "answer": "vor", "choices": ["vor", "über", "von", "gegen"], "uk": "застерігати від (warnen vor)" },
-    { "prompt": "Ich halte diese Lösung ___ besonders nachhaltig.", "answer": "für", "choices": ["für", "als", "zu", "auf"], "uk": "вважати за (halten für)" }
+    {
+      "prompt": "Das hängt stark ___ der aktuellen Marktlage ab.",
+      "answer": "von",
+      "choices": [
+        "von",
+        "auf",
+        "über",
+        "mit"
+      ],
+      "uk": "залежати від (abhängen von)"
+    },
+    {
+      "prompt": "Wir müssen leider ___ diesen Bonus verzichten.",
+      "answer": "auf",
+      "choices": [
+        "auf",
+        "von",
+        "für",
+        "um"
+      ],
+      "uk": "відмовлятися від (verzichten auf)"
+    },
+    {
+      "prompt": "Alle Maßnahmen tragen ___ einer besseren Integration bei.",
+      "answer": "zu",
+      "choices": [
+        "zu",
+        "für",
+        "auf",
+        "an"
+      ],
+      "uk": "сприяти чомусь (beitragen zu)"
+    },
+    {
+      "prompt": "Sie beruft sich ___ die neue gesetzliche Regelung.",
+      "answer": "auf",
+      "choices": [
+        "auf",
+        "über",
+        "nach",
+        "mit"
+      ],
+      "uk": "посилатися на (sich berufen auf)"
+    },
+    {
+      "prompt": "Dieses Problem führt oft ___ Missverständnissen.",
+      "answer": "zu",
+      "choices": [
+        "zu",
+        "in",
+        "auf",
+        "bei"
+      ],
+      "uk": "призводити до (führen zu)"
+    },
+    {
+      "prompt": "Ich bin ___ diesem Vorschlag völlig überzeugt.",
+      "answer": "von",
+      "choices": [
+        "von",
+        "über",
+        "mit",
+        "an"
+      ],
+      "uk": "бути переконаним у (überzeugt sein von)"
+    },
+    {
+      "prompt": "Der Erfolg basiert ___ enger Zusammenarbeit.",
+      "answer": "auf",
+      "choices": [
+        "auf",
+        "in",
+        "von",
+        "zu"
+      ],
+      "uk": "базуватися на (basieren auf)"
+    },
+    {
+      "prompt": "Wir müssen uns ___ die veränderten Bedingungen anpassen.",
+      "answer": "an",
+      "choices": [
+        "an",
+        "auf",
+        "zu",
+        "mit"
+      ],
+      "uk": "адаптуватися до (sich anpassen an)"
+    },
+    {
+      "prompt": "Er verfügt ___ langjährige Führungserfahrung.",
+      "answer": "über",
+      "choices": [
+        "über",
+        "auf",
+        "mit",
+        "an"
+      ],
+      "uk": "володіти / мати (verfügen über)"
+    },
+    {
+      "prompt": "Es mangelt dem Projekt ___ klaren Strukturen.",
+      "answer": "an",
+      "choices": [
+        "an",
+        "von",
+        "mit",
+        "in"
+      ],
+      "uk": "бракувати чогось (mangeln an)"
+    },
+    {
+      "prompt": "Sie hat sich intensiv ___ die Prüfung vorbereitet.",
+      "answer": "auf",
+      "choices": [
+        "auf",
+        "für",
+        "zu",
+        "über"
+      ],
+      "uk": "готуватися до (sich vorbereiten auf)"
+    },
+    {
+      "prompt": "Das Angebot richtet sich ___ erfahrene Fachkräfte.",
+      "answer": "an",
+      "choices": [
+        "an",
+        "für",
+        "auf",
+        "zu"
+      ],
+      "uk": "бути адресованим (sich richten an)"
+    },
+    {
+      "prompt": "Wir rechnen ___ einer schnellen Antwort der Behörde.",
+      "answer": "mit",
+      "choices": [
+        "mit",
+        "auf",
+        "von",
+        "an"
+      ],
+      "uk": "розраховувати на (rechnen mit)"
+    },
+    {
+      "prompt": "Die Studie weist ___ deutliche Unterschiede hin.",
+      "answer": "auf",
+      "choices": [
+        "auf",
+        "an",
+        "über",
+        "zu"
+      ],
+      "uk": "вказувати на (hinweisen auf)"
+    },
+    {
+      "prompt": "Man muss ___ möglichen Risiken warnen.",
+      "answer": "vor",
+      "choices": [
+        "vor",
+        "über",
+        "von",
+        "gegen"
+      ],
+      "uk": "застерігати від (warnen vor)"
+    },
+    {
+      "prompt": "Ich halte diese Lösung ___ besonders nachhaltig.",
+      "answer": "für",
+      "choices": [
+        "für",
+        "als",
+        "zu",
+        "auf"
+      ],
+      "uk": "вважати за (halten für)"
+    }
   ],
   "style_upgrade": [
     {
@@ -155,6 +411,118 @@
       "explanation_uk": "У ділових листах «Unterstützung» та означення «rasch und unbürokratisch» звучать набагато професійніше за «schnelle Hilfe».",
       "c1_phrase": "rasche Unterstützung",
       "c1_translation_uk": "оперативна підтримка"
+    },
+    {
+      "id": "up-9",
+      "b2": "Ich denke, dass das eine gute Idee ist.",
+      "b2_uk": "Я думаю, що це гарна ідея.",
+      "options": [
+        "Meines Erachtens stellt dieser Vorschlag einen äußerst vielversprechenden Ansatz dar.",
+        "Ich meine halt, diese Idee ist ziemlich super.",
+        "Nach meinem Denken ist das eine Idee, die gut geht."
+      ],
+      "correct_index": 0,
+      "explanation_uk": "«Meines Erachtens» + «einen vielversprechenden Ansatz darstellen» — високий стиль C1 замість простого «Ich denke, gute Idee».",
+      "c1_phrase": "einen vielversprechenden Ansatz darstellen",
+      "c1_translation_uk": "становити багатообіцяючий підхід"
+    },
+    {
+      "id": "up-10",
+      "b2": "Wir müssen jetzt etwas gegen den Fehler tun.",
+      "b2_uk": "Нам треба зараз щось зробити з цією помилкою.",
+      "options": [
+        "Wir sollen jetzt eine Sache gegen den Fehler machen.",
+        "Es ist dringend geboten, zeitnah geeignete Maßnahmen zur Fehlerbehebung einzuleiten.",
+        "Man muss den Fehler heute noch wegtun."
+      ],
+      "correct_index": 1,
+      "explanation_uk": "«Es ist geboten» + «Maßnahmen einleiten» + «Fehlerbehebung» — діловий стандарт DTB C1 Beruf.",
+      "c1_phrase": "geeignete Maßnahmen einleiten",
+      "c1_translation_uk": "ініціювати належні заходи"
+    },
+    {
+      "id": "up-11",
+      "b2": "Man kann dieses Risiko nicht ignorieren.",
+      "b2_uk": "Цей ризик не можна ігнорувати.",
+      "options": [
+        "Dieses Risiko geht nicht zum Ignorieren.",
+        "Man darf an das Risiko nicht wegsehen.",
+        "Dieses Risiko darf keinesfalls außer Acht gelassen werden."
+      ],
+      "correct_index": 2,
+      "explanation_uk": "«außer Acht lassen» у пасиві з «keinesfalls» — точна академічна конструкція C1.",
+      "c1_phrase": "außer Acht lassen",
+      "c1_translation_uk": "залишати поза увагою"
+    },
+    {
+      "id": "up-12",
+      "b2": "Die neue Regel gilt ab nächsten Monat.",
+      "b2_uk": "Нове правило діє з наступного місяця.",
+      "options": [
+        "Die neue Regelung tritt mit Wirkung zum kommenden Monat in Kraft.",
+        "Die neue Regel fängt nächsten Monat zum Gelten an.",
+        "Ab nächsten Monat wird die Regel aktiv gemacht."
+      ],
+      "correct_index": 0,
+      "explanation_uk": "«in Kraft treten» + «mit Wirkung zum…» — офіційна формула ділового та юридичного регістру C1.",
+      "c1_phrase": "in Kraft treten",
+      "c1_translation_uk": "набувати чинності"
+    },
+    {
+      "id": "up-13",
+      "b2": "Ich informiere Sie, wenn es Neuigkeiten gibt.",
+      "b2_uk": "Я повідомлю вам, коли будуть новини.",
+      "options": [
+        "Ich sage Bescheid, falls was Neues kommt.",
+        "Selbstverständlich halte ich Sie über die weiteren Entwicklungen auf dem Laufenden.",
+        "Ich mache Ihnen eine Info bei neuen Sachen."
+      ],
+      "correct_index": 1,
+      "explanation_uk": "«jemanden auf dem Laufenden halten» + «weitere Entwicklungen» — взірцевий зворот для бізнес-листування.",
+      "c1_phrase": "auf dem Laufenden halten",
+      "c1_translation_uk": "тримати в курсі подій"
+    },
+    {
+      "id": "up-14",
+      "b2": "Beide Seiten müssen ein bisschen nachgeben.",
+      "b2_uk": "Обидві сторони мають трохи поступитися.",
+      "options": [
+        "Beide Seiten sollen etwas weniger wollen.",
+        "Alle müssen ein Stück zurückgehen.",
+        "Für eine tragfähige Einigung ist von beiden Seiten Kompromissbereitschaft erforderlich."
+      ],
+      "correct_index": 2,
+      "explanation_uk": "Номіналізація «Kompromissbereitschaft» + «erforderlich sein» звучить виважено й професійно на C1.",
+      "c1_phrase": "Kompromissbereitschaft zeigen",
+      "c1_translation_uk": "проявляти готовність до компромісу"
+    },
+    {
+      "id": "up-15",
+      "b2": "Es ist klar, dass wir sparen müssen.",
+      "b2_uk": "Очевидно, що ми маємо економити.",
+      "options": [
+        "Es liegt auf der Hand, dass eine striktere Ausgabendisziplin unumgänglich ist.",
+        "Es ist ganz hell, dass Sparen nötig ist.",
+        "Klar müssen wir das Geld behalten."
+      ],
+      "correct_index": 0,
+      "explanation_uk": "«Es liegt auf der Hand» (очевидно) + «unumgänglich» (неминучий) миттєво піднімають текст до C1.",
+      "c1_phrase": "unumgänglich sein",
+      "c1_translation_uk": "бути неминучим / необхідним"
+    },
+    {
+      "id": "up-16",
+      "b2": "Das Gesetz hat die Situation viel besser gemacht.",
+      "b2_uk": "Закон значно покращив ситуацію.",
+      "options": [
+        "Das Gesetz hat die Lage gut hinbekommen.",
+        "Das Gesetz hat maßgeblich zur nachhaltigen Verbesserung der Lage beigetragen.",
+        "Durch das Gesetz wurde alles viel schöner."
+      ],
+      "correct_index": 1,
+      "explanation_uk": "«maßgeblich beitragen zu + Dat.» + «nachhaltige Verbesserung» — класичний стиль статей і есеїв Goethe C1.",
+      "c1_phrase": "maßgeblich beitragen zu",
+      "c1_translation_uk": "суттєво сприяти чомусь"
     }
   ],
   "sentence_builder": [
@@ -162,68 +530,288 @@
       "id": "sb-1",
       "hint_uk": "Чим краще ми сплануємо проєкт, тим менше буде затримок.",
       "grammar_tag": "je … desto",
-      "chunks": ["Je sorgfältiger", "wir das Projekt", "planen,", "desto weniger", "Verzögerungen", "werden auftreten."]
+      "chunks": [
+        "Je sorgfältiger",
+        "wir das Projekt",
+        "planen,",
+        "desto weniger",
+        "Verzögerungen",
+        "werden auftreten."
+      ]
     },
     {
       "id": "sb-2",
       "hint_uk": "Замість того щоб шукати винних, нам слід розробити спільне рішення.",
       "grammar_tag": "anstatt … zu",
-      "chunks": ["Anstatt", "nach Schuldigen", "zu suchen,", "sollten wir", "eine gemeinsame Lösung", "erarbeiten."]
+      "chunks": [
+        "Anstatt",
+        "nach Schuldigen",
+        "zu suchen,",
+        "sollten wir",
+        "eine gemeinsame Lösung",
+        "erarbeiten."
+      ]
     },
     {
       "id": "sb-3",
       "hint_uk": "Попри значні витрати, інвестиція окупиться в довгостроковій перспективі.",
       "grammar_tag": "Trotz + Genitiv",
-      "chunks": ["Trotz", "der erheblichen Kosten", "wird sich", "diese Investition", "langfristig", "auszahlen."]
+      "chunks": [
+        "Trotz",
+        "der erheblichen Kosten",
+        "wird sich",
+        "diese Investition",
+        "langfristig",
+        "auszahlen."
+      ]
     },
     {
       "id": "sb-4",
       "hint_uk": "На мою думку, цифровізація пропонує не лише переваги, а й ризики.",
       "grammar_tag": "nicht nur … sondern auch",
-      "chunks": ["Meines Erachtens", "bietet die Digitalisierung", "nicht nur Vorteile,", "sondern auch", "gewisse Risiken."]
+      "chunks": [
+        "Meines Erachtens",
+        "bietet die Digitalisierung",
+        "nicht nur Vorteile,",
+        "sondern auch",
+        "gewisse Risiken."
+      ]
     },
     {
       "id": "sb-5",
       "hint_uk": "Щоб гарантувати якість, усі дані потрібно ретельно перевірити.",
       "grammar_tag": "um … zu + Passiv",
-      "chunks": ["Um die Qualität", "zu gewährleisten,", "müssen alle Daten", "sorgfältig", "überprüft werden."]
+      "chunks": [
+        "Um die Qualität",
+        "zu gewährleisten,",
+        "müssen alle Daten",
+        "sorgfältig",
+        "überprüft werden."
+      ]
     },
     {
       "id": "sb-6",
       "hint_uk": "Навіть якщо бюджет обмежений, ми маємо інвестувати в навчання персоналу.",
       "grammar_tag": "Auch wenn",
-      "chunks": ["Auch wenn", "das Budget", "begrenzt ist,", "müssen wir", "in die Weiterbildung", "investieren."]
+      "chunks": [
+        "Auch wenn",
+        "das Budget",
+        "begrenzt ist,",
+        "müssen wir",
+        "in die Weiterbildung",
+        "investieren."
+      ]
     },
     {
       "id": "sb-7",
       "hint_uk": "З одного боку зростає гнучкість, з іншого боку зменшується особистий контакт.",
       "grammar_tag": "Einerseits … andererseits",
-      "chunks": ["Einerseits", "steigt die Flexibilität,", "andererseits", "nimmt der persönliche", "Austausch ab."]
+      "chunks": [
+        "Einerseits",
+        "steigt die Flexibilität,",
+        "andererseits",
+        "nimmt der persönliche",
+        "Austausch ab."
+      ]
     },
     {
       "id": "sb-8",
       "hint_uk": "Оскільки попит значно зріс, виробництво необхідно розширити.",
       "grammar_tag": "Da + Nebensatz",
-      "chunks": ["Da die Nachfrage", "deutlich gestiegen ist,", "muss die Produktion", "dringend", "ausgeweitet werden."]
+      "chunks": [
+        "Da die Nachfrage",
+        "deutlich gestiegen ist,",
+        "muss die Produktion",
+        "dringend",
+        "ausgeweitet werden."
+      ]
+    },
+    {
+      "id": "sb-9",
+      "hint_uk": "З огляду на зростання цін багато родин переглядають свій бюджет.",
+      "grammar_tag": "In Anbetracht + Genitiv",
+      "chunks": [
+        "In Anbetracht",
+        "der steigenden",
+        "Preise",
+        "überprüfen viele",
+        "Familien",
+        "ihr Budget."
+      ]
+    },
+    {
+      "id": "sb-10",
+      "hint_uk": "Не можна заперечувати, що гнучкий графік підвищує мотивацію.",
+      "grammar_tag": "Passiversatz sich lassen",
+      "chunks": [
+        "Es lässt sich",
+        "nicht leugnen,",
+        "dass flexible",
+        "Arbeitszeiten",
+        "die Motivation",
+        "steigern."
+      ]
+    },
+    {
+      "id": "sb-11",
+      "hint_uk": "Щоправда, інвестиція дорога, проте вона швидко окупиться.",
+      "grammar_tag": "Zwar … dennoch",
+      "chunks": [
+        "Zwar ist",
+        "die Investition",
+        "kostspielig,",
+        "dennoch wird sie",
+        "sich rasch",
+        "auszahlen."
+      ]
+    },
+    {
+      "id": "sb-12",
+      "hint_uk": "Посилаючись на вашу заявку, запрошуємо вас на співбесіду.",
+      "grammar_tag": "Bezug nehmend auf",
+      "chunks": [
+        "Bezug nehmend",
+        "auf Ihre",
+        "Bewerbung",
+        "laden wir Sie",
+        "herzlich zum",
+        "Gespräch ein."
+      ]
+    },
+    {
+      "id": "sb-13",
+      "hint_uk": "Для вирішення конфлікту обидві сторони мають піти на компроміс.",
+      "grammar_tag": "Nomen-Verb-Verbindung",
+      "chunks": [
+        "Zur Lösung",
+        "des Konflikts",
+        "müssen beide",
+        "Seiten einen",
+        "Kompromiss",
+        "eingehen."
+      ]
+    },
+    {
+      "id": "sb-14",
+      "hint_uk": "Якщо виникнуть запитання, я завжди радо до ваших послуг.",
+      "grammar_tag": "Konditionalsatz ohne wenn",
+      "chunks": [
+        "Sollten noch",
+        "Rückfragen",
+        "auftreten,",
+        "stehe ich Ihnen",
+        "gerne zur",
+        "Verfügung."
+      ]
+    },
+    {
+      "id": "sb-15",
+      "hint_uk": "Попри критику законопроєкт набуде чинності вже в січні.",
+      "grammar_tag": "Trotz + in Kraft treten",
+      "chunks": [
+        "Trotz anhaltender",
+        "Kritik tritt",
+        "das Gesetz",
+        "bereits im",
+        "Januar",
+        "in Kraft."
+      ]
+    },
+    {
+      "id": "sb-16",
+      "hint_uk": "Підсумовуючи, можна сказати, що переваги явно переважають.",
+      "grammar_tag": "Fazit C1",
+      "chunks": [
+        "Zusammenfassend",
+        "lässt sich",
+        "festhalten,",
+        "dass die",
+        "Vorteile klar",
+        "überwiegen."
+      ]
     }
   ],
   "swipe_truth": [
-    { "text": "Aufgrund des starken Regens fiel das Konzert aus.", "is_valid": true, "explanation_uk": "Правильно! «Aufgrund» вимагає родового відмінка (Genitiv): des starken Regens." },
-    { "text": "Aufgrund dem starken Regen fiel das Konzert aus.", "is_valid": false, "explanation_uk": "Пастка! Після «aufgrund» у літературній C1-нормі вживається Genitiv (des Regens), а не Dativ." },
-    { "text": "Trotz der hohen Kosten wurde das Projekt genehmigt.", "is_valid": true, "explanation_uk": "Точно! «Trotz + Genitiv» (der hohen Kosten) і правильний зворотний порядок слів." },
-    { "text": "Obwohl es regnete stark, gingen wir spazieren.", "is_valid": false, "explanation_uk": "Помилка порядку слів! «Obwohl» — підрядний сполучник, дієслово «regnete» має стояти в кінці." },
-    { "text": "Wir müssen Maßnahmen ergreifen, um Abhilfe zu schaffen.", "is_valid": true, "explanation_uk": "Чистий C1! Два усталені звороти: «Maßnahmen ergreifen» та «Abhilfe schaffen»." },
-    { "text": "Sie hat die Entscheidung getroffen, bald umzuziehen.", "is_valid": true, "explanation_uk": "Правильна колокація: «eine Entscheidung treffen» (прийняти рішення)." },
-    { "text": "Sie hat eine wichtige Entscheidung gemacht.", "is_valid": false, "explanation_uk": "Калька! У німецькій рішення не «machen», а «treffen» (eine Entscheidung treffen)." },
-    { "text": "Je mehr man übt, desto sicherer wird man.", "is_valid": true, "explanation_uk": "Бездоганно! Після «desto» одразу йде прикметник і дієслово." },
-    { "text": "Je mehr man übt, desto man wird sicherer.", "is_valid": false, "explanation_uk": "Помилка! У частині з «desto» дієслово (wird) має йти одразу після прикметника (sicherer)." },
-    { "text": "Ich verzichte auf einen weiteren Kommentar.", "is_valid": true, "explanation_uk": "Правильне керування: «verzichten auf + Akkusativ»." },
-    { "text": "Das hängt von der aktuellen Lage ab.", "is_valid": true, "explanation_uk": "Точно! «abhängen von + Dativ»." },
-    { "text": "Das hängt auf der aktuellen Lage ab.", "is_valid": false, "explanation_uk": "Неправильний прийменник! Дієслово «abhängen» завжди керує «von»." },
-    { "text": "Anstatt zu jammern, sollten wir handeln.", "is_valid": true, "explanation_uk": "Правильний інфінітивний зворот «anstatt … zu»." },
-    { "text": "Er beruft sich über die neue Vorschrift.", "is_valid": false, "explanation_uk": "Пастка! «sich berufen» вживається з «auf + Akkusativ», а не «über»." },
-    { "text": "Diese Investition steht in keinem Vergleich zum Risiko.", "is_valid": true, "explanation_uk": "Чудовий C1-зворот: «in keinem Vergleich stehen zu»." },
-    { "text": "Ich halte diese Idee für sehr vielversprechend.", "is_valid": true, "explanation_uk": "Правильно: «halten für + Akkusativ»." }
+    {
+      "text": "Aufgrund des starken Regens fiel das Konzert aus.",
+      "is_valid": true,
+      "explanation_uk": "Правильно! «Aufgrund» вимагає родового відмінка (Genitiv): des starken Regens."
+    },
+    {
+      "text": "Aufgrund dem starken Regen fiel das Konzert aus.",
+      "is_valid": false,
+      "explanation_uk": "Пастка! Після «aufgrund» у літературній C1-нормі вживається Genitiv (des Regens), а не Dativ."
+    },
+    {
+      "text": "Trotz der hohen Kosten wurde das Projekt genehmigt.",
+      "is_valid": true,
+      "explanation_uk": "Точно! «Trotz + Genitiv» (der hohen Kosten) і правильний зворотний порядок слів."
+    },
+    {
+      "text": "Obwohl es regnete stark, gingen wir spazieren.",
+      "is_valid": false,
+      "explanation_uk": "Помилка порядку слів! «Obwohl» — підрядний сполучник, дієслово «regnete» має стояти в кінці."
+    },
+    {
+      "text": "Wir müssen Maßnahmen ergreifen, um Abhilfe zu schaffen.",
+      "is_valid": true,
+      "explanation_uk": "Чистий C1! Два усталені звороти: «Maßnahmen ergreifen» та «Abhilfe schaffen»."
+    },
+    {
+      "text": "Sie hat die Entscheidung getroffen, bald umzuziehen.",
+      "is_valid": true,
+      "explanation_uk": "Правильна колокація: «eine Entscheidung treffen» (прийняти рішення)."
+    },
+    {
+      "text": "Sie hat eine wichtige Entscheidung gemacht.",
+      "is_valid": false,
+      "explanation_uk": "Калька! У німецькій рішення не «machen», а «treffen» (eine Entscheidung treffen)."
+    },
+    {
+      "text": "Je mehr man übt, desto sicherer wird man.",
+      "is_valid": true,
+      "explanation_uk": "Бездоганно! Після «desto» одразу йде прикметник і дієслово."
+    },
+    {
+      "text": "Je mehr man übt, desto man wird sicherer.",
+      "is_valid": false,
+      "explanation_uk": "Помилка! У частині з «desto» дієслово (wird) має йти одразу після прикметника (sicherer)."
+    },
+    {
+      "text": "Ich verzichte auf einen weiteren Kommentar.",
+      "is_valid": true,
+      "explanation_uk": "Правильне керування: «verzichten auf + Akkusativ»."
+    },
+    {
+      "text": "Das hängt von der aktuellen Lage ab.",
+      "is_valid": true,
+      "explanation_uk": "Точно! «abhängen von + Dativ»."
+    },
+    {
+      "text": "Das hängt auf der aktuellen Lage ab.",
+      "is_valid": false,
+      "explanation_uk": "Неправильний прийменник! Дієслово «abhängen» завжди керує «von»."
+    },
+    {
+      "text": "Anstatt zu jammern, sollten wir handeln.",
+      "is_valid": true,
+      "explanation_uk": "Правильний інфінітивний зворот «anstatt … zu»."
+    },
+    {
+      "text": "Er beruft sich über die neue Vorschrift.",
+      "is_valid": false,
+      "explanation_uk": "Пастка! «sich berufen» вживається з «auf + Akkusativ», а не «über»."
+    },
+    {
+      "text": "Diese Investition steht in keinem Vergleich zum Risiko.",
+      "is_valid": true,
+      "explanation_uk": "Чудовий C1-зворот: «in keinem Vergleich stehen zu»."
+    },
+    {
+      "text": "Ich halte diese Idee für sehr vielversprechend.",
+      "is_valid": true,
+      "explanation_uk": "Правильно: «halten für + Akkusativ»."
+    }
   ],
   "bomb_defusal": [
     {
@@ -231,10 +819,26 @@
       "title": "Місія 1: Рамкова конструкція",
       "hint_uk": "Переріж 3 дроти у порядку правильного речення: «Щоб уникнути помилок…» (1 дріт зайвий!)",
       "wires": [
-        { "color": "blue", "label": "Um Fehler", "order": 1 },
-        { "color": "red", "label": "zu vermeiden", "order": 2 },
-        { "color": "green", "label": "prüfen wir alles.", "order": 3 },
-        { "color": "gold", "label": "damit Fehler", "order": 0 }
+        {
+          "color": "blue",
+          "label": "Um Fehler",
+          "order": 1
+        },
+        {
+          "color": "red",
+          "label": "zu vermeiden",
+          "order": 2
+        },
+        {
+          "color": "green",
+          "label": "prüfen wir alles.",
+          "order": 3
+        },
+        {
+          "color": "gold",
+          "label": "damit Fehler",
+          "order": 0
+        }
       ]
     },
     {
@@ -242,10 +846,26 @@
       "title": "Місія 2: Nomen-Verb-Verbindung",
       "hint_uk": "Збери 3 дроти для фрази «Ми беремо це до уваги» (зайвий дріт не ріж!)",
       "wires": [
-        { "color": "green", "label": "Wir ziehen", "order": 1 },
-        { "color": "blue", "label": "diesen Punkt", "order": 2 },
-        { "color": "gold", "label": "in Betracht.", "order": 3 },
-        { "color": "red", "label": "in Rücksicht.", "order": 0 }
+        {
+          "color": "green",
+          "label": "Wir ziehen",
+          "order": 1
+        },
+        {
+          "color": "blue",
+          "label": "diesen Punkt",
+          "order": 2
+        },
+        {
+          "color": "gold",
+          "label": "in Betracht.",
+          "order": 3
+        },
+        {
+          "color": "red",
+          "label": "in Rücksicht.",
+          "order": 0
+        }
       ]
     },
     {
@@ -253,10 +873,26 @@
       "title": "Місія 3: Подвійний сполучник",
       "hint_uk": "Порядок: «Чим швидше ти реагуєш, тим краще»",
       "wires": [
-        { "color": "gold", "label": "Je schneller", "order": 1 },
-        { "color": "red", "label": "du reagierst,", "order": 2 },
-        { "color": "blue", "label": "desto besser.", "order": 3 },
-        { "color": "green", "label": "umso mehr gut.", "order": 0 }
+        {
+          "color": "gold",
+          "label": "Je schneller",
+          "order": 1
+        },
+        {
+          "color": "red",
+          "label": "du reagierst,",
+          "order": 2
+        },
+        {
+          "color": "blue",
+          "label": "desto besser.",
+          "order": 3
+        },
+        {
+          "color": "green",
+          "label": "umso mehr gut.",
+          "order": 0
+        }
       ]
     },
     {
@@ -264,10 +900,26 @@
       "title": "Місія 4: Офіційна подяка",
       "hint_uk": "Порядок: «Ми дякуємо за ваше порозуміння»",
       "wires": [
-        { "color": "blue", "label": "Wir danken", "order": 1 },
-        { "color": "green", "label": "Ihnen herzlich", "order": 2 },
-        { "color": "red", "label": "für Ihr Verständnis.", "order": 3 },
-        { "color": "gold", "label": "über Ihr Verständnis.", "order": 0 }
+        {
+          "color": "blue",
+          "label": "Wir danken",
+          "order": 1
+        },
+        {
+          "color": "green",
+          "label": "Ihnen herzlich",
+          "order": 2
+        },
+        {
+          "color": "red",
+          "label": "für Ihr Verständnis.",
+          "order": 3
+        },
+        {
+          "color": "gold",
+          "label": "über Ihr Verständnis.",
+          "order": 0
+        }
       ]
     },
     {
@@ -275,10 +927,26 @@
       "title": "Місія 5: Причина в Genitiv",
       "hint_uk": "Порядок: «З огляду на ситуацію ми діємо негайно»",
       "wires": [
-        { "color": "red", "label": "Angesichts", "order": 1 },
-        { "color": "gold", "label": "der Lage", "order": 2 },
-        { "color": "green", "label": "handeln wir sofort.", "order": 3 },
-        { "color": "blue", "label": "dem Lage", "order": 0 }
+        {
+          "color": "red",
+          "label": "Angesichts",
+          "order": 1
+        },
+        {
+          "color": "gold",
+          "label": "der Lage",
+          "order": 2
+        },
+        {
+          "color": "green",
+          "label": "handeln wir sofort.",
+          "order": 3
+        },
+        {
+          "color": "blue",
+          "label": "dem Lage",
+          "order": 0
+        }
       ]
     },
     {
@@ -286,37 +954,387 @@
       "title": "Місія 6: Пасив з модальним дієсловом",
       "hint_uk": "Порядок: «Заявку потрібно подати вчасно»",
       "wires": [
-        { "color": "green", "label": "Der Antrag", "order": 1 },
-        { "color": "blue", "label": "muss fristgerecht", "order": 2 },
-        { "color": "gold", "label": "eingereicht werden.", "order": 3 },
-        { "color": "red", "label": "einreichen worden.", "order": 0 }
+        {
+          "color": "green",
+          "label": "Der Antrag",
+          "order": 1
+        },
+        {
+          "color": "blue",
+          "label": "muss fristgerecht",
+          "order": 2
+        },
+        {
+          "color": "gold",
+          "label": "eingereicht werden.",
+          "order": 3
+        },
+        {
+          "color": "red",
+          "label": "einreichen worden.",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": "bm-7",
+      "title": "Місія 7: Поступка у Genitiv",
+      "hint_uk": "Переріж 3 дроти по порядку: «Попри високі витрати ми інвестуємо…» (1 дріт із помилкою!)",
+      "wires": [
+        {
+          "color": "blue",
+          "label": "Trotz der hohen Kosten",
+          "order": 1
+        },
+        {
+          "color": "red",
+          "label": "investieren wir",
+          "order": 2
+        },
+        {
+          "color": "green",
+          "label": "in neue Technik.",
+          "order": 3
+        },
+        {
+          "color": "gold",
+          "label": "Trotz die hohe Kosten",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": "bm-8",
+      "title": "Місія 8: Конструкція anstatt … zu",
+      "hint_uk": "Переріж 3 дроти по порядку: «Замість того щоб чекати, ми діємо негайно» (1 зайвий!)",
+      "wires": [
+        {
+          "color": "blue",
+          "label": "Anstatt lange",
+          "order": 1
+        },
+        {
+          "color": "red",
+          "label": "abzuwarten,",
+          "order": 2
+        },
+        {
+          "color": "green",
+          "label": "handeln wir sofort.",
+          "order": 3
+        },
+        {
+          "color": "gold",
+          "label": "zu abwarten,",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": "bm-9",
+      "title": "Місія 9: Пропорція je … desto",
+      "hint_uk": "Переріж 3 дроти по порядку: «Чим точніший аналіз, тим краще рішення» (1 помилковий!)",
+      "wires": [
+        {
+          "color": "blue",
+          "label": "Je präziser die Analyse ist,",
+          "order": 1
+        },
+        {
+          "color": "red",
+          "label": "desto fundierter",
+          "order": 2
+        },
+        {
+          "color": "green",
+          "label": "fällt die Entscheidung aus.",
+          "order": 3
+        },
+        {
+          "color": "gold",
+          "label": "desto fällt fundierter",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": "bm-10",
+      "title": "Місія 10: Інфінітив без … ohne zu",
+      "hint_uk": "Переріж 3 дроти по порядку: «Він підписав договір, не прочитавши його» (1 зайвий!)",
+      "wires": [
+        {
+          "color": "blue",
+          "label": "Er unterschrieb den Vertrag,",
+          "order": 1
+        },
+        {
+          "color": "red",
+          "label": "ohne ihn gründlich",
+          "order": 2
+        },
+        {
+          "color": "green",
+          "label": "durchzulesen.",
+          "order": 3
+        },
+        {
+          "color": "gold",
+          "label": "ohne dass durchzulesen.",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": "bm-11",
+      "title": "Місія 11: Konjunktiv II минулого",
+      "hint_uk": "Переріж 3 дроти по порядку: «Якби ми знали це раніше, ми б зреагували швидше» (1 зайвий!)",
+      "wires": [
+        {
+          "color": "blue",
+          "label": "Hätten wir das früher gewusst,",
+          "order": 1
+        },
+        {
+          "color": "red",
+          "label": "hätten wir schneller",
+          "order": 2
+        },
+        {
+          "color": "green",
+          "label": "reagieren können.",
+          "order": 3
+        },
+        {
+          "color": "gold",
+          "label": "würden wir gewusst haben,",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": "bm-12",
+      "title": "Місія 12: Замінник пасиву sich lassen",
+      "hint_uk": "Переріж 3 дроти по порядку: «Цю проблему можна швидко вирішити» (1 дріт із помилкою!)",
+      "wires": [
+        {
+          "color": "blue",
+          "label": "Dieses Problem",
+          "order": 1
+        },
+        {
+          "color": "red",
+          "label": "lässt sich",
+          "order": 2
+        },
+        {
+          "color": "green",
+          "label": "zeitnah beheben.",
+          "order": 3
+        },
+        {
+          "color": "gold",
+          "label": "lässt sich zu beheben.",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": "bm-13",
+      "title": "Місія 13: Ділове звернення Bezug nehmend",
+      "hint_uk": "Переріж 3 дроти по порядку: «Посилаючись на ваш лист, надсилаю документи» (1 зайвий!)",
+      "wires": [
+        {
+          "color": "blue",
+          "label": "Bezug nehmend auf",
+          "order": 1
+        },
+        {
+          "color": "red",
+          "label": "Ihr gestriges Schreiben",
+          "order": 2
+        },
+        {
+          "color": "green",
+          "label": "sende ich Ihnen die Unterlagen.",
+          "order": 3
+        },
+        {
+          "color": "gold",
+          "label": "Bezug genommen von",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": "bm-14",
+      "title": "Місія 14: Наслідок із sodass",
+      "hint_uk": "Переріж 3 дроти по порядку: «Попит зріс так сильно, що довелося найняти персонал» (1 зайвий!)",
+      "wires": [
+        {
+          "color": "blue",
+          "label": "Die Nachfrage stieg stark,",
+          "order": 1
+        },
+        {
+          "color": "red",
+          "label": "sodass zusätzliches Personal",
+          "order": 2
+        },
+        {
+          "color": "green",
+          "label": "eingestellt werden musste.",
+          "order": 3
+        },
+        {
+          "color": "gold",
+          "label": "sodass musste Personal",
+          "order": 0
+        }
       ]
     }
   ],
   "runner_items": [
-    { "good": "Entscheidung treffen", "bad": "Entscheidung machen", "tag_uk": "прийняти рішення" },
-    { "good": "aufgrund des Wetters", "bad": "aufgrund dem Wetter", "tag_uk": "через погоду (Gen.)" },
-    { "good": "verzichten auf", "bad": "verzichten von", "tag_uk": "відмовитися від" },
-    { "good": "Kritik üben", "bad": "Kritik machen", "tag_uk": "критикувати" },
-    { "good": "abhängen von", "bad": "abhängen auf", "tag_uk": "залежати від" },
-    { "good": "Einfluss nehmen", "bad": "Einfluss tun", "tag_uk": "впливати" },
-    { "good": "beitragen zu", "bad": "beitragen für", "tag_uk": "сприяти чомусь" },
-    { "good": "Abhilfe schaffen", "bad": "Abhilfe geben", "tag_uk": "усунути проблему" },
-    { "good": "trotz der Kälte", "bad": "trotz die Kälte", "tag_uk": "попри холод (Gen.)" },
-    { "good": "in Betracht ziehen", "bad": "in Betracht nehmen", "tag_uk": "брати до уваги" },
-    { "good": "rechnen mit", "bad": "rechnen auf", "tag_uk": "розраховувати на" },
-    { "good": "Maßnahmen ergreifen", "bad": "Maßnahmen machen", "tag_uk": "вжити заходів" }
+    {
+      "good": "Entscheidung treffen",
+      "bad": "Entscheidung machen",
+      "tag_uk": "прийняти рішення"
+    },
+    {
+      "good": "aufgrund des Wetters",
+      "bad": "aufgrund dem Wetter",
+      "tag_uk": "через погоду (Gen.)"
+    },
+    {
+      "good": "verzichten auf",
+      "bad": "verzichten von",
+      "tag_uk": "відмовитися від"
+    },
+    {
+      "good": "Kritik üben",
+      "bad": "Kritik machen",
+      "tag_uk": "критикувати"
+    },
+    {
+      "good": "abhängen von",
+      "bad": "abhängen auf",
+      "tag_uk": "залежати від"
+    },
+    {
+      "good": "Einfluss nehmen",
+      "bad": "Einfluss tun",
+      "tag_uk": "впливати"
+    },
+    {
+      "good": "beitragen zu",
+      "bad": "beitragen für",
+      "tag_uk": "сприяти чомусь"
+    },
+    {
+      "good": "Abhilfe schaffen",
+      "bad": "Abhilfe geben",
+      "tag_uk": "усунути проблему"
+    },
+    {
+      "good": "trotz der Kälte",
+      "bad": "trotz die Kälte",
+      "tag_uk": "попри холод (Gen.)"
+    },
+    {
+      "good": "in Betracht ziehen",
+      "bad": "in Betracht nehmen",
+      "tag_uk": "брати до уваги"
+    },
+    {
+      "good": "rechnen mit",
+      "bad": "rechnen auf",
+      "tag_uk": "розраховувати на"
+    },
+    {
+      "good": "Maßnahmen ergreifen",
+      "bad": "Maßnahmen machen",
+      "tag_uk": "вжити заходів"
+    }
   ],
   "snake_tasks": [
-    { "prompt_uk": "Знайди слово: «відповідальність»", "answer": "Verantwortung", "decoys": ["Voraussetzung", "Verzögerung"] },
-    { "prompt_uk": "Знайди слово: «тим не менш / проте»", "answer": "dennoch", "decoys": ["deshalb", "demnach"] },
-    { "prompt_uk": "Знайди слово: «стійкий / довготривалий»", "answer": "nachhaltig", "decoys": ["nachträglich", "nachlässig"] },
-    { "prompt_uk": "Знайди слово: «перевага / додана цінність»", "answer": "Mehrwert", "decoys": ["Mehraufwand", "Mittelwert"] },
-    { "prompt_uk": "Знайди слово: «зважаючи на»", "answer": "angesichts", "decoys": ["abseits", "anhand"] },
-    { "prompt_uk": "Знайди слово: «передумова»", "answer": "Voraussetzung", "decoys": ["Vorstellung", "Vorschrift"] },
-    { "prompt_uk": "Знайди слово: «досягти (консенсусу)»", "answer": "erzielen", "decoys": ["erziehen", "erzählen"] },
-    { "prompt_uk": "Знайди слово: «беззастережно / повною мірою»", "answer": "uneingeschränkt", "decoys": ["unentschlossen", "unvermeidlich"] },
-    { "prompt_uk": "Знайди слово: «попри»", "answer": "trotz", "decoys": ["während", "mittels"] },
-    { "prompt_uk": "Знайди слово: «підкреслити / виділити»", "answer": "hervorheben", "decoys": ["herabsetzen", "herstellen"] }
+    {
+      "prompt_uk": "Знайди слово: «відповідальність»",
+      "answer": "Verantwortung",
+      "decoys": [
+        "Voraussetzung",
+        "Verzögerung"
+      ]
+    },
+    {
+      "prompt_uk": "Знайди слово: «тим не менш / проте»",
+      "answer": "dennoch",
+      "decoys": [
+        "deshalb",
+        "demnach"
+      ]
+    },
+    {
+      "prompt_uk": "Знайди слово: «стійкий / довготривалий»",
+      "answer": "nachhaltig",
+      "decoys": [
+        "nachträglich",
+        "nachlässig"
+      ]
+    },
+    {
+      "prompt_uk": "Знайди слово: «перевага / додана цінність»",
+      "answer": "Mehrwert",
+      "decoys": [
+        "Mehraufwand",
+        "Mittelwert"
+      ]
+    },
+    {
+      "prompt_uk": "Знайди слово: «зважаючи на»",
+      "answer": "angesichts",
+      "decoys": [
+        "abseits",
+        "anhand"
+      ]
+    },
+    {
+      "prompt_uk": "Знайди слово: «передумова»",
+      "answer": "Voraussetzung",
+      "decoys": [
+        "Vorstellung",
+        "Vorschrift"
+      ]
+    },
+    {
+      "prompt_uk": "Знайди слово: «досягти (консенсусу)»",
+      "answer": "erzielen",
+      "decoys": [
+        "erziehen",
+        "erzählen"
+      ]
+    },
+    {
+      "prompt_uk": "Знайди слово: «беззастережно / повною мірою»",
+      "answer": "uneingeschränkt",
+      "decoys": [
+        "unentschlossen",
+        "unvermeidlich"
+      ]
+    },
+    {
+      "prompt_uk": "Знайди слово: «попри»",
+      "answer": "trotz",
+      "decoys": [
+        "während",
+        "mittels"
+      ]
+    },
+    {
+      "prompt_uk": "Знайди слово: «підкреслити / виділити»",
+      "answer": "hervorheben",
+      "decoys": [
+        "herabsetzen",
+        "herstellen"
+      ]
+    }
   ]
 }

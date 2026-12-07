@@ -56,6 +56,48 @@
     return out;
   }
 
+  function computeSm2Review(card, quality) {
+    const cur = Math.max(1, Number((card && card.interval_days) || 1));
+    let ef = Number(card && card.ease_factor != null ? card.ease_factor : 2.5);
+    if (!Number.isFinite(ef)) ef = 2.5;
+    ef = Math.max(1.3, Math.min(3.0, ef));
+    const reps = Number(card && card.reps != null ? card.reps : cur <= 1 ? 0 : 1) || 0;
+    const lapses = Number(card && card.lapses != null ? card.lapses : 0) || 0;
+
+    let nextEf = ef;
+    let nextReps = reps;
+    let nextLapses = lapses;
+    let nextInterval = cur;
+
+    if (quality === "again") {
+      nextEf = Math.max(1.3, Math.round((ef - 0.2) * 100) / 100);
+      nextReps = 0;
+      nextLapses = lapses + 1;
+      nextInterval = 1;
+    } else if (quality === "hard") {
+      nextEf = Math.max(1.3, Math.round((ef - 0.15) * 100) / 100);
+      nextReps = Math.max(1, reps);
+      nextInterval = Math.max(1, Math.min(120, Math.round(cur * 1.2)));
+    } else if (quality === "easy") {
+      nextEf = Math.min(3.0, Math.round((ef + 0.15) * 100) / 100);
+      nextReps = reps + 1;
+      nextInterval =
+        reps === 0 ? 4 : Math.max(4, Math.min(240, Math.round(cur * nextEf * 1.3)));
+    } else {
+      nextReps = reps + 1;
+      if (reps === 0) nextInterval = 2;
+      else if (reps === 1) nextInterval = 5;
+      else nextInterval = Math.max(3, Math.min(180, Math.round(cur * nextEf)));
+    }
+
+    return {
+      interval_days: nextInterval,
+      ease_factor: nextEf,
+      reps: nextReps,
+      lapses: nextLapses,
+    };
+  }
+
   function accuracyBonusXp(accuracyPct, fullBonus = 25, highBonus = 15) {
     const pct = Number(accuracyPct);
     if (!Number.isFinite(pct)) return 0;
@@ -223,6 +265,15 @@
         .concat([st.progress.active_module])
     ).size;
 
+    const gamesPlayed = Number((profile.game_stats && profile.game_stats.games_played) || 0);
+    const questsCompleted = (profile.completed_quests || []).length;
+    const examReadingTotal =
+      (profile.completed_exam_readings || []).length +
+      (profile.completed_sprachbausteine || []).length;
+    const listeningsCompleted = (profile.completed_listenings || []).length;
+    const essaysCount = ((st.essays && st.essays.entries) || []).length;
+    const mockExamPassed = (profile.mock_exam_history || []).filter((m) => m && m.passed).length;
+
     const rules = {
       "total_actions >= 1": totalActions >= 1,
       any_day_goal_met: anyGoalMet,
@@ -232,6 +283,12 @@
       "modules_used >= 2": modulesUsed >= 2,
       "streak >= 3": profile.streak_days >= 3,
       "streak >= 7": profile.streak_days >= 7,
+      "games_played >= 3": gamesPlayed >= 3,
+      "quests_completed >= 1": questsCompleted >= 1,
+      "exam_reading_total >= 2": examReadingTotal >= 2,
+      "listenings_completed >= 2": listeningsCompleted >= 2,
+      "essays_count >= 1": essaysCount >= 1,
+      "mock_exam_passed >= 1": mockExamPassed >= 1,
     };
 
     const unlocked = new Set(profile.unlocked_achievements || []);
@@ -269,8 +326,12 @@
 
   async function loadSeed() {
     if (!seedCache) {
-      const res = await fetch("static_data.json", { cache: "no-store" });
-      seedCache = await res.json();
+      if (window.__STATIC_SEED__) {
+        seedCache = clone(window.__STATIC_SEED__);
+      } else {
+        const res = await fetch("static_data.json", { cache: "no-store" });
+        seedCache = await res.json();
+      }
     }
     return seedCache;
   }
@@ -461,6 +522,7 @@
       if (body.habit_reminder_enabled !== undefined) {
         st.profile.habit_reminder_enabled = Boolean(body.habit_reminder_enabled);
       }
+      st.profile.settings_updated_at = new Date().toISOString();
       return saveState(st);
     }
 
@@ -473,19 +535,14 @@
       const card = (st.srs.cards || []).find((c) => c.id === body.card_id);
       let wasMistake = false;
       if (card) {
-        const cur = Math.max(1, Number(card.interval_days || 1));
         const q = body.quality || "good";
-        const nextInt =
-          q === "again"
-            ? 1
-            : q === "hard"
-            ? Math.max(1, Math.round(cur * 1.2))
-            : q === "easy"
-            ? Math.max(3, Math.round(cur * 2.5))
-            : Math.max(2, Math.round(cur * 1.8));
-        card.interval_days = nextInt;
+        const sm2 = computeSm2Review(card, q);
+        card.interval_days = sm2.interval_days;
+        card.ease_factor = sm2.ease_factor;
+        card.reps = sm2.reps;
+        card.lapses = sm2.lapses;
         const d = new Date(`${today}T00:00:00Z`);
-        d.setUTCDate(d.getUTCDate() + nextInt);
+        d.setUTCDate(d.getUTCDate() + sm2.interval_days);
         card.next_review = d.toISOString().slice(0, 10);
         const mistakes = Array.isArray(st.progress.mistake_log)
           ? st.progress.mistake_log.slice()
@@ -521,6 +578,9 @@
       if (card) {
         card.interval_days = Math.max(1, Number(body.prev_interval_days || 1));
         card.next_review = String(body.prev_next_review || today);
+        if (body.prev_ease_factor != null) card.ease_factor = Number(body.prev_ease_factor);
+        if (body.prev_reps != null) card.reps = Number(body.prev_reps);
+        if (body.prev_lapses != null) card.lapses = Number(body.prev_lapses);
         const defaultSrsXp = Number((st.gamification.xp_rewards || {}).srs_review || 5);
         const srsXp = Number(body.xp_earned || defaultSrsXp);
         normalizeProfile(st.profile);
@@ -827,11 +887,51 @@
         for (const card of fresh.srs.cards) {
           card.interval_days = 1;
           card.next_review = today;
+          card.ease_factor = 2.5;
+          card.reps = 0;
+          card.lapses = 0;
         }
       }
       mergeSeedBanks(fresh, seed);
       saveState(fresh);
       return fresh;
+    }
+
+    if (url === "/api/backup/restore") {
+      if (
+        !body ||
+        typeof body.profile !== "object" ||
+        !body.profile ||
+        typeof body.progress !== "object" ||
+        !body.progress ||
+        !body.srs ||
+        !Array.isArray(body.srs.cards) ||
+        !body.vocab ||
+        !Array.isArray(body.vocab.words)
+      ) {
+        return {
+          error: "Невірний формат файлу бекапу. Обери експортований JSON із Deutsch C1 Studio.",
+        };
+      }
+      const seed = await loadSeed();
+      const restored = clone(seed);
+      restored.profile = normalizeProfile(clone(body.profile));
+      restored.profile.full_reset_at = new Date().toISOString();
+      restored.progress = {
+        active_module: "goethe_c1",
+        completed_sessions: [],
+        mistake_log: [],
+        ...clone(body.progress),
+      };
+      restored.srs = clone(body.srs);
+      restored.vocab = clone(body.vocab);
+      restored.essays =
+        body.essays && Array.isArray(body.essays.entries)
+          ? clone(body.essays)
+          : { entries: [] };
+      mergeSeedBanks(restored, seed);
+      saveState(restored);
+      return restored;
     }
 
     if (url === "/api/vocab/add") {
@@ -987,6 +1087,35 @@
       const xpEarned = rawXp > 0 ? applyGamification(st, rawXp, { skillId }) : 0;
       saveState(st);
       return { ...st, game_xp_earned: xpEarned };
+    }
+
+    if (url === "/api/mock-exam/complete") {
+      const moduleId = String(body.module || "goethe_c1").trim() || "goethe_c1";
+      const rawSec = body.sections && typeof body.sections === "object" ? body.sections : {};
+      const clampPct = (k) => Math.max(0, Math.min(100, Math.round(Number(rawSec[k]) || 0)));
+      const sections = {
+        lesen: clampPct("lesen"),
+        sprachbausteine: clampPct("sprachbausteine"),
+        hoeren: clampPct("hoeren"),
+        schreiben: clampPct("schreiben"),
+      };
+      const totalPct = Math.round(
+        (sections.lesen + sections.sprachbausteine + sections.hoeren + sections.schreiben) / 4
+      );
+      const passed = totalPct >= 60;
+      normalizeProfile(st.profile);
+      const history = Array.isArray(st.profile.mock_exam_history)
+        ? st.profile.mock_exam_history.slice()
+        : [];
+      const entry = { date: today, module: moduleId, sections, total_pct: totalPct, passed };
+      history.push(entry);
+      st.profile.mock_exam_history = history.slice(-20);
+      st.profile.skill_xp.lesen = Number(st.profile.skill_xp.lesen || 0) + 20;
+      st.profile.skill_xp.hoeren = Number(st.profile.skill_xp.hoeren || 0) + 20;
+      const rawXp = 60 + (passed ? 25 : 0) + (totalPct >= 80 ? 20 : 0);
+      const xpEarned = applyGamification(st, rawXp, { skillId: "schreiben" });
+      saveState(st);
+      return { ...st, mock_exam_result: { ...entry, xp_earned: xpEarned } };
     }
 
     if (url === "/api/srs/update") {

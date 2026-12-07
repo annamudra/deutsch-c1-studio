@@ -209,6 +209,27 @@
       });
     });
 
+    const mockHistoryBox = document.getElementById("mockExamHistoryBox");
+    const mockHistoryList = document.getElementById("mockExamHistoryList");
+    if (mockHistoryBox && mockHistoryList) {
+      const history = ((state && state.profile && state.profile.mock_exam_history) || []).slice(-5).reverse();
+      mockHistoryBox.hidden = history.length === 0;
+      mockHistoryList.innerHTML = history
+        .map(
+          (item) => `
+          <div class="mock-history-item">
+            <span>
+              <strong>${escapeHtml(item.date || "")}</strong> · ${escapeHtml(moduleShortLabel(item.module))}
+            </span>
+            <span class="pill ${item.passed ? "green" : "gold"}">
+              ${item.passed ? "✅ Bestanden" : "📈 Практика"} · ${Number(item.total_pct || 0)}%
+            </span>
+          </div>
+        `
+        )
+        .join("");
+    }
+
     updateTimerUi();
   }
 
@@ -599,6 +620,15 @@
         renderLesenHub();
       });
     });
+
+    const mockBtn = document.getElementById("openMockExamBtn");
+    if (mockBtn) {
+      mockBtn.addEventListener("click", () => {
+        if (typeof window.openMockExamModal === "function") {
+          window.openMockExamModal();
+        }
+      });
+    }
 
     document.getElementById("timerToggleBtn").addEventListener("click", () => {
       if (timerRunning) pauseExamTimer();

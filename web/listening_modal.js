@@ -334,10 +334,4 @@
   }
 
   window.openListeningModal = openListeningModal;
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const openBtn = document.getElementById("openListeningBtn");
-    if (!openBtn) return;
-    openBtn.addEventListener("click", openListeningModal);
-  });
 })();

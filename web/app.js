@@ -1559,6 +1559,10 @@ function renderVault() {
           : stage === "learning"
           ? `<span class="pill blue">📖 Вчу (${interval} дн.)</span>`
           : `<span class="pill neutral">🌱 Нова</span>`;
+      const leechBadge =
+        Number(c.lapses || 0) >= 3
+          ? `<span class="srs-leech-badge">🔥 Уперте (${Number(c.lapses)})</span>`
+          : "";
 
       const normalizedCloze = normalizeLegacyCloze(c.sentence_cloze, c.answer);
       const sentenceHtml = isHidden
@@ -1572,6 +1576,7 @@ function renderVault() {
               <span class="pill purple">${escapeHtml(c.category || "Wortschatz")}</span>
               <span class="pill neutral">${escapeHtml(moduleShortLabel(c.module))}</span>
               ${stageBadge}
+              ${leechBadge}
               ${isDue ? `<span class="pill gold">На сьогодні</span>` : ""}
               ${isMistake ? `<span class="pill red">🩹 Помилка</span>` : ""}
             </div>
@@ -1756,6 +1761,98 @@ function checkHabitReminderTick() {
   }
 }
 
+function renderSmartNextStep() {
+  const box = document.getElementById("smartNextStepCard");
+  if (!box || !state) return;
+  const welcomeCard = document.getElementById("welcomeStartCard");
+  if (welcomeCard && !welcomeCard.hidden) {
+    box.hidden = true;
+    return;
+  }
+
+  const profile = state.profile || {};
+  const mistakes = (state.progress && state.progress.mistake_log) || [];
+  const dueCards = ((state.srs && state.srs.cards) || []).filter(
+    (c) => (c.next_review || "") <= state.today
+  );
+  const b2Gaps = (profile.b2_audit && profile.b2_audit.gaps) || [];
+  const skillXp = profile.skill_xp || {};
+  const trackMeta = [
+    { id: "lesen", icon: "📖", label: "Lesen", desc: "Пройди 1 тест Leseverstehen або Sprachbausteine, щоб підтягнути читання.", cta: "До Lesen →", run: () => typeof window.openExamReadingModal === "function" && window.openExamReadingModal() },
+    { id: "hoeren", icon: "🎧", label: "Hören", desc: "Аудіювання відстає від інших навичок — прослухай 1 короткий трек C1.", cta: "До Hören →", run: () => typeof window.openListeningModal === "function" && window.openListeningModal() },
+    { id: "schreiben", icon: "✍️", label: "Schreiben", desc: "Час закріпити письмову аргументацію — напиши короткий абзац і перевір із ШІ.", cta: "До Schreiben →", run: () => { setActiveTab("exam"); if (typeof window.setExamSubtab === "function") window.setExamSubtab("schreiben"); } },
+    { id: "sprechen", icon: "🎙️", label: "Sprechen", desc: "Потренуй живе мовлення у сюжетному квесті або усному тренажері C1.", cta: "До квесту C1 →", run: () => typeof window.openQuestModal === "function" && window.openQuestModal() },
+    { id: "srs", icon: "🧠", label: "Лексика і картки", desc: "Повтори 10 карток C1 — розумний алгоритм SM-2 уже підібрав найважливіші.", cta: "Почати спринт", run: () => { const el = document.querySelector(".srs-arena"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); } },
+  ];
+
+  let rec = null;
+  if (mistakes.length >= 3) {
+    rec = {
+      icon: "🩹",
+      title: `Наступний розумний крок: закрий ${mistakes.length} складних карток`,
+      desc: "У тебе накопичились помилки в повторенні — швидкий розбір дасть +8 XP за кожне виправлення.",
+      cta: "Опрацювати помилки",
+      run: () => typeof window.focusSrsMistakes === "function" && window.focusSrsMistakes(),
+    };
+  } else if (b2Gaps.length > 0) {
+    rec = {
+      icon: "🩹",
+      title: `Наступний розумний крок: закрий пробіли B2 (${b2Gaps.length})`,
+      desc: "Аудит показав незакриті теми рівня B2 — закрий їх, щоб граматика C1 лягала легше.",
+      cta: "До аудиту B2",
+      run: () => typeof window.openB2AuditModal === "function" && window.openB2AuditModal(),
+    };
+  } else {
+    const sorted = trackMeta
+      .map((t) => ({ ...t, val: Number(skillXp[t.id] || 0) }))
+      .sort((a, b) => a.val - b.val);
+    const weakest = sorted[0];
+    const strongest = sorted[sorted.length - 1];
+    if (weakest && (strongest.val - weakest.val >= 25 || (weakest.val === 0 && Number(profile.xp || 0) >= 30))) {
+      rec = {
+        icon: weakest.icon,
+        title: `Наступний розумний крок: підтягни ${weakest.label} (${weakest.val} XP)`,
+        desc: weakest.desc,
+        cta: weakest.cta,
+        run: weakest.run,
+      };
+    } else if (dueCards.length > 0) {
+      rec = {
+        icon: "⚡",
+        title: `Наступний розумний крок: спринт із ${Math.min(10, dueCards.length)} карток`,
+        desc: `Сьогодні на повторення чекають ${dueCards.length} карток. 5 хвилин збережуть серію й комбо!`,
+        cta: "До тренажера",
+        run: () => {
+          const el = document.querySelector(".srs-arena");
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        },
+      };
+    } else {
+      rec = {
+        icon: "🎓",
+        title: "Наступний розумний крок: Пробний іспит C1",
+        desc: "Усі картки повторено! Перевір готовність на реальному 4-частинному пробному іспиті.",
+        cta: "Пройти іспит",
+        run: () => typeof window.openMockExamModal === "function" && window.openMockExamModal(),
+      };
+    }
+  }
+
+  box.hidden = false;
+  box.innerHTML = `
+    <div class="smart-next-main">
+      <div class="smart-next-icon">${rec.icon}</div>
+      <div>
+        <div class="smart-next-title">${escapeHtml(rec.title)}</div>
+        <p class="smart-next-desc">${escapeHtml(rec.desc)}</p>
+      </div>
+    </div>
+    <button type="button" class="btn blue sm" id="smartNextActionBtn">${escapeHtml(rec.cta)}</button>
+  `;
+  const btn = document.getElementById("smartNextActionBtn");
+  if (btn) btn.addEventListener("click", rec.run);
+}
+
 /* ---------- Master Render & Init ---------- */
 function renderAll() {
   if (typeof window.mergeAiGeneratedContent === "function") {
@@ -1764,6 +1861,7 @@ function renderAll() {
   renderHeader();
   updateAuthPill();
   renderTodayBanner();
+  renderSmartNextStep();
   if (typeof window.renderSrs === "function") {
     window.renderSrs();
   }
@@ -1876,6 +1974,85 @@ async function init() {
     });
   }
 
+  const exportBackupBtn = document.getElementById("exportBackupBtn");
+  if (exportBackupBtn) {
+    exportBackupBtn.addEventListener("click", () => {
+      if (!state) return;
+      const backupPayload = {
+        format: "deutsch-c1-backup-v1",
+        exported_at: new Date().toISOString(),
+        profile: state.profile || {},
+        progress: state.progress || {},
+        srs: state.srs || { cards: [] },
+        vocab: state.vocab || { words: [] },
+        essays: state.essays || { entries: [] },
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], {
+        type: "application/json;charset=utf-8",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const todayTag = (state.today || new Date().toISOString().slice(0, 10)).replace(/[^0-9-]/g, "");
+      a.href = url;
+      a.download = `deutsch-c1-backup-${todayTag}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("💾 Резервну копію прогресу збережено!", "green");
+    });
+  }
+
+  const importBackupBtn = document.getElementById("importBackupBtn");
+  const importBackupInput = document.getElementById("importBackupInput");
+  if (importBackupBtn && importBackupInput) {
+    importBackupBtn.addEventListener("click", () => {
+      importBackupInput.value = "";
+      importBackupInput.click();
+    });
+    importBackupInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (
+          !parsed ||
+          typeof parsed.profile !== "object" ||
+          !parsed.profile ||
+          !parsed.srs ||
+          !Array.isArray(parsed.srs.cards) ||
+          !parsed.vocab ||
+          !Array.isArray(parsed.vocab.words)
+        ) {
+          showToast("Невірний формат файлу бекапу", "gold");
+          return;
+        }
+        const xpVal = Number(parsed.profile.xp || 0);
+        const cardsCount = parsed.srs.cards.length;
+        const wordsCount = parsed.vocab.words.length;
+        const essaysCount = (parsed.essays && Array.isArray(parsed.essays.entries)) ? parsed.essays.entries.length : 0;
+        const ok = window.confirm(
+          `Відновити прогрес із файлу «${file.name}»?\n\n• Досвід: ${xpVal} XP\n• Карток: ${cardsCount}\n• Слів у словничку: ${wordsCount}\n• Есеїв: ${essaysCount}\n\nПоточний прогрес буде замінено цими даними.`
+        );
+        if (!ok) return;
+        const nextState = await apiPost("/api/backup/restore", parsed);
+        if (nextState && nextState.error) {
+          showToast(nextState.error, "gold");
+          return;
+        }
+        state = nextState;
+        if (typeof window.mergeAiGeneratedContent === "function") {
+          window.mergeAiGeneratedContent(state);
+        }
+        renderAll();
+        showToast("📥 Прогрес успішно відновлено з резервної копії!", "green");
+      } catch (err) {
+        showToast("Не вдалося прочитати JSON-файл бекапу", "gold");
+      }
+    });
+  }
+
   const resetProgressBtn = document.getElementById("resetProgressBtn");
   if (resetProgressBtn) {
     resetProgressBtn.addEventListener("click", async () => {
@@ -1889,15 +2066,6 @@ async function init() {
       state = await apiPost("/api/reset-progress", {});
       renderAll();
       showToast("🔄 Весь прогрес скинуто до початкового стану", "blue");
-    });
-  }
-
-  const openReadingBtn = document.getElementById("openReadingBtn");
-  if (openReadingBtn) {
-    openReadingBtn.addEventListener("click", () => {
-      if (typeof window.openReadingModal === "function") {
-        window.openReadingModal();
-      }
     });
   }
 
@@ -2221,6 +2389,79 @@ async function init() {
       renderVault();
     });
   }
+
+  initThemeAndPwa();
+  initUnifiedModalEscape();
+}
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  if (isDark) {
+    document.documentElement.setAttribute("data-theme", "dark");
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+  const meta = document.getElementById("metaThemeColor");
+  if (meta) meta.setAttribute("content", isDark ? "#0f172a" : "#2563eb");
+  const btn = document.getElementById("themeToggleBtn");
+  if (btn) {
+    btn.textContent = isDark ? "☀️" : "🌙";
+    btn.title = isDark ? "Увімкнути світлу тему" : "Увімкнути темну тему";
+  }
+}
+
+function initThemeAndPwa() {
+  const current =
+    document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  applyTheme(current);
+
+  const btn = document.getElementById("themeToggleBtn");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const next =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem("c1_theme", next);
+      } catch {
+        // Ignore storage errors
+      }
+      applyTheme(next);
+    });
+  }
+
+  if (
+    "serviceWorker" in navigator &&
+    (window.location.protocol === "https:" ||
+      window.location.hostname === "127.0.0.1" ||
+      window.location.hostname === "localhost")
+  ) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+}
+
+function initUnifiedModalEscape() {
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const aiDrawer = document.getElementById("aiChatDrawer");
+    if (aiDrawer && !aiDrawer.hidden) {
+      aiDrawer.hidden = true;
+      return;
+    }
+    const openModals = [...document.querySelectorAll(".modal-overlay:not([hidden])")];
+    if (!openModals.length) return;
+    const topModal = openModals[openModals.length - 1];
+    const closeBtn = topModal.querySelector(
+      ".modal-close-btn, [id$='CloseBtn'], [data-modal-close]"
+    );
+    if (closeBtn) {
+      closeBtn.click();
+    } else {
+      topModal.hidden = true;
+    }
+    if (typeof window.stopGermanSpeech === "function") {
+      window.stopGermanSpeech();
+    }
+  });
 }
 
 init();

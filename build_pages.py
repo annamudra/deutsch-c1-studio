@@ -64,6 +64,12 @@ def build_docs() -> None:
         )
         docs_index.write_text(html, encoding="utf-8")
 
+    # Stamp service worker cache version so PWA updates seamlessly
+    docs_sw = DOCS_DIR / "sw.js"
+    if docs_sw.exists():
+        sw_text = docs_sw.read_text(encoding="utf-8").replace("__BUILD_VER__", build_ver)
+        docs_sw.write_text(sw_text, encoding="utf-8")
+
     print(f"Built static GitHub Pages bundle in {DOCS_DIR}")
 
 

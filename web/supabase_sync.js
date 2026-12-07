@@ -104,8 +104,47 @@
   function pickMoreReviewedCard(local, remote) {
     const l = String(local.next_review || "");
     const r = String(remote.next_review || "");
-    if (l !== r) return l > r ? local : remote;
-    return (local.interval_days || 0) >= (remote.interval_days || 0) ? local : remote;
+    let winner;
+    if (l !== r) {
+      winner = l > r ? { ...local } : { ...remote };
+    } else if ((local.reps || 0) !== (remote.reps || 0)) {
+      winner = (local.reps || 0) >= (remote.reps || 0) ? { ...local } : { ...remote };
+    } else {
+      winner = (local.interval_days || 0) >= (remote.interval_days || 0) ? { ...local } : { ...remote };
+    }
+    const maxLapses = Math.max(Number(local.lapses || 0), Number(remote.lapses || 0));
+    if (maxLapses > 0) winner.lapses = maxLapses;
+    return winner;
+  }
+
+  function mergeGameStats(localStats, remoteStats) {
+    const l = (localStats && typeof localStats === "object") ? localStats : {};
+    const r = (remoteStats && typeof remoteStats === "object") ? remoteStats : {};
+    const keys = new Set(["games_played", "blitz_best", ...Object.keys(l), ...Object.keys(r)]);
+    const merged = {};
+    for (const k of keys) {
+      merged[k] = Math.max(Number(l[k] || 0), Number(r[k] || 0));
+    }
+    return merged;
+  }
+
+  function mergeDayEntry(localEntry, remoteEntry) {
+    if (!localEntry) return remoteEntry;
+    if (!remoteEntry) return localEntry;
+    const pillars = unionSorted(localEntry.pillars, remoteEntry.pillars);
+    const skills = unionSorted(localEntry.skills, remoteEntry.skills);
+    return {
+      ...remoteEntry,
+      ...localEntry,
+      xp: Math.max(Number(localEntry.xp || 0), Number(remoteEntry.xp || 0)),
+      actions: Math.max(Number(localEntry.actions || 0), Number(remoteEntry.actions || 0)),
+      srs_reviews: Math.max(Number(localEntry.srs_reviews || 0), Number(remoteEntry.srs_reviews || 0)),
+      pillars,
+      skills,
+      combo_active: Boolean(localEntry.combo_active || remoteEntry.combo_active || skills.length >= 3),
+      balance_bonus_given: Boolean(localEntry.balance_bonus_given || remoteEntry.balance_bonus_given),
+      shield_awarded: Boolean(localEntry.shield_awarded || remoteEntry.shield_awarded),
+    };
   }
 
   function mergeProfile(local, remote) {
@@ -116,8 +155,44 @@
     merged.xp = Math.max(l.xp || 0, r.xp || 0);
     merged.level = Math.max(l.level || 1, r.level || 1);
     merged.streak_days = Math.max(l.streak_days || 0, r.streak_days || 0);
-    for (const key of ["unlocked_achievements", "completed_skills", "completed_readings", "completed_listenings", "unlocked_gear", "shielded_dates"]) {
+    merged.last_shield_streak = Math.max(Number(l.last_shield_streak || 0), Number(r.last_shield_streak || 0));
+    for (const key of [
+      "unlocked_achievements",
+      "completed_skills",
+      "completed_readings",
+      "completed_listenings",
+      "completed_sprachbausteine",
+      "completed_exam_readings",
+      "completed_quests",
+      "unlocked_gear",
+      "shielded_dates",
+    ]) {
       merged[key] = unionSorted(l[key], r[key]);
+    }
+    const lShieldUsed = (l.shielded_dates || []).length;
+    const rShieldUsed = (r.shielded_dates || []).length;
+    if (lShieldUsed !== rShieldUsed) {
+      const shieldSrc = lShieldUsed > rShieldUsed ? l : r;
+      merged.streak_shields = Math.max(0, Math.min(2, Number(shieldSrc.streak_shields ?? 1)));
+    } else {
+      const shieldSrc = localAhead ? l : r;
+      merged.streak_shields = Math.max(0, Math.min(2, Number(shieldSrc.streak_shields ?? 1)));
+    }
+    if (l.game_stats || r.game_stats) {
+      merged.game_stats = mergeGameStats(l.game_stats, r.game_stats);
+    }
+    if (l.mock_exam_history || r.mock_exam_history) {
+      merged.mock_exam_history = unionByJson(l.mock_exam_history, r.mock_exam_history).slice(-20);
+    }
+    const lSetAt = String(l.settings_updated_at || "");
+    const rSetAt = String(r.settings_updated_at || "");
+    if (lSetAt !== rSetAt) {
+      const sWin = lSetAt > rSetAt ? l : r;
+      merged.settings_updated_at = sWin.settings_updated_at;
+      if (sWin.name) merged.name = sWin.name;
+      if (sWin.daily_xp_goal != null) merged.daily_xp_goal = sWin.daily_xp_goal;
+      if (sWin.habit_reminder_time) merged.habit_reminder_time = sWin.habit_reminder_time;
+      if (sWin.habit_reminder_enabled !== undefined) merged.habit_reminder_enabled = sWin.habit_reminder_enabled;
     }
     const lSkills = l.skill_xp || {};
     const rSkills = r.skill_xp || {};
@@ -126,10 +201,10 @@
     for (const sk of skillKeys) {
       merged.skill_xp[sk] = Math.max(Number(lSkills[sk] || 0), Number(rSkills[sk] || 0));
     }
-    const days = { ...(r.daily_activity || {}) };
-    for (const [date, entry] of Object.entries(l.daily_activity || {})) {
-      const other = days[date];
-      days[date] = !other || (entry && (entry.xp || 0) >= (other.xp || 0)) ? entry : other;
+    const days = {};
+    const allDates = new Set([...Object.keys(r.daily_activity || {}), ...Object.keys(l.daily_activity || {})]);
+    for (const date of allDates) {
+      days[date] = mergeDayEntry((l.daily_activity || {})[date], (r.daily_activity || {})[date]);
     }
     merged.daily_activity = days;
     const lReset = String(l.tests_reset_at || "");

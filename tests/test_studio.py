@@ -706,6 +706,68 @@ class ApiIntegrationTests(unittest.TestCase):
             initial["progress"].get("srs_reviews_total", 0),
         )
 
+    def test_backup_restore_endpoint(self) -> None:
+        status_bad, res_bad = self._post("/api/backup/restore", {"profile": None})
+        self.assertEqual(status_bad, 400)
+        self.assertIn("error", res_bad)
+
+        initial = self._get("/api/state")
+        backup_payload = {
+            "format": "deutsch-c1-backup-v1",
+            "profile": {**initial["profile"], "name": "BackupUser", "xp": 420},
+            "progress": {**initial["progress"], "active_module": "dtb_c1_beruf"},
+            "srs": initial["srs"],
+            "vocab": {
+                "words": [
+                    {
+                        "id": "v-bkp-1",
+                        "word": "der Fortschritt",
+                        "translation_uk": "прогрес",
+                        "level": "C1",
+                        "status": "learning",
+                    }
+                ]
+            },
+            "essays": {"entries": [{"id": "essay-bkp", "topic_title": "Bkp", "text": "Text", "total_score": 16}]},
+        }
+        status_ok, restored = self._post("/api/backup/restore", backup_payload)
+        self.assertEqual(status_ok, 200)
+        self.assertEqual(restored["profile"]["name"], "BackupUser")
+        self.assertEqual(restored["profile"]["xp"], 420)
+        self.assertEqual(restored["progress"]["active_module"], "dtb_c1_beruf")
+        self.assertEqual(len(restored["vocab"]["words"]), 1)
+        self.assertEqual(len(restored["essays"]["entries"]), 1)
+        self.assertIn("full_reset_at", restored["profile"])
+
+    def test_sm2_review_and_mock_exam_complete(self) -> None:
+        initial = self._get("/api/state")
+        card_id = initial["srs"]["cards"][0]["id"]
+        st1, after_again = self._post("/api/srs/review", {"card_id": card_id, "quality": "again"})
+        self.assertEqual(st1, 200)
+        c1 = next(c for c in after_again["srs"]["cards"] if c["id"] == card_id)
+        self.assertEqual(c1["lapses"], 1)
+        self.assertAlmostEqual(c1["ease_factor"], 2.3)
+
+        st2, after_easy = self._post("/api/srs/review", {"card_id": card_id, "quality": "easy"})
+        self.assertEqual(st2, 200)
+        c2 = next(c for c in after_easy["srs"]["cards"] if c["id"] == card_id)
+        self.assertEqual(c2["reps"], 1)
+        self.assertGreaterEqual(c2["interval_days"], 4)
+
+        st_m, after_mock = self._post(
+            "/api/mock-exam/complete",
+            {
+                "module": "goethe_c1",
+                "sections": {"lesen": 80, "sprachbausteine": 75, "hoeren": 100, "schreiben": 75},
+            },
+        )
+        self.assertEqual(st_m, 200)
+        self.assertTrue(after_mock["mock_exam_result"]["passed"])
+        self.assertGreaterEqual(after_mock["mock_exam_result"]["total_pct"], 80)
+        self.assertGreaterEqual(after_mock["mock_exam_result"]["xp_earned"], 105)
+        self.assertEqual(len(after_mock["profile"]["mock_exam_history"]), 1)
+        self.assertIn("mock_passed", after_mock["profile"]["unlocked_achievements"])
+
     def test_srs_mistake_log_tracks_and_clears(self) -> None:
         initial = self._get("/api/state")
         card_id = initial["srs"]["cards"][0]["id"]
@@ -828,6 +890,19 @@ class SyncTests(unittest.TestCase):
             self.skipTest("node binary not available")
         res = subprocess.run(
             [node_bin, str(server.ROOT_DIR / "tests" / "test_sync.js")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
+
+    def test_static_backend_parity(self) -> None:
+        import subprocess
+        node_bin = shutil.which("node") or str(Path.home() / ".local" / "bin" / "node")
+        if not Path(node_bin).exists():
+            self.skipTest("node binary not available")
+        res = subprocess.run(
+            [node_bin, str(server.ROOT_DIR / "tests" / "test_static_backend.js")],
             capture_output=True,
             text=True,
             check=False,

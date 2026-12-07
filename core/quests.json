@@ -566,6 +566,356 @@
           ]
         }
       ]
+    },
+    {
+      "id": "quest-salary",
+      "module": "dtb_c1_beruf",
+      "level": "C1 Beruf",
+      "title": "Переговори про підвищення зарплати",
+      "subtitle": "Захисти свою цінність перед керівником відділу впевнено й дипломатично",
+      "emoji": "💶",
+      "start_trust": 50,
+      "scenes": [
+        {
+          "id": "s1",
+          "speaker": "Herr Dr. Krüger (Abteilungsleiter)",
+          "npc_text": "Danke, dass Sie das Jahresgespräch gut vorbereitet haben. Sie wollten unter anderem über Ihre Vergütung sprechen — wie schätzen Sie selbst Ihren Beitrag im letzten Jahr ein?",
+          "npc_uk": "Дякую, що добре підготувалися до річної зустрічі. Ви хотіли, зокрема, обговорити вашу винагороду — як ви самі оцінюєте свій внесок за минулий рік?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich habe sehr viel gearbeitet und oft Überstunden gemacht, deshalb finde ich, dass ich mehr Geld verdiene.",
+              "register": "B2",
+              "trust_delta": 0,
+              "npc_reaction": "Ihr Einsatz ist mir nicht entgangen. Allerdings orientieren wir uns weniger an Stunden, sondern an messbaren Ergebnissen.",
+              "feedback_uk": "Аргумент через «я багато працювала» на C1 заслабкий — у німецькому бізнесі цінують вимірний результат, а не просто перепрацювання.",
+              "c1_phrase": "messbare Erfolge vorweisen",
+              "c1_translation_uk": "пред'явити вимірні успіхи",
+              "c1_example": "Im vergangenen Geschäftsjahr konnte ich messbare Erfolge in der Kundenbindung vorweisen."
+            },
+            {
+              "id": "b",
+              "text": "Im vergangenen Jahr habe ich zusätzlich die Koordination zweier Schlüsselprojekte übernommen und die Durchlaufzeiten nachweislich um zwanzig Prozent verkürzt.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Diese Zahlen sprechen tatsächlich für sich. Vor allem die Prozessverkürzung hat das gesamte Team spürbar entlastet.",
+              "feedback_uk": "Зразкова ділова аргументація C1: конкретні факти + «zusätzlich übernehmen» + «nachweislich verkürzen».",
+              "c1_phrase": "nachweislich verkürzen / steigern",
+              "c1_translation_uk": "доказово скоротити / підвищити",
+              "c1_example": "Durch die Umstellung konnten wir die Bearbeitungszeit nachweislich verkürzen."
+            },
+            {
+              "id": "c",
+              "text": "Ehrlich gesagt zahlen andere Firmen deutlich mehr, und ich überlege schon, ob sich das hier noch lohnt.",
+              "register": "Fauxpas",
+              "trust_delta": -20,
+              "npc_reaction": "Wenn Sie mit einem Ultimatum starten, erschwert das ein konstruktives Gespräch erheblich.",
+              "feedback_uk": "Погроза піти на старті розмови сприймається як ультиматум і руйнує довіру.",
+              "c1_phrase": "auf Augenhöhe verhandeln",
+              "c1_translation_uk": "вести переговори на рівних",
+              "c1_example": "Mir ist wichtig, dass wir offen und auf Augenhöhe über meine Perspektiven sprechen."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "speaker": "Herr Dr. Krüger (Abteilungsleiter)",
+          "npc_text": "Ihre Leistung schätze ich sehr. Dennoch muss ich offen sagen: Unser Abteilungsbudget ist dieses Quartal extrem angespannt. Eine sofortige Erhöhung um zwölf Prozent kann ich kaum durchsetzen.",
+          "npc_uk": "Я дуже ціную вашу роботу. Та мушу сказати відверто: бюджет нашого відділу цього кварталу вкрай напружений. Негайне підвищення на 12% я навряд чи зможу провести.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Das leuchtet mir ein. In diesem Fall schlage ich ein gestaffeltes Modell vor: eine moderate Anpassung ab sofort und eine weitere Stufe nach erfolgreichem Abschluss des Q3-Projekts.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Ein sehr pragmatischer Vorschlag! Mit einem gestaffelten Modell habe ich gegenüber der Geschäftsführung deutlich bessere Karten.",
+              "feedback_uk": "Блискуча гнучкість C1: спершу визнання аргументу («Das leuchtet mir ein»), а потім конструктивна альтернатива («ein gestaffeltes Modell»).",
+              "c1_phrase": "Das leuchtet mir ein",
+              "c1_translation_uk": "Це мені зрозуміло / звучить переконливо",
+              "c1_example": "Ihr Einwand zum Budget leuchtet mir ein, daher möchte ich eine Alternative vorschlagen."
+            },
+            {
+              "id": "b",
+              "text": "Okay, schade, dann warten wir einfach bis nächstes Jahr und reden dann wieder.",
+              "register": "B2",
+              "trust_delta": -5,
+              "npc_reaction": "Gut, dann halten wir das unverbindlich für das nächste Jahr fest.",
+              "feedback_uk": "Ти занадто швидко здала позиції без конкретних домовленостей.",
+              "c1_phrase": "verbindliche Kriterien festlegen",
+              "c1_translation_uk": "зафіксувати чіткі обов'язкові критерії",
+              "c1_example": "Lassen Sie uns verbindliche Kriterien für die nächste Gehaltsstufe festlegen."
+            },
+            {
+              "id": "c",
+              "text": "Für neue Software war aber genug Geld da — warum wird immer an den Mitarbeitenden gespart?",
+              "register": "Fauxpas",
+              "trust_delta": -15,
+              "npc_reaction": "Die IT-Investition war eine Vorstandsentscheidung und liegt außerhalb meines Spielraums.",
+              "feedback_uk": "Емоційний докір переводить переговори в захисну позицію.",
+              "c1_phrase": "einen Kompromiss ausloten",
+              "c1_translation_uk": "промацати / знайти компроміс",
+              "c1_example": "Lassen Sie uns gemeinsam einen tragfähigen Kompromiss ausloten."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "speaker": "Herr Dr. Krüger (Abteilungsleiter)",
+          "npc_text": "Neben dem Grundgehalt hätten wir auch Spielraum bei Weiterbildungen oder zusätzlichen Urlaubstagen. Wäre eine Kombination für Sie grundsätzlich attraktiv?",
+          "npc_uk": "Окрім базової зарплати, у нас є простір для маневру щодо підвищення кваліфікації або додаткових днів відпустки. Чи була б така комбінація для вас привабливою?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Durchaus — eine zertifizierte Projektmanagement-Fortbildung in Kombination mit einer verbindlichen Zielvereinbarung für die zweite Gehaltsstufe wäre ein hervorragendes Gesamtpaket.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Ausgezeichnet! Damit profitieren sowohl Ihre fachliche Entwicklung als auch unsere Abteilung.",
+              "feedback_uk": "Вищий пілотаж: «Durchaus», «Gesamtpaket» і «verbindliche Zielvereinbarung» створюють атмосферу win-win.",
+              "c1_phrase": "eine Zielvereinbarung treffen",
+              "c1_translation_uk": "укласти угоду про цілі (KPI)",
+              "c1_example": "Wir haben eine klare Zielvereinbarung für das kommende Halbjahr getroffen."
+            },
+            {
+              "id": "b",
+              "text": "Ja, ein Kurs ist schön, und zwei Tage mehr Urlaub nehme ich auch gern.",
+              "register": "B2",
+              "trust_delta": 5,
+              "npc_reaction": "Gut, ich prüfe, was sich davon umsetzen lässt.",
+              "feedback_uk": "Прийнятно на B2, але бракує зв'язку з бізнес-цілями компанії та ділової лексики.",
+              "c1_phrase": "sich für beide Seiten auszahlen",
+              "c1_translation_uk": "виправдати себе для обох сторін",
+              "c1_example": "Diese Weiterbildung wird sich langfristig für beide Seiten auszahlen."
+            },
+            {
+              "id": "c",
+              "text": "Kurse brauche ich nicht, ich will nur das Geld auf meinem Konto sehen.",
+              "register": "Fauxpas",
+              "trust_delta": -15,
+              "npc_reaction": "Das schränkt unsere Verhandlungsbasis natürlich deutlich ein.",
+              "feedback_uk": "Різка відмова без дипломатичного пом'якшення зменшує готовність керівника йти назустріч.",
+              "c1_phrase": "in Betracht ziehen",
+              "c1_translation_uk": "розглянути як варіант",
+              "c1_example": "Diesen Ansatz ziehe ich unter bestimmten Voraussetzungen gerne in Betracht."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "speaker": "Herr Dr. Krüger (Abteilungsleiter)",
+          "npc_text": "Ich spreche nächste Woche mit der Personalabteilung. Wie wollen wir das weitere Vorgehen festhalten?",
+          "npc_uk": "Наступного тижня я поговорю з відділом кадрів. Як ми зафіксуємо подальші кроки?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich fasse unsere Eckpunkte heute Nachmittag kurz per E-Mail zusammen und schlage vor, dass wir in zwei Wochen ein kurzes Folgetreffen ansetzen.",
+              "register": "C1",
+              "trust_delta": 15,
+              "npc_reaction": "Perfekt strukturiert, wie immer. Schicken Sie mir die Zusammenfassung gerne direkt zu — vielen Dank für das konstruktive Gespräch!",
+              "feedback_uk": "Бездоганне ділове завершення: ініціатива, підсумок («Eckpunkte zusammenfassen») і чіткий наступний крок («Folgetreffen ansetzen»).",
+              "c1_phrase": "die Eckpunkte zusammenfassen",
+              "c1_translation_uk": "підсумувати ключові пункти",
+              "c1_example": "Im Anschluss an das Meeting fasse ich die wichtigsten Eckpunkte schriftlich zusammen."
+            },
+            {
+              "id": "b",
+              "text": "Schreiben Sie mir einfach, wenn Sie etwas Neues wissen.",
+              "register": "B2",
+              "trust_delta": 0,
+              "npc_reaction": "In Ordnung, ich melde mich, sobald ich Rückmeldung habe.",
+              "feedback_uk": "Пасивна позиція — без конкретної дати питання може затягнутися.",
+              "c1_phrase": "einen verbindlichen Termin vereinbaren",
+              "c1_translation_uk": "домовитися про конкретну дату",
+              "c1_example": "Lassen Sie uns bereits jetzt einen verbindlichen Termin für die Rückmeldung vereinbaren."
+            },
+            {
+              "id": "c",
+              "text": "Hoffentlich klappt es, sonst muss ich mir wirklich etwas anderes suchen.",
+              "register": "Fauxpas",
+              "trust_delta": -15,
+              "npc_reaction": "Es ist schade, dass wir nach einem so guten Gespräch mit diesem Unterton enden.",
+              "feedback_uk": "Прихована погроза наприкінці псує все позитивне враження.",
+              "c1_phrase": "zuversichtlich sein",
+              "c1_translation_uk": "бути впевненою / оптимістично налаштованою",
+              "c1_example": "Ich bin zuversichtlich, dass wir eine für beide Seiten stimmige Lösung finden."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quest-committee",
+      "module": "goethe_c1",
+      "level": "Goethe C1",
+      "title": "Академічна дискусія: ШІ в університеті",
+      "subtitle": "Захисти збалансовану позицію на семінарі Goethe C1 перед професоркою",
+      "emoji": "🎓",
+      "start_trust": 50,
+      "scenes": [
+        {
+          "id": "s1",
+          "speaker": "Prof. Dr. Lindner (Seminarleitung)",
+          "npc_text": "Willkommen zur Podiumsdiskussion! Unsere Leitfrage lautet: Sollten Universitäten KI-Schreibtools in Hausarbeiten grundsätzlich verbieten oder gezielt in die Lehre integrieren?",
+          "npc_uk": "Вітаю на панельній дискусії! Наше головне питання: чи повинні університети принципово заборонити ШІ-інструменти в письмових роботах, чи цілеспрямовано інтегрувати їх у навчання?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich finde, KI ist sehr nützlich und ein Verbot bringt sowieso nichts, weil alle es benutzen.",
+              "register": "B2",
+              "trust_delta": 5,
+              "npc_reaction": "Ein nachvollziehbarer pragmatischer Gedanke — aber wie sichern wir dann die wissenschaftliche Eigenleistung?",
+              "feedback_uk": "Зрозуміла думка, проте розмовна лексика («sowieso nichts») знижує оцінку за академічний регістр C1.",
+              "c1_phrase": "ein pauschales Verbot greift zu kurz",
+              "c1_translation_uk": "суцільна заборона є надто поверхневою",
+              "c1_example": "Angesichts der rasanten Entwicklung greift ein pauschales Verbot zu kurz."
+            },
+            {
+              "id": "b",
+              "text": "Meines Erachtens greift ein pauschales Verbot zu kurz: Stattdessen sollten Hochschulen verbindliche Transparenzregeln einführen und KI-Kompetenz gezielt fördern.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Eine sehr differenzierte Eingangsthese! Sie verknüpfen Pragmatismus mit klaren akademischen Standards.",
+              "feedback_uk": "Чудова академічна теза C1: «Meines Erachtens», «greift zu kurz», «verbindliche Transparenzregeln».",
+              "c1_phrase": "verbindliche Regeln einführen",
+              "c1_translation_uk": "запровадити обов'язкові правила",
+              "c1_example": "Die Fakultät plant, verbindliche Regeln für den Umgang mit digitalen Hilfsmitteln einzuführen."
+            },
+            {
+              "id": "c",
+              "text": "Professoren haben einfach Angst vor moderner Technik und wollen alles wie vor dreißig Jahren machen.",
+              "register": "Fauxpas",
+              "trust_delta": -20,
+              "npc_reaction": "Lassen Sie uns bitte sachlich argumentieren und auf pauschale Unterstellungen verzichten.",
+              "feedback_uk": "Особистий випад замість аргументів порушує культуру академічних дебатів (Sachlichkeit).",
+              "c1_phrase": "sachlich argumentieren",
+              "c1_translation_uk": "аргументувати по суті, без емоцій",
+              "c1_example": "In hitzigen Debatten ist es entscheidend, stets sachlich zu argumentieren."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "speaker": "Prof. Dr. Lindner (Seminarleitung)",
+          "npc_text": "Viele Kolleginnen befürchten jedoch, dass Studierende das eigenständige kritische Denken verlernen, wenn KI die Gliederung und Formulierung übernimmt. Wie entgegnen Sie diesem Einwand?",
+          "npc_uk": "Однак багато колег побоюються, що студенти розучаться самостійно критично мислити, якщо ШІ перебере на себе структуру й формулювання. Як ви заперечите цьому аргументу?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Zwar muss man diese Sorge ernst nehmen, dennoch lässt sich kritisches Denken gerade dadurch schulen, dass Studierende KI-Antworten quellenbasiert überprüfen und korrigieren.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Das ist ein überzeugender Perspektivwechsel — KI nicht als Ersatz, sondern als Prüfstein für eigene Analysefähigkeit.",
+              "feedback_uk": "Ідеальна зв'язка поступки й контраргументу («Zwar …, dennoch …») + точна академічна лексика («quellenbasiert überprüfen»).",
+              "c1_phrase": "eine Sorge ernst nehmen",
+              "c1_translation_uk": "серйозно сприймати занепокоєння",
+              "c1_example": "Man sollte die ethischen Bedenken der Forschenden durchaus ernst nehmen."
+            },
+            {
+              "id": "b",
+              "text": "Früher hatte man auch Angst vor Taschenrechnern und heute benutzt sie jeder.",
+              "register": "B2",
+              "trust_delta": 5,
+              "npc_reaction": "Der Vergleich wird oft bemüht, allerdings ersetzt ein Sprachmodell weit mehr als bloße Rechenschritte.",
+              "feedback_uk": "Аналогія доречна, але на C1 її треба розгорнути й пов'язати з конкретним академічним контраргументом.",
+              "c1_phrase": "einen Vergleich heranziehen",
+              "c1_translation_uk": "навести порівняння",
+              "c1_example": "Um den Wandel zu veranschaulichen, lässt sich der Vergleich zum Buchdruck heranziehen."
+            },
+            {
+              "id": "c",
+              "text": "Das stimmt überhaupt nicht, gute Studenten denken trotzdem selbst nach.",
+              "register": "Fauxpas",
+              "trust_delta": -15,
+              "npc_reaction": "Eine bloße Behauptung entkräftet leider keine strukturellen Bedenken.",
+              "feedback_uk": "Голослівне заперечення без обґрунтування не переконує на рівні C1.",
+              "c1_phrase": "einen Einwand entkräften",
+              "c1_translation_uk": "спростувати заперечення",
+              "c1_example": "Mit aktuellen Studiendaten ließ sich dieser Einwand weitgehend entkräften."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "speaker": "Prof. Dr. Lindner (Seminarleitung)",
+          "npc_text": "Und wie sollten Prüfungsformate konkret angepasst werden, damit die Bewertung fair bleibt?",
+          "npc_uk": "І як саме слід адаптувати формати іспитів, щоб оцінювання залишалося справедливим?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Es wäre sinnvoll, schriftliche Arbeiten verstärkt mit kurzen mündlichen Verteidigungen zu kombinieren und den Arbeitsprozess mitzuberücksichtigen.",
+              "register": "C1",
+              "trust_delta": 20,
+              "npc_reaction": "Genau in diese Richtung denken auch mehrere Reformkommissionen. Eine Kombination aus Prozess- und Diskurskompetenz wirkt sehr zukunftsfähig.",
+              "feedback_uk": "Чітка, реалістична пропозиція у ввічливому Konjunktiv II («Es wäre sinnvoll») з точною термінологією.",
+              "c1_phrase": "den Prozess mitberücksichtigen",
+              "c1_translation_uk": "враховувати також сам процес роботи",
+              "c1_example": "Bei der Benotung sollte man neben dem Endprodukt auch den Entwicklungsprozess mitberücksichtigen."
+            },
+            {
+              "id": "b",
+              "text": "Man könnte einfach mehr Klausuren auf Papier schreiben lassen.",
+              "register": "B2",
+              "trust_delta": 5,
+              "npc_reaction": "Das löst kurzfristig das Kontrollproblem, bildet aber die moderne Berufswelt kaum ab.",
+              "feedback_uk": "Граматично правильно, але однобічне рішення без зважування плюсів і мінусів.",
+              "c1_phrase": "die Praxisrealität abbilden",
+              "c1_translation_uk": "відображати реальність практики",
+              "c1_example": "Moderne Prüfungsformen sollten die spätere Praxisrealität möglichst genau abbilden."
+            },
+            {
+              "id": "c",
+              "text": "Das ist Aufgabe der Dozenten, dafür werden sie schließlich bezahlt.",
+              "register": "Fauxpas",
+              "trust_delta": -20,
+              "npc_reaction": "In einem akademischen Diskurs erwarten wir konstruktive Lösungsansätze statt Schuldzuweisungen.",
+              "feedback_uk": "Ухилення від відповіді з різким тоном знижує оцінку за інтерактивність.",
+              "c1_phrase": "einen konstruktiven Lösungsansatz bieten",
+              "c1_translation_uk": "запропонувати конструктивний підхід до вирішення",
+              "c1_example": "Das vorgestellte Konzept bietet einen konstruktiven Lösungsansatz für das Dilemma."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "speaker": "Prof. Dr. Lindner (Seminarleitung)",
+          "npc_text": "Wir kommen zum Schluss. Wie würden Sie Ihr Fazit in einem prägnanten Satz zusammenfassen?",
+          "npc_uk": "Ми підходимо до завершення. Як би ви сформулювали свій підсумок одним влучним реченням?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Zusammenfassend lässt sich festhalten, dass nicht die Technologie selbst über die Qualität der Bildung entscheidet, sondern unser reflektierter und transparenter Umgang damit.",
+              "register": "C1",
+              "trust_delta": 15,
+              "npc_reaction": "Ein wunderbares Schlusswort — pointiert, ausgewogen und absolut auf C1-Niveau. Herzlichen Dank für Ihren Beitrag!",
+              "feedback_uk": "Бездоганний фінал у стилі Goethe C1: «Zusammenfassend lässt sich festhalten» + Passiversatz + влучна антитеза.",
+              "c1_phrase": "Zusammenfassend lässt sich festhalten",
+              "c1_translation_uk": "Підсумовуючи, можна констатувати",
+              "c1_example": "Zusammenfassend lässt sich festhalten, dass Prävention wirksamer ist als reine Verbote."
+            },
+            {
+              "id": "b",
+              "text": "Also ich bin dafür, dass man KI sinnvoll nutzt und klare Regeln macht.",
+              "register": "B2",
+              "trust_delta": 5,
+              "npc_reaction": "Vielen Dank für Ihr klares Statement.",
+              "feedback_uk": "Зрозумілий підсумок, але формулювання рівня B2 («Also ich bin dafür», «Regeln macht»).",
+              "c1_phrase": "ein klares Fazit ziehen",
+              "c1_translation_uk": "підбити чіткий підсумок",
+              "c1_example": "Am Ende der Debatte ließ sich ein klares Fazit ziehen."
+            },
+            {
+              "id": "c",
+              "text": "Eigentlich habe ich schon alles gesagt, es gibt nichts mehr hinzuzufügen.",
+              "register": "Fauxpas",
+              "trust_delta": -10,
+              "npc_reaction": "Schade — ein rundes Fazit hätte Ihre Argumentation deutlich stärker abgerundet.",
+              "feedback_uk": "На усному іспиті C1 фінальний підсумок обов'язковий — він закріплює структуру виступу.",
+              "c1_phrase": "abschließend betonen",
+              "c1_translation_uk": "на завершення підкреслити",
+              "c1_example": "Abschließend möchte ich betonen, wie wichtig Medienkompetenz im Studium ist."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -59,11 +59,24 @@
 
   function previewSrsIntervals(card) {
     const cur = Math.max(1, Number((card && card.interval_days) || 1));
+    let ef = Number(card && card.ease_factor != null ? card.ease_factor : 2.5);
+    if (!Number.isFinite(ef)) ef = 2.5;
+    ef = Math.max(1.3, Math.min(3.0, ef));
+    const reps = Number(card && card.reps != null ? card.reps : cur <= 1 ? 0 : 1) || 0;
+    const easyEf = Math.min(3.0, Math.round((ef + 0.15) * 100) / 100);
     return {
       again: 1,
-      hard: Math.max(1, Math.round(cur * 1.2)),
-      good: Math.max(2, Math.round(cur * 1.8)),
-      easy: Math.max(3, Math.round(cur * 2.5)),
+      hard: Math.max(1, Math.min(120, Math.round(cur * 1.2))),
+      good:
+        reps === 0
+          ? 2
+          : reps === 1
+          ? 5
+          : Math.max(3, Math.min(180, Math.round(cur * ef))),
+      easy:
+        reps === 0
+          ? 4
+          : Math.max(4, Math.min(240, Math.round(cur * easyEf * 1.3))),
     };
   }
 
@@ -249,6 +262,9 @@
         card_id: card.id,
         prev_interval_days: card.interval_days || 1,
         prev_next_review: card.next_review || state.today,
+        prev_ease_factor: card.ease_factor != null ? card.ease_factor : 2.5,
+        prev_reps: card.reps != null ? card.reps : (card.interval_days || 1) <= 1 ? 0 : 1,
+        prev_lapses: card.lapses || 0,
         was_custom: Array.isArray(srsCustomQueueIds),
       };
     }
@@ -544,6 +560,16 @@
         <div class="srs-tags">
           <span class="pill purple">${escapeHtml(card.category || "C1")}</span>
           <span class="pill neutral">${escapeHtml(moduleShortLabel(card.module))}</span>
+          ${
+            Number(card.lapses || 0) >= 3
+              ? `<span class="srs-leech-badge" title="Ти помилялась на цій картці ${Number(card.lapses)} разів — розбери її з ШІ">🔥 Уперте (${Number(card.lapses)})</span>`
+              : ""
+          }
+          ${
+            Number(card.reps || 0) > 0
+              ? `<span class="srs-ef-pill" title="Коефіцієнт легкості SM-2 та кількість успішних повторень">×${Number(card.ease_factor || 2.5).toFixed(1)} · ${Number(card.reps)} повт.</span>`
+              : ""
+          }
           <button type="button" class="speak-btn" data-speak="${escapeHtml(card.sentence_cloze || "")}" data-speak-mask="${!revealAnswer}" title="Озвучити речення німецькою (de-DE)">🔊 Озвучити</button>
         </div>
         <div class="srs-card-tools">

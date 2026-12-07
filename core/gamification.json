@@ -19,29 +19,126 @@
   },
   "mastery_step_xp": 500,
   "daily_goal_presets": [
-    { "xp": 30, "label": "Лайт", "hint": "5–10 хв для підтримки серії" },
-    { "xp": 60, "label": "Стандарт", "hint": "Оптимальний темп до C1" },
-    { "xp": 100, "label": "Інтенсив", "hint": "Спринт перед іспитом" }
+    {
+      "xp": 30,
+      "label": "Лайт",
+      "hint": "5–10 хв для підтримки серії"
+    },
+    {
+      "xp": 60,
+      "label": "Стандарт",
+      "hint": "Оптимальний темп до C1"
+    },
+    {
+      "xp": 100,
+      "label": "Інтенсив",
+      "hint": "Спринт перед іспитом"
+    }
   ],
   "skill_tracks": [
-    { "id": "srs", "label": "Лексика і картки", "icon": "🧠", "c1_threshold": 250 },
-    { "id": "lesen", "label": "Lesen", "icon": "📖", "c1_threshold": 250 },
-    { "id": "hoeren", "label": "Hören", "icon": "🎧", "c1_threshold": 250 },
-    { "id": "schreiben", "label": "Schreiben", "icon": "✍️", "c1_threshold": 250 },
-    { "id": "sprechen", "label": "Sprechen", "icon": "🎙️", "c1_threshold": 250 }
+    {
+      "id": "srs",
+      "label": "Лексика і картки",
+      "icon": "🧠",
+      "c1_threshold": 250
+    },
+    {
+      "id": "lesen",
+      "label": "Lesen",
+      "icon": "📖",
+      "c1_threshold": 250
+    },
+    {
+      "id": "hoeren",
+      "label": "Hören",
+      "icon": "🎧",
+      "c1_threshold": 250
+    },
+    {
+      "id": "schreiben",
+      "label": "Schreiben",
+      "icon": "✍️",
+      "c1_threshold": 250
+    },
+    {
+      "id": "sprechen",
+      "label": "Sprechen",
+      "icon": "🎙️",
+      "c1_threshold": 250
+    }
   ],
   "max_level": 10,
   "levels": [
-    { "level": 1, "min_xp": 0, "title_uk": "Старт (B2 Beruf)", "title_de": "Startpunkt B2", "milestone": "Точка А: база B2 Beruf" },
-    { "level": 2, "min_xp": 100, "title_uk": "Архітекторка речень", "title_de": "Satz-Architektin", "milestone": "Перші C1-конектори в активі" },
-    { "level": 3, "min_xp": 250, "title_uk": "Мисливиця за колокаціями", "title_de": "Kollokations-Jägerin", "milestone": "Nomen-Verb-Verbindungen" },
-    { "level": 4, "min_xp": 450, "title_uk": "Будівнича мосту B2→C1", "title_de": "Brückenbauerin", "milestone": "Упевнене читання на рівні C1" },
-    { "level": 5, "min_xp": 700, "title_uk": "Майстриня стилю", "title_de": "Stil-Meisterin", "milestone": "Екватор шляху до C1" },
-    { "level": 6, "min_xp": 1000, "title_uk": "Ділова дипломатка", "title_de": "Berufs-Diplomatin", "milestone": "Регістр і нюанси C1" },
-    { "level": 7, "min_xp": 1350, "title_uk": "Голос аргументів", "title_de": "Argumentations-Profi", "milestone": "Складні дебати й есеї" },
-    { "level": 8, "min_xp": 1750, "title_uk": "Переможниця міні-прюфунгів", "title_de": "Prüfungs-Bezwingerin", "milestone": "Пробні іспити на 60%+" },
-    { "level": 9, "min_xp": 2200, "title_uk": "Передфінішна пряма", "title_de": "Kurz vor C1", "milestone": "Автоматизація під таймер" },
-    { "level": 10, "min_xp": 2700, "title_uk": "Точка Б: Готова до C1!", "title_de": "C1-Prüfungsreif", "milestone": "Точка Б: повна готовність до C1 Prüfung" }
+    {
+      "level": 1,
+      "min_xp": 0,
+      "title_uk": "Старт (B2 Beruf)",
+      "title_de": "Startpunkt B2",
+      "milestone": "Точка А: база B2 Beruf"
+    },
+    {
+      "level": 2,
+      "min_xp": 100,
+      "title_uk": "Архітекторка речень",
+      "title_de": "Satz-Architektin",
+      "milestone": "Перші C1-конектори в активі"
+    },
+    {
+      "level": 3,
+      "min_xp": 250,
+      "title_uk": "Мисливиця за колокаціями",
+      "title_de": "Kollokations-Jägerin",
+      "milestone": "Nomen-Verb-Verbindungen"
+    },
+    {
+      "level": 4,
+      "min_xp": 450,
+      "title_uk": "Будівнича мосту B2→C1",
+      "title_de": "Brückenbauerin",
+      "milestone": "Упевнене читання на рівні C1"
+    },
+    {
+      "level": 5,
+      "min_xp": 700,
+      "title_uk": "Майстриня стилю",
+      "title_de": "Stil-Meisterin",
+      "milestone": "Екватор шляху до C1"
+    },
+    {
+      "level": 6,
+      "min_xp": 1000,
+      "title_uk": "Ділова дипломатка",
+      "title_de": "Berufs-Diplomatin",
+      "milestone": "Регістр і нюанси C1"
+    },
+    {
+      "level": 7,
+      "min_xp": 1350,
+      "title_uk": "Голос аргументів",
+      "title_de": "Argumentations-Profi",
+      "milestone": "Складні дебати й есеї"
+    },
+    {
+      "level": 8,
+      "min_xp": 1750,
+      "title_uk": "Переможниця міні-прюфунгів",
+      "title_de": "Prüfungs-Bezwingerin",
+      "milestone": "Пробні іспити на 60%+"
+    },
+    {
+      "level": 9,
+      "min_xp": 2200,
+      "title_uk": "Передфінішна пряма",
+      "title_de": "Kurz vor C1",
+      "milestone": "Автоматизація під таймер"
+    },
+    {
+      "level": 10,
+      "min_xp": 2700,
+      "title_uk": "Точка Б: Готова до C1!",
+      "title_de": "C1-Prüfungsreif",
+      "milestone": "Точка Б: повна готовність до C1 Prüfung"
+    }
   ],
   "avatar_gear": [
     {
@@ -172,6 +269,54 @@
       "description": "Тримати серію 7 днів (відкриває золоті чобітки C1!).",
       "xp_bonus": 100,
       "rule": "streak >= 7"
+    },
+    {
+      "id": "gamer_c1",
+      "icon": "🎮",
+      "title": "Ігрова практика C1",
+      "description": "Зіграти щонайменше 3 міні-ігри або аркади C1.",
+      "xp_bonus": 35,
+      "rule": "games_played >= 3"
+    },
+    {
+      "id": "quest_diplomat",
+      "icon": "🎭",
+      "title": "Майстриня переговорів",
+      "description": "Пройти свій перший сюжетний квест рівня C1.",
+      "xp_bonus": 40,
+      "rule": "quests_completed >= 1"
+    },
+    {
+      "id": "exam_reader",
+      "icon": "📖",
+      "title": "Аналітикиня текстів",
+      "description": "Пройти 2 екзаменаційні вправи Leseverstehen або Sprachbausteine.",
+      "xp_bonus": 45,
+      "rule": "exam_reading_total >= 2"
+    },
+    {
+      "id": "hoeren_pro",
+      "icon": "🎧",
+      "title": "Гострий слух C1",
+      "description": "Пройти щонайменше 2 аудіо-треки в розділі Hören C1.",
+      "xp_bonus": 40,
+      "rule": "listenings_completed >= 2"
+    },
+    {
+      "id": "essay_author",
+      "icon": "📝",
+      "title": "Перо рівня C1",
+      "description": "Зберегти свій перший есей у Журналі Schreiben.",
+      "xp_bonus": 40,
+      "rule": "essays_count >= 1"
+    },
+    {
+      "id": "mock_passed",
+      "icon": "🎓",
+      "title": "Пробний іспит складено!",
+      "description": "Скласти Повний пробний іспит C1 на 60% і вище (Bestanden).",
+      "xp_bonus": 75,
+      "rule": "mock_exam_passed >= 1"
     }
   ]
 }

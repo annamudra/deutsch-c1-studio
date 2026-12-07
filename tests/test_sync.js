@@ -214,6 +214,51 @@ test("mergeStates respects full_reset_at over stale cloud progress", () => {
   assert.strictEqual(merged.profile.full_reset_at, "2026-12-04T18:00:00.000Z");
 });
 
+test("mergeStates preserves games, quests, exam reading, sprachbausteine, daily pillars & settings", () => {
+  const dev = makeDevice(new Map());
+  const local = baseState();
+  local.profile.xp = 200;
+  local.profile.completed_sprachbausteine = ["sb-goethe-1"];
+  local.profile.completed_exam_readings = ["er-goethe-1"];
+  local.profile.completed_quests = ["q-interview"];
+  local.profile.game_stats = { games_played: 4, blitz_best: 12, runner_best: 9 };
+  local.profile.streak_shields = 0;
+  local.profile.shielded_dates = ["2026-12-06"];
+  local.profile.daily_xp_goal = 100;
+  local.profile.settings_updated_at = "2026-12-07T10:00:00.000Z";
+  local.profile.daily_activity = {
+    "2026-12-07": { xp: 40, actions: 3, pillars: ["input"], skills: ["lesen"], srs_reviews: 2 },
+  };
+
+  const remote = baseState();
+  remote.profile.xp = 250;
+  remote.profile.completed_sprachbausteine = ["sb-dtb-1"];
+  remote.profile.completed_exam_readings = ["er-dtb-1"];
+  remote.profile.completed_quests = ["q-landlord"];
+  remote.profile.game_stats = { games_played: 6, blitz_best: 8, snake_best: 7 };
+  remote.profile.streak_shields = 1;
+  remote.profile.shielded_dates = [];
+  remote.profile.daily_xp_goal = 60;
+  remote.profile.settings_updated_at = "2026-12-06T08:00:00.000Z";
+  remote.profile.daily_activity = {
+    "2026-12-07": { xp: 60, actions: 4, pillars: ["srs"], skills: ["srs", "hoeren"], srs_reviews: 5 },
+  };
+
+  const merged = dev.mergeStates(local, remote);
+  assert.deepStrictEqual([...merged.profile.completed_sprachbausteine], ["sb-dtb-1", "sb-goethe-1"]);
+  assert.deepStrictEqual([...merged.profile.completed_exam_readings], ["er-dtb-1", "er-goethe-1"]);
+  assert.deepStrictEqual([...merged.profile.completed_quests], ["q-interview", "q-landlord"]);
+  assert.strictEqual(merged.profile.game_stats.games_played, 6);
+  assert.strictEqual(merged.profile.game_stats.blitz_best, 12);
+  assert.strictEqual(merged.profile.game_stats.runner_best, 9);
+  assert.strictEqual(merged.profile.game_stats.snake_best, 7);
+  assert.strictEqual(merged.profile.streak_shields, 0, "Consumed shield must stay consumed");
+  assert.strictEqual(merged.profile.daily_xp_goal, 100, "Newer settings_updated_at must win");
+  assert.deepStrictEqual([...merged.profile.daily_activity["2026-12-07"].pillars], ["input", "srs"]);
+  assert.deepStrictEqual([...merged.profile.daily_activity["2026-12-07"].skills], ["hoeren", "lesen", "srs"]);
+  assert.strictEqual(merged.profile.daily_activity["2026-12-07"].combo_active, true);
+});
+
 (async () => {
   let failed = 0;
   for (const { name, fn } of tests) {

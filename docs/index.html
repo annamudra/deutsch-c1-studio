@@ -3,8 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Deutsch C1" />
   <title>Deutsch C1 Studio — Ігрова підготовка B2 → C1</title>
-  <link rel="stylesheet" href="styles.css?v=20261205142748" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("c1_theme");
+        var preferDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (preferDark ? "dark" : "light");
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          var meta = document.getElementById("metaThemeColor");
+          if (meta) meta.setAttribute("content", "#0f172a");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261207213548" />
 </head>
 <body>
   <div id="toastRoot" class="toast-root" aria-live="polite"></div>
@@ -34,6 +53,9 @@
         <div class="stat-pill stat-xp" id="todayXpPill" title="Денна норма балів активності (XP)">
           ⚡ 0 / 60 XP
         </div>
+        <button type="button" class="stat-pill stat-theme" id="themeToggleBtn" title="Перемкнути світлу / темну тему" aria-label="Перемкнути тему">
+          🌙
+        </button>
         <button type="button" class="stat-pill stat-auth" id="authStatusBtn" title="Хмарна синхронізація (необов'язково: прогрес уже зберігається локально)">
           ☁️ Увійти
         </button>
@@ -137,6 +159,8 @@
         </div>
       </div>
 
+      <div id="smartNextStepCard" class="smart-next-card" hidden></div>
+
       <div class="today-workspace">
         <!-- SRS Focus Arena -->
         <article class="card srs-arena">
@@ -206,6 +230,9 @@
               <span class="muted">Пробіли B2:</span>
               <strong id="b2AuditStatusText">Не перевірено</strong>
               <button type="button" id="resetTestsBtn" class="btn secondary sm" hidden title="Видалити результати тесту на рівень та аудиту B2">🗑️ Скинути результати тестів</button>
+              <button type="button" id="exportBackupBtn" class="btn secondary sm" title="Завантажити повну резервну копію прогресу у файл JSON">💾 Бекап</button>
+              <button type="button" id="importBackupBtn" class="btn secondary sm" title="Відновити прогрес із раніше збереженого JSON-файлу">📥 Відновити</button>
+              <input type="file" id="importBackupInput" accept="application/json,.json" hidden />
               <button type="button" id="resetProgressBtn" class="btn secondary sm" title="Повністю скинути весь прогрес до початкового стану">🔄 Скинути весь прогрес</button>
             </div>
 
@@ -568,6 +595,22 @@
 
       <!-- SUBTAB 5: SIMULATOR -->
       <div id="examSimLayout" class="exam-subtab-layout" hidden>
+        <!-- Full Timed Mock Exam C1 -->
+        <article class="card" id="mockExamHubCard">
+          <div class="mock-exam-hero" style="margin-bottom:0;">
+            <div>
+              <span class="pill purple">Нове · Формат 2.0</span>
+              <h3 style="margin-top:6px;">🎓 Повний пробний іспит C1</h3>
+              <p>Пройди 4 частини поспіль під одним таймером (Lesen, Sprachbausteine, Hören, Schreiben) і дізнайся свій реальний % готовності (залік від 60%).</p>
+            </div>
+            <button type="button" id="openMockExamBtn" class="btn purple">▶ Почати пробний іспит</button>
+          </div>
+          <div id="mockExamHistoryBox" hidden style="margin-top:14px;">
+            <strong style="font-size:0.9rem;">Останні спроби пробного іспиту:</strong>
+            <div id="mockExamHistoryList" class="mock-history-list"></div>
+          </div>
+        </article>
+
         <!-- Timer & Sections -->
         <article class="card timer-card">
           <div class="card-header">
@@ -1209,26 +1252,27 @@
   </aside>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase_sync.js?v=20261205142748"></script>
-  <script src="speech.js?v=20261205142748"></script>
-  <script src="ai_chat.js?v=20261205142748"></script>
-  <script src="ai_generators.js?v=20261205142748"></script>
-  <script src="skill_modal.js?v=20261205142748"></script>
-  <script src="level_test_modal.js?v=20261205142748"></script>
-  <script src="b2_audit_modal.js?v=20261205142748"></script>
-  <script src="vocab_panel.js?v=20261205142748"></script>
-  <script src="essays_panel.js?v=20261205142748"></script>
-  <script src="reading_modal.js?v=20261205142748"></script>
-  <script src="listening_modal.js?v=20261205142748"></script>
-  <script src="speaking_modal.js?v=20261205142748"></script>
-  <script src="sprachbausteine_modal.js?v=20261205142748"></script>
-  <script src="exam_reading_modal.js?v=20261205142748"></script>
-  <script src="quest_modal.js?v=20261205142748"></script>
-  <script src="arcade_games.js?v=20261205142748"></script>
-  <script src="games_hub.js?v=20261205142748"></script>
-  <script src="srs_panel.js?v=20261205142748"></script>
-  <script src="exam_panel.js?v=20261205142748"></script>
-  <script src="static_backend.js?v=20261205142748"></script>
-  <script src="app.js?v=20261205142748"></script>
+  <script src="supabase_sync.js?v=20261207213548"></script>
+  <script src="speech.js?v=20261207213548"></script>
+  <script src="ai_chat.js?v=20261207213548"></script>
+  <script src="ai_generators.js?v=20261207213548"></script>
+  <script src="skill_modal.js?v=20261207213548"></script>
+  <script src="level_test_modal.js?v=20261207213548"></script>
+  <script src="b2_audit_modal.js?v=20261207213548"></script>
+  <script src="vocab_panel.js?v=20261207213548"></script>
+  <script src="essays_panel.js?v=20261207213548"></script>
+  <script src="reading_modal.js?v=20261207213548"></script>
+  <script src="listening_modal.js?v=20261207213548"></script>
+  <script src="speaking_modal.js?v=20261207213548"></script>
+  <script src="sprachbausteine_modal.js?v=20261207213548"></script>
+  <script src="exam_reading_modal.js?v=20261207213548"></script>
+  <script src="quest_modal.js?v=20261207213548"></script>
+  <script src="mock_exam_modal.js?v=20261207213548"></script>
+  <script src="arcade_games.js?v=20261207213548"></script>
+  <script src="games_hub.js?v=20261207213548"></script>
+  <script src="srs_panel.js?v=20261207213548"></script>
+  <script src="exam_panel.js?v=20261207213548"></script>
+  <script src="static_backend.js?v=20261207213548"></script>
+  <script src="app.js?v=20261207213548"></script>
 </body>
 </html>

@@ -318,6 +318,54 @@
         "description": "Тримати серію 7 днів (відкриває золоті чобітки C1!).",
         "xp_bonus": 100,
         "rule": "streak >= 7"
+      },
+      {
+        "id": "gamer_c1",
+        "icon": "🎮",
+        "title": "Ігрова практика C1",
+        "description": "Зіграти щонайменше 3 міні-ігри або аркади C1.",
+        "xp_bonus": 35,
+        "rule": "games_played >= 3"
+      },
+      {
+        "id": "quest_diplomat",
+        "icon": "🎭",
+        "title": "Майстриня переговорів",
+        "description": "Пройти свій перший сюжетний квест рівня C1.",
+        "xp_bonus": 40,
+        "rule": "quests_completed >= 1"
+      },
+      {
+        "id": "exam_reader",
+        "icon": "📖",
+        "title": "Аналітикиня текстів",
+        "description": "Пройти 2 екзаменаційні вправи Leseverstehen або Sprachbausteine.",
+        "xp_bonus": 45,
+        "rule": "exam_reading_total >= 2"
+      },
+      {
+        "id": "hoeren_pro",
+        "icon": "🎧",
+        "title": "Гострий слух C1",
+        "description": "Пройти щонайменше 2 аудіо-треки в розділі Hören C1.",
+        "xp_bonus": 40,
+        "rule": "listenings_completed >= 2"
+      },
+      {
+        "id": "essay_author",
+        "icon": "📝",
+        "title": "Перо рівня C1",
+        "description": "Зберегти свій перший есей у Журналі Schreiben.",
+        "xp_bonus": 40,
+        "rule": "essays_count >= 1"
+      },
+      {
+        "id": "mock_passed",
+        "icon": "🎓",
+        "title": "Пробний іспит складено!",
+        "description": "Скласти Повний пробний іспит C1 на 60% і вище (Bestanden).",
+        "xp_bonus": 75,
+        "rule": "mock_exam_passed >= 1"
       }
     ]
   },
@@ -2878,6 +2926,411 @@
         "interval_days": 1,
         "next_review": "2026-12-04",
         "hint_uk": "конструктивний"
+      },
+      {
+        "id": "c1-121",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "{{Meines Erachtens}} überwiegen die langfristigen Vorteile einer flexiblen Arbeitszeitregelung.",
+        "answer": "Meines Erachtens",
+        "hint_uk": "на мій погляд (C1)",
+        "translation_uk": "На мій погляд, довгострокові переваги гнучкого графіка роботи переважають.",
+        "note": "Елегантна C1-альтернатива до «meiner Meinung nach». Стоїть у родовому відмінку, без прийменника.",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-122",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "Ein {{ausschlaggebendes Argument}} für das Tempolimit ist die deutliche Senkung der Unfallzahlen.",
+        "answer": "ausschlaggebendes Argument",
+        "hint_uk": "вирішальний аргумент",
+        "translation_uk": "Вирішальним аргументом на користь обмеження швидкості є помітне зниження кількості ДТП.",
+        "note": "Сильна академічна колокація для Forumbeitrag та усної дискусії C1.",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-123",
+        "module": "shared",
+        "category": "Argumentation",
+        "sentence_cloze": "Bei dieser Entscheidung fällt {{nicht zuletzt}} der ökologische Aspekt stark ins Gewicht.",
+        "answer": "nicht zuletzt",
+        "hint_uk": "не в останню чергу",
+        "translation_uk": "Під час цього рішення не в останню чергу велику вагу має екологічний аспект.",
+        "note": "Підсилює додатковий вагомий аргумент. Чудово поєднується з «ins Gewicht fallen».",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-124",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "Die finanziellen Folgen einer solchen Reform {{fallen stark ins Gewicht}}.",
+        "answer": "fallen stark ins Gewicht",
+        "hint_uk": "мають велику вагу",
+        "translation_uk": "Фінансові наслідки такої реформи мають велику вагу.",
+        "note": "Nomen-Verb-Verbindung для зважування аргументів (замість простого «sind sehr wichtig»).",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-125",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "Es lässt sich kaum {{in Abrede stellen}}, dass künstliche Intelligenz den Arbeitsmarkt grundlegend verändert.",
+        "answer": "in Abrede stellen",
+        "hint_uk": "заперечувати (факт)",
+        "translation_uk": "Навряд чи можна заперечувати, що штучний інтелект докорінно змінює ринок праці.",
+        "note": "Офіційно-академічний C1-зворот для визнання очевидного факту (концесія).",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-126",
+        "module": "shared",
+        "category": "Argumentation",
+        "sentence_cloze": "Man sollte beide Positionen sorgfältig {{gegeneinander abwägen}}, bevor man ein Urteil fällt.",
+        "answer": "gegeneinander abwägen",
+        "hint_uk": "зважити одна проти одної",
+        "translation_uk": "Слід ретельно зважити обидві позиції одна проти одної, перш ніж виносити судження.",
+        "note": "Ключове дієслово для збалансованої аргументації у Goethe C1 (Pro/Kontra).",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-127",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "Zwar muss man {{einräumen}}, dass die Umsetzung kostspielig ist, dennoch lohnt sich die Investition.",
+        "answer": "einräumen",
+        "hint_uk": "визнати (поступку)",
+        "translation_uk": "Щоправда, мусимо визнати, що реалізація є дорогою, однак інвестиція того варта.",
+        "note": "Ідеально для поступки опоненту перед переходом до власного контраргументу («dennoch»).",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-128",
+        "module": "shared",
+        "category": "Argumentation",
+        "sentence_cloze": "Die bisherigen Studien liefern {{stichhaltige Belege}} für den Zusammenhang zwischen Schlaf und Konzentration.",
+        "answer": "stichhaltige Belege",
+        "hint_uk": "переконливі докази",
+        "translation_uk": "Дотеперішні дослідження надають переконливі докази зв'язку між сном і концентрацією.",
+        "note": "«stichhaltig» (вагомий, неспростовний) — маркер лексики C1 в есеях і презентаціях.",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-129",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "Jede Statistik in den sozialen Medien sollte man {{kritisch hinterfragen}}.",
+        "answer": "kritisch hinterfragen",
+        "hint_uk": "критично піддавати сумніву",
+        "translation_uk": "Будь-яку статистику в соцмережах слід критично піддавати сумніву.",
+        "note": "Усталена C1-колокація; невідокремлюваний префікс (hinterfragt, hat hinterfragt).",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-130",
+        "module": "shared",
+        "category": "Argumentation",
+        "sentence_cloze": "Letztlich {{gibt die Nachhaltigkeit den Ausschlag}} bei der Wahl des neuen Lieferanten.",
+        "answer": "gibt die Nachhaltigkeit den Ausschlag",
+        "hint_uk": "екологічність стає вирішальною",
+        "translation_uk": "Зрештою саме екологічність відіграє вирішальну роль у виборі нового постачальника.",
+        "note": "Вираз «den Ausschlag geben (für + Akk.)» = стати вирішальним фактором.",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-131",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "Die Annahme, dass Digitalisierung automatisch Papier spart, {{erweist sich oft als Trugschluss}}.",
+        "answer": "erweist sich oft als Trugschluss",
+        "hint_uk": "часто виявляється хибним висновком",
+        "translation_uk": "Припущення, що цифровізація автоматично економить папір, часто виявляється хибним висновком.",
+        "note": "«sich erweisen als + Nom.» + «der Trugschluss» — потужна конструкція для спростування тез.",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-132",
+        "module": "shared",
+        "category": "Argumentation",
+        "sentence_cloze": "Um einen dauerhaften Konflikt zu vermeiden, müssen beide Seiten {{einen Kompromiss eingehen}}.",
+        "answer": "einen Kompromiss eingehen",
+        "hint_uk": "піти на компроміс",
+        "translation_uk": "Щоб уникнути тривалого конфлікту, обидві сторони мають піти на компроміс.",
+        "note": "Точна колокація замість кальки «einen Kompromiss machen».",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-133",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "Ob Homeoffice die Teamkultur schwächt, {{steht derzeit intensiv zur Debatte}}.",
+        "answer": "steht derzeit intensiv zur Debatte",
+        "hint_uk": "зараз активно обговорюється",
+        "translation_uk": "Чи послаблює віддалена робота командну культуру — зараз активно обговорюється.",
+        "note": "Чудова вступна фраза для есею («zur Debatte stehen» = бути предметом дискусії).",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-134",
+        "module": "shared",
+        "category": "Argumentation",
+        "sentence_cloze": "In der Diskussion sollten wir auch alternative Lösungsansätze {{in Betracht ziehen}}.",
+        "answer": "in Betracht ziehen",
+        "hint_uk": "брати до уваги / розглядати",
+        "translation_uk": "У дискусії нам варто також розглянути альтернативні підходи до вирішення.",
+        "note": "Ділова та академічна C1-заміна до «überlegen».",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-135",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "Dem hohen Nutzen für Pendler {{steht jedoch der enorme Investitionsbedarf gegenüber}}.",
+        "answer": "steht jedoch der enorme Investitionsbedarf gegenüber",
+        "hint_uk": "однак протистоїть величезна потреба в інвестиціях",
+        "translation_uk": "Високій користі для пасажирів, однак, протистоїть величезна потреба в інвестиціях.",
+        "note": "Конструкція «Dativ + gegenüberstehen» створює витончений контраст у письмі C1.",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-136",
+        "module": "goethe_c1",
+        "category": "Argumentation",
+        "sentence_cloze": "Die Autorin hat ihre zentrale These im Artikel {{überzeugend dargelegt}}.",
+        "answer": "überzeugend dargelegt",
+        "hint_uk": "переконливо виклала",
+        "translation_uk": "Авторка переконливо виклала свою центральну тезу у статті.",
+        "note": "«darlegen» (викладати, обґрунтовувати) — академічний синонім до «erklären».",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-137",
+        "module": "shared",
+        "category": "Argumentation",
+        "sentence_cloze": "Eine Kürzung im Bildungsbereich wäre {{zugunsten kurzfristiger Einsparungen}} völlig kurzsichtig.",
+        "answer": "zugunsten kurzfristiger Einsparungen",
+        "hint_uk": "на користь короткострокової економії",
+        "translation_uk": "Скорочення у сфері освіти на користь короткострокової економії було б абсолютно недалекоглядним.",
+        "note": "Прийменник «zugunsten + Genitiv» виражає пріоритет на чиюсь користь.",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-138",
+        "module": "dtb_c1_beruf",
+        "category": "Beruf & E-Mail",
+        "sentence_cloze": "{{Bezug nehmend auf}} unser gestriges Telefonat übersende ich Ihnen das aktualisierte Angebot.",
+        "answer": "Bezug nehmend auf",
+        "hint_uk": "посилаючись на (офіційний лист)",
+        "translation_uk": "Посилаючись на нашу вчорашню телефонну розмову, надсилаю вам оновлену пропозицію.",
+        "note": "Класичний діловий початок листа рівня C1 (керує Akkusativ: auf + Akk.).",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-139",
+        "module": "dtb_c1_beruf",
+        "category": "Beruf & E-Mail",
+        "sentence_cloze": "Wir haben bereits alle notwendigen Schritte {{in die Wege geleitet}}, um die Lieferung zu beschleunigen.",
+        "answer": "in die Wege geleitet",
+        "hint_uk": "запустили в дію / ініціювали",
+        "translation_uk": "Ми вже ініціювали всі необхідні кроки, щоб прискорити доставку.",
+        "note": "Фіксований діловий зворот «etwas in die Wege leiten» = організувати, запустити процес.",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-140",
+        "module": "dtb_c1_beruf",
+        "category": "Beruf & E-Mail",
+        "sentence_cloze": "Leider ist es uns nicht möglich, die vereinbarte {{Frist einzuhalten}}.",
+        "answer": "Frist einzuhalten",
+        "hint_uk": "дотриматися терміну",
+        "translation_uk": "На жаль, ми не маємо змоги дотриматися узгодженого терміну.",
+        "note": "Обов'язкова ділова колокація: «eine Frist einhalten / verlängern / setzen».",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-141",
+        "module": "dtb_c1_beruf",
+        "category": "Beruf & E-Mail",
+        "sentence_cloze": "Selbstverständlich werde ich Sie über den weiteren Projektverlauf {{auf dem Laufenden halten}}.",
+        "answer": "auf dem Laufenden halten",
+        "hint_uk": "тримати в курсі справ",
+        "translation_uk": "Звісно, я триматиму вас у курсі подальшого перебігу проєкту.",
+        "note": "Ідіоматична завершальна формула для ділових листів у DTB C1 Beruf.",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-142",
+        "module": "dtb_c1_beruf",
+        "category": "Beruf & E-Mail",
+        "sentence_cloze": "Unser technisches Team arbeitet mit Hochdruck daran, schnellstmöglich {{Abhilfe zu schaffen}}.",
+        "answer": "Abhilfe zu schaffen",
+        "hint_uk": "усунути проблему / виправити ситуацію",
+        "translation_uk": "Наша технічна команда посилено працює над тим, щоб якнайшвидше усунути проблему.",
+        "note": "«Abhilfe schaffen» — високий діловий регістр для відповідей на рекламації.",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-143",
+        "module": "dtb_c1_beruf",
+        "category": "Beruf & E-Mail",
+        "sentence_cloze": "Für eventuelle Rückfragen {{stehe ich Ihnen jederzeit gerne zur Verfügung}}.",
+        "answer": "stehe ich Ihnen jederzeit gerne zur Verfügung",
+        "hint_uk": "я завжди радо до ваших послуг",
+        "translation_uk": "У разі можливих запитань я в будь-який час радо до ваших послуг.",
+        "note": "Золотий стандарт ввічливого завершення ділового листа німецькою.",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-144",
+        "module": "dtb_c1_beruf",
+        "category": "Beruf & E-Mail",
+        "sentence_cloze": "Wir bitten Sie, bis kommenden Freitag schriftlich zu diesem Vorschlag {{Stellung zu beziehen}}.",
+        "answer": "Stellung zu beziehen",
+        "hint_uk": "висловити свою позицію",
+        "translation_uk": "Просимо вас до наступної п'ятниці письмово висловити свою позицію щодо цієї пропозиції.",
+        "note": "«Stellung beziehen zu + Dat.» (або «Stellung nehmen zu») — точна ділова формула.",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-145",
+        "module": "dtb_c1_beruf",
+        "category": "Beruf & E-Mail",
+        "sentence_cloze": "Die neuen Sicherheitsrichtlinien {{treten zum ersten Januar in Kraft}}.",
+        "answer": "treten zum ersten Januar in Kraft",
+        "hint_uk": "набувають чинності з 1 січня",
+        "translation_uk": "Нові правила безпеки набувають чинності з першого січня.",
+        "note": "«in Kraft treten» (набирати чинності) / «außer Kraft setzen» (скасовувати).",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-146",
+        "module": "dtb_c1_beruf",
+        "category": "Beruf & E-Mail",
+        "sentence_cloze": "Um künftige Lieferengpässe zu vermeiden, müssen wir rechtzeitig {{Vorkehrungen treffen}}.",
+        "answer": "Vorkehrungen treffen",
+        "hint_uk": "вжити запобіжних заходів",
+        "translation_uk": "Щоб уникнути майбутніх перебоїв у постачанні, ми маємо вчасно вжити запобіжних заходів.",
+        "note": "Nomen-Verb-Verbindung «Vorkehrungen treffen» = заздалегідь підготувати запобіжні заходи.",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
+      },
+      {
+        "id": "c1-147",
+        "module": "dtb_c1_beruf",
+        "category": "Beruf & E-Mail",
+        "sentence_cloze": "Aus {{Kulanz}} erstatten wir Ihnen trotz abgelaufener Garantie die Hälfte der Reparaturkosten.",
+        "answer": "Kulanz",
+        "hint_uk": "доброзичлива поступка клієнту",
+        "translation_uk": "Як жест доброї волі (пішовши назустріч), ми відшкодуємо вам половину вартості ремонту попри завершену гарантію.",
+        "note": "«aus Kulanz» / «Kulanz zeigen» — ключове поняття німецької бізнес-культури (DTB C1).",
+        "interval_days": 1,
+        "next_review": "2026-12-07",
+        "ease_factor": 2.5,
+        "reps": 0,
+        "lapses": 0
       }
     ]
   },
@@ -6864,6 +7317,356 @@
             ]
           }
         ]
+      },
+      {
+        "id": "quest-salary",
+        "module": "dtb_c1_beruf",
+        "level": "C1 Beruf",
+        "title": "Переговори про підвищення зарплати",
+        "subtitle": "Захисти свою цінність перед керівником відділу впевнено й дипломатично",
+        "emoji": "💶",
+        "start_trust": 50,
+        "scenes": [
+          {
+            "id": "s1",
+            "speaker": "Herr Dr. Krüger (Abteilungsleiter)",
+            "npc_text": "Danke, dass Sie das Jahresgespräch gut vorbereitet haben. Sie wollten unter anderem über Ihre Vergütung sprechen — wie schätzen Sie selbst Ihren Beitrag im letzten Jahr ein?",
+            "npc_uk": "Дякую, що добре підготувалися до річної зустрічі. Ви хотіли, зокрема, обговорити вашу винагороду — як ви самі оцінюєте свій внесок за минулий рік?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ich habe sehr viel gearbeitet und oft Überstunden gemacht, deshalb finde ich, dass ich mehr Geld verdiene.",
+                "register": "B2",
+                "trust_delta": 0,
+                "npc_reaction": "Ihr Einsatz ist mir nicht entgangen. Allerdings orientieren wir uns weniger an Stunden, sondern an messbaren Ergebnissen.",
+                "feedback_uk": "Аргумент через «я багато працювала» на C1 заслабкий — у німецькому бізнесі цінують вимірний результат, а не просто перепрацювання.",
+                "c1_phrase": "messbare Erfolge vorweisen",
+                "c1_translation_uk": "пред'явити вимірні успіхи",
+                "c1_example": "Im vergangenen Geschäftsjahr konnte ich messbare Erfolge in der Kundenbindung vorweisen."
+              },
+              {
+                "id": "b",
+                "text": "Im vergangenen Jahr habe ich zusätzlich die Koordination zweier Schlüsselprojekte übernommen und die Durchlaufzeiten nachweislich um zwanzig Prozent verkürzt.",
+                "register": "C1",
+                "trust_delta": 20,
+                "npc_reaction": "Diese Zahlen sprechen tatsächlich für sich. Vor allem die Prozessverkürzung hat das gesamte Team spürbar entlastet.",
+                "feedback_uk": "Зразкова ділова аргументація C1: конкретні факти + «zusätzlich übernehmen» + «nachweislich verkürzen».",
+                "c1_phrase": "nachweislich verkürzen / steigern",
+                "c1_translation_uk": "доказово скоротити / підвищити",
+                "c1_example": "Durch die Umstellung konnten wir die Bearbeitungszeit nachweislich verkürzen."
+              },
+              {
+                "id": "c",
+                "text": "Ehrlich gesagt zahlen andere Firmen deutlich mehr, und ich überlege schon, ob sich das hier noch lohnt.",
+                "register": "Fauxpas",
+                "trust_delta": -20,
+                "npc_reaction": "Wenn Sie mit einem Ultimatum starten, erschwert das ein konstruktives Gespräch erheblich.",
+                "feedback_uk": "Погроза піти на старті розмови сприймається як ультиматум і руйнує довіру.",
+                "c1_phrase": "auf Augenhöhe verhandeln",
+                "c1_translation_uk": "вести переговори на рівних",
+                "c1_example": "Mir ist wichtig, dass wir offen und auf Augenhöhe über meine Perspektiven sprechen."
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "speaker": "Herr Dr. Krüger (Abteilungsleiter)",
+            "npc_text": "Ihre Leistung schätze ich sehr. Dennoch muss ich offen sagen: Unser Abteilungsbudget ist dieses Quartal extrem angespannt. Eine sofortige Erhöhung um zwölf Prozent kann ich kaum durchsetzen.",
+            "npc_uk": "Я дуже ціную вашу роботу. Та мушу сказати відверто: бюджет нашого відділу цього кварталу вкрай напружений. Негайне підвищення на 12% я навряд чи зможу провести.",
+            "options": [
+              {
+                "id": "a",
+                "text": "Das leuchtet mir ein. In diesem Fall schlage ich ein gestaffeltes Modell vor: eine moderate Anpassung ab sofort und eine weitere Stufe nach erfolgreichem Abschluss des Q3-Projekts.",
+                "register": "C1",
+                "trust_delta": 20,
+                "npc_reaction": "Ein sehr pragmatischer Vorschlag! Mit einem gestaffelten Modell habe ich gegenüber der Geschäftsführung deutlich bessere Karten.",
+                "feedback_uk": "Блискуча гнучкість C1: спершу визнання аргументу («Das leuchtet mir ein»), а потім конструктивна альтернатива («ein gestaffeltes Modell»).",
+                "c1_phrase": "Das leuchtet mir ein",
+                "c1_translation_uk": "Це мені зрозуміло / звучить переконливо",
+                "c1_example": "Ihr Einwand zum Budget leuchtet mir ein, daher möchte ich eine Alternative vorschlagen."
+              },
+              {
+                "id": "b",
+                "text": "Okay, schade, dann warten wir einfach bis nächstes Jahr und reden dann wieder.",
+                "register": "B2",
+                "trust_delta": -5,
+                "npc_reaction": "Gut, dann halten wir das unverbindlich für das nächste Jahr fest.",
+                "feedback_uk": "Ти занадто швидко здала позиції без конкретних домовленостей.",
+                "c1_phrase": "verbindliche Kriterien festlegen",
+                "c1_translation_uk": "зафіксувати чіткі обов'язкові критерії",
+                "c1_example": "Lassen Sie uns verbindliche Kriterien für die nächste Gehaltsstufe festlegen."
+              },
+              {
+                "id": "c",
+                "text": "Für neue Software war aber genug Geld da — warum wird immer an den Mitarbeitenden gespart?",
+                "register": "Fauxpas",
+                "trust_delta": -15,
+                "npc_reaction": "Die IT-Investition war eine Vorstandsentscheidung und liegt außerhalb meines Spielraums.",
+                "feedback_uk": "Емоційний докір переводить переговори в захисну позицію.",
+                "c1_phrase": "einen Kompromiss ausloten",
+                "c1_translation_uk": "промацати / знайти компроміс",
+                "c1_example": "Lassen Sie uns gemeinsam einen tragfähigen Kompromiss ausloten."
+              }
+            ]
+          },
+          {
+            "id": "s3",
+            "speaker": "Herr Dr. Krüger (Abteilungsleiter)",
+            "npc_text": "Neben dem Grundgehalt hätten wir auch Spielraum bei Weiterbildungen oder zusätzlichen Urlaubstagen. Wäre eine Kombination für Sie grundsätzlich attraktiv?",
+            "npc_uk": "Окрім базової зарплати, у нас є простір для маневру щодо підвищення кваліфікації або додаткових днів відпустки. Чи була б така комбінація для вас привабливою?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Durchaus — eine zertifizierte Projektmanagement-Fortbildung in Kombination mit einer verbindlichen Zielvereinbarung für die zweite Gehaltsstufe wäre ein hervorragendes Gesamtpaket.",
+                "register": "C1",
+                "trust_delta": 20,
+                "npc_reaction": "Ausgezeichnet! Damit profitieren sowohl Ihre fachliche Entwicklung als auch unsere Abteilung.",
+                "feedback_uk": "Вищий пілотаж: «Durchaus», «Gesamtpaket» і «verbindliche Zielvereinbarung» створюють атмосферу win-win.",
+                "c1_phrase": "eine Zielvereinbarung treffen",
+                "c1_translation_uk": "укласти угоду про цілі (KPI)",
+                "c1_example": "Wir haben eine klare Zielvereinbarung für das kommende Halbjahr getroffen."
+              },
+              {
+                "id": "b",
+                "text": "Ja, ein Kurs ist schön, und zwei Tage mehr Urlaub nehme ich auch gern.",
+                "register": "B2",
+                "trust_delta": 5,
+                "npc_reaction": "Gut, ich prüfe, was sich davon umsetzen lässt.",
+                "feedback_uk": "Прийнятно на B2, але бракує зв'язку з бізнес-цілями компанії та ділової лексики.",
+                "c1_phrase": "sich für beide Seiten auszahlen",
+                "c1_translation_uk": "виправдати себе для обох сторін",
+                "c1_example": "Diese Weiterbildung wird sich langfristig für beide Seiten auszahlen."
+              },
+              {
+                "id": "c",
+                "text": "Kurse brauche ich nicht, ich will nur das Geld auf meinem Konto sehen.",
+                "register": "Fauxpas",
+                "trust_delta": -15,
+                "npc_reaction": "Das schränkt unsere Verhandlungsbasis natürlich deutlich ein.",
+                "feedback_uk": "Різка відмова без дипломатичного пом'якшення зменшує готовність керівника йти назустріч.",
+                "c1_phrase": "in Betracht ziehen",
+                "c1_translation_uk": "розглянути як варіант",
+                "c1_example": "Diesen Ansatz ziehe ich unter bestimmten Voraussetzungen gerne in Betracht."
+              }
+            ]
+          },
+          {
+            "id": "s4",
+            "speaker": "Herr Dr. Krüger (Abteilungsleiter)",
+            "npc_text": "Ich spreche nächste Woche mit der Personalabteilung. Wie wollen wir das weitere Vorgehen festhalten?",
+            "npc_uk": "Наступного тижня я поговорю з відділом кадрів. Як ми зафіксуємо подальші кроки?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ich fasse unsere Eckpunkte heute Nachmittag kurz per E-Mail zusammen und schlage vor, dass wir in zwei Wochen ein kurzes Folgetreffen ansetzen.",
+                "register": "C1",
+                "trust_delta": 15,
+                "npc_reaction": "Perfekt strukturiert, wie immer. Schicken Sie mir die Zusammenfassung gerne direkt zu — vielen Dank für das konstruktive Gespräch!",
+                "feedback_uk": "Бездоганне ділове завершення: ініціатива, підсумок («Eckpunkte zusammenfassen») і чіткий наступний крок («Folgetreffen ansetzen»).",
+                "c1_phrase": "die Eckpunkte zusammenfassen",
+                "c1_translation_uk": "підсумувати ключові пункти",
+                "c1_example": "Im Anschluss an das Meeting fasse ich die wichtigsten Eckpunkte schriftlich zusammen."
+              },
+              {
+                "id": "b",
+                "text": "Schreiben Sie mir einfach, wenn Sie etwas Neues wissen.",
+                "register": "B2",
+                "trust_delta": 0,
+                "npc_reaction": "In Ordnung, ich melde mich, sobald ich Rückmeldung habe.",
+                "feedback_uk": "Пасивна позиція — без конкретної дати питання може затягнутися.",
+                "c1_phrase": "einen verbindlichen Termin vereinbaren",
+                "c1_translation_uk": "домовитися про конкретну дату",
+                "c1_example": "Lassen Sie uns bereits jetzt einen verbindlichen Termin für die Rückmeldung vereinbaren."
+              },
+              {
+                "id": "c",
+                "text": "Hoffentlich klappt es, sonst muss ich mir wirklich etwas anderes suchen.",
+                "register": "Fauxpas",
+                "trust_delta": -15,
+                "npc_reaction": "Es ist schade, dass wir nach einem so guten Gespräch mit diesem Unterton enden.",
+                "feedback_uk": "Прихована погроза наприкінці псує все позитивне враження.",
+                "c1_phrase": "zuversichtlich sein",
+                "c1_translation_uk": "бути впевненою / оптимістично налаштованою",
+                "c1_example": "Ich bin zuversichtlich, dass wir eine für beide Seiten stimmige Lösung finden."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "quest-committee",
+        "module": "goethe_c1",
+        "level": "Goethe C1",
+        "title": "Академічна дискусія: ШІ в університеті",
+        "subtitle": "Захисти збалансовану позицію на семінарі Goethe C1 перед професоркою",
+        "emoji": "🎓",
+        "start_trust": 50,
+        "scenes": [
+          {
+            "id": "s1",
+            "speaker": "Prof. Dr. Lindner (Seminarleitung)",
+            "npc_text": "Willkommen zur Podiumsdiskussion! Unsere Leitfrage lautet: Sollten Universitäten KI-Schreibtools in Hausarbeiten grundsätzlich verbieten oder gezielt in die Lehre integrieren?",
+            "npc_uk": "Вітаю на панельній дискусії! Наше головне питання: чи повинні університети принципово заборонити ШІ-інструменти в письмових роботах, чи цілеспрямовано інтегрувати їх у навчання?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ich finde, KI ist sehr nützlich und ein Verbot bringt sowieso nichts, weil alle es benutzen.",
+                "register": "B2",
+                "trust_delta": 5,
+                "npc_reaction": "Ein nachvollziehbarer pragmatischer Gedanke — aber wie sichern wir dann die wissenschaftliche Eigenleistung?",
+                "feedback_uk": "Зрозуміла думка, проте розмовна лексика («sowieso nichts») знижує оцінку за академічний регістр C1.",
+                "c1_phrase": "ein pauschales Verbot greift zu kurz",
+                "c1_translation_uk": "суцільна заборона є надто поверхневою",
+                "c1_example": "Angesichts der rasanten Entwicklung greift ein pauschales Verbot zu kurz."
+              },
+              {
+                "id": "b",
+                "text": "Meines Erachtens greift ein pauschales Verbot zu kurz: Stattdessen sollten Hochschulen verbindliche Transparenzregeln einführen und KI-Kompetenz gezielt fördern.",
+                "register": "C1",
+                "trust_delta": 20,
+                "npc_reaction": "Eine sehr differenzierte Eingangsthese! Sie verknüpfen Pragmatismus mit klaren akademischen Standards.",
+                "feedback_uk": "Чудова академічна теза C1: «Meines Erachtens», «greift zu kurz», «verbindliche Transparenzregeln».",
+                "c1_phrase": "verbindliche Regeln einführen",
+                "c1_translation_uk": "запровадити обов'язкові правила",
+                "c1_example": "Die Fakultät plant, verbindliche Regeln für den Umgang mit digitalen Hilfsmitteln einzuführen."
+              },
+              {
+                "id": "c",
+                "text": "Professoren haben einfach Angst vor moderner Technik und wollen alles wie vor dreißig Jahren machen.",
+                "register": "Fauxpas",
+                "trust_delta": -20,
+                "npc_reaction": "Lassen Sie uns bitte sachlich argumentieren und auf pauschale Unterstellungen verzichten.",
+                "feedback_uk": "Особистий випад замість аргументів порушує культуру академічних дебатів (Sachlichkeit).",
+                "c1_phrase": "sachlich argumentieren",
+                "c1_translation_uk": "аргументувати по суті, без емоцій",
+                "c1_example": "In hitzigen Debatten ist es entscheidend, stets sachlich zu argumentieren."
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "speaker": "Prof. Dr. Lindner (Seminarleitung)",
+            "npc_text": "Viele Kolleginnen befürchten jedoch, dass Studierende das eigenständige kritische Denken verlernen, wenn KI die Gliederung und Formulierung übernimmt. Wie entgegnen Sie diesem Einwand?",
+            "npc_uk": "Однак багато колег побоюються, що студенти розучаться самостійно критично мислити, якщо ШІ перебере на себе структуру й формулювання. Як ви заперечите цьому аргументу?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Zwar muss man diese Sorge ernst nehmen, dennoch lässt sich kritisches Denken gerade dadurch schulen, dass Studierende KI-Antworten quellenbasiert überprüfen und korrigieren.",
+                "register": "C1",
+                "trust_delta": 20,
+                "npc_reaction": "Das ist ein überzeugender Perspektivwechsel — KI nicht als Ersatz, sondern als Prüfstein für eigene Analysefähigkeit.",
+                "feedback_uk": "Ідеальна зв'язка поступки й контраргументу («Zwar …, dennoch …») + точна академічна лексика («quellenbasiert überprüfen»).",
+                "c1_phrase": "eine Sorge ernst nehmen",
+                "c1_translation_uk": "серйозно сприймати занепокоєння",
+                "c1_example": "Man sollte die ethischen Bedenken der Forschenden durchaus ernst nehmen."
+              },
+              {
+                "id": "b",
+                "text": "Früher hatte man auch Angst vor Taschenrechnern und heute benutzt sie jeder.",
+                "register": "B2",
+                "trust_delta": 5,
+                "npc_reaction": "Der Vergleich wird oft bemüht, allerdings ersetzt ein Sprachmodell weit mehr als bloße Rechenschritte.",
+                "feedback_uk": "Аналогія доречна, але на C1 її треба розгорнути й пов'язати з конкретним академічним контраргументом.",
+                "c1_phrase": "einen Vergleich heranziehen",
+                "c1_translation_uk": "навести порівняння",
+                "c1_example": "Um den Wandel zu veranschaulichen, lässt sich der Vergleich zum Buchdruck heranziehen."
+              },
+              {
+                "id": "c",
+                "text": "Das stimmt überhaupt nicht, gute Studenten denken trotzdem selbst nach.",
+                "register": "Fauxpas",
+                "trust_delta": -15,
+                "npc_reaction": "Eine bloße Behauptung entkräftet leider keine strukturellen Bedenken.",
+                "feedback_uk": "Голослівне заперечення без обґрунтування не переконує на рівні C1.",
+                "c1_phrase": "einen Einwand entkräften",
+                "c1_translation_uk": "спростувати заперечення",
+                "c1_example": "Mit aktuellen Studiendaten ließ sich dieser Einwand weitgehend entkräften."
+              }
+            ]
+          },
+          {
+            "id": "s3",
+            "speaker": "Prof. Dr. Lindner (Seminarleitung)",
+            "npc_text": "Und wie sollten Prüfungsformate konkret angepasst werden, damit die Bewertung fair bleibt?",
+            "npc_uk": "І як саме слід адаптувати формати іспитів, щоб оцінювання залишалося справедливим?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Es wäre sinnvoll, schriftliche Arbeiten verstärkt mit kurzen mündlichen Verteidigungen zu kombinieren und den Arbeitsprozess mitzuberücksichtigen.",
+                "register": "C1",
+                "trust_delta": 20,
+                "npc_reaction": "Genau in diese Richtung denken auch mehrere Reformkommissionen. Eine Kombination aus Prozess- und Diskurskompetenz wirkt sehr zukunftsfähig.",
+                "feedback_uk": "Чітка, реалістична пропозиція у ввічливому Konjunktiv II («Es wäre sinnvoll») з точною термінологією.",
+                "c1_phrase": "den Prozess mitberücksichtigen",
+                "c1_translation_uk": "враховувати також сам процес роботи",
+                "c1_example": "Bei der Benotung sollte man neben dem Endprodukt auch den Entwicklungsprozess mitberücksichtigen."
+              },
+              {
+                "id": "b",
+                "text": "Man könnte einfach mehr Klausuren auf Papier schreiben lassen.",
+                "register": "B2",
+                "trust_delta": 5,
+                "npc_reaction": "Das löst kurzfristig das Kontrollproblem, bildet aber die moderne Berufswelt kaum ab.",
+                "feedback_uk": "Граматично правильно, але однобічне рішення без зважування плюсів і мінусів.",
+                "c1_phrase": "die Praxisrealität abbilden",
+                "c1_translation_uk": "відображати реальність практики",
+                "c1_example": "Moderne Prüfungsformen sollten die spätere Praxisrealität möglichst genau abbilden."
+              },
+              {
+                "id": "c",
+                "text": "Das ist Aufgabe der Dozenten, dafür werden sie schließlich bezahlt.",
+                "register": "Fauxpas",
+                "trust_delta": -20,
+                "npc_reaction": "In einem akademischen Diskurs erwarten wir konstruktive Lösungsansätze statt Schuldzuweisungen.",
+                "feedback_uk": "Ухилення від відповіді з різким тоном знижує оцінку за інтерактивність.",
+                "c1_phrase": "einen konstruktiven Lösungsansatz bieten",
+                "c1_translation_uk": "запропонувати конструктивний підхід до вирішення",
+                "c1_example": "Das vorgestellte Konzept bietet einen konstruktiven Lösungsansatz für das Dilemma."
+              }
+            ]
+          },
+          {
+            "id": "s4",
+            "speaker": "Prof. Dr. Lindner (Seminarleitung)",
+            "npc_text": "Wir kommen zum Schluss. Wie würden Sie Ihr Fazit in einem prägnanten Satz zusammenfassen?",
+            "npc_uk": "Ми підходимо до завершення. Як би ви сформулювали свій підсумок одним влучним реченням?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Zusammenfassend lässt sich festhalten, dass nicht die Technologie selbst über die Qualität der Bildung entscheidet, sondern unser reflektierter und transparenter Umgang damit.",
+                "register": "C1",
+                "trust_delta": 15,
+                "npc_reaction": "Ein wunderbares Schlusswort — pointiert, ausgewogen und absolut auf C1-Niveau. Herzlichen Dank für Ihren Beitrag!",
+                "feedback_uk": "Бездоганний фінал у стилі Goethe C1: «Zusammenfassend lässt sich festhalten» + Passiversatz + влучна антитеза.",
+                "c1_phrase": "Zusammenfassend lässt sich festhalten",
+                "c1_translation_uk": "Підсумовуючи, можна констатувати",
+                "c1_example": "Zusammenfassend lässt sich festhalten, dass Prävention wirksamer ist als reine Verbote."
+              },
+              {
+                "id": "b",
+                "text": "Also ich bin dafür, dass man KI sinnvoll nutzt und klare Regeln macht.",
+                "register": "B2",
+                "trust_delta": 5,
+                "npc_reaction": "Vielen Dank für Ihr klares Statement.",
+                "feedback_uk": "Зрозумілий підсумок, але формулювання рівня B2 («Also ich bin dafür», «Regeln macht»).",
+                "c1_phrase": "ein klares Fazit ziehen",
+                "c1_translation_uk": "підбити чіткий підсумок",
+                "c1_example": "Am Ende der Debatte ließ sich ein klares Fazit ziehen."
+              },
+              {
+                "id": "c",
+                "text": "Eigentlich habe ich schon alles gesagt, es gibt nichts mehr hinzuzufügen.",
+                "register": "Fauxpas",
+                "trust_delta": -10,
+                "npc_reaction": "Schade — ein rundes Fazit hätte Ihre Argumentation deutlich stärker abgerundet.",
+                "feedback_uk": "На усному іспиті C1 фінальний підсумок обов'язковий — він закріплює структуру виступу.",
+                "c1_phrase": "abschließend betonen",
+                "c1_translation_uk": "на завершення підкреслити",
+                "c1_example": "Abschließend möchte ich betonen, wie wichtig Medienkompetenz im Studium ist."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -7280,6 +8083,118 @@
         "explanation_uk": "У ділових листах «Unterstützung» та означення «rasch und unbürokratisch» звучать набагато професійніше за «schnelle Hilfe».",
         "c1_phrase": "rasche Unterstützung",
         "c1_translation_uk": "оперативна підтримка"
+      },
+      {
+        "id": "up-9",
+        "b2": "Ich denke, dass das eine gute Idee ist.",
+        "b2_uk": "Я думаю, що це гарна ідея.",
+        "options": [
+          "Meines Erachtens stellt dieser Vorschlag einen äußerst vielversprechenden Ansatz dar.",
+          "Ich meine halt, diese Idee ist ziemlich super.",
+          "Nach meinem Denken ist das eine Idee, die gut geht."
+        ],
+        "correct_index": 0,
+        "explanation_uk": "«Meines Erachtens» + «einen vielversprechenden Ansatz darstellen» — високий стиль C1 замість простого «Ich denke, gute Idee».",
+        "c1_phrase": "einen vielversprechenden Ansatz darstellen",
+        "c1_translation_uk": "становити багатообіцяючий підхід"
+      },
+      {
+        "id": "up-10",
+        "b2": "Wir müssen jetzt etwas gegen den Fehler tun.",
+        "b2_uk": "Нам треба зараз щось зробити з цією помилкою.",
+        "options": [
+          "Wir sollen jetzt eine Sache gegen den Fehler machen.",
+          "Es ist dringend geboten, zeitnah geeignete Maßnahmen zur Fehlerbehebung einzuleiten.",
+          "Man muss den Fehler heute noch wegtun."
+        ],
+        "correct_index": 1,
+        "explanation_uk": "«Es ist geboten» + «Maßnahmen einleiten» + «Fehlerbehebung» — діловий стандарт DTB C1 Beruf.",
+        "c1_phrase": "geeignete Maßnahmen einleiten",
+        "c1_translation_uk": "ініціювати належні заходи"
+      },
+      {
+        "id": "up-11",
+        "b2": "Man kann dieses Risiko nicht ignorieren.",
+        "b2_uk": "Цей ризик не можна ігнорувати.",
+        "options": [
+          "Dieses Risiko geht nicht zum Ignorieren.",
+          "Man darf an das Risiko nicht wegsehen.",
+          "Dieses Risiko darf keinesfalls außer Acht gelassen werden."
+        ],
+        "correct_index": 2,
+        "explanation_uk": "«außer Acht lassen» у пасиві з «keinesfalls» — точна академічна конструкція C1.",
+        "c1_phrase": "außer Acht lassen",
+        "c1_translation_uk": "залишати поза увагою"
+      },
+      {
+        "id": "up-12",
+        "b2": "Die neue Regel gilt ab nächsten Monat.",
+        "b2_uk": "Нове правило діє з наступного місяця.",
+        "options": [
+          "Die neue Regelung tritt mit Wirkung zum kommenden Monat in Kraft.",
+          "Die neue Regel fängt nächsten Monat zum Gelten an.",
+          "Ab nächsten Monat wird die Regel aktiv gemacht."
+        ],
+        "correct_index": 0,
+        "explanation_uk": "«in Kraft treten» + «mit Wirkung zum…» — офіційна формула ділового та юридичного регістру C1.",
+        "c1_phrase": "in Kraft treten",
+        "c1_translation_uk": "набувати чинності"
+      },
+      {
+        "id": "up-13",
+        "b2": "Ich informiere Sie, wenn es Neuigkeiten gibt.",
+        "b2_uk": "Я повідомлю вам, коли будуть новини.",
+        "options": [
+          "Ich sage Bescheid, falls was Neues kommt.",
+          "Selbstverständlich halte ich Sie über die weiteren Entwicklungen auf dem Laufenden.",
+          "Ich mache Ihnen eine Info bei neuen Sachen."
+        ],
+        "correct_index": 1,
+        "explanation_uk": "«jemanden auf dem Laufenden halten» + «weitere Entwicklungen» — взірцевий зворот для бізнес-листування.",
+        "c1_phrase": "auf dem Laufenden halten",
+        "c1_translation_uk": "тримати в курсі подій"
+      },
+      {
+        "id": "up-14",
+        "b2": "Beide Seiten müssen ein bisschen nachgeben.",
+        "b2_uk": "Обидві сторони мають трохи поступитися.",
+        "options": [
+          "Beide Seiten sollen etwas weniger wollen.",
+          "Alle müssen ein Stück zurückgehen.",
+          "Für eine tragfähige Einigung ist von beiden Seiten Kompromissbereitschaft erforderlich."
+        ],
+        "correct_index": 2,
+        "explanation_uk": "Номіналізація «Kompromissbereitschaft» + «erforderlich sein» звучить виважено й професійно на C1.",
+        "c1_phrase": "Kompromissbereitschaft zeigen",
+        "c1_translation_uk": "проявляти готовність до компромісу"
+      },
+      {
+        "id": "up-15",
+        "b2": "Es ist klar, dass wir sparen müssen.",
+        "b2_uk": "Очевидно, що ми маємо економити.",
+        "options": [
+          "Es liegt auf der Hand, dass eine striktere Ausgabendisziplin unumgänglich ist.",
+          "Es ist ganz hell, dass Sparen nötig ist.",
+          "Klar müssen wir das Geld behalten."
+        ],
+        "correct_index": 0,
+        "explanation_uk": "«Es liegt auf der Hand» (очевидно) + «unumgänglich» (неминучий) миттєво піднімають текст до C1.",
+        "c1_phrase": "unumgänglich sein",
+        "c1_translation_uk": "бути неминучим / необхідним"
+      },
+      {
+        "id": "up-16",
+        "b2": "Das Gesetz hat die Situation viel besser gemacht.",
+        "b2_uk": "Закон значно покращив ситуацію.",
+        "options": [
+          "Das Gesetz hat die Lage gut hinbekommen.",
+          "Das Gesetz hat maßgeblich zur nachhaltigen Verbesserung der Lage beigetragen.",
+          "Durch das Gesetz wurde alles viel schöner."
+        ],
+        "correct_index": 1,
+        "explanation_uk": "«maßgeblich beitragen zu + Dat.» + «nachhaltige Verbesserung» — класичний стиль статей і есеїв Goethe C1.",
+        "c1_phrase": "maßgeblich beitragen zu",
+        "c1_translation_uk": "суттєво сприяти чомусь"
       }
     ],
     "sentence_builder": [
@@ -7381,6 +8296,110 @@
           "muss die Produktion",
           "dringend",
           "ausgeweitet werden."
+        ]
+      },
+      {
+        "id": "sb-9",
+        "hint_uk": "З огляду на зростання цін багато родин переглядають свій бюджет.",
+        "grammar_tag": "In Anbetracht + Genitiv",
+        "chunks": [
+          "In Anbetracht",
+          "der steigenden",
+          "Preise",
+          "überprüfen viele",
+          "Familien",
+          "ihr Budget."
+        ]
+      },
+      {
+        "id": "sb-10",
+        "hint_uk": "Не можна заперечувати, що гнучкий графік підвищує мотивацію.",
+        "grammar_tag": "Passiversatz sich lassen",
+        "chunks": [
+          "Es lässt sich",
+          "nicht leugnen,",
+          "dass flexible",
+          "Arbeitszeiten",
+          "die Motivation",
+          "steigern."
+        ]
+      },
+      {
+        "id": "sb-11",
+        "hint_uk": "Щоправда, інвестиція дорога, проте вона швидко окупиться.",
+        "grammar_tag": "Zwar … dennoch",
+        "chunks": [
+          "Zwar ist",
+          "die Investition",
+          "kostspielig,",
+          "dennoch wird sie",
+          "sich rasch",
+          "auszahlen."
+        ]
+      },
+      {
+        "id": "sb-12",
+        "hint_uk": "Посилаючись на вашу заявку, запрошуємо вас на співбесіду.",
+        "grammar_tag": "Bezug nehmend auf",
+        "chunks": [
+          "Bezug nehmend",
+          "auf Ihre",
+          "Bewerbung",
+          "laden wir Sie",
+          "herzlich zum",
+          "Gespräch ein."
+        ]
+      },
+      {
+        "id": "sb-13",
+        "hint_uk": "Для вирішення конфлікту обидві сторони мають піти на компроміс.",
+        "grammar_tag": "Nomen-Verb-Verbindung",
+        "chunks": [
+          "Zur Lösung",
+          "des Konflikts",
+          "müssen beide",
+          "Seiten einen",
+          "Kompromiss",
+          "eingehen."
+        ]
+      },
+      {
+        "id": "sb-14",
+        "hint_uk": "Якщо виникнуть запитання, я завжди радо до ваших послуг.",
+        "grammar_tag": "Konditionalsatz ohne wenn",
+        "chunks": [
+          "Sollten noch",
+          "Rückfragen",
+          "auftreten,",
+          "stehe ich Ihnen",
+          "gerne zur",
+          "Verfügung."
+        ]
+      },
+      {
+        "id": "sb-15",
+        "hint_uk": "Попри критику законопроєкт набуде чинності вже в січні.",
+        "grammar_tag": "Trotz + in Kraft treten",
+        "chunks": [
+          "Trotz anhaltender",
+          "Kritik tritt",
+          "das Gesetz",
+          "bereits im",
+          "Januar",
+          "in Kraft."
+        ]
+      },
+      {
+        "id": "sb-16",
+        "hint_uk": "Підсумовуючи, можна сказати, що переваги явно переважають.",
+        "grammar_tag": "Fazit C1",
+        "chunks": [
+          "Zusammenfassend",
+          "lässt sich",
+          "festhalten,",
+          "dass die",
+          "Vorteile klar",
+          "überwiegen."
         ]
       }
     ],
@@ -7625,6 +8644,222 @@
           {
             "color": "red",
             "label": "einreichen worden.",
+            "order": 0
+          }
+        ]
+      },
+      {
+        "id": "bm-7",
+        "title": "Місія 7: Поступка у Genitiv",
+        "hint_uk": "Переріж 3 дроти по порядку: «Попри високі витрати ми інвестуємо…» (1 дріт із помилкою!)",
+        "wires": [
+          {
+            "color": "blue",
+            "label": "Trotz der hohen Kosten",
+            "order": 1
+          },
+          {
+            "color": "red",
+            "label": "investieren wir",
+            "order": 2
+          },
+          {
+            "color": "green",
+            "label": "in neue Technik.",
+            "order": 3
+          },
+          {
+            "color": "gold",
+            "label": "Trotz die hohe Kosten",
+            "order": 0
+          }
+        ]
+      },
+      {
+        "id": "bm-8",
+        "title": "Місія 8: Конструкція anstatt … zu",
+        "hint_uk": "Переріж 3 дроти по порядку: «Замість того щоб чекати, ми діємо негайно» (1 зайвий!)",
+        "wires": [
+          {
+            "color": "blue",
+            "label": "Anstatt lange",
+            "order": 1
+          },
+          {
+            "color": "red",
+            "label": "abzuwarten,",
+            "order": 2
+          },
+          {
+            "color": "green",
+            "label": "handeln wir sofort.",
+            "order": 3
+          },
+          {
+            "color": "gold",
+            "label": "zu abwarten,",
+            "order": 0
+          }
+        ]
+      },
+      {
+        "id": "bm-9",
+        "title": "Місія 9: Пропорція je … desto",
+        "hint_uk": "Переріж 3 дроти по порядку: «Чим точніший аналіз, тим краще рішення» (1 помилковий!)",
+        "wires": [
+          {
+            "color": "blue",
+            "label": "Je präziser die Analyse ist,",
+            "order": 1
+          },
+          {
+            "color": "red",
+            "label": "desto fundierter",
+            "order": 2
+          },
+          {
+            "color": "green",
+            "label": "fällt die Entscheidung aus.",
+            "order": 3
+          },
+          {
+            "color": "gold",
+            "label": "desto fällt fundierter",
+            "order": 0
+          }
+        ]
+      },
+      {
+        "id": "bm-10",
+        "title": "Місія 10: Інфінітив без … ohne zu",
+        "hint_uk": "Переріж 3 дроти по порядку: «Він підписав договір, не прочитавши його» (1 зайвий!)",
+        "wires": [
+          {
+            "color": "blue",
+            "label": "Er unterschrieb den Vertrag,",
+            "order": 1
+          },
+          {
+            "color": "red",
+            "label": "ohne ihn gründlich",
+            "order": 2
+          },
+          {
+            "color": "green",
+            "label": "durchzulesen.",
+            "order": 3
+          },
+          {
+            "color": "gold",
+            "label": "ohne dass durchzulesen.",
+            "order": 0
+          }
+        ]
+      },
+      {
+        "id": "bm-11",
+        "title": "Місія 11: Konjunktiv II минулого",
+        "hint_uk": "Переріж 3 дроти по порядку: «Якби ми знали це раніше, ми б зреагували швидше» (1 зайвий!)",
+        "wires": [
+          {
+            "color": "blue",
+            "label": "Hätten wir das früher gewusst,",
+            "order": 1
+          },
+          {
+            "color": "red",
+            "label": "hätten wir schneller",
+            "order": 2
+          },
+          {
+            "color": "green",
+            "label": "reagieren können.",
+            "order": 3
+          },
+          {
+            "color": "gold",
+            "label": "würden wir gewusst haben,",
+            "order": 0
+          }
+        ]
+      },
+      {
+        "id": "bm-12",
+        "title": "Місія 12: Замінник пасиву sich lassen",
+        "hint_uk": "Переріж 3 дроти по порядку: «Цю проблему можна швидко вирішити» (1 дріт із помилкою!)",
+        "wires": [
+          {
+            "color": "blue",
+            "label": "Dieses Problem",
+            "order": 1
+          },
+          {
+            "color": "red",
+            "label": "lässt sich",
+            "order": 2
+          },
+          {
+            "color": "green",
+            "label": "zeitnah beheben.",
+            "order": 3
+          },
+          {
+            "color": "gold",
+            "label": "lässt sich zu beheben.",
+            "order": 0
+          }
+        ]
+      },
+      {
+        "id": "bm-13",
+        "title": "Місія 13: Ділове звернення Bezug nehmend",
+        "hint_uk": "Переріж 3 дроти по порядку: «Посилаючись на ваш лист, надсилаю документи» (1 зайвий!)",
+        "wires": [
+          {
+            "color": "blue",
+            "label": "Bezug nehmend auf",
+            "order": 1
+          },
+          {
+            "color": "red",
+            "label": "Ihr gestriges Schreiben",
+            "order": 2
+          },
+          {
+            "color": "green",
+            "label": "sende ich Ihnen die Unterlagen.",
+            "order": 3
+          },
+          {
+            "color": "gold",
+            "label": "Bezug genommen von",
+            "order": 0
+          }
+        ]
+      },
+      {
+        "id": "bm-14",
+        "title": "Місія 14: Наслідок із sodass",
+        "hint_uk": "Переріж 3 дроти по порядку: «Попит зріс так сильно, що довелося найняти персонал» (1 зайвий!)",
+        "wires": [
+          {
+            "color": "blue",
+            "label": "Die Nachfrage stieg stark,",
+            "order": 1
+          },
+          {
+            "color": "red",
+            "label": "sodass zusätzliches Personal",
+            "order": 2
+          },
+          {
+            "color": "green",
+            "label": "eingestellt werden musste.",
+            "order": 3
+          },
+          {
+            "color": "gold",
+            "label": "sodass musste Personal",
             "order": 0
           }
         ]
@@ -8238,5 +9473,5 @@
       ]
     }
   ],
-  "today": "2026-12-05"
+  "today": "2026-12-07"
 }

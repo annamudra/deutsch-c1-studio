@@ -167,6 +167,51 @@ def to_roman(num: int) -> str:
     return "".join(out)
 
 
+def compute_sm2_review(card: dict[str, Any], quality: str) -> dict[str, Any]:
+    """Compute SM-2 spaced repetition state (interval, ease_factor, reps, lapses)."""
+    cur = max(1, int(card.get("interval_days", 1) or 1))
+    try:
+        ef = float(card.get("ease_factor", 2.5))
+    except (TypeError, ValueError):
+        ef = 2.5
+    ef = max(1.3, min(3.0, ef))
+    reps = int(card.get("reps", 0 if cur <= 1 else 1) or 0)
+    lapses = int(card.get("lapses", 0) or 0)
+
+    if quality == "again":
+        next_ef = max(1.3, round(ef - 0.20, 2))
+        next_reps = 0
+        next_lapses = lapses + 1
+        next_interval = 1
+    elif quality == "hard":
+        next_ef = max(1.3, round(ef - 0.15, 2))
+        next_reps = max(1, reps)
+        next_lapses = lapses
+        next_interval = max(1, min(120, round(cur * 1.2)))
+    elif quality == "easy":
+        next_ef = min(3.0, round(ef + 0.15, 2))
+        next_reps = reps + 1
+        next_lapses = lapses
+        next_interval = 4 if reps == 0 else max(4, min(240, round(cur * next_ef * 1.3)))
+    else:
+        next_ef = ef
+        next_reps = reps + 1
+        next_lapses = lapses
+        if reps == 0:
+            next_interval = 2
+        elif reps == 1:
+            next_interval = 5
+        else:
+            next_interval = max(3, min(180, round(cur * next_ef)))
+
+    return {
+        "interval_days": next_interval,
+        "ease_factor": next_ef,
+        "reps": next_reps,
+        "lapses": next_lapses,
+    }
+
+
 def accuracy_bonus_xp(accuracy_pct: Any, full_bonus: int = 25, high_bonus: int = 15) -> int:
     """Return bonus XP for high accuracy in tests."""
     try:
@@ -340,6 +385,22 @@ def apply_gamification(
         | {progress.get("active_module")}
     )
 
+    essays_path = CORE_DIR / "essays.json"
+    essays_count = (
+        len(read_json(essays_path).get("entries", []))
+        if essays_path.exists()
+        else 0
+    )
+    games_played = int((profile.get("game_stats") or {}).get("games_played", 0) or 0)
+    quests_completed = len(profile.get("completed_quests") or [])
+    exam_reading_total = len(profile.get("completed_exam_readings") or []) + len(
+        profile.get("completed_sprachbausteine") or []
+    )
+    listenings_completed = len(profile.get("completed_listenings") or [])
+    mock_exam_passed = sum(
+        1 for m in (profile.get("mock_exam_history") or []) if m.get("passed")
+    )
+
     rules_met = {
         "total_actions >= 1": total_actions >= 1,
         "any_day_goal_met": any_day_goal_met,
@@ -349,6 +410,12 @@ def apply_gamification(
         "modules_used >= 2": modules_used >= 2,
         "streak >= 3": profile["streak_days"] >= 3,
         "streak >= 7": profile["streak_days"] >= 7,
+        "games_played >= 3": games_played >= 3,
+        "quests_completed >= 1": quests_completed >= 1,
+        "exam_reading_total >= 2": exam_reading_total >= 2,
+        "listenings_completed >= 2": listenings_completed >= 2,
+        "essays_count >= 1": essays_count >= 1,
+        "mock_exam_passed >= 1": mock_exam_passed >= 1,
     }
 
     unlocked = set(profile.get("unlocked_achievements", []))
@@ -837,6 +904,7 @@ class StudioHandler(SimpleHTTPRequestHandler):
                 profile["habit_reminder_time"] = str(body["habit_reminder_time"]).strip()
             if "habit_reminder_enabled" in body:
                 profile["habit_reminder_enabled"] = bool(body["habit_reminder_enabled"])
+            profile["settings_updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
             write_json(CORE_DIR / "profile.json", profile)
             self._send_json(HTTPStatus.OK, build_state_payload())
             return
@@ -860,18 +928,13 @@ class StudioHandler(SimpleHTTPRequestHandler):
             today = dt.date.today()
             for card in srs_data.get("cards", []):
                 if card.get("id") == card_id:
-                    current_interval = max(1, int(card.get("interval_days", 1)))
-                    if quality == "again":
-                        next_interval = 1
-                    elif quality == "hard":
-                        next_interval = max(1, round(current_interval * 1.2))
-                    elif quality == "easy":
-                        next_interval = max(3, round(current_interval * 2.5))
-                    else:
-                        next_interval = max(2, round(current_interval * 1.8))
-                    card["interval_days"] = next_interval
+                    sm2 = compute_sm2_review(card, quality)
+                    card["interval_days"] = sm2["interval_days"]
+                    card["ease_factor"] = sm2["ease_factor"]
+                    card["reps"] = sm2["reps"]
+                    card["lapses"] = sm2["lapses"]
                     card["next_review"] = (
-                        today + dt.timedelta(days=next_interval)
+                        today + dt.timedelta(days=sm2["interval_days"])
                     ).isoformat()
                     break
             write_json(CORE_DIR / "srs_cards.json", srs_data)
@@ -920,6 +983,12 @@ class StudioHandler(SimpleHTTPRequestHandler):
                 if card.get("id") == card_id:
                     card["interval_days"] = prev_interval
                     card["next_review"] = prev_next_review
+                    if "prev_ease_factor" in body and body["prev_ease_factor"] is not None:
+                        card["ease_factor"] = float(body["prev_ease_factor"])
+                    if "prev_reps" in body and body["prev_reps"] is not None:
+                        card["reps"] = int(body["prev_reps"])
+                    if "prev_lapses" in body and body["prev_lapses"] is not None:
+                        card["lapses"] = int(body["prev_lapses"])
                     found = True
                     break
             if found:
@@ -1353,8 +1422,49 @@ class StudioHandler(SimpleHTTPRequestHandler):
                 for card in srs_data.get("cards", []):
                     card["interval_days"] = 1
                     card["next_review"] = today_str
+                    card["ease_factor"] = 2.5
+                    card["reps"] = 0
+                    card["lapses"] = 0
                 write_json(srs_path, srs_data)
 
+            self._send_json(HTTPStatus.OK, build_state_payload())
+            return
+
+        if self.path == "/api/backup/restore":
+            profile_in = body.get("profile")
+            progress_in = body.get("progress")
+            srs_in = body.get("srs")
+            vocab_in = body.get("vocab")
+            essays_in = body.get("essays")
+            if (
+                not isinstance(profile_in, dict)
+                or not isinstance(progress_in, dict)
+                or not isinstance(srs_in, dict)
+                or not isinstance(srs_in.get("cards"), list)
+                or not isinstance(vocab_in, dict)
+                or not isinstance(vocab_in.get("words"), list)
+            ):
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {"error": "Невірний формат файлу бекапу. Обери експортований JSON із Deutsch C1 Studio."},
+                )
+                return
+            restored_profile = normalize_profile(dict(profile_in))
+            restored_profile["full_reset_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+            restored_progress = dict(progress_in)
+            restored_progress.setdefault("active_module", "goethe_c1")
+            restored_progress.setdefault("completed_sessions", [])
+            restored_progress.setdefault("mistake_log", [])
+            restored_essays = (
+                dict(essays_in)
+                if isinstance(essays_in, dict) and isinstance(essays_in.get("entries"), list)
+                else {"entries": []}
+            )
+            write_json(CORE_DIR / "profile.json", restored_profile)
+            write_json(CORE_DIR / "progress.json", restored_progress)
+            write_json(CORE_DIR / "srs_cards.json", dict(srs_in))
+            write_json(CORE_DIR / "vocab.json", dict(vocab_in))
+            write_json(CORE_DIR / "essays.json", restored_essays)
             self._send_json(HTTPStatus.OK, build_state_payload())
             return
 
@@ -1688,6 +1798,49 @@ class StudioHandler(SimpleHTTPRequestHandler):
             xp_earned = apply_gamification(raw_xp, skill_id=skill_id) if raw_xp > 0 else 0
             payload = build_state_payload()
             payload["game_xp_earned"] = xp_earned
+            self._send_json(HTTPStatus.OK, payload)
+            return
+
+        if self.path == "/api/mock-exam/complete":
+            module_id = str(body.get("module", "goethe_c1")).strip() or "goethe_c1"
+            raw_sections = body.get("sections", {})
+            if not isinstance(raw_sections, dict):
+                raw_sections = {}
+
+            def clamp_pct(key: str) -> int:
+                try:
+                    return max(0, min(100, int(round(float(raw_sections.get(key, 0))))))
+                except (TypeError, ValueError):
+                    return 0
+
+            sections = {
+                "lesen": clamp_pct("lesen"),
+                "sprachbausteine": clamp_pct("sprachbausteine"),
+                "hoeren": clamp_pct("hoeren"),
+                "schreiben": clamp_pct("schreiben"),
+            }
+            total_pct = round(sum(sections.values()) / 4)
+            passed = total_pct >= 60
+
+            profile = normalize_profile(read_json(CORE_DIR / "profile.json"))
+            history = list(profile.get("mock_exam_history") or [])
+            entry = {
+                "date": dt.date.today().isoformat(),
+                "module": module_id,
+                "sections": sections,
+                "total_pct": total_pct,
+                "passed": passed,
+            }
+            history.append(entry)
+            profile["mock_exam_history"] = history[-20:]
+            profile["skill_xp"]["lesen"] = int(profile["skill_xp"].get("lesen", 0)) + 20
+            profile["skill_xp"]["hoeren"] = int(profile["skill_xp"].get("hoeren", 0)) + 20
+            write_json(CORE_DIR / "profile.json", profile)
+
+            raw_xp = 60 + (25 if passed else 0) + (20 if total_pct >= 80 else 0)
+            xp_earned = apply_gamification(raw_xp, skill_id="schreiben")
+            payload = build_state_payload()
+            payload["mock_exam_result"] = {**entry, "xp_earned": xp_earned}
             self._send_json(HTTPStatus.OK, payload)
             return
 
