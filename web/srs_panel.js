@@ -593,19 +593,32 @@
           : ""
       }
 
-      <div class="srs-actions ${revealAnswer ? "" : srsTypingMode ? "" : "single"}">
-        ${
-          !revealAnswer
-            ? srsTypingMode
-              ? `<button type="button" id="checkTypedBtn" class="btn blue">✓ Перевірити (Enter)</button><button type="button" id="showAnswerBtn" class="btn secondary sm">👁 Показати</button>`
-              : `<button type="button" id="showAnswerBtn" class="btn blue">Показати відповідь</button>`
-            : `
-              <button type="button" class="btn red sm" data-q="again">1 · Ще раз (${fmtDays(intervals.again)})</button>
-              <button type="button" class="btn gold sm" data-q="hard">2 · Важко (${fmtDays(intervals.hard)})</button>
-              <button type="button" class="btn blue sm" data-q="good">3 · Добре (${fmtDays(intervals.good)})</button>
-              <button type="button" class="btn green sm" data-q="easy">4 · Легко (${fmtDays(intervals.easy)})</button>
-            `
-        }
+      <div class="srs-thumb-dock">
+        <div class="srs-mobile-quick-row">
+          <button type="button" class="speak-btn srs-dock-speak" data-speak="${escapeHtml(card.sentence_cloze || "")}" data-speak-mask="${!revealAnswer}" title="Озвучити речення німецькою (de-DE)">🔊 Озвучити</button>
+          <div class="srs-dock-right-tools">
+            ${
+              srsLastSnapshot
+                ? `<button type="button" id="srsDockUndoBtn" class="btn secondary xs" title="Повернути попередню картку">↩ Скасувати</button>`
+                : ""
+            }
+            <button type="button" id="srsDockExplainAiBtn" class="btn purple xs" title="Запитати у ШІ нюанс вживання B2 → C1">🤖 Поясни</button>
+          </div>
+        </div>
+        <div class="srs-actions ${revealAnswer ? "" : srsTypingMode ? "" : "single"}">
+          ${
+            !revealAnswer
+              ? srsTypingMode
+                ? `<button type="button" id="checkTypedBtn" class="btn blue">✓ Перевірити (Enter)</button><button type="button" id="showAnswerBtn" class="btn secondary sm">👁 Показати</button>`
+                : `<button type="button" id="showAnswerBtn" class="btn blue">Показати відповідь</button>`
+              : `
+                <button type="button" class="btn red sm" data-q="again">1 · Ще раз (${fmtDays(intervals.again)})</button>
+                <button type="button" class="btn gold sm" data-q="hard">2 · Важко (${fmtDays(intervals.hard)})</button>
+                <button type="button" class="btn blue sm" data-q="good">3 · Добре (${fmtDays(intervals.good)})</button>
+                <button type="button" class="btn green sm" data-q="easy">4 · Легко (${fmtDays(intervals.easy)})</button>
+              `
+          }
+        </div>
       </div>
       ${
         !revealAnswer && srsSessionDone === 0 && Number((state.profile && state.profile.xp) || 0) === 0
@@ -659,18 +672,24 @@
       });
     }
 
+    const openExplainAi = () => {
+      const cleanSentence = String(card.sentence_cloze || "").replace(/\{\{(.*?)\}\}/g, "$1");
+      const prompt = `Поясни коротко українською нюанс вживання цієї конструкції рівня C1 (різниця з B2, керування відмінком або стиль): «${cleanSentence}» (ключовий вираз: «${card.answer || ""}»). Наведи ще 1 короткий приклад рівня C1.`;
+      if (typeof window.openAiChatWithPrompt === "function") {
+        window.openAiChatWithPrompt("explain", prompt);
+      } else if (typeof window.openAiChat === "function") {
+        window.openAiChat("explain");
+      }
+    };
+
     const explainAiBtn = document.getElementById("srsExplainAiBtn");
-    if (explainAiBtn) {
-      explainAiBtn.addEventListener("click", () => {
-        const cleanSentence = String(card.sentence_cloze || "").replace(/\{\{(.*?)\}\}/g, "$1");
-        const prompt = `Поясни коротко українською нюанс вживання цієї конструкції рівня C1 (різниця з B2, керування відмінком або стиль): «${cleanSentence}» (ключовий вираз: «${card.answer || ""}»). Наведи ще 1 короткий приклад рівня C1.`;
-        if (typeof window.openAiChatWithPrompt === "function") {
-          window.openAiChatWithPrompt("explain", prompt);
-        } else if (typeof window.openAiChat === "function") {
-          window.openAiChat("explain");
-        }
-      });
-    }
+    if (explainAiBtn) explainAiBtn.addEventListener("click", openExplainAi);
+
+    const dockExplainAiBtn = document.getElementById("srsDockExplainAiBtn");
+    if (dockExplainAiBtn) dockExplainAiBtn.addEventListener("click", openExplainAi);
+
+    const dockUndoBtn = document.getElementById("srsDockUndoBtn");
+    if (dockUndoBtn) dockUndoBtn.addEventListener("click", undoLastSrsReview);
 
     box.querySelectorAll("button[data-q]").forEach((btn) => {
       btn.addEventListener("click", async () => {

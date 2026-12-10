@@ -476,10 +476,11 @@
       renderModePills();
     }
     drawer.hidden = false;
+    document.body.classList.add("ai-chat-open");
     updateKeyStatusUI();
     renderMessages();
     const input = document.getElementById("aiChatInput");
-    if (input) setTimeout(() => input.focus(), 60);
+    if (input && window.innerWidth > 768) setTimeout(() => input.focus(), 60);
   }
 
   function openAiChatWithPrompt(mode, promptText) {
@@ -494,12 +495,18 @@
 
   function updateAutoSpeakUI() {
     const btn = document.getElementById("aiAutoSpeakBtn");
-    if (!btn) return;
-    btn.textContent = autoSpeak ? "🔊" : "🔇";
-    btn.classList.toggle("active", autoSpeak);
-    btn.title = autoSpeak
-      ? "Автоозвучка увімкнена (натисни, щоб вимкнути)"
-      : "Автоозвучка вимкнена (натисни, щоб увімкнути для діалогу та Sprechen)";
+    if (btn) {
+      btn.textContent = autoSpeak ? "🔊" : "🔇";
+      btn.classList.toggle("active", autoSpeak);
+      btn.title = autoSpeak
+        ? "Автоозвучка увімкнена (натисни, щоб вимкнути)"
+        : "Автоозвучка вимкнена (натисни, щоб увімкнути для діалогу та Sprechen)";
+    }
+    const mobileBtn = document.getElementById("aiMobileAutoSpeakBtn");
+    if (mobileBtn) {
+      mobileBtn.textContent = autoSpeak ? "🔊 Озвучка: увімк." : "🔇 Озвучка: вимк.";
+      mobileBtn.classList.toggle("active", autoSpeak);
+    }
   }
 
   function stopVoiceInput() {
@@ -594,6 +601,7 @@
     }
     const drawer = document.getElementById("aiChatDrawer");
     if (drawer) drawer.hidden = true;
+    document.body.classList.remove("ai-chat-open");
   }
 
   function initAiChat() {
@@ -603,6 +611,8 @@
     const fab = document.getElementById("aiChatFab");
     const drawer = document.getElementById("aiChatDrawer");
     const closeBtn = document.getElementById("aiChatCloseBtn");
+    const mobileCloseBtn = document.getElementById("aiChatMobileCloseBtn");
+    const mobileAutoSpeakBtn = document.getElementById("aiMobileAutoSpeakBtn");
     const expandBtn = document.getElementById("aiChatExpandBtn");
     const clearBtn = document.getElementById("aiChatClearBtn");
     const autoSpeakBtn = document.getElementById("aiAutoSpeakBtn");
@@ -615,6 +625,7 @@
     const form = document.getElementById("aiChatForm");
     const input = document.getElementById("aiChatInput");
     const openFromExamBtn = document.getElementById("openAiChatFromExamBtn");
+    const openFromMobileNavBtn = document.getElementById("openAiMobileBtn");
     const openSettingsFromBannerBtn = document.getElementById("aiOpenSettingsBannerBtn");
 
     if (fab) {
@@ -631,7 +642,18 @@
       openFromExamBtn.addEventListener("click", () => openAiChat("schreiben"));
     }
 
+    if (openFromMobileNavBtn) {
+      openFromMobileNavBtn.addEventListener("click", () => {
+        if (drawer && !drawer.hidden) {
+          closeAiChat();
+        } else {
+          openAiChat();
+        }
+      });
+    }
+
     if (closeBtn) closeBtn.addEventListener("click", closeAiChat);
+    if (mobileCloseBtn) mobileCloseBtn.addEventListener("click", closeAiChat);
 
     if (expandBtn && drawer) {
       expandBtn.addEventListener("click", () => {
@@ -653,7 +675,7 @@
 
     if (autoSpeakBtn) {
       updateAutoSpeakUI();
-      autoSpeakBtn.addEventListener("click", () => {
+      const handleToggleAutoSpeak = () => {
         autoSpeak = !autoSpeak;
         localStorage.setItem(AUTO_SPEAK_KEY, autoSpeak ? "1" : "0");
         updateAutoSpeakUI();
@@ -664,7 +686,11 @@
           autoSpeak ? "🔊 Автоозвучка відповідей увімкнена" : "🔇 Автоозвучка вимкнена",
           "blue"
         );
-      });
+      };
+      autoSpeakBtn.addEventListener("click", handleToggleAutoSpeak);
+      if (mobileAutoSpeakBtn) {
+        mobileAutoSpeakBtn.addEventListener("click", handleToggleAutoSpeak);
+      }
     }
 
     if (voiceBtn) {

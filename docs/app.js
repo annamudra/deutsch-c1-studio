@@ -393,6 +393,11 @@ function renderHeader() {
   const dueBadge = document.getElementById("tabBadgeDue");
   dueBadge.textContent = String(dueCount);
   dueBadge.hidden = dueCount === 0;
+  const mobileDueBadge = document.getElementById("mobileTabBadgeDue");
+  if (mobileDueBadge) {
+    mobileDueBadge.textContent = dueCount > 99 ? "99+" : String(dueCount);
+    mobileDueBadge.hidden = dueCount === 0;
+  }
 
   document.getElementById("tabBadgeLevel").textContent = `L${current.level}`;
   document.getElementById("tabBadgeCards").textContent = String(
@@ -2106,7 +2111,9 @@ function renderAll() {
 async function init() {
   // Bind navigation tabs immediately so UI navigation never breaks on render errors
   document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+    btn.addEventListener("click", () => {
+      if (btn.dataset.tab) setActiveTab(btn.dataset.tab);
+    });
   });
   const brandAvatarBtn = document.getElementById("brandAvatarBtn");
   if (brandAvatarBtn) {
@@ -2664,6 +2671,7 @@ async function init() {
 
   initThemeAndPwa();
   initUnifiedModalEscape();
+  initThumbZoneModals();
 }
 
 function applyTheme(theme) {
@@ -2717,6 +2725,7 @@ function initUnifiedModalEscape() {
     const aiDrawer = document.getElementById("aiChatDrawer");
     if (aiDrawer && !aiDrawer.hidden) {
       aiDrawer.hidden = true;
+      document.body.classList.remove("ai-chat-open");
       return;
     }
     const openModals = [...document.querySelectorAll(".modal-overlay:not([hidden])")];
@@ -2733,6 +2742,124 @@ function initUnifiedModalEscape() {
     if (typeof window.stopGermanSpeech === "function") {
       window.stopGermanSpeech();
     }
+  });
+}
+
+function enhanceModalForThumbZone(overlay) {
+  if (!overlay || overlay.dataset.thumbEnhanced === "1") return;
+  const card = overlay.querySelector(".modal-card, .auth-modal-card");
+  if (!card) return;
+  overlay.dataset.thumbEnhanced = "1";
+
+  const triggerClose = () => {
+    const closeBtn = overlay.querySelector(
+      ".modal-close-btn, .auth-close-btn, [id$='CloseBtn'], [data-modal-close]"
+    );
+    if (closeBtn) {
+      closeBtn.click();
+    } else {
+      overlay.hidden = true;
+    }
+  };
+
+  // Sticky bottom thumb bar for effortless one-handed closing on mobile
+  if (!card.querySelector(".modal-thumb-footer")) {
+    const footer = document.createElement("div");
+    footer.className = "modal-thumb-footer";
+    const closeThumbBtn = document.createElement("button");
+    closeThumbBtn.type = "button";
+    closeThumbBtn.className = "btn secondary modal-thumb-close-btn";
+    closeThumbBtn.textContent = "✕ Закрити";
+    closeThumbBtn.addEventListener("click", triggerClose);
+    footer.appendChild(closeThumbBtn);
+    card.appendChild(footer);
+  }
+
+  // Swipe-down gesture on mobile bottom-sheet header
+  const header = card.querySelector(".modal-header, .auth-modal-head");
+  if (header) {
+    let startY = 0;
+    let deltaY = 0;
+    header.addEventListener(
+      "touchstart",
+      (e) => {
+        if (window.innerWidth > 760 || !e.touches || e.touches.length !== 1) return;
+        startY = e.touches[0].clientY;
+        deltaY = 0;
+      },
+      { passive: true }
+    );
+    header.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!startY || !e.touches || e.touches.length !== 1) return;
+        deltaY = e.touches[0].clientY - startY;
+      },
+      { passive: true }
+    );
+    header.addEventListener(
+      "touchend",
+      () => {
+        if (deltaY > 65) {
+          triggerClose();
+        }
+        startY = 0;
+        deltaY = 0;
+      },
+      { passive: true }
+    );
+  }
+}
+
+function syncModalOpenBodyState() {
+  const anyOpen = Boolean(
+    document.querySelector(".modal-overlay:not([hidden]), .auth-modal-backdrop:not([hidden])")
+  );
+  document.body.classList.toggle("modal-is-open", anyOpen);
+}
+
+function initThumbZoneModals() {
+  document
+    .querySelectorAll(".modal-overlay, .auth-modal-backdrop")
+    .forEach(enhanceModalForThumbZone);
+  syncModalOpenBodyState();
+
+  const observer = new MutationObserver((mutations) => {
+    let shouldSync = false;
+    for (const m of mutations) {
+      if (m.type === "childList") {
+        m.addedNodes.forEach((node) => {
+          if (!(node instanceof Element)) return;
+          if (node.matches(".modal-overlay, .auth-modal-backdrop")) {
+            enhanceModalForThumbZone(node);
+            shouldSync = true;
+          } else {
+            node
+              .querySelectorAll(".modal-overlay, .auth-modal-backdrop")
+              .forEach((el) => {
+                enhanceModalForThumbZone(el);
+                shouldSync = true;
+              });
+          }
+        });
+      } else if (
+        m.type === "attributes" &&
+        m.attributeName === "hidden" &&
+        m.target instanceof Element &&
+        m.target.matches(".modal-overlay, .auth-modal-backdrop")
+      ) {
+        enhanceModalForThumbZone(m.target);
+        shouldSync = true;
+      }
+    }
+    if (shouldSync) syncModalOpenBodyState();
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["hidden"],
   });
 }
 

@@ -1208,6 +1208,7 @@
     <button type="button" class="tab-btn active" data-tab="today">
       <span class="tab-icon">🎯</span>
       <span class="tab-label">Сьогодні</span>
+      <span class="tab-badge mobile-tab-badge" id="mobileTabBadgeDue" hidden>0</span>
     </button>
     <button type="button" class="tab-btn" data-tab="journey">
       <span class="tab-icon">🗺️</span>
@@ -1224,6 +1225,10 @@
     <button type="button" class="tab-btn" id="openGamesMobileBtn">
       <span class="tab-icon">🎮</span>
       <span class="tab-label">Ігри</span>
+    </button>
+    <button type="button" class="tab-btn mobile-ai-nav-btn" id="openAiMobileBtn" aria-label="Відкрити живий ШІ-тренер">
+      <span class="tab-icon">🤖</span>
+      <span class="tab-label">ШІ</span>
     </button>
   </nav>
 
@@ -1285,6 +1290,11 @@
     </div>
 
     <div class="ai-chat-messages" id="aiChatMessages"></div>
+
+    <div class="ai-mobile-thumb-bar">
+      <button type="button" class="btn secondary sm ai-mobile-speak-btn" id="aiMobileAutoSpeakBtn">🔇 Озвучка</button>
+      <button type="button" class="btn secondary sm ai-mobile-close-btn" id="aiChatMobileCloseBtn">✕ Згорнути</button>
+    </div>
 
     <form class="ai-chat-form" id="aiChatForm">
       <textarea
