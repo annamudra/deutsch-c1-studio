@@ -1,5 +1,5 @@
 /* Service Worker for Deutsch C1 Studio — offline support & fast loading */
-const CACHE_NAME = "deutsch-c1-studio-20261210203131";
+const CACHE_NAME = "deutsch-c1-studio-20261210203209";
 
 const PRECACHE_URLS = [
   "./",
